@@ -26,3 +26,19 @@ Object.defineProperty(globalThis, "navigator", {
   value: dom.window.navigator,
   writable: true,
 })
+
+/**
+ * Attach the rest of the window's globals that Node lacks, eg. `Element`,
+ * `KeyboardEvent` and `getComputedStyle`. Base UI's popups read them
+ */
+for (const key of Object.getOwnPropertyNames(dom.window)) {
+  if (!(key in globalThis)) {
+    Object.defineProperty(globalThis, key, {
+      configurable: true,
+      get: () =>
+        /** @type {unknown} */ (
+          dom.window[/** @type {keyof typeof dom.window} */ (key)]
+        ),
+    })
+  }
+}

@@ -13,13 +13,20 @@ export default {
       "conic-gradient",
       "blur",
     ],
-    "property-disallowed-list": ["box-shadow"],
+    "property-disallowed-list": ["box-shadow", "letter-spacing", "font"],
     "declaration-property-value-allowed-list": {
-      "border-radius": ["/^var\\(--gvb-radius-(none|sm)\\)$/"],
+      "border-radius": [
+        "/^var\\(--asd14-(radius-(none|sm)|surface-radius|box-radius)\\)$/",
+      ],
+      "font-size": ["/^var\\(--asd14-font-size-(mono|mono-double|code)\\)$/"],
+      "line-height": [
+        "/^var\\(--asd14-unit-row\\)$/",
+        "/^calc\\(\\d+ \\* var\\(--asd14-unit-row\\)\\)$/",
+      ],
       "opacity": ["0", "1"],
       "transition": [
         "none",
-        "/^var\\(--gvb-transition-(fast|normal|slow)\\)$/",
+        "/^var\\(--asd14-transition-(fast|normal|slow)\\)$/",
       ],
       "transition-property": [
         "/^(color|background-color|border-color|transform|translate)(, (color|background-color|border-color|transform|translate))*$/",
@@ -29,8 +36,18 @@ export default {
       "justify-content": ["space-between"],
     },
     "declaration-property-unit-allowed-list": {
-      "/^(padding|margin)/": ["ch"],
-      "/gap$/": ["ch"],
+      // A space comes from the grid tokens, so it takes no unit
+      "/^(padding|margin)/": [],
+      "/gap$/": [],
+      // A size is whole cells from the tokens, or a share of its parent or of
+      // the viewport
+      "/^(min-|max-)?(width|height|inline-size|block-size)$/": [
+        "%",
+        "dvh",
+        "dvw",
+        "vh",
+        "vw",
+      ],
     },
   },
 }

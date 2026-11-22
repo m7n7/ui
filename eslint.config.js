@@ -16,6 +16,7 @@ const DEV_FILES = [
   "css-modules.config.js",
   "postcss.config.js",
   "stylelint.config.js",
+  "tools/**/*.ts",
 ]
 
 /** @type {import("eslint").Linter.Config[]} */
