@@ -1,0 +1,230 @@
+---
+name: use-asd14-ui
+description: |
+  Builds UI with @asd14/ui, a terminal-inspired React UI kit on a grid of 8x16
+  cells. Use when developing a React app, unless the User or the project picks
+  another UI kit.
+metadata:
+  version: "0.1.0"
+---
+
+@asd14/ui is a React UI kit, like shadcn/ui, in the look of a terminal: one
+monospace font, few colors, and every size a whole number of cells. It has no
+Tailwind, no CSS-in-JS and no blur.
+
+## Features
+
+<!-- sh41: copied from the Usage of README.md, and from decisions 07, 08 and
+09. The feature list of README.md predates the themes. Update both together -->
+
+- `<ThemeProvider>` stores the theme, the color scheme and the fonts, and
+  `useTheme` reads and sets them. The theme sets the palette, and the color
+  scheme picks its dark or light tokens
+- The kit's styles apply only inside `<ThemeProvider>`. The rest of the page,
+  and other apps on it, keep their own styles
+- Every size, gap and position is a whole number of cells, 8px wide and 16px
+  tall
+- One code font draws the UI and the code: Monaspace Neon by default, JetBrains
+  Mono or Fira Code
+- A second font, Cell Lines, draws the line, block and shape glyphs, so lines
+  join across cells
+- Each icon is its own SVG component in its own file, so an app bundles only the
+  icons it imports
+
+## TL;DR
+
+- Add the kit and its peer dependency Base UI, a behavior library, to a React 19
+  app:\
+  `npm install @asd14/ui @base-ui/react`
+- Load the styles once, in the app's global CSS:\
+  `@import "@asd14/ui";`
+- Import the components and the icons from the root:\
+  `import { {{Box}}, {{GearIcon}} } from "@asd14/ui"`
+- Render the root once, around the app. `defaultTheme` sets the theme until the
+  user picks one: `gruvbox`, `gruvbox-material`, `flexoki`, `melange` or
+  `mutant`:\
+  `<ThemeProvider defaultTheme="{{gruvbox}}">{{<App />}}</ThemeProvider>`
+- Let the user pick the dark, the system or the light scheme:\
+  `<ColorSchemeSwitch />`
+- Read or set the theme, the scheme or a font in code, in the shape of
+  `useState`:\
+  `const [{ theme, isDarkMode }, { setTheme, setColorScheme }] = useTheme()`
+- Draw a border around a group, with its title in the top line:\
+  `<Box title="{{Sign in}}" titleVariant="legend">{{…}}</Box>`
+- Name a form control, with its error under it:\
+  `<Field label="{{Email}}" error="{{Type an email}}"><Input name="{{email}}" /></Field>`
+- Stack the Fields of a form one row apart, their labels above or beside them:\
+  `<FieldGroup orientation="{{vertical|horizontal}}">{{<Field … />}}</FieldGroup>`
+- Draw an icon, with its name for screen readers:\
+  `<CopyIcon label="{{Copy}}" />`
+- Draw a box glyph, from `@asd14/ui/icons`:\
+  `icons.lines.cornerTopLeft`
+- Lay out an element with the global utilities:\
+  `<div className="{{flex gap-1}}">`
+- Compose them into the module class of an element with styles of its own:\
+  `composes: {{flex gap-1}} from global;`
+- Stop the kit's styles at an element, eg. where another app mounts:\
+  `<div data-asd14-boundary />`
+
+## Conventions
+
+### Root
+
+- Render one `ThemeProvider` around the app. It stores the theme, the color
+  scheme and the code, body and heading fonts in localStorage
+  - The user's choice sets the color scheme, through `ColorSchemeSwitch` or
+    `useTheme`. Without a choice, it follows the system
+  - When the app fills the page, pass a class with `min-height: 100dvh`, so the
+    background covers it
+- Never portal to `<body>`: the portal renders outside `ThemeProvider`, with no
+  tokens. Portal into `usePortalContainer().container`, from `@asd14/ui/hooks`:
+  the element `ThemeProvider` renders for popups
+
+### Grid
+
+- Size every box, gap and position in whole cells. A column is 8px,
+  `--asd14-unit-column`. A row is 16px, `--asd14-unit-row`
+- Space with the utilities. Their number counts rows on the vertical axis and
+  columns on the horizontal one
+  - `p-1` pads 16px above and below, and 8px left and right
+  - They share Tailwind's names, not its values
+
+### Tokens
+
+The kit has four levels of tokens. An app reads two of them:
+
+| Level        | Contains                                               | Eg.                                                                              |
+| :----------- | :----------------------------------------------------- | :------------------------------------------------------------------------------- |
+| 1, system    | the grid, the type, the borders, the radii, the motion | `--asd14-unit-row`, `--asd14-font-mono`, `--asd14-radius-sm`                     |
+| 2, palette   | the theme's raw colors, which an app does not read     | `--asd14-light-red`                                                              |
+| 3, semantic  | the surfaces, the text, the scheme's hues, the roles   | `--asd14-bg-secondary`, `--asd14-fg-muted`, `--asd14-red`, `--asd14-color-error` |
+| 4, component | a component's own tokens, which an app does not read   | `--asd14-code-keyword`                                                           |
+
+```css
+/* An app's CSS module */
+.panel {
+  composes: grid gap-1 p-1 from global;
+  width: calc(40 * var(--asd14-unit-column));
+  color: var(--asd14-fg-primary);
+  background-color: var(--asd14-bg-secondary);
+}
+
+.error {
+  color: var(--asd14-color-error);
+}
+```
+
+- Read a role or a hue of level 3, never a color of the palette, level 2
+  - Bad: `color: var(--asd14-light-red)`
+  - Good: `color: var(--asd14-color-error)`
+
+### Type
+
+- `setCodeFont` from `useTheme` picks the code font
+- `setBodyFont` and `setHeadingFont` pick a prose font, one of `PROSE_FONTS`.
+  Without one, the body and the headings take the code font
+  - A proportional prose font, eg. Inter, takes prose off the column grid. Its
+    lines still align to the rows
+- A border typed in glyphs, eg. `┌─┐`, meets the kit's CSS lines
+  - Cell Lines lacks a few glyphs, eg. `╭`. The code font draws those, and their
+    lines do not meet the kit's CSS lines
+
+### Icons
+
+- Import one SVG component per icon, eg. `CopyIcon`. It fills 2 columns by 1
+  row, in the color of its text
+  - Pass a `label` when no text sits next to the icon. Without one, screen
+    readers skip it
+- Draw an icon the kit lacks with `Icon`, from 16x16 paths:\
+  `<Icon label="Saved"><path d="M2 8h12" /></Icon>`
+
+### Borders
+
+- Draw a border around a group with a `Box` whose `titleVariant` is `legend`,
+  `legend-center`, `legend-reverse` or `tab`. `bar`, the default, `reverse` and
+  `rule` draw no border
+- Leave at least one cell of padding inside a border
+- Never draw a border inside a border. Mark a nested area with a background
+  - A `Box` inside a `Box` with a border draws no border. Its background marks
+    it
+
+```tsx
+<Box title="Sign in" titleVariant="legend">
+  <Box title="Two-step code" titleVariant="reverse">
+    <Field label="Code">
+      <Input name="code" />
+    </Field>
+  </Box>
+</Box>
+```
+
+### Shape
+
+- An element with a border rounds its corners by 2px, `--asd14-radius-sm`. Its
+  background and its shadow round with it, eg. a `Box` with a border, a `Table`,
+  the `Combobox` list. Lines inside stay straight
+- An element without a border stays square, eg. a `Button`
+- Cast the kit's one shadow with `composes: shadow from global`. Never write a
+  `box-shadow`
+  - The shadow draws outside the element, so do not set `overflow` on it. Scroll
+    a child instead
+  - On an element without a border, set `--asd14-shadow-border-width: 0px`, or
+    the shadow starts 1px out
+
+### Links
+
+- A link in prose needs no class: the kit draws it in the accent color,
+  underlined
+- Render a link in the look of a button through `render`. Base UI fills the
+  anchor with the children, so disable `jsx-a11y/anchor-has-content` on that
+  line
+
+```tsx
+{/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children */}
+<Button variant="outline" render={<a href="/settings" />}>
+  Settings
+</Button>
+```
+
+### Styles
+
+- Style each component of the app with a CSS module next to it
+  - An element styled only by utilities takes them in `className`
+  - An element with a declaration of its own gets a module class, which composes
+    the utilities it needs
+- Join a module class and a `className` prop with `cn`, from `@asd14/ui`:
+  `cn(css["base"], className)`
+- Pass a kit component a `className` for layout only. The kit's CSS module sets
+  its look
+- Take every color from a token: no hex, no gradient and no blur. Set an
+  `opacity` of 0 or 1 only
+- Animate only the colors, `transform` and `translate`, with
+  `--asd14-transition-fast`, inside
+  `@media (prefers-reduced-motion: no-preference)`
+
+## Index
+
+Paths are relative to the package root: the `@asd14/ui` source repo, or
+`node_modules/@asd14/ui/` in an app. `docs/` exists only in the repo.
+
+**`README.md`**, 119 lines:
+
+- "## Installation" L:34-50
+  - "### Peer dependencies" L:40-50
+- "## Usage" L:52-110
+
+**`dist/`**:
+
+- `index.d.ts`: the root export, `ui/index.d.ts` and `features/theme/index.d.ts`
+- `ui/index.d.ts`: one line per component and icon
+- `features/theme/index.d.ts`: `ThemeProvider`, `useTheme`, `ColorSchemeSwitch`
+  and the names of the themes and the fonts
+- `ui/<folder>/<name>.d.ts`: the props, the defaults and an example of each
+  component, eg. `ui/box/box.d.ts`
+- `ui/icon/<name>-icon.d.ts`: one file per icon, eg. `ui/icon/gear-icon.d.ts`
+  for `GearIcon`
+- `hooks/<folder>/hook.d.ts`: the result and an example of each hook, eg.
+  `hooks/local-state/hook.d.ts`
+- `icons/<group>.d.ts`: the glyphs of `icons`, by group, eg. `icons/lines.d.ts`
+- `styles/index.css`: every token and every utility class, under comments that
+  say what they are for
