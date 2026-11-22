@@ -1,0 +1,11 @@
+/* The combobox fills its cell in height */
+.base {
+  display: grid;
+  height: 100%;
+}
+
+/* ... and in width, to the pixel. The doubled class wins over the kit's
+   whole-column width */
+.field.field {
+  width: 100%;
+}

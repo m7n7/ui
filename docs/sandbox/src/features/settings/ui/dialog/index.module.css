@@ -1,0 +1,56 @@
+/* The two columns of the Theme tab. The dialog is 64 columns wide at most, so
+   both fit. Under 48 columns of the dialog they stack, one row between */
+.columns {
+  container: settings-columns / inline-size;
+}
+
+.columns > div {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: calc(4 * var(--asd14-unit-column));
+  align-items: start;
+}
+
+@container settings-columns (width < 384px) {
+  .columns > div {
+    grid-template-columns: 1fr;
+    row-gap: var(--asd14-unit-row);
+  }
+}
+
+/* One row between the fields */
+.form {
+  composes: grid gap-1 from global;
+}
+
+.column {
+  composes: grid gap-1 from global;
+  align-content: start;
+}
+
+/* The look of `Label`, one row above the switch */
+.label {
+  composes: block font-mono font-bold from global;
+}
+
+/* An option of the theme list: its name, then its strip of chips */
+.themeOption {
+  composes: grid gap-1 from global;
+  /* The strip starts after the longest name, "Gruvbox Material", 16 columns.
+     `ch` would miss the text font's letter-spacing and leave the grid */
+  grid-template-columns: calc(16 * var(--asd14-unit-column)) max-content;
+}
+
+/* The element carries `data-asd14-color-scheme`, which paints a background, a
+   font and a color on it. The chips need none, and the doubled class outranks
+   the library's `:scope` rule */
+.strip.strip {
+  display: inline-flex;
+  background: none;
+  color: inherit;
+}
+
+/* Inter is proportional, and no `data-asd14-code-font` value sets it */
+.inter {
+  font-family: "Inter", sans-serif;
+}

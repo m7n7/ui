@@ -1,0 +1,4 @@
+/* The table moves up one row, onto the last row of the glyphs */
+.body {
+  margin-top: calc(-1 * var(--asd14-unit-row));
+}

@@ -1,0 +1,31 @@
+/* The whole page. elements.css paints the background on the root */
+.canvas {
+  min-height: 100dvh;
+}
+
+/* The header and the main content in one column, 2 rows apart, in the middle
+   of the page. 1 row above and below, 2 columns left and right, so the
+   content box is 120 columns at most. The width rounds down to an even
+   number of columns: the right edge falls on a whole column, and the
+   content, 80 columns, centers on whole columns. `left` puts the column on a
+   whole pixel: the half pixel of a centered column blurs the grid and splits
+   the popups from their inputs */
+.frame {
+  position: relative;
+  left: max(
+    0px,
+    round(
+      down,
+      calc((100% - 124 * var(--asd14-unit-column)) / 2),
+      var(--asd14-border-width-thin)
+    )
+  );
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(2 * var(--asd14-unit-row));
+  width: min(
+    round(down, 100%, calc(2 * var(--asd14-unit-column))),
+    calc(124 * var(--asd14-unit-column))
+  );
+  padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+}

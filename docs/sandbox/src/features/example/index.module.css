@@ -1,0 +1,18 @@
+/* One row between the heading, the description, the example and its code.
+   The column never grows past the page: a wide sample scrolls in its box */
+.example {
+  composes: grid gap-1 from global;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* A sample wider than a phone's page scrolls inside its box. Only there: a
+   scroll box clips the edges of what its children draw past it */
+@media (max-width: 640px) {
+  .sample {
+    overflow-x: auto;
+  }
+}
+
+.description {
+  margin: 0;
+}

@@ -1,0 +1,36 @@
+/* Token names are long: keep them whole, and let the table scroll */
+.name {
+  white-space: nowrap;
+}
+
+/* Two tables side by side, sharing the width, with a gap of 2 columns: 39
+   columns each at 80. The widest table needs 35 columns, measured, so the
+   pair stacks under 72 */
+.pair {
+  --pair-gap: calc(2 * var(--asd14-unit-column));
+  --pair-min: calc(35 * var(--asd14-unit-column));
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(var(--pair-min), (100% - var(--pair-gap)) / 2)), 1fr)
+  );
+  gap: var(--asd14-unit-row) var(--pair-gap);
+}
+
+/* A palette table fills its half. Only the Token column takes the free
+   width: the Value column fits its chip and its value */
+.palette :where(table) {
+  width: calc(100% - var(--asd14-unit-column) / 2);
+}
+
+.palette :where(th, td):last-child {
+  width: 0;
+}
+
+/* The purpose of a token wraps in 21 columns, the width of the longest name, under it */
+.purpose {
+  composes: block text-secondary from global;
+  width: calc(21 * var(--asd14-unit-column));
+  white-space: normal;
+}

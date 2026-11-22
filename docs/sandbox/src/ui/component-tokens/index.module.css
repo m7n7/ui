@@ -1,0 +1,19 @@
+/* The table is 80 columns at most. Token and Kind take whole columns and
+   From wraps in the rest, so no cell scrolls */
+.table :where(table) {
+  width: calc(100% - var(--asd14-unit-column) / 2);
+  table-layout: fixed;
+}
+
+.table :where(th, td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.token {
+  width: calc(31 * var(--asd14-unit-column));
+}
+
+.kind {
+  width: calc(9 * var(--asd14-unit-column));
+}

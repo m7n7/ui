@@ -1,0 +1,7 @@
+/* A chip is 2 columns by 1 row, so it sits on the grid */
+.chip {
+  display: inline-block;
+  width: calc(2 * var(--asd14-unit-column));
+  height: var(--asd14-unit-row);
+  vertical-align: top;
+}

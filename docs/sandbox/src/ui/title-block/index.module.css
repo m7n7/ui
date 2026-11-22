@@ -1,0 +1,107 @@
+/*
+ * Cell Lines draws `│` on pixel 3 of its 8px column, and `─` on pixel 7 of its 16px
+ * row. The block draws its 1px lines on the same pixels, as `Table` does, so
+ * each line takes a row or a column of its own, and no text shares its cells.
+ *
+ * `.base` is whole cells, and its padding moves the frame onto those pixels.
+ * Each cell draws its top and left lines, and the frame its right and bottom
+ * ones, so two cells share one line
+ */
+.base {
+  composes: font-mono snap-x from global;
+  /* Above, the top line takes pixel 7 of the first row. Below, half a row
+     ends the last row after the bottom line. Left, the line takes pixel 3 of
+     the first column. Right, the right line takes pixel 3 of the last one */
+  padding: calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin))
+    calc(var(--asd14-unit-column) / 2) calc(var(--asd14-unit-row) / 2)
+    calc(var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin));
+}
+
+/* The title takes the free columns, the rows 56 */
+.frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(56 * var(--asd14-unit-column));
+  border-right: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  border-bottom: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+}
+
+/*
+ * A cell spans from its lines' pixels to the next lines' pixels, so it is
+ * whole cells: the text, one blank column on each side, and one column for
+ * the line. A row of text sits half a row below its top line and half a row
+ * above the next one. The lines of the next cells, right and below, take
+ * their pixels from the padding
+ */
+.title,
+.label,
+.value {
+  margin: 0;
+  padding: calc(var(--asd14-unit-row) / 2)
+    calc(3 * var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin))
+    calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin))
+    calc(3 * var(--asd14-unit-column) / 2);
+  line-height: var(--asd14-unit-row);
+  border-top: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+}
+
+/* The title's container sizes its content, eg. a name too wide for it */
+.title {
+  container-type: inline-size;
+  min-width: 0;
+  border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+}
+
+/* The labels fit the longest one, the values take the rest. The rows sit at
+   the top: a taller title leaves blank rows under them. The list draws the
+   line left of the labels, down to the bottom line */
+.rows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+}
+
+/* The label and the value sit in the columns of the list */
+.row {
+  display: contents;
+}
+
+/* Each centers its content in the rows of its cell, so a label and a 2-row
+   value share a baseline */
+.label,
+.value {
+  align-content: center;
+}
+
+.label {
+  font-weight: var(--asd14-font-weight-bold);
+  white-space: nowrap;
+}
+
+/* A long value wraps onto the next rows */
+.value {
+  min-width: 0;
+  border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+}
+
+/* The value fills the pixels between the lines: from the pixel after the top
+   and left lines to the pixel before the bottom and right ones, eg. a field
+   whose fill reaches them. The cell is 47px for 3 rows, so a field centers
+   its text with a row above and a row minus 1px below, on whole pixels */
+.value-filled {
+  composes: value;
+  --asd14-combobox-padding-top: var(--asd14-unit-row);
+  --asd14-combobox-padding-bottom: calc(
+    var(--asd14-unit-row) - var(--asd14-border-width-thin)
+  );
+  padding: 0;
+}
+
+/* The rows stack under the title, and the values take the free columns */
+@media (max-width: 1024px) {
+  .frame {
+    grid-template-columns: 100%;
+  }
+}

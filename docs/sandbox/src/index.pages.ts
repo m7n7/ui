@@ -1,0 +1,71 @@
+import { META as BOX_META } from "@self/pages/box/meta.ts"
+import { META as BUTTON_META } from "@self/pages/button/meta.ts"
+import { META as CALLOUT_META } from "@self/pages/callout/meta.ts"
+import { META as CHECKBOX_META } from "@self/pages/checkbox/meta.ts"
+import { META as CODE_BLOCK_META } from "@self/pages/code-block/meta.ts"
+import { META as COLOR_SCHEME_SWITCH_META } from "@self/pages/color-scheme-switch/meta.ts"
+import { META as COMBOBOX_META } from "@self/pages/combobox/meta.ts"
+import { META as DIALOG_META } from "@self/pages/dialog/meta.ts"
+import { META as DISCLOSURE_META } from "@self/pages/disclosure/meta.ts"
+import { META as FIELD_META } from "@self/pages/field/meta.ts"
+import { META as GRID_META } from "@self/pages/grid/meta.ts"
+import { META as GRID_BLOCK_META } from "@self/pages/grid-block/meta.ts"
+import { META as HEADING_META } from "@self/pages/heading/meta.ts"
+import { META as HOME_META } from "@self/pages/home/meta.ts"
+import { META as ICONS_META } from "@self/pages/icons/meta.ts"
+import { META as INPUT_META } from "@self/pages/input/meta.ts"
+import { META as ISO_STACK_META } from "@self/pages/iso-stack/meta.ts"
+import { META as LABEL_META } from "@self/pages/label/meta.ts"
+import { META as PASSWORD_INPUT_META } from "@self/pages/password-input/meta.ts"
+import { META as PROSE_META } from "@self/pages/prose/meta.ts"
+import { META as RADIO_META } from "@self/pages/radio/meta.ts"
+import { META as SIDEBAR_META } from "@self/pages/sidebar/meta.ts"
+import { META as TABLE_META } from "@self/pages/table/meta.ts"
+import { META as TABS_META } from "@self/pages/tabs/meta.ts"
+import { META as TAG_META } from "@self/pages/tag/meta.ts"
+import { META as TEXTAREA_META } from "@self/pages/textarea/meta.ts"
+import { META as TOKENS_META } from "@self/pages/tokens/meta.ts"
+import { META as TREE_META } from "@self/pages/tree/meta.ts"
+import { META as TRI_STATE_SWITCH_META } from "@self/pages/tri-state-switch/meta.ts"
+import { META as TYPE_META } from "@self/pages/type/meta.ts"
+import type { PageMeta } from "@self/utils/page-meta.ts"
+import type { RouteId } from "@self/utils/routes.ts"
+
+/**
+ * The metadata of every page, by its route id. The root alone knows every
+ * page, so it passes them to the features that list pages, eg. the page picker
+ */
+const PAGE_METAS: Record<RouteId, PageMeta> = {
+  home: HOME_META,
+  grid: GRID_META,
+  icons: ICONS_META,
+  prose: PROSE_META,
+  tokens: TOKENS_META,
+  type: TYPE_META,
+  box: BOX_META,
+  dialog: DIALOG_META,
+  disclosure: DISCLOSURE_META,
+  tabs: TABS_META,
+  gridBlock: GRID_BLOCK_META,
+  sidebar: SIDEBAR_META,
+  button: BUTTON_META,
+  checkbox: CHECKBOX_META,
+  colorSchemeSwitch: COLOR_SCHEME_SWITCH_META,
+  combobox: COMBOBOX_META,
+  field: FIELD_META,
+  input: INPUT_META,
+  label: LABEL_META,
+  passwordInput: PASSWORD_INPUT_META,
+  radio: RADIO_META,
+  textarea: TEXTAREA_META,
+  triStateSwitch: TRI_STATE_SWITCH_META,
+  callout: CALLOUT_META,
+  codeBlock: CODE_BLOCK_META,
+  heading: HEADING_META,
+  isoStack: ISO_STACK_META,
+  table: TABLE_META,
+  tag: TAG_META,
+  tree: TREE_META,
+}
+
+export { PAGE_METAS }

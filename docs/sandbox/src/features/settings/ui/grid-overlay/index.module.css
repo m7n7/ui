@@ -1,0 +1,29 @@
+/* `isolation` makes the box the stacking context of the grid, and its
+   background the backdrop the grid blends with */
+.base {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--asd14-bg-primary);
+}
+
+/* The Grid checkbox sets the attribute to the grid style. The grid draws over
+   the children, as GridBlock draws it, and the clicks pass through */
+.base[data-asd14-sandbox-grid]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  mask-size: calc(2 * var(--asd14-unit-column)) calc(2 * var(--asd14-unit-row));
+  mix-blend-mode: var(--asd14-grid-blend-mode);
+  pointer-events: none;
+}
+
+.base[data-asd14-sandbox-grid="lines"]::after {
+  mask-image: var(--asd14-grid-lines);
+  background-color: var(--asd14-grid-line-color);
+}
+
+.base[data-asd14-sandbox-grid="chessboard"]::after {
+  mask-image: var(--asd14-grid-chessboard);
+  background-color: var(--asd14-grid-cell-color);
+}

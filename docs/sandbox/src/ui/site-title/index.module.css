@@ -1,0 +1,44 @@
+/* 2 rows of block glyphs, then one blank row */
+.name {
+  margin: 0 0 var(--asd14-unit-row);
+  font-size: var(--asd14-font-size-mono);
+  font-weight: var(--asd14-font-weight-regular);
+  line-height: var(--asd14-unit-row);
+}
+
+.name a {
+  color: var(--asd14-fg-primary);
+  text-decoration: none;
+}
+
+.name a:hover {
+  color: var(--asd14-color-accent);
+  background-color: transparent;
+  text-decoration: none;
+}
+
+.glyphs {
+  display: block;
+  white-space: pre;
+}
+
+/* The name for screen readers, while the glyphs show it to the eye */
+.text {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* The glyphs take 34 columns, 272px. A narrower title shows the name in bold */
+@container (width < 272px) {
+  .glyphs {
+    display: none;
+  }
+
+  .text {
+    position: static;
+    clip-path: none;
+    font-weight: var(--asd14-font-weight-bold);
+  }
+}

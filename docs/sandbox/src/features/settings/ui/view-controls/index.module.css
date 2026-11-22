@@ -1,0 +1,12 @@
+/* The checkbox and the button on one row, 2 columns apart. On a narrow page
+   the button wraps to the next row */
+.base {
+  composes: flex flex-wrap items-center from global;
+  gap: 0 calc(2 * var(--asd14-unit-column));
+}
+
+/* The key in the tertiary color, after the label */
+.key {
+  font-weight: var(--asd14-font-weight-regular);
+  color: var(--asd14-fg-tertiary);
+}

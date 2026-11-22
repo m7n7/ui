@@ -1,0 +1,6 @@
+export { useSettings } from "./hook.ts"
+export { SettingsProvider } from "./provider.tsx"
+export type { SettingsProviderProps } from "./provider.tsx"
+export { GridOverlay } from "./ui/grid-overlay/index.tsx"
+export { ViewControls } from "./ui/view-controls/index.tsx"
+export type { Settings, SettingsActions } from "./context.ts"

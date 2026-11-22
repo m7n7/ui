@@ -7,9 +7,8 @@
     "types": ["node", "@asd14/vblocks/client"],
     "paths": {
       "@self/*": ["./src/*"],
-      "@asd14/gruvbox-react/*": ["../../src/*"],
-      // Its export name differs from its source path, `src/icons/nerd.ts`
-      "@asd14/gruvbox-react/icons-nerd": ["../../src/icons/nerd.ts"]
+      "@asd14/ui": ["../../src/index.ts"],
+      "@asd14/ui/*": ["../../src/*"]
     }
   },
   "include": ["src"]
