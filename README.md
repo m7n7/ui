@@ -1,7 +1,7 @@
 [![Release](https://github.com/asd-xiv/gruvbox-react/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/asd-xiv/gruvbox-react/actions/workflows/release.yml)
-[![npm version](https://img.shields.io/npm/v/@asd14/gruvbox-react.svg)](https://www.npmjs.com/package/@asd14/gruvbox-react)
+[![npm version](https://img.shields.io/npm/v/@asd14/ui.svg)](https://www.npmjs.com/package/@asd14/ui)
 
-# @asd14/gruvbox-react
+# @asd14/ui
 
 > :computer: Terminal/Gruvbox inspired React UI kit :sparkles:
 
@@ -34,7 +34,7 @@
 ## Installation
 
 ```sh
-npm install @asd14/gruvbox-react
+npm install @asd14/ui
 ```
 
 ### Peer dependencies
@@ -53,24 +53,31 @@ This package requires and assumes you already installed:
 
 ```css
 /* src/index.css */
-@import "@asd14/gruvbox-react";
+@import "@asd14/ui";
 ```
 
 ```tsx
 // src/index.tsx
-import { useColorScheme } from "@asd14/gruvbox-react/hooks"
-import { icons } from "@asd14/gruvbox-react/icons-nerd"
-import { Button, Callout, ColorSchemeRoot } from "@asd14/gruvbox-react/ui"
+import {
+  Button,
+  Callout,
+  MoonIcon,
+  SunIcon,
+  ThemeProvider,
+  useTheme,
+} from "@asd14/ui"
 
 const MyComponent = () => {
-  const [{ isDarkMode }, { toggleDarkMode }] = useColorScheme()
+  const [{ isDarkMode }, { setColorScheme }] = useTheme()
 
   return (
     <div>
       <h1>Terminal UI</h1>
 
-      <Button onClick={toggleDarkMode} variant="outline">
-        {isDarkMode ? icons.fa.sun : icons.fa.moon}
+      <Button
+        onClick={() => setColorScheme(isDarkMode ? "light" : "dark")}
+        variant="outline">
+        {isDarkMode ? <SunIcon /> : <MoonIcon />}
         Toggle Theme
       </Button>
 
@@ -82,15 +89,24 @@ const MyComponent = () => {
 }
 
 const App = () => (
-  <ColorSchemeRoot>
+  <ThemeProvider>
     <MyComponent />
-  </ColorSchemeRoot>
+  </ThemeProvider>
 )
 ```
 
-The library styles apply only inside `<ColorSchemeRoot>`. The rest of the page,
-and other apps on it, keep their own styles. Mark an element with
-`data-gvb-boundary` to stop the library styles there, eg. the element another
+`<ThemeProvider>` holds the theme, the color scheme and the fonts, and keeps them in
+localStorage. `useTheme` reads and sets them, in the shape of `useState`.
+`defaultTheme` sets the theme until the user picks one, `"gruvbox"` by default.
+The theme sets the palette, and the color scheme picks its dark or light tokens.
+
+There are three fonts: `codeFont` for the code and the whole UI, `bodyFont` for
+the prose and `headingFont` for the headings. The last two use the code font
+when unset.
+
+The library styles apply only inside `<ThemeProvider>`. The rest of the page, and
+other apps on it, keep their own styles. Mark an element with
+`data-asd14-boundary` to stop the library styles there, eg. the element another
 app mounts into.
 
 ## Changelog
