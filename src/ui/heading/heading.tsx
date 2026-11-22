@@ -8,6 +8,13 @@ type HeadingLevel = 1 | 2 | 3
 type HeadingProps = ComponentPropsWithoutRef<"h1"> & {
   /** Rank of the heading, `1` renders an `h1` */
   level: HeadingLevel
+  /**
+   * Whether one row of `═` draws under the heading, in its color, as wide as
+   * its parent. Level 2 draws a row of `─` without it
+   *
+   * @default false
+   */
+  hasRule?: boolean
 }
 
 /**
@@ -15,21 +22,31 @@ type HeadingProps = ComponentPropsWithoutRef<"h1"> & {
  * layout around it sets the space.
  *
  * @example
- * <Heading level={1}>Button</Heading>
+ * <Heading level={1} hasRule={true}>Button</Heading>
  * <Heading level={2} id="props">Props</Heading>
  */
-const Heading: FC<HeadingProps> = ({ level, className, ...props }) => {
+const Heading: FC<HeadingProps> = ({
+  level,
+  hasRule = false,
+  className,
+  ...props
+}) => {
   const Tag = `h${level}` as const
 
   return (
     <Tag
-      className={cn(css["base"], css[`level-${level}`], className)}
+      className={cn(
+        css["base"],
+        css[`level-${level}`],
+        hasRule && css["has-rule"],
+        className
+      )}
       {...props}
     />
   )
 }
 
-Heading.displayName = "GruvboxHeading"
+Heading.displayName = "ASD14Heading"
 
 export { Heading }
 export type { HeadingProps, HeadingLevel }

@@ -8,22 +8,37 @@ import { cn } from "../../utils/cn.js"
 type ButtonVariant =
   "default" | "destructive" | "outline" | "secondary" | "ghost" | "link"
 
-type ButtonSize = "default" | "sm" | "lg" | "icon"
+type ButtonSize = "default" | "sm" | "lg" | "icon" | "inline"
 
 /**
- * Props for the Button component.
+ * Size `inline` takes only `ghost` and
+ * `link`: a raised variant casts the shadow under a border, and `inline` has
+ * no padding to give the border its pixel.
  */
-type ButtonProps = useRender.ComponentProps<"button"> & {
-  variant?: ButtonVariant
-  size?: ButtonSize
-}
+type ButtonProps = useRender.ComponentProps<"button"> &
+  (
+    | {
+        /** @default "default" */
+        variant?: ButtonVariant
+        /** @default "default" */
+        size?: Exclude<ButtonSize, "inline">
+      }
+    | {
+        variant: "ghost" | "link"
+        size: "inline"
+      }
+  )
 
 /**
  * Button component with multiple variants and sizes. Pass `render` to draw
- * another element, eg. a link, in the look of a button.
+ * another element, eg. a link, in the look of a button. Size `inline` is one
+ * row high with no side padding, so the button takes the cells of its label,
+ * like a word in text. It takes only the `ghost` and `link` variants, which
+ * draw no border.
  *
  * @example
  * <Button variant="destructive" size="sm">Delete</Button>
+ * <Button variant="ghost" size="inline">Copy</Button>
  * <Button render={<a href="/link" />}>Link styled as Button</Button>
  */
 const Button: FC<ButtonProps> = ({
@@ -53,7 +68,7 @@ const Button: FC<ButtonProps> = ({
     ),
   })
 
-Button.displayName = "GruvboxButton"
+Button.displayName = "ASD14Button"
 
 export { Button }
 export type { ButtonProps, ButtonVariant, ButtonSize }

@@ -1,77 +1,136 @@
+/* A fill of its own, darker than the page in the dark scheme and lighter in
+   the light one, so the block stands apart from a Box around it */
 .base {
-  composes: border border-solid from global;
-  border-color: var(--gvb-fg-tertiary);
-  font-family: var(--gvb-font-mono);
-  background-color: var(--gvb-bg-secondary);
+  --asd14-box-bg: var(--asd14-bg-overlay);
 }
 
-.header {
-  composes: flex items-center gap-2 from global;
-  padding-left: var(--gvb-unit-2);
-  border-bottom: var(--gvb-border-width-thin) solid var(--gvb-fg-tertiary);
+.file-name {
+  font-weight: var(--asd14-font-weight-regular);
 }
 
-.title {
-  composes: text-sm from global;
-  color: var(--gvb-fg-secondary);
+/* The copy button places itself against this box */
+.surface {
+  position: relative;
 }
 
-.language {
-  composes: text-xs font-bold from global;
-  padding: 0 1ch;
-  border: var(--gvb-border-width-thin) solid var(--gvb-fg-tertiary);
-  letter-spacing: var(--gvb-letter-spacing-wide);
-  text-transform: uppercase;
-  color: var(--gvb-fg-tertiary);
-}
-
-.copy {
-  margin-left: auto;
-}
-
-/* The code scrolls, the block keeps the width of its parent. Gohu is a bitmap
-   font traced on a 14px grid: pin the size, so it stays crisp */
+/* The code scrolls, the block keeps the width of its parent. The 3 columns
+   on the right are the copy button's, its 4th is the body's padding: the
+   code scrolls left of them, so a long first line never runs under the
+   button */
 .code {
-  composes: leading-normal from global;
-  margin: 0;
-  padding: var(--gvb-unit-2);
   overflow-x: auto;
-  font-size: 14px;
-  color: var(--gvb-fg-primary);
+  margin-right: calc(3 * var(--asd14-unit-column));
+  color: var(--asd14-fg-primary);
 }
 
-/* The global styles give `code` the font of the UI */
-.code code {
-  font-family: var(--gvb-font-code);
-  -webkit-font-smoothing: none;
+/* The scrollbar is one row high. Chromium and Safari draw it from
+   `::-webkit-scrollbar`. A `scrollbar-width` there would replace it, so
+   only the browsers without the pseudo-element take `thin`, the least they
+   offer */
+.code::-webkit-scrollbar {
+  height: var(--asd14-unit-row);
 }
 
-/* === TOKENS, one class per token type of sugar-high === */
+.code::-webkit-scrollbar-track {
+  background-color: var(--asd14-bg-primary);
+}
+
+.code::-webkit-scrollbar-thumb {
+  background-color: var(--asd14-fg-muted);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .code {
+    scrollbar-width: thin;
+    scrollbar-color: var(--asd14-fg-muted) var(--asd14-bg-primary);
+  }
+}
+
+/* === COPY BUTTON === */
+
+/*
+ * 4 columns by 2 rows, as Button's `icon` size, the icon in the middle. Its
+ * top row is the body's top padding, its right column the body's right
+ * padding. At rest, the icon takes the color. On hover and focus, the colors
+ * flip: the fill takes the color, the icon its on-color. The fill is the
+ * focus mark, so the button draws no ring
+ */
+.copy {
+  --asd14-copy-color: var(--asd14-color-accent);
+  --asd14-copy-on-color: var(--asd14-color-on-accent);
+  position: absolute;
+  top: calc(-1 * var(--asd14-unit-row));
+  right: calc(-1 * var(--asd14-unit-column));
+  display: grid;
+  place-items: center;
+  width: calc(4 * var(--asd14-unit-column));
+  height: calc(2 * var(--asd14-unit-row));
+  padding: 0;
+  border: 0;
+  color: var(--asd14-copy-color);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    transition: var(--asd14-transition-fast);
+    transition-property: color, background-color;
+  }
+}
+
+.copy:hover,
+.copy:focus-visible {
+  outline: 0;
+  color: var(--asd14-copy-on-color);
+  background-color: var(--asd14-copy-color);
+}
+
+/* The check shows for 2 seconds after a copy */
+.is-copied {
+  --asd14-copy-color: var(--asd14-color-success);
+  --asd14-copy-on-color: var(--asd14-color-on-success);
+}
+
+/* === TOKENS, one class per token type of sugar-high ===
+
+   A theme sets a `--asd14-code-*` token only where its color differs from the
+   fallback. The fallbacks follow Gruvbox Material, as Neovim 0.12 draws TSX
+   with its regex syntax, sainnhe/gruvbox-material@11d779b:
+   - A string: green
+   - A component's tag name: orange, apart from the string's green and the
+     attribute's yellow
+   - An attribute name (`Type`) and a type: yellow
+   - A keyword: red
+   - A bracket (`Delimiter`): the foreground, dimmed here
+   - A comment: gray
+   sugar-high gives every tag name and every property one type, so a tag
+   name takes orange and a property an attribute's yellow */
 
 .keyword {
-  color: var(--gvb-code-keyword);
+  color: var(--asd14-code-keyword, var(--asd14-red));
 }
 
 .string {
-  color: var(--gvb-code-string);
+  color: var(--asd14-code-string, var(--asd14-green));
 }
 
 .class {
-  color: var(--gvb-code-type);
+  color: var(--asd14-code-type, var(--asd14-yellow));
 }
 
 .entity {
-  color: var(--gvb-code-tag);
+  color: var(--asd14-code-tag, var(--asd14-orange));
 }
 
 .property {
-  color: var(--gvb-code-property);
+  color: var(--asd14-code-property, var(--asd14-yellow));
 }
 
 .sign {
-  color: var(--gvb-code-punctuation);
+  color: var(--asd14-code-punctuation, var(--asd14-fg-tertiary));
 }
 
 .comment {
-  color: var(--gvb-code-comment);
+  color: var(--asd14-code-comment, var(--asd14-fg-muted));
 }

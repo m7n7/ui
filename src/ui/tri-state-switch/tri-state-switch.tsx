@@ -8,7 +8,7 @@ type TriStateSwitchOption<T extends string> = {
   value: T
   /** Name of the option for screen readers and the hover title */
   label: string
-  /** Shown in the switch. Without it, the switch shows the label */
+  /** The switch shows it in place of the label */
   icon?: ReactNode
 }
 
@@ -90,7 +90,7 @@ const TriStateSwitch: TriStateSwitchUI = ({
   )
 }
 
-TriStateSwitch.displayName = "GruvboxTriStateSwitch"
+TriStateSwitch.displayName = "ASD14TriStateSwitch"
 
 export { TriStateSwitch }
 export type { TriStateSwitchOption, TriStateSwitchProps }

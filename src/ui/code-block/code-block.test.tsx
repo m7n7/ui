@@ -22,7 +22,7 @@ void describe("ui/code-block :: CodeBlock :: valid", () => {
     strictEqual(container.querySelector(".keyword")?.textContent, "const")
   })
 
-  void test("given [a title and a language] should [show both in the title bar]", () => {
+  void test("given [a title and a language] should [show both in the title row]", () => {
     render(
       <CodeBlock title="index.css" language="css">
         {"body { margin: 0 }"}

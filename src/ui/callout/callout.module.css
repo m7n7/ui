@@ -1,58 +1,49 @@
 /**
  * GitHub-style Callout Component
  *
- * Terminal-inspired design with Gruvbox colors. Each variant sets one accent
- * color, for the border and the title
+ * Box draws the badge, the fill and the padding, with no frame. Each variant
+ * sets one accent color, for the badge's fill, and the text color on it
  */
 
 .base {
-  composes: border border-solid my-4 p-3 shadow from global;
-  border-color: var(--gvb-callout-accent);
-  font-family: var(--gvb-font-mono);
-  background-color: var(--gvb-bg-secondary);
+  composes: my-2 from global;
+  --asd14-box-line-color: var(--asd14-callout-accent);
+  color: var(--asd14-fg-secondary);
 }
 
-.header {
-  composes: flex items-center gap-2 from global;
-  margin-bottom: var(--gvb-unit);
+/* The icon takes 2 columns, then one column of gap before the title */
+.badge {
+  composes: flex items-center gap-1 from global;
+  color: var(--asd14-callout-on-accent);
 }
 
-.icon {
-  composes: text-base from global;
-  line-height: 1;
-}
-
-.title {
-  composes: font-bold text-sm from global;
-  margin: 0;
-  letter-spacing: var(--gvb-letter-spacing-wide);
+.default-title {
   text-transform: uppercase;
-  color: var(--gvb-callout-accent);
-}
-
-.content {
-  composes: text-sm leading-normal from global;
-  color: var(--gvb-fg-secondary);
 }
 
 /* === VARIANTS === */
 
 .variant-note {
-  --gvb-callout-accent: var(--gvb-color-info);
+  --asd14-callout-accent: var(--asd14-color-info);
+  --asd14-callout-on-accent: var(--asd14-color-on-info);
 }
 
 .variant-tip {
-  --gvb-callout-accent: var(--gvb-color-success);
+  --asd14-callout-accent: var(--asd14-color-success);
+  --asd14-callout-on-accent: var(--asd14-color-on-success);
 }
 
 .variant-important {
-  --gvb-callout-accent: var(--gvb-bright-purple);
+  --asd14-callout-accent: var(--asd14-color-important);
+  --asd14-callout-on-accent: var(--asd14-color-on-important);
 }
 
 .variant-warning {
-  --gvb-callout-accent: var(--gvb-color-warning);
+  --asd14-callout-accent: var(--asd14-color-warning);
+  --asd14-callout-on-accent: var(--asd14-color-on-warning);
 }
 
 .variant-caution {
-  --gvb-callout-accent: var(--gvb-color-error);
+  --asd14-callout-accent: var(--asd14-color-error);
+  --asd14-callout-on-accent: var(--asd14-color-on-error);
 }

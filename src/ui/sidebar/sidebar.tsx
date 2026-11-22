@@ -52,7 +52,7 @@ const Sidebar: FC<SidebarProps> = ({
   </aside>
 )
 
-Sidebar.displayName = "GruvboxSidebar"
+Sidebar.displayName = "ASD14Sidebar"
 
 /**
  * Top of the sidebar, eg. the app name.
@@ -61,7 +61,7 @@ const SidebarHeader: FC<SidebarPartProps> = ({ children, className }) => (
   <div className={cn(css["header"], className)}>{children}</div>
 )
 
-SidebarHeader.displayName = "GruvboxSidebarHeader"
+SidebarHeader.displayName = "ASD14SidebarHeader"
 
 /**
  * Middle of the sidebar, the navigation landmark. It scrolls when the groups
@@ -71,7 +71,7 @@ const SidebarContent: FC<SidebarPartProps> = ({ children, className }) => (
   <nav className={cn(css["content"], className)}>{children}</nav>
 )
 
-SidebarContent.displayName = "GruvboxSidebarContent"
+SidebarContent.displayName = "ASD14SidebarContent"
 
 /**
  * Bottom of the sidebar, eg. settings or the color scheme switch.
@@ -80,7 +80,7 @@ const SidebarFooter: FC<SidebarPartProps> = ({ children, className }) => (
   <div className={cn(css["footer"], className)}>{children}</div>
 )
 
-SidebarFooter.displayName = "GruvboxSidebarFooter"
+SidebarFooter.displayName = "ASD14SidebarFooter"
 
 /**
  * A labeled section of the sidebar content.
@@ -89,25 +89,25 @@ const SidebarGroup: FC<SidebarPartProps> = ({ children, className }) => (
   <section className={cn(css["group"], className)}>{children}</section>
 )
 
-SidebarGroup.displayName = "GruvboxSidebarGroup"
+SidebarGroup.displayName = "ASD14SidebarGroup"
 
 const SidebarGroupLabel: FC<SidebarPartProps> = ({ children, className }) => (
   <h2 className={cn(css["group-label"], className)}>{children}</h2>
 )
 
-SidebarGroupLabel.displayName = "GruvboxSidebarGroupLabel"
+SidebarGroupLabel.displayName = "ASD14SidebarGroupLabel"
 
 const SidebarMenu: FC<SidebarPartProps> = ({ children, className }) => (
   <ul className={cn(css["menu"], className)}>{children}</ul>
 )
 
-SidebarMenu.displayName = "GruvboxSidebarMenu"
+SidebarMenu.displayName = "ASD14SidebarMenu"
 
 const SidebarMenuItem: FC<SidebarPartProps> = ({ children, className }) => (
   <li className={cn(css["menu-item"], className)}>{children}</li>
 )
 
-SidebarMenuItem.displayName = "GruvboxSidebarMenuItem"
+SidebarMenuItem.displayName = "ASD14SidebarMenuItem"
 
 type SidebarMenuButtonProps = Omit<ButtonProps, "variant" | "size"> & {
   /** Mark the item of the current page */
@@ -140,7 +140,7 @@ const SidebarMenuButton: FC<SidebarMenuButtonProps> = ({
   />
 )
 
-SidebarMenuButton.displayName = "GruvboxSidebarMenuButton"
+SidebarMenuButton.displayName = "ASD14SidebarMenuButton"
 
 export {
   Sidebar,

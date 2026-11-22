@@ -1,0 +1,76 @@
+/**
+ * Base UI sets the state attributes, eg. `data-disabled`. This module styles
+ * them with the tokens. `Textarea` composes it
+ */
+
+/* The width fills the parent in whole columns. A line of text sits half a row
+   below the top, as in a 2-row `Button`. The text shares its cells with the
+   edges, so the fill marks the field, not a border */
+.base {
+  composes: block font-mono from global;
+  width: round(down, 100%, var(--asd14-unit-column));
+  height: calc(2 * var(--asd14-unit-row));
+  padding: calc(var(--asd14-unit-row) / 2) var(--asd14-unit-column);
+  color: var(--asd14-fg-primary);
+  background-color: var(--asd14-bg-overlay);
+  border: 0;
+  /* Round only where the theme draws the line */
+  border-radius: var(--asd14-surface-radius);
+  /* An inset line, so the field keeps its whole cells */
+  /* stylelint-disable-next-line property-disallowed-list */
+  box-shadow: inset 0 0 0 var(--asd14-border-width-thin)
+    var(--asd14-surface-line-color);
+}
+
+.base:focus {
+  background-color: var(--asd14-field-focus-bg);
+}
+
+.base:is(:focus, :focus-visible) {
+  outline: var(--asd14-field-focus-ring);
+}
+
+.base::placeholder {
+  color: var(--asd14-fg-muted);
+  opacity: 1;
+}
+
+/* The edge turns red, drawn as the focus ring: on the field's own edge
+   pixels, so nothing shifts and no cell of the label above changes. The
+   text keeps its color. The focus ring wins on a focused field: both use
+   the outline, and the error text under the field still marks it */
+.base:is([aria-invalid="true"], [data-invalid]):not(:focus-visible) {
+  outline: var(--asd14-border-width-thick) solid var(--asd14-color-error);
+  outline-offset: var(--asd14-focus-offset);
+}
+
+.base:disabled {
+  color: var(--asd14-fg-muted);
+  cursor: not-allowed;
+}
+
+/* A wrapper of an input and a button on its right, eg. `PasswordInput` and
+   `Combobox`. The width fills the parent in whole columns, so the button
+   sits on the grid */
+.adorned {
+  position: relative;
+  width: round(down, 100%, var(--asd14-unit-column));
+}
+
+/* 4 columns on the right of the fill, its height: a blank column, the 2
+   columns of the icon, and a blank column before the right edge, as the
+   input's left padding */
+.end-button {
+  composes: flex items-center justify-center cursor-pointer from global;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(4 * var(--asd14-unit-column));
+  height: 100%;
+  color: var(--asd14-fg-tertiary);
+  background-color: transparent;
+  border: 0;
+  /* Its right side is the field's, so it takes the field's right corners */
+  border-top-right-radius: var(--asd14-surface-radius);
+  border-bottom-right-radius: var(--asd14-surface-radius);
+}

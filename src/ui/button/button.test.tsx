@@ -33,6 +33,40 @@ void describe("ui/button :: Button :: valid", () => {
     ok(classList.contains("size-sm"))
   })
 
+  void test("given [size inline] should [add its class]", () => {
+    render(
+      <Button variant="ghost" size="inline">
+        Copy
+      </Button>
+    )
+
+    ok(
+      screen
+        .getByRole("button", { name: "Copy" })
+        .classList.contains("size-inline")
+    )
+  })
+
+  void test("given [size inline and a raised variant] should [fail the type check]", () => {
+    render(
+      <>
+        <Button variant="link" size="inline">
+          Docs
+        </Button>
+        {/* @ts-expect-error -- size inline has no pixel for the border of a raised variant */}
+        <Button variant="outline" size="inline">
+          Copy
+        </Button>
+      </>
+    )
+
+    ok(
+      screen
+        .getByRole("button", { name: "Docs" })
+        .classList.contains("variant-link")
+    )
+  })
+
   void test("given [a link in render] should [draw the link in the look of a button]", () => {
     // eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children
     render(<Button render={<a href="/docs" />}>Docs</Button>)

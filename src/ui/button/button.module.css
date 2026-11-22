@@ -1,84 +1,92 @@
-/**
- * Button Component Styles
- *
- * Terminal-inspired button with Gruvbox colors
- */
-
 .base {
-  composes: inline-flex items-center justify-center gap-2 font-bold text-sm cursor-pointer from global;
+  composes: inline-flex items-center justify-center gap-2 font-mono font-bold cursor-pointer from global;
   white-space: nowrap;
   border: none;
-  font-family: var(--gvb-font-mono);
-  color: var(--gvb-button-fg);
-  background-color: var(--gvb-button-bg);
+  color: var(--asd14-button-fg);
+  background-color: var(--asd14-button-bg);
+  /* `.raised` draws a border, a ghost or a link button draws none */
+  --asd14-button-border-width: 0px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .base {
-    transition: var(--gvb-transition-fast);
+    transition: var(--asd14-transition-fast);
     transition-property: color, background-color, border-color, translate;
   }
-}
-
-.base:hover {
-  background-color: var(--gvb-button-bg-hover);
 }
 
 /* Dim the text only: an `opacity` would fade the shadow too */
 .base:disabled {
   pointer-events: none;
-  color: var(--gvb-fg-muted);
+  color: var(--asd14-fg-muted);
 }
 
 .base svg {
   pointer-events: none;
-  width: 1rem;
-  height: 1rem;
+  width: calc(2 * var(--asd14-unit-column));
+  height: var(--asd14-unit-row);
   flex-shrink: 0;
 }
 
 /* === SIZE VARIANTS === */
 
+/* The height sets the rows, the label centers in them */
 .size-default {
-  height: 2.25rem;
-  padding: var(--gvb-unit) var(--gvb-unit-2);
+  height: calc(2 * var(--asd14-unit-row));
+  /* The border takes its pixel from the padding, so the width stays whole
+     columns */
+  padding: 0 calc(2 * var(--asd14-unit-column) - var(--asd14-button-border-width));
 }
 
 .size-sm {
-  composes: text-xs from global;
-  height: 2rem;
-  padding: var(--gvb-unit) var(--gvb-unit-2);
+  height: var(--asd14-unit-row);
+  /* The border takes its pixel from the padding, so the width stays whole
+     columns */
+  padding: 0 calc(2 * var(--asd14-unit-column) - var(--asd14-button-border-width));
 }
 
 .size-lg {
-  height: 2.5rem;
-  padding: var(--gvb-unit) var(--gvb-unit-4);
+  height: calc(3 * var(--asd14-unit-row));
+  /* The border takes its pixel from the padding, so the width stays whole
+     columns */
+  padding: 0 calc(4 * var(--asd14-unit-column) - var(--asd14-button-border-width));
+}
+
+/* One row, no side padding: the button takes the cells of its label, like a
+   word in text. The border is 0, as the padding cannot give it a pixel */
+.base.size-inline {
+  height: var(--asd14-unit-row);
+  padding: 0;
+  border-width: 0;
 }
 
 .size-icon {
-  height: 2.25rem;
-  width: 2.25rem;
+  height: calc(2 * var(--asd14-unit-row));
+  width: calc(4 * var(--asd14-unit-column));
   padding: 0;
 }
 
 /* === SHADOW === */
 
 /*
- * A filled or outlined button casts the shadow, and moves onto it when
- * pressed. The `shadow` utility needs a 1px border, each variant colors it
+ * A raised button casts the shadow, and moves onto it while the user
+ * presses it. The `shadow` utility needs a 1px border, each variant colors it
  */
 .raised {
   composes: shadow from global;
-  border: var(--gvb-border-width-thin) solid
-    var(--gvb-button-border, var(--gvb-button-bg));
+  --asd14-button-border-width: var(--asd14-border-width-thin);
+  border: var(--asd14-button-border-width) solid
+    var(--asd14-button-border, var(--asd14-button-bg));
 }
 
+/* The fill stays: the darker hover fills fail the text contrast. The button
+   moves half the way onto its shadow instead */
 .raised:hover {
-  border-color: var(--gvb-button-border-hover, var(--gvb-button-bg-hover));
+  translate: calc(var(--asd14-unit-column) / 2) calc(var(--asd14-unit-row) / 4);
 }
 
 .raised:active {
-  translate: var(--gvb-unit) var(--gvb-unit);
+  translate: var(--asd14-unit-column) calc(var(--asd14-unit-row) / 2);
   transition: none;
 }
 
@@ -86,54 +94,53 @@
   display: none;
 }
 
-/* A filled or outlined button turns gray, so its muted label stays readable */
+/* A raised button turns gray, so its muted label stays readable */
 .raised:disabled {
-  background-color: var(--gvb-bg-tertiary);
-  border-color: var(--gvb-bg-tertiary);
+  background-color: var(--asd14-bg-tertiary);
+  border-color: var(--asd14-bg-tertiary);
 }
 
 /* === STYLE VARIANTS === */
 
 .variant-default {
   composes: raised;
-  --gvb-button-fg: var(--gvb-dark0);
-  --gvb-button-bg: var(--gvb-bright-blue);
-  --gvb-button-bg-hover: var(--gvb-neutral-blue);
+  --asd14-button-fg: var(--asd14-color-on-accent);
+  --asd14-button-bg: var(--asd14-color-accent);
 }
 
 .variant-destructive {
   composes: raised;
-  --gvb-button-fg: var(--gvb-dark0);
-  --gvb-button-bg: var(--gvb-bright-red);
-  --gvb-button-bg-hover: var(--gvb-neutral-red);
+  --asd14-button-fg: var(--asd14-color-on-error);
+  --asd14-button-bg: var(--asd14-color-error);
 }
 
+/* The fill of `Input`, not a line: the label shares its cells with the
+   edges */
 .variant-outline {
   composes: raised;
-  --gvb-button-fg: var(--gvb-fg-primary);
-  --gvb-button-bg: transparent;
-  --gvb-button-bg-hover: var(--gvb-bg-secondary);
-  --gvb-button-border: var(--gvb-fg-tertiary);
-  --gvb-button-border-hover: var(--gvb-fg-secondary);
+  --asd14-button-fg: var(--asd14-fg-primary);
+  --asd14-button-bg: var(--asd14-bg-overlay);
 }
 
 .variant-secondary {
   composes: raised;
-  --gvb-button-fg: var(--gvb-fg-primary);
-  --gvb-button-bg: var(--gvb-bg-tertiary);
-  --gvb-button-bg-hover: var(--gvb-bg-secondary);
+  --asd14-button-fg: var(--asd14-fg-primary);
+  --asd14-button-bg: var(--asd14-bg-tertiary);
 }
 
 .variant-ghost {
-  --gvb-button-fg: var(--gvb-fg-primary);
-  --gvb-button-bg: transparent;
-  --gvb-button-bg-hover: var(--gvb-bg-secondary);
+  --asd14-button-fg: var(--asd14-fg-primary);
+  --asd14-button-bg: transparent;
+}
+
+.variant-ghost:hover {
+  background-color: var(--asd14-color-hover);
+  color: var(--asd14-color-on-hover);
 }
 
 .variant-link {
-  --gvb-button-fg: var(--gvb-bright-blue);
-  --gvb-button-bg: transparent;
-  --gvb-button-bg-hover: transparent;
+  --asd14-button-fg: var(--asd14-color-accent);
+  --asd14-button-bg: transparent;
   text-decoration: none;
 }
 

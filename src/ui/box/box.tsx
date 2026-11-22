@@ -1,0 +1,201 @@
+/* eslint-disable react/forbid-dom-props --
+   The id links the title to the box */
+
+import {
+  Children,
+  Fragment,
+  createContext,
+  isValidElement,
+  useContext,
+  useId,
+} from "react"
+import type { FC, ReactNode } from "react"
+
+import css from "./box.module.css"
+import { cn } from "../../utils/cn.js"
+
+type BoxTitleVariant =
+  | "bar"
+  | "legend"
+  | "legend-center"
+  | "legend-reverse"
+  | "tab"
+  | "reverse"
+  | "rule"
+
+/** The title styles that draw a frame, through the middle of the cells */
+const FRAMED_VARIANTS: ReadonlySet<BoxTitleVariant> = new Set([
+  "legend",
+  "legend-center",
+  "legend-reverse",
+  "tab",
+])
+
+/**
+ * Whether a Box above draws its border. Only the outermost border draws, so a
+ * Box inside it shows by its background
+ */
+const IsInFrameContext = createContext(false)
+
+type BoxProps = {
+  children: ReactNode
+  className?: string
+  /**
+   * Names the box, eg. "Variants", or a Tag and a file name. Screen readers
+   * read it as the box's name
+   */
+  title?: ReactNode
+  /**
+   * How the title row shows the title:
+   *
+   * - `bar`: the title row gets its own background
+   * - `legend`: the title sits in the top line, between brackets
+   * - `legend-center`: the title sits in the middle of the top line
+   * - `legend-reverse`: the title sits in the top line, in a block of the
+   *   border's color, in the background's color
+   * - `tab`: the title sits in a tab above the box
+   * - `reverse`: the title alone, with its text and background colors swapped
+   * - `rule`: a rule under the title row
+   *
+   * `legend`, `legend-center`, `legend-reverse` and `tab` draw the border on the
+   * pixels of Cell Lines' box glyphs, so it meets a box drawn in `┌─┐` glyphs.
+   * `bar`, `reverse` and `rule` draw no border: its line would sit on the edge
+   * of a cell the content shares. The background marks the box
+   *
+   * @default "bar"
+   */
+  titleVariant?: BoxTitleVariant
+  /**
+   * Actions on the right of the title row, one row high, eg. a Copy button
+   * or a "Grid" checkbox
+   */
+  toolbar?: ReactNode
+  /**
+   * Items at the end of the bottom line, eg. links. Each child, or each child
+   * of a Fragment, is one item. With a border, an item sits between `┤` and
+   * `├`, in the line's row, and the line runs between the items. Without
+   * one, the items sit in the last row, with no glyphs
+   *
+   * @example
+   * <Box
+   *   title="Sign in"
+   *   titleVariant="legend"
+   *   footer={
+   *     <>
+   *       <a href="/reset">Forgot password?</a>
+   *       <a href="/register">Create an account</a>
+   *     </>
+   *   }>
+   *   <form>…</form>
+   * </Box>
+   */
+  footer?: ReactNode
+  /**
+   * Whether the box draws its border, with `legend`, `legend-center`,
+   * `legend-reverse` and `tab`. A Box inside a Box with a border draws none,
+   * and shows by its background
+   *
+   * @default true
+   */
+  hasBorder?: boolean
+  /**
+   * Whether the box casts the shadow
+   *
+   * @default false
+   */
+  hasShadow?: boolean
+  /**
+   * The role of a box with a title, eg. `note` for a Callout beside the text
+   * it is about
+   *
+   * @default "group"
+   */
+  role?: "group" | "note"
+}
+
+/**
+ * Box with a background, a title row and one cell of padding around its content.
+ * CodeBlock, GridBlock and Disclosure render one. With no title and no
+ * toolbar, it has no title row. With no children, it has no body. Content
+ * never shares a cell with a line: a border draws through the middle of its
+ * own cells, and only the outermost Box draws one.
+ *
+ * @example
+ * <Box
+ *   title="save.tsx"
+ *   titleVariant="legend"
+ *   toolbar={<Button variant="ghost" size="inline">Copy</Button>}>
+ *   <Button>Save</Button>
+ * </Box>
+ */
+const Box: FC<BoxProps> = ({
+  children,
+  className,
+  title,
+  titleVariant = "bar",
+  toolbar,
+  footer,
+  hasBorder = true,
+  hasShadow = false,
+  role = "group",
+}) => {
+  const titleId = useId()
+  const isInFrame = useContext(IsInFrameContext)
+  const hasFrame = hasBorder && FRAMED_VARIANTS.has(titleVariant) && !isInFrame
+  const hasTitle = Boolean(title)
+  const hasToolbar = Boolean(toolbar)
+  // A Fragment groups the items without the keys an array needs
+  const footerItems =
+    isValidElement<{ children?: ReactNode }>(footer) && footer.type === Fragment
+      ? footer.props.children
+      : footer
+  // The frame is the element with the fill, the border and the shadow. Under
+  // a tab, it is the body, so the shadow starts below the tab
+  const isTab = titleVariant === "tab"
+  const frameClassName = cn(css["frame"], hasShadow && "shadow")
+
+  return (
+    <div
+      className={cn(
+        css["base"],
+        css[`variant-${titleVariant}`],
+        hasFrame && css["has-border"],
+        !isTab && frameClassName,
+        className
+      )}
+      role={hasTitle ? role : undefined}
+      aria-labelledby={hasTitle ? titleId : undefined}>
+      {(hasTitle || hasToolbar) && (
+        <div className={css["header"]}>
+          {hasTitle && (
+            <div className={css["title"]} id={titleId}>
+              {title}
+            </div>
+          )}
+          {hasToolbar && <div className={css["toolbar"]}>{toolbar}</div>}
+        </div>
+      )}
+      <div className={cn(css["body"], isTab && frameClassName)}>
+        <IsInFrameContext value={isInFrame || hasFrame}>
+          {children}
+        </IsInFrameContext>
+      </div>
+      {Boolean(footer) && (
+        <div className={css["footer"]}>
+          {/* Children.map passes a `false`, `null` or `undefined` child as
+              `null`, and skips what the callback maps to `undefined` */}
+          {Children.map(footerItems, item =>
+            item === null ? undefined : (
+              <div className={css["footer-item"]}>{item}</div>
+            )
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+Box.displayName = "ASD14Box"
+
+export { Box }
+export type { BoxProps, BoxTitleVariant }

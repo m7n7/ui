@@ -1,21 +1,22 @@
-/* eslint-disable react/forbid-dom-props --
-   The title id names the note through aria-labelledby */
-
-import { useId } from "react"
 import type { FC, ReactNode } from "react"
 
 import css from "./callout.module.css"
-import { icons } from "../../icons/nerd.js"
 import { cn } from "../../utils/cn.js"
+import { Box } from "../box/box.js"
+import { AlertIcon } from "../icon/alert-icon.js"
+import { InfoIcon } from "../icon/info-icon.js"
+import { LightBulbIcon } from "../icon/light-bulb-icon.js"
+import { ReportIcon } from "../icon/report-icon.js"
+import { StopIcon } from "../icon/stop-icon.js"
 
 type CalloutVariant = "note" | "tip" | "important" | "warning" | "caution"
 
-const VARIANTS: Record<CalloutVariant, { icon: string; label: string }> = {
-  note: { icon: icons.oct.info, label: "Note" },
-  tip: { icon: icons.oct.lightbulb, label: "Tip" },
-  important: { icon: icons.oct.report, label: "Important" },
-  warning: { icon: icons.oct.alert, label: "Warning" },
-  caution: { icon: icons.oct.stop, label: "Caution" },
+const VARIANTS: Record<CalloutVariant, { icon: ReactNode; label: string }> = {
+  note: { icon: <InfoIcon />, label: "Note" },
+  tip: { icon: <LightBulbIcon />, label: "Tip" },
+  important: { icon: <ReportIcon />, label: "Important" },
+  warning: { icon: <AlertIcon />, label: "Warning" },
+  caution: { icon: <StopIcon />, label: "Caution" },
 }
 
 type CalloutProps = {
@@ -23,12 +24,14 @@ type CalloutProps = {
   /** Sets the icon, the accent color and the default title */
   variant?: CalloutVariant
   /** Replaces the default title of the variant */
-  title?: string
+  title?: ReactNode
   className?: string
 }
 
 /**
  * GitHub-style callout, eg. a note or a warning next to the text it is about.
+ * A Box with a `reverse` title and no frame: the icon and the title sit in a
+ * badge in the first row, in the variant's color, and the fill marks the box.
  *
  * It is a `role="note"` named by its title. A static callout is never an
  * `alert`: screen readers would announce it as soon as the page loads.
@@ -49,28 +52,27 @@ const Callout: FC<CalloutProps> = ({
   variant = "note",
   title,
   className,
-}) => {
-  const titleId = useId()
+}) => (
+  <Box
+    className={cn(css["base"], css[`variant-${variant}`], className)}
+    role="note"
+    title={
+      <span className={css["badge"]}>
+        {VARIANTS[variant].icon}
+        {title ?? (
+          <span className={css["default-title"]}>
+            {VARIANTS[variant].label}
+          </span>
+        )}
+      </span>
+    }
+    titleVariant="reverse"
+    hasShadow={true}>
+    {children}
+  </Box>
+)
 
-  return (
-    <div
-      className={cn(css["base"], css[`variant-${variant}`], className)}
-      role="note"
-      aria-labelledby={titleId}>
-      <div className={css["header"]}>
-        <span className={css["icon"]} aria-hidden="true">
-          {VARIANTS[variant].icon}
-        </span>
-        <p className={css["title"]} id={titleId}>
-          {title ?? VARIANTS[variant].label}
-        </p>
-      </div>
-      <div className={css["content"]}>{children}</div>
-    </div>
-  )
-}
-
-Callout.displayName = "GruvboxCallout"
+Callout.displayName = "ASD14Callout"
 
 export { Callout }
 export type { CalloutProps, CalloutVariant }

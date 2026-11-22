@@ -1,0 +1,10 @@
+/* One row of bold text. The name of `RadioGroup` composes it, and Base UI
+   marks it `data-disabled` */
+.base {
+  composes: block font-mono font-bold from global;
+  color: var(--asd14-fg-primary);
+}
+
+.base[data-disabled] {
+  color: var(--asd14-fg-muted);
+}

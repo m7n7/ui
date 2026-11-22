@@ -1,49 +1,54 @@
-/**
- * Sidebar Component Styles
- *
- * Static terminal-style side panel with Gruvbox colors
- */
-
 .base {
-  composes: flex flex-col from global;
+  composes: flex flex-col font-mono from global;
   position: sticky;
   top: 0;
   flex-shrink: 0;
-  width: var(--gvb-sidebar-width);
-  height: 100dvh;
-  border-right: var(--gvb-border-width-thin) solid var(--gvb-bg-tertiary);
-  font-family: var(--gvb-font-mono);
-  background-color: var(--gvb-bg-overlay);
+  width: var(--asd14-sidebar-width);
+  height: round(down, 100dvh, var(--asd14-unit-row));
+  border-right: var(--asd14-border-width-thin) solid var(--asd14-bg-tertiary);
+  background-color: var(--asd14-bg-overlay);
 }
 
 .header {
   composes: flex items-center gap-2 font-bold from global;
-  padding: var(--gvb-unit-2);
-  color: var(--gvb-fg-primary);
+  padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+  /* The right border takes its pixel from the padding, so the content stays
+     whole columns */
+  padding-right: calc(
+    2 * var(--asd14-unit-column) - var(--asd14-border-width-thin)
+  );
+  color: var(--asd14-fg-primary);
 }
 
 .content {
-  composes: flex flex-col flex-1 gap-2 from global;
+  composes: flex flex-col flex-1 gap-1 from global;
   overflow-y: auto;
-  padding: var(--gvb-unit);
+  padding: 0 var(--asd14-unit-column);
+  /* The right border takes its pixel from the padding, so the menu buttons
+     stay whole columns */
+  padding-right: calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
 }
 
 .footer {
   composes: flex items-center gap-2 from global;
-  padding: var(--gvb-unit-2);
-  border-top: var(--gvb-border-width-thin) solid var(--gvb-bg-tertiary);
+  padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+  /* The borders take their pixels from the padding, so the footer stays whole
+     cells */
+  padding-top: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin));
+  padding-right: calc(
+    2 * var(--asd14-unit-column) - var(--asd14-border-width-thin)
+  );
+  border-top: var(--asd14-border-width-thin) solid var(--asd14-bg-tertiary);
 }
 
 /* === GROUP === */
 
 .group-label {
   margin: 0;
-  padding: var(--gvb-unit);
-  font-size: var(--gvb-font-size-xs);
-  font-weight: var(--gvb-font-weight-regular);
-  letter-spacing: var(--gvb-letter-spacing-wide);
+  padding: 0 var(--asd14-unit-column);
+  font-weight: var(--asd14-font-weight-regular);
   text-transform: uppercase;
-  color: var(--gvb-fg-tertiary);
+  color: var(--asd14-fg-tertiary);
 }
 
 /* === MENU === */
@@ -63,26 +68,28 @@
  */
 .menu .menu-button {
   justify-content: flex-start;
-  gap: var(--gvb-unit);
+  gap: 0 var(--asd14-unit-column);
   width: 100%;
-  padding: 0 var(--gvb-unit);
-  font-size: var(--gvb-font-size-sm);
-  font-weight: var(--gvb-font-weight-regular);
+  padding: 0 var(--asd14-unit-column);
+  font-weight: var(--asd14-font-weight-regular);
   text-align: left;
   text-decoration: none;
-  color: var(--gvb-fg-secondary);
+  color: var(--asd14-fg-secondary);
 }
 
 .menu .menu-button:hover {
-  color: var(--gvb-fg-primary);
+  background-color: var(--asd14-color-hover);
+  color: var(--asd14-color-on-hover);
 }
 
+/* The ring stays inside: the full-width button would clip an outside ring
+   against the overflow of `.content` */
 .menu .menu-button:focus-visible {
   outline-offset: -2px;
 }
 
 .menu .menu-button[aria-current="page"] {
-  font-weight: var(--gvb-font-weight-bold);
-  color: var(--gvb-fg-primary);
-  background-color: var(--gvb-bg-tertiary);
+  font-weight: var(--asd14-font-weight-bold);
+  color: var(--asd14-fg-primary);
+  background-color: var(--asd14-bg-tertiary);
 }

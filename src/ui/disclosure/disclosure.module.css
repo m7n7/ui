@@ -1,0 +1,83 @@
+/**
+ * Base UI sets the state attributes, eg. `data-panel-open`. Box draws the
+ * fill and the title row. This module styles the summary in the title row
+ */
+
+.base {
+  width: round(down, 100%, var(--asd14-unit-column));
+}
+
+/* The summary is the text of the title row. Its `::after` spans the row, so a
+   click anywhere on the row opens or closes the body */
+.summary {
+  composes: flex items-center gap-1 font-mono font-bold cursor-pointer from global;
+  min-width: 0;
+  padding: 0;
+  color: inherit;
+  background-color: transparent;
+  border: none;
+  text-align: left;
+}
+
+/* The frame of the Box is the positioned ancestor. The row sits where the
+   title row does: on the first row, over the frame's transparent border */
+.summary::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--asd14-border-width-thin))
+    calc(-1 * var(--asd14-border-width-thin)) auto;
+  height: var(--asd14-unit-row);
+  /* The row sits on the top corners of its Box's border, and the ring follows
+     them. A Box without a border has square ones */
+  border-top-left-radius: var(--asd14-box-radius);
+  border-top-right-radius: var(--asd14-box-radius);
+}
+
+/* Closed, the row is the whole box */
+.summary:not([data-panel-open])::after {
+  border-radius: var(--asd14-box-radius);
+}
+
+/* `/ ""` keeps the marker out of the name screen readers read */
+.summary::before {
+  content: "▶" / "";
+  font-weight: var(--asd14-font-weight-regular);
+  color: var(--asd14-fg-tertiary);
+}
+
+.summary[data-panel-open]::before {
+  content: "▼" / "";
+}
+
+.summary:hover {
+  background-color: var(--asd14-color-hover);
+  color: var(--asd14-color-on-hover);
+}
+
+/* The ring draws around the row, not around the text */
+.summary:focus-visible {
+  outline: none;
+}
+
+.summary:focus-visible::after {
+  outline: var(--asd14-focus-ring);
+  outline-offset: var(--asd14-focus-offset);
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* `flow-root` keeps the margins of the children inside the Box's padding */
+.body {
+  display: flow-root;
+}
+
+/* The last child ends on the padding, eg. a `p` with the margin of the global
+   styles */
+.body > :last-child {
+  margin-bottom: 0;
+}

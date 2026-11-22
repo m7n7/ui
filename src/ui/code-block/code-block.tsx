@@ -10,7 +10,10 @@ import * as typescriptLanguage from "sugar-high/lang/typescript"
 
 import css from "./code-block.module.css"
 import { cn } from "../../utils/cn.js"
-import { Button } from "../button/button.js"
+import { Box } from "../box/box.js"
+import { CheckIcon } from "../icon/check-icon.js"
+import { CopyIcon } from "../icon/copy-icon.js"
+import { Tag } from "../tag/tag.js"
 
 type CodeLanguage = "tsx" | "ts" | "jsx" | "js" | "css" | "json" | "sh" | "diff"
 
@@ -38,13 +41,20 @@ type CodeBlockProps = {
    * @default "tsx"
    */
   language?: CodeLanguage
-  /** File name in the title bar, eg. "button.tsx" */
+  /** File name in the title row, after the language, eg. "button.tsx" */
   title?: string
 }
 
 /**
  * Block of code with its colors, its language, and a button that copies it.
- * The `--gvb-code-*` tokens set the colors.
+ * It is a Box without a visible border, on a fill of its own, so it stands
+ * apart from a Box around it. Each token type takes a hue, which a theme
+ * can change with its `--asd14-code-*` token, eg. `--asd14-code-keyword`.
+ *
+ * The copy button sits at the top right of the code, as a copy icon in the
+ * accent color, named "Copy". On hover and focus, its colors flip: the
+ * accent fills it. A copy turns it into a green check, named "Copied", for 2
+ * seconds. The code scrolls left of the button, never under it.
  *
  * @example
  * <CodeBlock language="tsx" title="save.tsx">
@@ -80,39 +90,43 @@ const CodeBlock: FC<CodeBlockProps> = ({
   }
 
   return (
-    <div className={cn(css["base"], className)}>
-      <div className={css["header"]}>
-        {title && <span className={css["title"]}>{title}</span>}
-        <span className={css["language"]}>{language}</span>
-        <Button
-          className={css["copy"]}
-          variant="ghost"
-          size="sm"
+    <Box
+      className={cn(css["base"], className)}
+      title={
+        <>
+          <Tag>{language}</Tag>
+          {title && <span className={css["file-name"]}>{title}</span>}
+        </>
+      }>
+      <div className={css["surface"]}>
+        <pre className={css["code"]}>
+          <code>
+            {lines.map(line => (
+              <span key={line.index}>
+                {line.tokens.map((token, index) => (
+                  <span key={index} className={css[token.type]}>
+                    {token.value}
+                  </span>
+                ))}
+                {line.index < lines.length - 1 && "\n"}
+              </span>
+            ))}
+          </code>
+        </pre>
+        <button
+          className={cn(css["copy"], isCopied && css["is-copied"])}
+          type="button"
           onClick={() => {
             void handleCopy()
           }}>
-          {isCopied ? "Copied" : "Copy"}
-        </Button>
+          {isCopied ? <CheckIcon label="Copied" /> : <CopyIcon label="Copy" />}
+        </button>
       </div>
-      <pre className={css["code"]}>
-        <code>
-          {lines.map(line => (
-            <span key={line.index}>
-              {line.tokens.map((token, index) => (
-                <span key={index} className={css[token.type]}>
-                  {token.value}
-                </span>
-              ))}
-              {line.index < lines.length - 1 && "\n"}
-            </span>
-          ))}
-        </code>
-      </pre>
-    </div>
+    </Box>
   )
 }
 
-CodeBlock.displayName = "GruvboxCodeBlock"
+CodeBlock.displayName = "ASD14CodeBlock"
 
 export { CodeBlock }
 export type { CodeBlockProps, CodeLanguage }

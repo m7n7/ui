@@ -1,0 +1,26 @@
+/*
+ * Cell Lines draws `│` on pixel 3 of its 8px column and `─` on pixel 7 of its 16px
+ * row, and fills the row with both. One row per item, so the glyphs of the
+ * rows above and below meet
+ */
+.base {
+  composes: font-mono from global;
+}
+
+/* The global styles give a bare `ul` a margin and a padding */
+.base,
+.branch {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  white-space: nowrap;
+}
+
+/* `pre` keeps the blank columns of the levels */
+.lines {
+  white-space: pre;
+  color: var(--asd14-line-color);
+}

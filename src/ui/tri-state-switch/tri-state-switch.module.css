@@ -5,27 +5,25 @@
  */
 
 .base {
-  composes: rounded-sm from global;
   position: relative;
   display: inline-grid;
-  grid-template-columns: repeat(3, var(--gvb-unit-4));
-  height: var(--gvb-unit-4);
-  background-color: var(--gvb-bg-tertiary);
+  grid-template-columns: repeat(3, calc(4 * var(--asd14-unit-column)));
+  height: calc(2 * var(--asd14-unit-row));
+  background-color: var(--asd14-bg-tertiary);
 }
 
 .thumb {
-  composes: rounded-sm from global;
   position: absolute;
   top: 0;
   left: 0;
-  width: var(--gvb-unit-4);
+  width: calc(4 * var(--asd14-unit-column));
   height: 100%;
-  background-color: var(--gvb-bg-primary);
+  background-color: var(--asd14-bg-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .thumb {
-    transition: var(--gvb-transition-fast);
+    transition: var(--asd14-transition-fast);
     transition-property: transform;
   }
 }
@@ -40,23 +38,26 @@
 }
 
 .option {
+  composes: font-mono from global;
   position: relative;
   display: grid;
   place-items: center;
-  font-family: var(--gvb-font-mono);
-  color: var(--gvb-fg-tertiary);
+  color: var(--asd14-fg-tertiary);
   cursor: pointer;
 }
 
-.option:hover,
 .option:has(.input:checked) {
-  color: var(--gvb-fg-primary);
+  color: var(--asd14-fg-primary);
+}
+
+.option:hover:not(:has(.input:checked)) {
+  background-color: var(--asd14-color-hover);
+  color: var(--asd14-color-on-hover);
 }
 
 .option:has(.input:focus-visible) {
-  outline: var(--gvb-focus-ring);
-  outline-offset: -2px;
-  border-radius: var(--gvb-radius-sm);
+  outline: var(--asd14-focus-ring);
+  outline-offset: var(--asd14-focus-offset);
 }
 
 /* The radio stays in the page for the keyboard and screen readers */
