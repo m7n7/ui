@@ -7,41 +7,35 @@ import {
 } from "../../utils/local-storage.js"
 import { parseJson } from "../../utils/parse-json.js"
 import type { ParseJsonProps } from "../../utils/parse-json.js"
+import { useDeepMemo } from "../deep-memo/hook.js"
 
 /**
- * The server has no localStorage so return `undefined` to inherit the hook's
- * `defaultValue` until hydration finishes.
+ * The server has no localStorage. Return `undefined`, so the hook returns
+ * `defaultValue` until React hydrates.
  */
 const getServerSnapshot = () => undefined
 
 /**
- * A hook for persisting data across tab reloads and browser restarts.
+ * Keep a value across tab reloads and browser restarts.
  *
  * It works like `useState`, kept in localStorage under `key`. Every hook
  * with the same `key` shares one value, in this tab and in the others.
  *
  * @example
  * ```tsx
- * const [isModelOpen, setIsModelOpen] = useLocalState("model-open", {
+ * const [isModalOpen, setIsModalOpen] = useLocalState("modal-open", {
  *   isValid: value => typeof value === "boolean",
  *   defaultValue: true,
  * })
  *
- * setIsModelOpen(false)
- * setIsModelOpen(undefined) // back to open
+ * setIsModalOpen(false)
+ * setIsModalOpen(undefined) // back to open
  *
- * // For an object value, keep the props outside the component, or memoize
- * // them. New props on each render parse a new object on each render
- * const SETTINGS_PROPS = {
+ * // Inline props of an object value keep the value's identity
+ * const [settings] = useLocalState("settings", {
  *   isValid: isSettings,
  *   defaultValue: { language: "en" },
- * }
- *
- * const Settings: FC = () => {
- *   const [settings] = useLocalState("settings", SETTINGS_PROPS)
- *
- *   return <p>{settings.language}</p>
- * }
+ * })
  * ```
  */
 const useLocalState = <T>(
@@ -61,11 +55,15 @@ const useLocalState = <T>(
     getServerSnapshot
   )
 
-  // Parse only for a new stored string, `isValid` or `defaultValue`
-  const value = useMemo(
+  // Parse again when the stored string, `isValid` or `defaultValue` changes
+  const parsed = useMemo(
     () => parseJson(stored, { isValid, defaultValue }),
     [stored, isValid, defaultValue]
   )
+
+  // A deep-equal parse returns the earlier object, so inline props keep the
+  // value's identity
+  const value = useDeepMemo(() => parsed, [parsed])
 
   const setValue = useCallback(
     (nextValue: T | undefined) => {

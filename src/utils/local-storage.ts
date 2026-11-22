@@ -2,7 +2,7 @@
  * `writeToStorage` fires this event on each write in this tab. The browser
  * fires `storage` only for writes in other tabs
  */
-const UPDATE_EVENT = "gvb-local-storage:update"
+const UPDATE_EVENT = "asd14-local-storage:update"
 
 /**
  * Read the string stored under `key`, without parsing it. Return `undefined`
@@ -21,18 +21,18 @@ const readFromStorage = (key: string): string | undefined => {
 
 /**
  * Write a value to localStorage as JSON, then tell the subscribers in this
- * tab. Pass `undefined` to drop the key.
+ * tab. Pass `undefined` to delete the key.
  *
  * Skip the write without throwing when the browser blocks storage or the quota
  * is full.
  *
  * @example
  * ```ts
- * writeToStorage("model-open", true)
- * // localStorage["model-open"] === "true"
+ * writeToStorage("modal-open", true)
+ * // localStorage["modal-open"] === "true"
  *
- * writeToStorage("model-open", undefined)
- * // localStorage["model-open"] === undefined
+ * writeToStorage("modal-open", undefined)
+ * // localStorage["modal-open"] === undefined
  * ```
  */
 const writeToStorage = (key: string, value: unknown) => {

@@ -2,9 +2,9 @@ import { deepStrictEqual, strictEqual } from "node:assert"
 import { afterEach, describe, mock, test } from "node:test"
 import { cleanup, renderHook } from "@testing-library/react"
 
-import { useDomEventsListener } from "./listener_hook.js"
+import { useDomEventsListener } from "./hook.js"
 
-void describe("hooks/dom-events/listener_hook :: useDomEventsListener :: valid", () => {
+void describe("hooks/dom-events-listener/hook :: useDomEventsListener :: valid", () => {
   // node:test does not define a global afterEach, so Testing Library cannot
   // clean up after each test on its own
   afterEach(cleanup)
@@ -13,10 +13,10 @@ void describe("hooks/dom-events/listener_hook :: useDomEventsListener :: valid",
     const handler = mock.fn<(payload: unknown) => void>()
 
     renderHook(() => {
-      useDomEventsListener({ "gvb-test": handler })
+      useDomEventsListener({ "asd14-test": handler })
     })
     window.dispatchEvent(
-      new window.CustomEvent("gvb-test", { detail: { id: 1 } })
+      new window.CustomEvent("asd14-test", { detail: { id: 1 } })
     )
 
     deepStrictEqual(
@@ -28,14 +28,14 @@ void describe("hooks/dom-events/listener_hook :: useDomEventsListener :: valid",
   void test("given [a new handlers object on each render] should [add the listener once]", () => {
     const addEventListener = mock.method(window, "addEventListener")
     const { rerender } = renderHook(() => {
-      useDomEventsListener({ "gvb-test": mock.fn() })
+      useDomEventsListener({ "asd14-test": mock.fn() })
     })
 
     rerender()
     rerender()
 
     const testListenerCount = addEventListener.mock.calls.filter(
-      call => call.arguments[0] === "gvb-test"
+      call => call.arguments[0] === "asd14-test"
     ).length
     addEventListener.mock.restore()
 
@@ -47,13 +47,13 @@ void describe("hooks/dom-events/listener_hook :: useDomEventsListener :: valid",
     const secondHandler = mock.fn()
     const { rerender } = renderHook(
       ({ handler }) => {
-        useDomEventsListener({ "gvb-test": handler })
+        useDomEventsListener({ "asd14-test": handler })
       },
       { initialProps: { handler: firstHandler } }
     )
 
     rerender({ handler: secondHandler })
-    window.dispatchEvent(new window.Event("gvb-test"))
+    window.dispatchEvent(new window.Event("asd14-test"))
 
     strictEqual(firstHandler.mock.callCount(), 0)
     strictEqual(secondHandler.mock.callCount(), 1)
