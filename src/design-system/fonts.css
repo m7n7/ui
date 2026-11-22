@@ -1,24 +1,45 @@
 /**
  * Font Face Declarations
  *
- * JetBrains Mono Nerd Font - monospace font for the UI and headings
- * Gohu - bitmap font for code, by Hugo Chargois (WTFPL-2)
- * Merriweather - serif font for body text
+ * Three text fonts, one at a time, each in a regular and a bold face:
+ *
+ * Monaspace Neon 1.400 - by GitHub (OFL-1.1), the static faces of normal
+ *   width, the default
+ * JetBrains Mono 2.304 - by JetBrains (OFL-1.1)
+ * Fira Code 6.2 - by The Fira Code Project Authors (OFL-1.1)
+ *
+ * Cell Lines draws the line, block and shape glyphs in every text font. It
+ * traces the glyphs of Gohu, by Hugo Chargois (WTFPL-2), see
+ * tools/cell-lines/build.ts
+ *
+ * The files are the official releases, unmodified. Each license sits next to
+ * its fonts in fonts/
+ *
+ * `ThemeProvider` sets `data-asd14-code-font`, `data-asd14-body-font` and
+ * `data-asd14-heading-font` on its element. The code font sets
+ * `--asd14-font-mono`, which the UI and the code take. The body and the heading
+ * font set `--asd14-font-body` and `--asd14-font-heading`, only when chosen: a use
+ * site reads `var(--asd14-font-body, var(--asd14-font-mono))`. Any element inside
+ * the root may set an attribute too, eg. one code sample in Fira Code
  */
 
-@font-face {
-  font-family: "Gohu";
-  font-style: normal;
-  font-weight: 400;
-  src: url("./fonts/Gohu-Regular.woff2") format("woff2");
-  font-display: swap;
-}
-
+/*
+ * The cell is 8px wide and 16px high. Every text font draws at
+ * `--asd14-font-size-mono`, 13.333px, fills one column per glyph, and puts its
+ * baseline on pixel 13 of the row: 13px of ascent and 3px of descent. Pixel 13
+ * centers the capitals and the brackets best across the three fonts.
+ *
+ * JetBrains Mono: a glyph is 600 of 1000 units, 0.6em, so 8px at 13.333px.
+ * 97.5% and 22.5% of 13.333px are 13px and 3px
+ */
 @font-face {
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400;
-  src: url("./fonts/JetBrainsMono-Nerd-Regular.woff2") format("woff2");
+  src: url("./fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  ascent-override: 97.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
@@ -26,30 +47,193 @@
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 700;
-  src: url("./fonts/JetBrainsMono-Nerd-Bold.woff2") format("woff2");
+  src: url("./fonts/JetBrainsMono-Bold.woff2") format("woff2");
+  ascent-override: 97.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
+/* Fira Code: a glyph is 1200 of 1950 units, 0.615em. 97.5% scales it to 8px
+   at 13.333px, as at a font size of 13px. The overrides scale with it: 100%
+   and 23.077% of 13px are 13px and 3px */
 @font-face {
-  font-family: "Merriweather";
+  font-family: "Fira Code";
   font-style: normal;
   font-weight: 400;
-  src: url("./fonts/Merriweather-Regular.woff2") format("woff2");
+  src: url("./fonts/FiraCode-Regular.woff2") format("woff2");
+  size-adjust: 97.5%;
+  ascent-override: 100%;
+  descent-override: 23.077%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Merriweather";
+  font-family: "Fira Code";
   font-style: normal;
   font-weight: 700;
-  src: url("./fonts/Merriweather-Bold.woff2") format("woff2");
+  src: url("./fonts/FiraCode-Bold.woff2") format("woff2");
+  size-adjust: 97.5%;
+  ascent-override: 100%;
+  descent-override: 23.077%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
+/* Monaspace Neon: a glyph is 1240 of 2000 units, 0.62em. 96.774194% scales
+   it to 8px at 13.333px, as at a font size of 12.903px. The overrides scale
+   with it: 100.75% and 23.25% of 12.903px are 13px and 3px */
+@font-face {
+  font-family: "Monaspace Neon";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/MonaspaceNeon-Regular.woff2") format("woff2");
+  size-adjust: 96.774194%;
+  ascent-override: 100.75%;
+  descent-override: 23.25%;
+  line-gap-override: 0%;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Merriweather";
-  font-style: italic;
-  font-weight: 400;
-  src: url("./fonts/Merriweather-Italic.woff2") format("woff2");
+  font-family: "Monaspace Neon";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./fonts/MonaspaceNeon-Bold.woff2") format("woff2");
+  size-adjust: 96.774194%;
+  ascent-override: 100.75%;
+  descent-override: 23.25%;
+  line-gap-override: 0%;
   font-display: swap;
+}
+
+/*
+ * Cell Lines, first in every text stack. The outline fonts smear a 1px line
+ * over 2 pixels and draw past the row. Cell Lines draws `│` on pixel 3 of the
+ * column, rows 0 to 15, and `─` on pixel 7 of the row, as the CSS lines do.
+ *
+ * Its em is 2000 units, so at 13.333px one pixel is 150 units, and every
+ * edge lands on a whole pixel, with no `size-adjust`. Its baseline sits on
+ * pixel 13, as the text fonts' do. One face for every weight, so a bold text
+ * keeps the 1px lines.
+ *
+ * The range leaves out U+0020, so the text font stays the first available
+ * font and sets the line. Gohu lacks some glyphs of the range, eg. `╭`, and
+ * the text font draws those. The docs sandbox lists each drawing glyph and
+ * its font on the Icons page
+ */
+@font-face {
+  font-family: "Cell Lines";
+  font-style: normal;
+  font-weight: 400 700;
+  src: url("./fonts/CellLines-Regular.woff2") format("woff2");
+  /* Box drawing and block elements, then the shapes and arrows Gohu draws
+     in full pixels, where the text fonts smear them: • ← ↑ → ↓ ▲ ▶ ▼ ◀,
+     with their tips on the CSS lines, ◆ ◊ ○ and ♥ */
+  unicode-range:
+    U+2022, U+2190-2193, U+2500-259F, U+25B2, U+25B6, U+25BC, U+25C0, U+25C6,
+    U+25CA, U+25CB, U+2665;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/Inter-Regular.woff2") format("woff2");
+  ascent-override: 97.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./fonts/Inter-Bold.woff2") format("woff2");
+  ascent-override: 97.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
+/* === FONT CHOICES === */
+
+/* Chrome sets a JetBrains Mono glyph 7.9969px wide and a Monaspace Neon
+   glyph 7.9924px, not 8px: it rounds the font size in steps, so
+   `size-adjust` cannot reach 8px. The letter-spacing adds the rest, so 80
+   glyphs measure 640px and a text row ends where a Cell Lines row ends.
+   Fira Code measures 8px, so it sets 0 */
+
+/* On the root, two selectors outrank the default in system.css. On an element
+   inside it, one does: the default reaches it only by inheritance. The
+   element sets its own `font-family` and `letter-spacing`, since its parent's
+   resolves the stack before it. Each font sets its spacing token, which a use
+   site reads with the same fallback as the family */
+[data-asd14-color-scheme][data-asd14-code-font="jetbrains-mono"],
+[data-asd14-code-font="jetbrains-mono"] {
+  --asd14-font-mono: "Cell Lines", "JetBrains Mono", monospace;
+  --asd14-font-mono-spacing: 0.0031px;
+  font-family: var(--asd14-font-mono);
+  letter-spacing: var(--asd14-font-mono-spacing);
+}
+
+[data-asd14-color-scheme][data-asd14-code-font="fira-code"],
+[data-asd14-code-font="fira-code"] {
+  --asd14-font-mono: "Cell Lines", "Fira Code", monospace;
+  --asd14-font-mono-spacing: 0;
+  font-family: var(--asd14-font-mono);
+  letter-spacing: var(--asd14-font-mono-spacing);
+}
+
+[data-asd14-color-scheme][data-asd14-code-font="monaspace-neon"],
+[data-asd14-code-font="monaspace-neon"] {
+  --asd14-font-mono: "Cell Lines", "Monaspace Neon", monospace;
+  --asd14-font-mono-spacing: 0.0076px;
+  font-family: var(--asd14-font-mono);
+  letter-spacing: var(--asd14-font-mono-spacing);
+}
+
+/* The body and the heading font. Inter is proportional, so prose in it leaves
+   the column grid. The rows still hold */
+[data-asd14-body-font="monaspace-neon"] {
+  --asd14-font-body: "Cell Lines", "Monaspace Neon", monospace;
+  --asd14-font-body-spacing: 0.0076px;
+}
+
+[data-asd14-body-font="jetbrains-mono"] {
+  --asd14-font-body: "Cell Lines", "JetBrains Mono", monospace;
+  --asd14-font-body-spacing: 0.0031px;
+}
+
+[data-asd14-body-font="fira-code"] {
+  --asd14-font-body: "Cell Lines", "Fira Code", monospace;
+  --asd14-font-body-spacing: 0;
+}
+
+[data-asd14-body-font="inter"] {
+  --asd14-font-body: "Inter", sans-serif;
+  --asd14-font-body-spacing: normal;
+}
+
+[data-asd14-heading-font="monaspace-neon"] {
+  --asd14-font-heading: "Cell Lines", "Monaspace Neon", monospace;
+  --asd14-font-heading-spacing: 0.0076px;
+}
+
+[data-asd14-heading-font="jetbrains-mono"] {
+  --asd14-font-heading: "Cell Lines", "JetBrains Mono", monospace;
+  --asd14-font-heading-spacing: 0.0031px;
+}
+
+[data-asd14-heading-font="fira-code"] {
+  --asd14-font-heading: "Cell Lines", "Fira Code", monospace;
+  --asd14-font-heading-spacing: 0;
+}
+
+[data-asd14-heading-font="inter"] {
+  --asd14-font-heading: "Inter", sans-serif;
+  --asd14-font-heading-spacing: normal;
 }
