@@ -1,0 +1,82 @@
+/**
+ * Gruvbox Material, by sainnhe: https://github.com/sainnhe/gruvbox-material
+ *
+ * The medium background with the `material` foreground. Its dark scheme
+ * draws other neutrals than its light scheme, so the darks and the lights
+ * hold both, and the exceptions below pick them
+ */
+
+[data-asd14-theme="gruvbox-material"] {
+  /* Darks: the surfaces of the dark scheme, and the text of the light one.
+     bg0 repeats, as the source has no gray between bg0 and bg1. dark2 is
+     light fg1, and stands in for dark bg3 #45403d too: dark fg1 is 6.6:1 on
+     it. dark3 is light fg0, and stands in for the dark shadow bg5 #5a524c,
+     1.10:1 apart */
+  --asd14-dark0-hard: #1b1b1b;
+  --asd14-dark0: #282828;
+  --asd14-dark0-soft: #282828;
+  --asd14-dark1: #32302f;
+  --asd14-dark2: #4f3829;
+  --asd14-dark3: #654735;
+  --asd14-dark4: #7c6f64;
+
+  /* Lights: the surfaces of the light scheme, and the text of the dark one */
+  --asd14-light0-hard: #fbf1c7;
+  --asd14-light0: #f4e8be;
+  --asd14-light0-soft: #eee0b7;
+  --asd14-light1: #e5d5ad;
+  --asd14-light2: #ddc7a1;
+  --asd14-light3: #d4be98;
+  --asd14-light4: #a89984;
+
+  /* Light hues, the hues of Material's dark palette */
+  --asd14-light-red: #ea6962;
+  --asd14-light-green: #a9b665;
+  --asd14-light-yellow: #d8a657;
+  --asd14-light-blue: #7daea3;
+  --asd14-light-purple: #d3869b;
+  --asd14-light-aqua: #89b482;
+  --asd14-light-orange: #e78a4e;
+
+  /* Dark hues, the hues of Material's light palette. As text on bg0 they
+     are 3.5:1 to 4.8:1. Only blue passes 4.5:1, so no other color is
+     darker */
+  --asd14-dark-red: #c14a4a;
+  --asd14-dark-green: #6c782e;
+  --asd14-dark-yellow: #b47109;
+  --asd14-dark-blue: #45707a;
+  --asd14-dark-purple: #945e80;
+  --asd14-dark-aqua: #4c7a5d;
+  --asd14-dark-orange: #c35e0a;
+
+  /* Info takes aqua, apart from the accent's blue */
+  --asd14-color-info: var(--asd14-aqua);
+}
+
+[data-asd14-theme="gruvbox-material"][data-asd14-color-scheme="dark"] {
+  /* fg1, then fg0, a step dimmer: light0 and light1 are surfaces of the light
+     scheme */
+  --asd14-fg-primary: var(--asd14-light2);
+  --asd14-fg-secondary: var(--asd14-light3);
+}
+
+[data-asd14-theme="gruvbox-material"][data-asd14-color-scheme="light"] {
+  /* bg0, bg1 and bg3, and bg4 for the grid lines. The overlay equals the
+     page, as the palette has no lighter color */
+  --asd14-bg-primary: var(--asd14-light0-hard);
+  --asd14-bg-secondary: var(--asd14-light0);
+  --asd14-bg-tertiary: var(--asd14-light0-soft);
+  --asd14-grid-cell-color: var(--asd14-light0);
+  --asd14-grid-line-color: var(--asd14-light1);
+
+  /* fg1, fg0 and grey2: dark0 and dark1 are surfaces of the dark scheme.
+     grey2 is 4.3:1 on bg0, the palette's darkest gray */
+  --asd14-fg-primary: var(--asd14-dark2);
+  --asd14-fg-secondary: var(--asd14-dark3);
+  --asd14-fg-tertiary: var(--asd14-dark4);
+  --asd14-line-color: var(--asd14-dark4);
+  --asd14-shadow-color: var(--asd14-dark2);
+
+  /* bg0 is 3.5:1 on yellow, dark bg0 3.7:1, accepted for bold Tag text */
+  --asd14-color-on-warning: var(--asd14-dark0);
+}

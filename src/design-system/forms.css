@@ -1,0 +1,264 @@
+/**
+ * Form elements on the grid
+ *
+ * The plain `label`, `input`, `textarea`, `details` and `summary` take the
+ * look of `Label`, `Input`, `Textarea`, `Checkbox`, `Radio` and `Disclosure`.
+ * A plain `select` takes the look of `Input`, and its popup stays the
+ * browser's. `:where()` keeps the specificity at zero, so a class wins.
+ *
+ * These rules apply inside the scheme element only, see elements.css
+ */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  /* === LABEL === */
+
+  /* The name of a control: one row of bold text */
+  :where(label) {
+    display: block;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-bold);
+    color: var(--asd14-fg-primary);
+  }
+
+  /* Around a checkbox or a radio, it names an option: the mark, one column,
+     then the text */
+  :where(label:has(> input[type="checkbox"], > input[type="radio"])) {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--asd14-unit-column);
+    font-weight: var(--asd14-font-weight-regular);
+    cursor: pointer;
+  }
+
+  :where(label:has(> input:disabled)) {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
+  }
+
+  /* === FONT === */
+
+  /*
+   * Every control takes the font of the UI, in the regular weight, also inside
+   * a bold label. The element selectors win over the `font: inherit` of
+   * reset.css, which loads first, and lose to a class
+   */
+  input,
+  textarea,
+  select {
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-regular);
+  }
+
+  /* === TEXT CONTROLS === */
+
+  /*
+   * 2 rows for one line of text, half a row above it and half below. The
+   * width fills the parent in whole columns. The text shares its cells with
+   * the edges, so the fill marks the field, not a border. `rows` sets the
+   * lines of a `textarea`. The rule turns off resize, so the height stays whole
+   * rows
+   */
+  :where(
+    input:not(
+      [type="checkbox"],
+      [type="radio"],
+      [type="hidden"],
+      [type="range"],
+      [type="color"],
+      [type="file"],
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="image"]
+    ),
+    textarea,
+    select
+  ) {
+    display: block;
+    width: round(down, 100%, var(--asd14-unit-column));
+    height: calc(2 * var(--asd14-unit-row));
+    padding: calc(var(--asd14-unit-row) / 2) var(--asd14-unit-column);
+    color: var(--asd14-fg-primary);
+    background-color: var(--asd14-bg-overlay);
+    border: 0;
+    border-radius: var(--asd14-surface-radius);
+    box-shadow: inset 0 0 0 var(--asd14-border-width-thin) var(--asd14-surface-line-color);
+  }
+
+  :where(input, textarea, select):focus {
+    background-color: var(--asd14-field-focus-bg);
+  }
+
+  :where(input, textarea):is(:focus, :focus-visible) {
+    outline: var(--asd14-field-focus-ring);
+  }
+
+  :where(textarea) {
+    height: auto;
+    resize: none;
+  }
+
+  /* The text of a `select` centers itself, so it takes no padding above and
+     below */
+  :where(select) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: var(--asd14-fg-muted);
+    opacity: 1;
+  }
+
+  /* An invalid field turns its edge red, drawn as the focus ring: on its own
+     edge pixels, so nothing shifts. The text keeps its color. The focus ring
+     wins on a focused field, since both use the outline */
+  :where(:is(input, textarea, select)[aria-invalid="true"]:not(:focus-visible)) {
+    outline: var(--asd14-border-width-thick) solid var(--asd14-color-error);
+    outline-offset: var(--asd14-focus-offset);
+  }
+
+  :where(:is(input, textarea, select):disabled) {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
+  }
+
+  /* === CHECKBOX === */
+
+  /* 3 columns by 1 row, drawn with glyphs, as the radio: `[ ]`, and checked
+     `[■]`, all in the text font. `/ ""` keeps the glyphs out of the name
+     screen readers read */
+  :where(input[type="checkbox"]) {
+    appearance: none;
+    display: inline-block;
+    flex-shrink: 0;
+    width: calc(3 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    margin: 0;
+    color: var(--asd14-fg-tertiary);
+    cursor: pointer;
+  }
+
+  :where(input[type="checkbox"])::before {
+    content: "[ ]" / "";
+    white-space: pre;
+  }
+
+  :where(input[type="checkbox"]:checked)::before {
+    content: "[■]" / "";
+    color: var(--asd14-fg-primary);
+  }
+
+  /* === RADIO === */
+
+  /* 3 columns by 1 row, drawn with glyphs: `( )`, and checked `(•)`, its `•`
+     from Cell Lines. `/ ""` keeps the glyphs out of the name screen readers
+     read */
+  :where(input[type="radio"]) {
+    appearance: none;
+    display: inline-block;
+    flex-shrink: 0;
+    width: calc(3 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    margin: 0;
+    color: var(--asd14-fg-tertiary);
+    cursor: pointer;
+  }
+
+  :where(input[type="radio"])::before {
+    content: "( )" / "";
+    white-space: pre;
+  }
+
+  :where(input[type="radio"]:checked)::before {
+    content: "(•)" / "";
+    color: var(--asd14-fg-primary);
+  }
+
+  :where(input:is([type="checkbox"], [type="radio"]):hover:not(:disabled)) {
+    color: var(--asd14-fg-secondary);
+  }
+
+  :where(input:is([type="checkbox"], [type="radio"]):disabled) {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
+  }
+
+  :where(input:is([type="checkbox"], [type="radio"]):checked:disabled)::before {
+    color: var(--asd14-fg-muted);
+  }
+
+  /* === DETAILS === */
+
+  /*
+   * A filled box, as `Disclosure` draws it with the `bar` title style. The
+   * summary is the title row, on `--asd14-bg-tertiary`, across the box. Closed,
+   * the box is 1 row. Open, the body follows one row below the summary, with
+   * one cell of padding
+   */
+  :where(details) {
+    width: round(down, 100%, var(--asd14-unit-column));
+    padding: 0 var(--asd14-unit-column);
+    background-color: var(--asd14-bg-secondary);
+  }
+
+  :where(details[open]) {
+    padding-bottom: var(--asd14-unit-row);
+  }
+
+  :where(summary) {
+    display: flex;
+    align-items: center;
+    gap: 0 var(--asd14-unit-column);
+    height: var(--asd14-unit-row);
+    padding: 0 var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-bold);
+    color: var(--asd14-fg-secondary);
+    background-color: var(--asd14-bg-tertiary);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  /* The summary spans the padding of the box. The margin names the element,
+     so it wins over the `margin: 0` of reset.css, which loads first */
+  :where(details) > summary {
+    margin: 0 calc(-1 * var(--asd14-unit-column));
+  }
+
+  :where(details[open]) > summary {
+    margin-bottom: var(--asd14-unit-row);
+  }
+
+  :where(summary)::-webkit-details-marker {
+    display: none;
+  }
+
+  :where(summary)::before {
+    content: "▶" / "";
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-fg-tertiary);
+  }
+
+  :where(details[open] > summary)::before {
+    content: "▼" / "";
+  }
+
+  /* The last child ends on the padding, eg. a `p` with its margin. `:where()`
+     leaves the specificity of one pseudo-class, above the `p` rule */
+  :where(details) > :last-child {
+    margin-bottom: 0;
+  }
+
+  :where(summary:hover) {
+    background-color: var(--asd14-color-hover);
+    color: var(--asd14-color-on-hover);
+  }
+
+}

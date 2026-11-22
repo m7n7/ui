@@ -1,0 +1,89 @@
+/**
+ * Flexoki, by Steph Ango: https://github.com/kepano/flexoki
+ *
+ * The dark scheme draws the 400 hues on black, the light scheme the 600 hues
+ * on paper
+ */
+
+[data-asd14-theme="flexoki"] {
+  /* Darks: black, then base-950 to base-600. Black is the darkest color,
+     so it repeats, and the overlay equals the page */
+  --asd14-dark0-hard: #100f0f;
+  --asd14-dark0: #100f0f;
+  --asd14-dark0-soft: #1c1b1a;
+  --asd14-dark1: #282726;
+  --asd14-dark2: #403e3c;
+  --asd14-dark3: #575653;
+  --asd14-dark4: #6f6e69;
+
+  /* Lights: paper, then base-50 to base-500. Paper is the lightest color,
+     so it repeats, and the overlay equals the page */
+  --asd14-light0-hard: #fffcf0;
+  --asd14-light0: #fffcf0;
+  --asd14-light0-soft: #f2f0e5;
+  --asd14-light1: #e6e4d9;
+  --asd14-light2: #cecdc3;
+  --asd14-light3: #b7b5ac;
+  --asd14-light4: #878580;
+
+  /* Light hues, the 400s. Red is 4.4:1 on black, the lowest of the roles: the
+     palette has no lighter red. Black is 4.4:1 on red and at least 4.9:1 on
+     the others */
+  --asd14-light-red: #d14d41;
+  --asd14-light-green: #879a39;
+  --asd14-light-yellow: #d0a215;
+  --asd14-light-blue: #4385be;
+  --asd14-light-purple: #8b7ec8;
+  --asd14-light-aqua: #3aa99f;
+  --asd14-light-orange: #da702c;
+
+  /* Dark hues, the 600s. Green and cyan are 4.4:1 on paper, the lowest of the
+     roles: the palette has no darker 600. Paper on them is the same */
+  --asd14-dark-red: #af3029;
+  --asd14-dark-green: #66800b;
+  --asd14-dark-yellow: #ad8301;
+  --asd14-dark-blue: #205ea6;
+  --asd14-dark-purple: #5e409d;
+  --asd14-dark-aqua: #24837b;
+  --asd14-dark-orange: #bc5215;
+
+  /* Info takes cyan, apart from the accent's blue */
+  --asd14-color-info: var(--asd14-aqua);
+
+  /* The roles of the Flexoki syntax sample: a keyword green, a string cyan,
+     a variable (here a property) blue */
+  --asd14-code-keyword: var(--asd14-green);
+  --asd14-code-string: var(--asd14-aqua);
+  --asd14-code-property: var(--asd14-blue);
+}
+
+[data-asd14-theme="flexoki"][data-asd14-color-scheme="dark"] {
+  /* base-950 and base-900: the theme draws one step per fill */
+  --asd14-bg-secondary: var(--asd14-dark0-soft);
+  --asd14-bg-tertiary: var(--asd14-dark1);
+  --asd14-grid-line-color: var(--asd14-dark1);
+  /* base-800, a lighter block than the page: black nearly vanishes on
+     black */
+  --asd14-shadow-color: var(--asd14-dark2);
+  --asd14-fg-muted: var(--asd14-dark3);
+
+  /* base-200, then base-300, a step dimmer */
+  --asd14-fg-primary: var(--asd14-light2);
+  --asd14-fg-secondary: var(--asd14-light3);
+}
+
+[data-asd14-theme="flexoki"][data-asd14-color-scheme="light"] {
+  /* base-50 and base-100: the theme draws one step per fill */
+  --asd14-bg-secondary: var(--asd14-light0-soft);
+  --asd14-bg-tertiary: var(--asd14-light1);
+  --asd14-grid-line-color: var(--asd14-light1);
+  --asd14-fg-muted: var(--asd14-light3);
+
+  /* base-600 is 5.0:1 on paper, 4.0:1 on base-100 */
+  --asd14-fg-tertiary: var(--asd14-dark4);
+  --asd14-line-color: var(--asd14-dark4);
+
+  /* Orange, not yellow: yellow is 3.4:1 on paper, orange 4.7:1. The code's
+     yellow type stays 3.4:1, the palette's only yellow for light */
+  --asd14-color-warning: var(--asd14-orange);
+}

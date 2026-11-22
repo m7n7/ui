@@ -2,10 +2,10 @@
  * Josh's Custom CSS Reset
  * https://www.joshwcomeau.com/css/custom-css-reset/
  *
- * Applied inside the scheme element only, see themes.css
+ * These rules apply inside the scheme element only, see elements.css
  */
 
-@scope ([data-gvb-color-scheme]) to ([data-gvb-boundary]) {
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
   /*
    * A new stacking context keeps the library's z-index values inside the
    * scheme element
@@ -46,6 +46,9 @@
   textarea,
   select {
     font: inherit;
+    /* `font` leaves it out, and the browser gives controls `normal`. The
+       text font's correction keeps 80 glyphs at 640px, see fonts.css */
+    letter-spacing: inherit;
   }
 
   p,

@@ -1,0 +1,75 @@
+/**
+ * Level 1, system: the grid, the type, the borders, the radii and the
+ * transitions. No theme sets them
+ *
+ * The tokens apply only inside a `data-asd14-color-scheme` element. The colors
+ * live in the levels above: the palette in themes/, the roles in semantic.css
+ */
+
+[data-asd14-color-scheme] {
+  /* === SPACING === */
+
+  /* One cell of the grid: one glyph wide, one line high */
+  --asd14-unit-column: 8px;
+  --asd14-unit-row: 16px;
+
+  /* The width of a page's content, near 80 characters a line */
+  --asd14-content-width: calc(80 * var(--asd14-unit-column));
+
+  /* A 2x2 SVG tile for `mask-image`, filled at the top-left and bottom-right.
+     At a `mask-size` of 2 columns by 2 rows, it draws a chessboard of the
+     cells in the element's `background-color`. At 2px by 2px, it draws the
+     dots of the `shadow` utility and the Dialog backdrop */
+  --asd14-grid-chessboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
+
+  /* A 2x2 cell SVG tile for `mask-image`, 16px by 32px, with a 1px line on
+     the top and the left edge of each cell. At the same `mask-size` as the
+     chessboard, it draws the lines of the cells */
+  --asd14-grid-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 32' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h16v1H0zM0 16h16v1H0zM0 0h1v32H0zM8 0h1v32H8z'/%3E%3C/svg%3E");
+
+  /* === TYPOGRAPHY === */
+
+  /* The font of the UI and the code. The `data-asd14-code-font` attribute
+     picks it, see fonts.css. Cell Lines draws the line, block and shape
+     glyphs in each */
+  --asd14-font-mono: "Cell Lines", "Monaspace Neon", monospace;
+
+  /* The letter-spacing that makes 80 glyphs of the code font 640px */
+  --asd14-font-mono-spacing: 0.0076px;
+
+  /* `--asd14-font-body` and `--asd14-font-heading`, and their `-spacing` tokens,
+     are set only when the `data-asd14-body-font` or `data-asd14-heading-font`
+     attribute picks a font, see fonts.css. A use site reads
+     `var(--asd14-font-body, var(--asd14-font-mono))`, so "same as code" resolves
+     at the element */
+
+  /* Each text font fills one column per glyph at 8px / 0.6 = 13.333px, and 2
+     columns at 26.667px. fonts.css scales the fonts whose glyph is not 0.6em
+     wide */
+  --asd14-font-size-mono: calc(var(--asd14-unit-column) / 0.6);
+  --asd14-font-size-mono-double: calc(2 * var(--asd14-unit-column) / 0.6);
+
+  /* Font weights */
+  --asd14-font-weight-regular: 400;
+  --asd14-font-weight-bold: 700;
+
+  /* === BORDERS === */
+
+  /* Border widths */
+  --asd14-border-width-thin: 1px;
+  --asd14-border-width-thick: 2px;
+
+  /* Border radius */
+  --asd14-radius-none: 0;
+  --asd14-radius-sm: 2px;
+
+  /* === TRANSITIONS === */
+
+  --asd14-transition-fast: 150ms ease;
+  --asd14-transition-normal: 250ms ease;
+  --asd14-transition-slow: 350ms ease;
+
+  /* === LAYOUT === */
+
+  --asd14-sidebar-width: calc(32 * var(--asd14-unit-column));
+}

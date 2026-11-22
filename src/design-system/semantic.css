@@ -1,0 +1,130 @@
+/**
+ * Level 3, semantic: the roles of the colors, shared by every theme
+ *
+ * Each theme in themes/ sets the same 28 palette colors: 7 darks, 7 lights,
+ * 7 dark hues and 7 light hues. A palette name says what a color is, eg. a
+ * dark red. This file says what it is for: it maps the palette to roles,
+ * and the color scheme switches the mapping. A theme overrides a role only
+ * where its own colors differ. A component reads the roles and the system
+ * tokens, never the palette
+ */
+
+/* === DARK === */
+
+[data-asd14-color-scheme="dark"] {
+  color-scheme: dark;
+
+  /* Background colors */
+  --asd14-bg-overlay: var(--asd14-dark0-hard);
+  --asd14-bg-primary: var(--asd14-dark0);
+  --asd14-bg-secondary: var(--asd14-dark1);
+  --asd14-bg-tertiary: var(--asd14-dark2);
+
+  /* Foreground colors */
+  --asd14-fg-primary: var(--asd14-light0);
+  --asd14-fg-secondary: var(--asd14-light2);
+  --asd14-fg-tertiary: var(--asd14-light4);
+  --asd14-fg-muted: var(--asd14-dark4);
+  --asd14-line-color: var(--asd14-light4);
+
+  /* Shadow, for the `shadow` utility and the Dialog backdrop. A lighter
+     block than the page: the darkest color nearly vanishes on it */
+  --asd14-shadow-color: var(--asd14-dark3);
+
+  /* The grid of GridBlock lightens every other cell, or the lines of the
+     cells, below it, by one step, so the fills stay apart */
+  --asd14-grid-cell-color: var(--asd14-dark0);
+  /* A line is 1px, so it takes a larger step than a cell */
+  --asd14-grid-line-color: var(--asd14-dark2);
+  --asd14-grid-blend-mode: screen;
+
+  /* The hues that read on the darks */
+  --asd14-red: var(--asd14-light-red);
+  --asd14-green: var(--asd14-light-green);
+  --asd14-yellow: var(--asd14-light-yellow);
+  --asd14-blue: var(--asd14-light-blue);
+  --asd14-purple: var(--asd14-light-purple);
+  --asd14-aqua: var(--asd14-light-aqua);
+  --asd14-orange: var(--asd14-light-orange);
+}
+
+/* === LIGHT === */
+
+[data-asd14-color-scheme="light"] {
+  color-scheme: light;
+
+  /* Background colors */
+  --asd14-bg-overlay: var(--asd14-light0-hard);
+  --asd14-bg-primary: var(--asd14-light0);
+  --asd14-bg-secondary: var(--asd14-light1);
+  --asd14-bg-tertiary: var(--asd14-light2);
+
+  /* Foreground colors */
+  --asd14-fg-primary: var(--asd14-dark0);
+  --asd14-fg-secondary: var(--asd14-dark2);
+  --asd14-fg-tertiary: var(--asd14-dark3);
+  --asd14-fg-muted: var(--asd14-light4);
+  --asd14-line-color: var(--asd14-dark3);
+
+  /* Shadow, for the `shadow` utility and the Dialog backdrop */
+  --asd14-shadow-color: var(--asd14-dark0-hard);
+
+  /* The grid of GridBlock darkens every other cell, or the lines of the
+     cells, below it, by one step, so the fills stay apart */
+  --asd14-grid-cell-color: var(--asd14-light0-soft);
+  /* A line is 1px, so it takes a larger step than a cell */
+  --asd14-grid-line-color: var(--asd14-light2);
+  --asd14-grid-blend-mode: multiply;
+
+  /* The hues that read on the lights: a light hue is 1.5:1 to 3:1 on them */
+  --asd14-red: var(--asd14-dark-red);
+  --asd14-green: var(--asd14-dark-green);
+  --asd14-yellow: var(--asd14-dark-yellow);
+  --asd14-blue: var(--asd14-dark-blue);
+  --asd14-purple: var(--asd14-dark-purple);
+  --asd14-aqua: var(--asd14-dark-aqua);
+  --asd14-orange: var(--asd14-dark-orange);
+}
+
+/* === BOTH SCHEMES: THESE READ THE TOKENS ABOVE === */
+
+[data-asd14-color-scheme] {
+  /* The color of the kit's main action and focus */
+  --asd14-color-accent: var(--asd14-blue);
+
+  /* State of a thing that went right, eg. a passed check */
+  --asd14-color-success: var(--asd14-green);
+  /* State of a thing that needs care, eg. a check with notes */
+  --asd14-color-warning: var(--asd14-yellow);
+  /* State of a thing that went wrong, eg. a failed check */
+  --asd14-color-error: var(--asd14-red);
+  /* State of a thing the reader may want to know, eg. a note */
+  --asd14-color-info: var(--asd14-blue);
+  /* What the reader must not miss, eg. an important Callout */
+  --asd14-color-important: var(--asd14-purple);
+
+  /* The text or icon color on a fill of the role of the same name */
+  --asd14-color-on-accent: var(--asd14-bg-primary);
+  --asd14-color-on-success: var(--asd14-bg-primary);
+  --asd14-color-on-warning: var(--asd14-bg-primary);
+  --asd14-color-on-error: var(--asd14-bg-primary);
+  --asd14-color-on-info: var(--asd14-bg-primary);
+  --asd14-color-on-important: var(--asd14-bg-primary);
+
+  --asd14-focus-ring: 2px solid var(--asd14-color-accent);
+  /* The ring sits outside its element, with a gap */
+  --asd14-focus-offset: 2px;
+  /* The fill of a clickable element on hover, and the text on it */
+  --asd14-color-hover: var(--asd14-bg-tertiary);
+  --asd14-color-on-hover: var(--asd14-fg-primary);
+  /* A field or a filled surface draws its line inside its edge, so its size
+     stays whole cells. No line by default */
+  --asd14-surface-line-color: transparent;
+  /* The corners of a surface line: a theme that draws the line rounds them */
+  --asd14-surface-radius: var(--asd14-radius-none);
+  /* The fill of a focused field: its own fill by default */
+  --asd14-field-focus-bg: var(--asd14-bg-overlay);
+  /* The ring of a focused field. A theme sets `none` when the focus fill
+     alone shows the focus */
+  --asd14-field-focus-ring: var(--asd14-focus-ring);
+}

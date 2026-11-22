@@ -1,0 +1,264 @@
+/**
+ * Element styles, shared by every theme
+ *
+ * `<ThemeProvider>` renders `data-asd14-theme`, eg. "gruvbox", and
+ * `data-asd14-color-scheme="dark" | "light"`. Every library style applies only
+ * inside that element, so the library leaves the rest of the page, and other
+ * apps on it, alone.
+ *
+ * Mark an element with `data-asd14-boundary` to stop the library styles there,
+ * eg. the element another app mounts into:
+ *
+ * <div data-asd14-theme="gruvbox" data-asd14-color-scheme="dark">  - Gruvbox dark
+ *   <div data-asd14-boundary>                                   - Not Gruvbox
+ */
+
+/* === GLOBAL STYLES, INSIDE THE SCHEME ELEMENT ONLY === */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  /* The UI and the prose share one font, one line per row */
+  :scope {
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-family: var(--asd14-font-mono);
+    color: var(--asd14-fg-primary);
+    background-color: var(--asd14-bg-primary);
+  }
+
+  /* The kit loads no italic face, so emphasis takes an underline and no
+     slant, as `man` shows italic in a terminal */
+  em,
+  i {
+    font-style: normal;
+    text-decoration-line: underline;
+  }
+
+  /* A link takes the accent color and an underline. A visited link keeps
+     them: the page shows where a link goes, not where the reader went. On
+     hover the colors swap, as a terminal browser, eg. Lynx, highlights a
+     link in reverse video. `:not([class])` leaves a link a component styles,
+     eg. a Button with `render={<a />}`, to its own module, and `:where()`
+     keeps the specificity at zero, so any class wins */
+  :where(a[href]:not([class])) {
+    color: var(--asd14-color-accent);
+    text-decoration-line: underline;
+  }
+
+  :where(a[href]:not([class]):hover) {
+    color: var(--asd14-color-on-accent);
+    background-color: var(--asd14-color-accent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--asd14-font-heading, var(--asd14-font-mono));
+    letter-spacing: var(--asd14-font-heading-spacing, var(--asd14-font-mono-spacing));
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-bold);
+    margin-bottom: var(--asd14-unit-row);
+    margin-top: var(--asd14-unit-row);
+  }
+
+  /* One size above the base, 2 columns by 2 rows per glyph, so the levels
+     below h1 step down by case, rule and color. `<Heading>` draws the same
+     levels */
+  h1 {
+    font-size: var(--asd14-font-size-mono-double);
+    line-height: calc(2 * var(--asd14-unit-row));
+  }
+
+  h2 {
+    text-transform: uppercase;
+  }
+
+  /* One row of `─` under the text, as `<Heading level={2}>` draws it.
+     The text is longer than any parent, and the overflow cuts it at a whole
+     column. `/ ""` keeps the glyphs out of the name screen readers read. An
+     `h2` with a class, eg. a Sidebar group label, keeps its own look */
+  :where(h2:not([class]))::after {
+    content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────" /
+      "";
+    display: block;
+    width: round(down, 100%, var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    overflow: hidden;
+    /* The long text adds nothing to the width of the parent */
+    contain: inline-size;
+    white-space: nowrap;
+    font-family: var(--asd14-font-mono);
+    letter-spacing: var(--asd14-font-mono-spacing);
+    font-weight: var(--asd14-font-weight-regular);
+    /* Cell Lines draws the glyphs: whole pixels, unsmoothed */
+    -webkit-font-smoothing: none;
+  }
+
+  h4,
+  h5,
+  h6 {
+    color: var(--asd14-fg-secondary);
+  }
+
+  /* Code takes the font of the text, one row per line */
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--asd14-font-mono);
+    letter-spacing: var(--asd14-font-mono-spacing);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+  }
+
+  /* Inline code sits on a fill, so it stands apart from the text around it.
+     A Box on `bg-secondary` sets `--asd14-inset-bg`, so the fill still shows.
+     Code in a `pre` takes the fill of its block */
+  :where(code:not(pre code)) {
+    background-color: var(--asd14-inset-bg, var(--asd14-bg-secondary));
+  }
+
+  p {
+    margin-bottom: var(--asd14-unit-row);
+  }
+
+  /* The prose takes the body font, the code font when none is chosen. Code
+     inside it keeps the code font */
+  p,
+  li,
+  dd,
+  blockquote {
+    font-family: var(--asd14-font-body, var(--asd14-font-mono));
+    letter-spacing: var(--asd14-font-body-spacing, var(--asd14-font-mono-spacing));
+  }
+
+  /*
+   * Lists. A marker is one glyph and a space, so it takes whole columns
+   * and the text starts on a column. The list pads by its marker width, so a
+   * nested list starts under the text of its parent
+   */
+  ul,
+  ol {
+    margin-bottom: var(--asd14-unit-row);
+  }
+
+  li > :is(ul, ol) {
+    margin-bottom: 0;
+  }
+
+  li::marker {
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-fg-tertiary);
+  }
+
+  ul {
+    padding-left: calc(2 * var(--asd14-unit-column));
+  }
+
+  ul > li::marker {
+    content: "■ ";
+  }
+
+  ul ul > li::marker {
+    content: "• ";
+  }
+
+  ul ul ul > li::marker {
+    content: "○ ";
+  }
+
+  /* "1. " is 3 columns, "1.1. " is 5, "1.1.1. " is 7. A count above 9 takes
+     one more column and starts one column to the left */
+  ol {
+    padding-left: calc(3 * var(--asd14-unit-column));
+    counter-reset: asd14-item;
+  }
+
+  ol ol {
+    padding-left: calc(5 * var(--asd14-unit-column));
+  }
+
+  ol ol ol {
+    padding-left: calc(7 * var(--asd14-unit-column));
+  }
+
+  ol > li {
+    counter-increment: asd14-item;
+  }
+
+  ol > li::marker {
+    content: counters(asd14-item, ".") ". ";
+  }
+
+  /*
+   * One row of `─`, which Cell Lines draws on pixel 7 of the row. It is not a
+   * CSS border: the glyphs join the box glyphs and the table lines. `─`, not
+   * `═`: the double line draws two strokes, a heavier mark than the 1px
+   * borders of Box and Table. The text is longer than any column, and the
+   * overflow cuts it at a whole column
+   */
+  hr {
+    display: block;
+    width: round(down, 100%, var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    margin: var(--asd14-unit-row) 0;
+    border: 0;
+    overflow: hidden;
+    /* The long text adds nothing to the width of the parent */
+    contain: inline-size;
+    white-space: nowrap;
+    font-family: var(--asd14-font-mono);
+    letter-spacing: var(--asd14-font-mono-spacing);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    color: var(--asd14-line-color);
+    -webkit-font-smoothing: none;
+  }
+
+  hr::before {
+    content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────";
+  }
+
+  figure {
+    margin: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+  }
+
+  figcaption {
+    font-family: var(--asd14-font-body, var(--asd14-font-mono));
+    letter-spacing: var(--asd14-font-body-spacing, var(--asd14-font-mono-spacing));
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    color: var(--asd14-fg-tertiary);
+  }
+
+  :focus-visible {
+    outline: var(--asd14-focus-ring);
+    outline-offset: var(--asd14-focus-offset);
+  }
+
+  ::selection {
+    color: var(--asd14-bg-primary);
+    background-color: var(--asd14-fg-primary);
+  }
+}
+
+/**
+ * Inherited properties cross the boundary. Reset the ones the library sets, so
+ * the app inside starts from the browser defaults. `:where()` keeps the
+ * specificity at zero, so the app's own root styles win
+ */
+:where([data-asd14-color-scheme] [data-asd14-boundary]) {
+  color-scheme: normal;
+  font-size: initial;
+  line-height: normal;
+  font-family: initial;
+  color: initial;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  interpolate-size: numeric-only;
+}

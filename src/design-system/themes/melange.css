@@ -1,0 +1,95 @@
+/**
+ * Melange, by savq: https://github.com/savq/melange-nvim
+ *
+ * The light scheme draws the "b" row of hues, as the "c" row is under 3:1 on
+ * its background. Melange has 6 grays per scheme, so the darks and the
+ * lights hold the grays of both, and repeat a gray where the source has no
+ * other
+ */
+
+[data-asd14-theme="melange"] {
+  /* Darks: the dark bg, float and sel, the light fg and com, the dark ui.
+     The palette has no darker gray than bg, so it repeats, and the overlay
+     equals the page */
+  --asd14-dark0-hard: #292522;
+  --asd14-dark0: #292522;
+  --asd14-dark0-soft: #34302c;
+  --asd14-dark1: #403a36;
+  --asd14-dark2: #54433a;
+  --asd14-dark3: #7d6658;
+  --asd14-dark4: #867462;
+
+  /* Lights: the light bg, the dark fg, the light float and sel, the dark
+     com, the light ui. float repeats, as the source has no gray between
+     fg and float */
+  --asd14-light0-hard: #f1f1f1;
+  --asd14-light0: #ece1d7;
+  --asd14-light0-soft: #e9e1db;
+  --asd14-light1: #e9e1db;
+  --asd14-light2: #d9d3ce;
+  --asd14-light3: #c1a78e;
+  --asd14-light4: #a98a78;
+
+  /* Light hues, the "b" hues of Melange's dark palette. It has no orange:
+     the "c" yellow stands in. Dark bg is 4.8:1 on red, the lowest of the
+     fills */
+  --asd14-light-red: #d47766;
+  --asd14-light-green: #85b695;
+  --asd14-light-yellow: #ebc06d;
+  --asd14-light-blue: #a3a9ce;
+  --asd14-light-purple: #cf9bc2;
+  --asd14-light-aqua: #89b3b6;
+  --asd14-light-orange: #e49b5d;
+
+  /* Dark hues, the "b" hues of Melange's light palette: 5.7:1 on bg apart
+     from yellow at 4.0:1, as dark bg is 3.4:1 on it. The "c" yellow stands
+     in for orange */
+  --asd14-dark-red: #bf0021;
+  --asd14-dark-green: #3a684a;
+  --asd14-dark-yellow: #a06d00;
+  --asd14-dark-blue: #465aa4;
+  --asd14-dark-purple: #904180;
+  --asd14-dark-aqua: #3d6568;
+  --asd14-dark-orange: #bc5c00;
+
+  /* Info takes cyan, apart from the accent's blue */
+  --asd14-color-info: var(--asd14-aqua);
+
+  /* The roles of melange.nvim: a keyword (`Statement`) the "c" yellow, a
+     string the blue, a type the cyan, a function (here a tag) the "b"
+     yellow, a preprocessor word (here a property) the green */
+  --asd14-code-keyword: var(--asd14-orange);
+  --asd14-code-string: var(--asd14-blue);
+  --asd14-code-type: var(--asd14-aqua);
+  --asd14-code-tag: var(--asd14-yellow);
+  --asd14-code-property: var(--asd14-green);
+}
+
+[data-asd14-theme="melange"][data-asd14-color-scheme="dark"] {
+  /* float and sel: dark2 and dark3 hold the light scheme's text */
+  --asd14-bg-secondary: var(--asd14-dark0-soft);
+  --asd14-bg-tertiary: var(--asd14-dark1);
+  --asd14-grid-line-color: var(--asd14-dark1);
+  /* ui, a lighter block than the page, so it shows on bg */
+  --asd14-shadow-color: var(--asd14-dark4);
+
+  /* com, for the secondary and the tertiary text and the line. ui is 3.4:1
+     on bg, so it only marks muted text */
+  --asd14-fg-secondary: var(--asd14-light3);
+  --asd14-fg-tertiary: var(--asd14-light3);
+  --asd14-line-color: var(--asd14-light3);
+
+  /* The "c" cyan, which no slot holds */
+  --asd14-code-type: #7b9695;
+}
+
+[data-asd14-theme="melange"][data-asd14-color-scheme="light"] {
+  /* bg: light0 holds the dark scheme's text */
+  --asd14-bg-primary: var(--asd14-light0-hard);
+
+  /* fg, then com for the secondary and the tertiary text: com is 4.8:1 on
+     bg, 3.6:1 on sel. ui is 2.8:1 on bg, so it only marks muted text */
+  --asd14-fg-primary: var(--asd14-dark2);
+  --asd14-fg-secondary: var(--asd14-dark3);
+  --asd14-shadow-color: var(--asd14-dark2);
+}

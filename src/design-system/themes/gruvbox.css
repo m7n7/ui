@@ -1,0 +1,50 @@
+/**
+ * Gruvbox, by Pavel Pertsev: https://github.com/morhetz/gruvbox
+ *
+ * The palette of colors/gruvbox.vim, `s:gb`. semantic.css maps it to roles
+ */
+
+[data-asd14-theme="gruvbox"] {
+  /* Darks, darkest first */
+  --asd14-dark0-hard: #1d2021;
+  --asd14-dark0: #282828;
+  --asd14-dark0-soft: #32302f;
+  --asd14-dark1: #3c3836;
+  --asd14-dark2: #504945;
+  --asd14-dark3: #665c54;
+  --asd14-dark4: #7c6f64;
+
+  /* Lights, lightest first */
+  --asd14-light0-hard: #f9f5d7;
+  --asd14-light0: #fbf1c7;
+  --asd14-light0-soft: #f2e5bc;
+  --asd14-light1: #ebdbb2;
+  --asd14-light2: #d5c4a1;
+  --asd14-light3: #bdae93;
+  --asd14-light4: #a89984;
+
+  /* Light hues, gruvbox.vim's bright_* */
+  --asd14-light-red: #fb4934;
+  --asd14-light-green: #b8bb26;
+  --asd14-light-yellow: #fabd2f;
+  --asd14-light-blue: #83a598;
+  --asd14-light-purple: #d3869b;
+  --asd14-light-aqua: #8ec07c;
+  --asd14-light-orange: #fe8019;
+
+  /* Dark hues, gruvbox.vim's faded_*. Dark green, yellow and aqua stay under
+     the 4.5:1 of text on light0. light0 on dark yellow is 3.3:1 (dark0
+     3.9:1), accepted for bold Tag text */
+  --asd14-dark-red: #9d0006;
+  --asd14-dark-green: #79740e;
+  --asd14-dark-yellow: #b57614;
+  --asd14-dark-blue: #076678;
+  --asd14-dark-purple: #8f3f71;
+  --asd14-dark-aqua: #427b58;
+  --asd14-dark-orange: #af3a03;
+}
+
+[data-asd14-theme="gruvbox"][data-asd14-color-scheme="dark"] {
+  /* dark0-hard is 4.77:1 on light red, dark0 4.3:1 */
+  --asd14-color-on-error: var(--asd14-bg-overlay);
+}
