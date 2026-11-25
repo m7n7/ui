@@ -25,6 +25,17 @@
   inherits: false;
 }
 
+/*
+ * The column gap of a grid, which `gap-N` sets and the `grid-cols-N` tracks
+ * subtract. It does not inherit, so a nested grid without a gap of its own
+ * subtracts 0, not its parent's gap
+ */
+@property --asd14-gap-column {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 [data-asd14-color-scheme] {
   /* === SPACING === */
 
