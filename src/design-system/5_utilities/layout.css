@@ -120,13 +120,16 @@
   /* Grid utilities */
   /* Each column takes a whole number of columns of the grid, so a bordered
      child ends on a cell. The space left over sits after the last column.
-     `gap-N` sets `--asd14-gap-column`, which the track sizes subtract */
+     `gap-N` sets `--asd14-gap-column`, which the track sizes subtract.
+     Chromium computes eg. 312px / 3 as a hair under 104px, and `round(down)`
+     then drops a whole column. The 0.01px lifts it back, and stays far under
+     the shortfall of a width that is not whole columns */
   .grid-cols-1 {
     grid-template-columns: repeat(
       1,
       round(
         down,
-        calc((100% - 0 * var(--asd14-gap-column, 0px)) / 1),
+        calc((100% - 0 * var(--asd14-gap-column, 0px)) / 1 + 0.01px),
         var(--asd14-unit-column)
       )
     );
@@ -136,7 +139,7 @@
       2,
       round(
         down,
-        calc((100% - 1 * var(--asd14-gap-column, 0px)) / 2),
+        calc((100% - 1 * var(--asd14-gap-column, 0px)) / 2 + 0.01px),
         var(--asd14-unit-column)
       )
     );
@@ -146,7 +149,7 @@
       3,
       round(
         down,
-        calc((100% - 2 * var(--asd14-gap-column, 0px)) / 3),
+        calc((100% - 2 * var(--asd14-gap-column, 0px)) / 3 + 0.01px),
         var(--asd14-unit-column)
       )
     );
@@ -156,7 +159,7 @@
       4,
       round(
         down,
-        calc((100% - 3 * var(--asd14-gap-column, 0px)) / 4),
+        calc((100% - 3 * var(--asd14-gap-column, 0px)) / 4 + 0.01px),
         var(--asd14-unit-column)
       )
     );
@@ -166,7 +169,7 @@
       6,
       round(
         down,
-        calc((100% - 5 * var(--asd14-gap-column, 0px)) / 6),
+        calc((100% - 5 * var(--asd14-gap-column, 0px)) / 6 + 0.01px),
         var(--asd14-unit-column)
       )
     );
@@ -176,7 +179,7 @@
       12,
       round(
         down,
-        calc((100% - 11 * var(--asd14-gap-column, 0px)) / 12),
+        calc((100% - 11 * var(--asd14-gap-column, 0px)) / 12 + 0.01px),
         var(--asd14-unit-column)
       )
     );
