@@ -1,0 +1,39 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /*
+ * Cell Lines draws `│` on pixel 3 of its 8px column and `─` on pixel 7 of its 16px
+ * row, and fills the row with both. One row per item, so the glyphs of the
+ * rows above and below meet
+ */
+  .base {
+    composes: font-mono from global;
+  }
+
+  /* The global styles give a bare `ul` a space after it and a padding. A tree
+     is no prose list: its caller places it */
+  .base {
+    margin-block: var(--asd14-space-before, 0) var(--asd14-space-after, 0);
+  }
+
+  .base,
+  .branch {
+    padding: 0;
+    list-style: none;
+  }
+
+  .branch {
+    margin: 0;
+  }
+
+  .row {
+    white-space: nowrap;
+  }
+
+  /* `pre` keeps the blank columns of the levels */
+  .lines {
+    white-space: pre;
+    color: var(--asd14-line-color);
+  }
+}

@@ -1,0 +1,425 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /*
+ * The frame is the element with the fill, the border and the shadow: the
+ * root, or the body under a tab. Its 1px border stays transparent, for the
+ * shadow. With `legend`, `legend-center`, `legend-reverse` and `tab`, its
+ * `::before` draws the line through the middle of the outer cells. Box sets
+ * `.has-border` on the outermost of them only.
+ *
+ * Every rule below picks its elements with `>`, so it leaves a Box inside the
+ * body alone
+ */
+
+  .base {
+    composes: snap-x from global;
+    /* CodeBlock sets `--asd14-box-bg` for a fill of its own */
+    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
+    /* The inset fill, other than its Box's, eg. for inline code and the top
+     of an IsoStack slab. On `bg-primary` it keeps its own `bg-secondary`.
+     CodeBlock's fill holds no inline code */
+    --asd14-inset-bg: var(--asd14-bg-tertiary);
+    /* Callout sets `--asd14-box-line-color` for a frame of its own color. It
+     colors the frame, the rule, the tab and the legend-reverse block */
+    --asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-color));
+    --asd14-box-frame-margin: 0;
+    /* The corners of the border, for a child on them, eg. Disclosure's row. A
+     Box without a border has square corners */
+    --asd14-box-radius: var(--asd14-radius-none);
+  }
+
+  .has-border {
+    --asd14-box-radius: var(--asd14-radius-sm);
+  }
+
+  /* A Box inside a Box takes the other fill, so it shows without a frame of
+   its own. The fills alternate by depth */
+  .base .base {
+    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
+    --asd14-inset-bg: initial;
+    --asd14-box-padding-inline: initial;
+    --asd14-box-body-bleed: initial;
+  }
+
+  .base .base .base {
+    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
+    --asd14-inset-bg: var(--asd14-bg-tertiary);
+  }
+
+  .base .base .base .base {
+    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
+    --asd14-inset-bg: initial;
+  }
+
+  /* A bar title has its own `bg-tertiary` fill */
+  .variant-bar > .header {
+    --asd14-inset-bg: initial;
+  }
+
+  .frame {
+    position: relative;
+    /* The shadow needs a 1px border. The fill shows through it */
+    border: var(--asd14-border-width-thin) solid transparent;
+    background-color: var(--asd14-box-fill);
+  }
+
+  .has-border.frame::before,
+  .has-border > .frame::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--asd14-border-width-thin));
+    margin: var(--asd14-box-frame-margin);
+    border: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+    pointer-events: none;
+  }
+
+  /* A border rounds its corners, and the fill and the shadow round with it */
+  .has-border.frame,
+  .has-border > .frame,
+  .has-border.frame::before,
+  .has-border > .frame::before {
+    border-radius: var(--asd14-box-radius);
+  }
+
+  /* === TITLE ROW === */
+
+  /* The row covers the frame's top border, so its text sits on the first row
+   of cells */
+  .header {
+    composes: flex items-center gap-1 font-mono from global;
+    height: var(--asd14-unit-row);
+    margin: calc(-1 * var(--asd14-border-width-thin))
+      calc(-1 * var(--asd14-border-width-thin)) 0;
+    padding: 0 var(--asd14-box-padding-inline, var(--asd14-unit-column));
+    color: var(--asd14-fg-secondary);
+  }
+
+  .title {
+    composes: flex items-center gap-1 font-bold from global;
+    white-space: nowrap;
+  }
+
+  .toolbar {
+    composes: flex items-center gap-1 from global;
+    margin-left: auto;
+  }
+
+  /* === BODY === */
+
+  /* One cell of padding. The border takes its pixels from it. Under the title
+   row, the row took it. A Box inside takes the default line color again */
+  .body {
+    --asd14-box-line-color: initial;
+    padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
+      calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
+    /* A parent that sets `--asd14-box-padding-inline` gets whole-cell padding. The
+     body bleeds over the frame's border, so the content stays on a cell. A Box
+     inside takes the default again, see `.base .base` */
+    padding-inline: var(
+      --asd14-box-padding-inline,
+      calc(var(--asd14-unit-column) - var(--asd14-border-width-thin))
+    );
+    margin-inline: var(--asd14-box-body-bleed, 0);
+  }
+
+  .header + .body {
+    padding-top: var(--asd14-unit-row);
+  }
+
+  /* An empty body would still draw its padding, eg. under a closed Disclosure.
+   Without it, the title row covers the bottom border too, so the box stays
+   one row high */
+  .body:empty {
+    display: none;
+  }
+
+  .header:has(+ .body:empty) {
+    margin-bottom: calc(-1 * var(--asd14-border-width-thin));
+  }
+
+  /* === BAR, REVERSE AND RULE: no frame, the fill marks the box === */
+
+  .variant-bar > .header {
+    background-color: var(--asd14-bg-tertiary);
+  }
+
+  /* The swapped colors start on the first column, so the title starts on the
+   body's column */
+  /* A parent sets `--asd14-box-padding-inline`, eg. Dialog: the badge then starts
+   one column in, so its text lines up with the body */
+  .variant-reverse > .header {
+    padding-left: calc(
+      var(--asd14-box-padding-inline, var(--asd14-unit-column)) -
+        var(--asd14-unit-column)
+    );
+  }
+
+  /* The fill takes the color a parent sets for the box's lines, eg. Callout's
+   severity, else the secondary text color */
+  .variant-reverse > .header > .title {
+    padding: 0 var(--asd14-unit-column);
+    color: var(--asd14-box-fill);
+    background-color: var(--asd14-box-line-color, var(--asd14-fg-secondary));
+  }
+
+  /* The rule sits in the next row, on the pixel of Cell Lines' `─`, as `hr` draws
+   it */
+  .variant-rule > .header {
+    position: relative;
+  }
+
+  .variant-rule > .header::after {
+    content: "";
+    position: absolute;
+    top: calc(
+      100% + var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin)
+    );
+    right: var(--asd14-unit-column);
+    left: var(--asd14-unit-column);
+    border-top: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+  }
+
+  /* === LEGEND, LEGEND-CENTER, LEGEND-REVERSE AND TAB: the frame on the
+   glyphs' pixels === */
+
+  /*
+ * The title sits on the top line, so the frame draws where Cell Lines draws `│`,
+ * on pixel 3 of its column, and `─`, on pixel 7 of its row. The fill keeps
+ * whole cells around it
+ */
+  .variant-legend,
+  .variant-legend-center,
+  .variant-legend-reverse,
+  .variant-tab {
+    --asd14-box-frame-margin: calc(
+        var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin)
+      )
+      calc(var(--asd14-unit-column) / 2) calc(var(--asd14-unit-row) / 2)
+      calc(var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin));
+  }
+
+  /* Two columns: the frame's column, and one of padding */
+  .variant-legend > .header,
+  .variant-legend-center > .header,
+  .variant-legend-reverse > .header {
+    padding: 0 calc(2 * var(--asd14-unit-column));
+  }
+
+  /* The fill behind the title and the toolbar hides the line under them */
+  :is(.variant-legend, .variant-legend-center, .variant-tab)
+    > .header
+    > :is(.title, .toolbar),
+  .variant-legend-reverse > .header > .toolbar {
+    position: relative;
+    background-color: var(--asd14-box-fill);
+  }
+
+  /* The brackets are text, as in `┌─[ TSX ]──` */
+  .variant-legend > .header > .title::before,
+  :is(
+      .variant-legend,
+      .variant-legend-center,
+      .variant-legend-reverse,
+      .variant-tab
+    )
+    > .header
+    > .toolbar::before {
+    content: "[" / "";
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-fg-tertiary);
+  }
+
+  .variant-legend > .header > .title::after,
+  :is(
+      .variant-legend,
+      .variant-legend-center,
+      .variant-legend-reverse,
+      .variant-tab
+    )
+    > .header
+    > .toolbar::after {
+    content: "]" / "";
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-fg-tertiary);
+  }
+
+  /* The title snaps to the column left of the middle */
+  .variant-legend-center > .header {
+    position: relative;
+  }
+
+  .variant-legend-center > .header > .title {
+    position: absolute;
+    left: round(down, 50%, var(--asd14-unit-column));
+    translate: round(up, -50%, var(--asd14-unit-column)) 0;
+    padding: 0 var(--asd14-unit-column);
+  }
+
+  /* Two cells: the frame's cell, and one of padding. The border takes its
+   pixels from them */
+  :is(
+      .variant-legend,
+      .variant-legend-center,
+      .variant-legend-reverse,
+      .variant-tab
+    )
+    > .body {
+    padding: calc(2 * var(--asd14-unit-row) - var(--asd14-border-width-thin))
+      calc(2 * var(--asd14-unit-column) - var(--asd14-border-width-thin));
+  }
+
+  :is(.variant-legend, .variant-legend-center, .variant-legend-reverse)
+    > .header
+    + .body {
+    padding-top: var(--asd14-unit-row);
+  }
+
+  /*
+ * The tab is 2 rows: its top line, then its text on the box's top line. The
+ * body moves up one row, under the tab, and the tab draws above it
+ */
+  .variant-tab {
+    isolation: isolate;
+  }
+
+  .variant-tab > .header {
+    position: relative;
+    z-index: 1;
+    align-items: flex-end;
+    height: calc(2 * var(--asd14-unit-row));
+    margin: 0;
+    padding: 0 calc(2 * var(--asd14-unit-column)) 0 0;
+  }
+
+  /* The tab fills down to the box's top line, and hides it */
+  .variant-tab > .header > .title {
+    align-self: flex-start;
+    align-items: flex-start;
+    height: calc(3 * var(--asd14-unit-row) / 2);
+    padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column)) 0;
+  }
+
+  .variant-tab.has-border > .header > .title::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    margin: var(--asd14-box-frame-margin);
+    margin-bottom: 0;
+    border: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+    border-bottom: 0;
+    pointer-events: none;
+  }
+
+  /* The fill of the tab's last column hides the start of the box's top line.
+   This piece draws it again, from the tab's right line */
+  .variant-tab.has-border > .header > .title::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: calc(var(--asd14-unit-column) / 2);
+    border-top: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+  }
+
+  .variant-tab > .header + .body {
+    margin-top: calc(-1 * var(--asd14-unit-row));
+  }
+
+  /* The tab's top corners round as the box's do. Its left line runs on into the
+   body's, so the body's top-left corner stays square */
+  .variant-tab.has-border > .header > .title,
+  .variant-tab.has-border > .header > .title::before {
+    border-top-left-radius: var(--asd14-box-radius);
+    border-top-right-radius: var(--asd14-box-radius);
+  }
+
+  .variant-tab.has-border > .frame,
+  .variant-tab.has-border > .frame::before {
+    border-top-left-radius: 0;
+  }
+
+  /*
+ * The block fills the cells of `[ Title ]` in `legend`, the full height of
+ * the top line's row, so its edges sit on the cells' edges. The line meets it
+ * on both sides
+ */
+  .variant-legend-reverse > .header > .title {
+    position: relative;
+    align-self: stretch;
+    padding: 0 calc(2 * var(--asd14-unit-column));
+    color: var(--asd14-box-fill);
+    background-color: var(--asd14-box-line);
+  }
+
+  /* === FOOTER === */
+
+  /* The footer row covers the frame's bottom border, as the title row covers
+   its top one. It sits on the root's bottom edge, so a Box a grid stretches
+   keeps it in its last row. Its items sit at the end, as the toolbar's do */
+  .footer {
+    composes: flex items-center justify-end gap-2 font-mono from global;
+    position: absolute;
+    inset: auto calc(-1 * var(--asd14-border-width-thin))
+      calc(-1 * var(--asd14-border-width-thin));
+    height: var(--asd14-unit-row);
+    padding: 0 var(--asd14-unit-column);
+    color: var(--asd14-fg-secondary);
+  }
+
+  /* One line of text, so a child and its text stay in one row */
+  .footer-item {
+    align-self: stretch;
+    line-height: var(--asd14-unit-row);
+    white-space: nowrap;
+  }
+
+  /* With no line row, the footer adds a row, as the title row does. The body
+   keeps its row of padding above it */
+  :is(.variant-bar, .variant-reverse, .variant-rule) > .body:has(+ .footer) {
+    padding-bottom: calc(
+      2 * var(--asd14-unit-row) - var(--asd14-border-width-thin)
+    );
+  }
+
+  /* The footer takes the line's row: the body's last row. Two columns, as the
+   title row: the frame's column, and one of line */
+  :is(.variant-legend, .variant-legend-center, .variant-legend-reverse)
+    > .footer {
+    padding: 0 calc(2 * var(--asd14-unit-column));
+  }
+
+  /* Under a tab, the body is the frame and the root has no border. The footer
+   follows the body, and moves up into its last row */
+  .variant-tab > .footer {
+    position: relative;
+    inset: auto;
+    margin-top: calc(-1 * var(--asd14-unit-row));
+    padding: 0 calc(2 * var(--asd14-unit-column));
+  }
+
+  /*
+ * The line joins each item, as in `└──┤ Reset ├──┘`. Cell Lines draws `┤`
+ * and `├`, so their stubs meet the line on pixel 7 of the row. The fill
+ * behind an item hides the line under it, and the 2 columns of gap show it
+ */
+  .has-border > .footer > .footer-item {
+    position: relative;
+    background-color: var(--asd14-box-fill);
+  }
+
+  .has-border > .footer > .footer-item::before {
+    content: "┤" / "";
+    margin-right: var(--asd14-unit-column);
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-box-line);
+  }
+
+  .has-border > .footer > .footer-item::after {
+    content: "├" / "";
+    margin-left: var(--asd14-unit-column);
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-box-line);
+  }
+}

@@ -1,0 +1,57 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /* One bold `i` and a column on each side, one row high, in the row of the
+   text around it */
+  .trigger {
+    --asd14-pxb-unit-size: 3px;
+
+    composes: font-mono font-bold pxb-1 from global;
+    display: inline-block;
+    height: var(--asd14-unit-row);
+    padding: 0 var(--asd14-unit-column);
+    vertical-align: top;
+    color: var(--asd14-bg-primary);
+    background-color: var(--asd14-fg-primary);
+    border: 0;
+    cursor: pointer;
+  }
+
+  /* Reverse video at rest. A hover, and an open note, take the colors of a
+   hovered link */
+  .trigger:hover,
+  .trigger[data-popup-open] {
+    color: var(--asd14-color-on-accent);
+    background-color: var(--asd14-color-accent);
+  }
+
+  /* A layer above the page, at most 40 columns wide, and never wider than the
+   space Base UI measures beside it, in whole columns. The borders take their
+   pixels from the padding, so the popup stays whole cells */
+  .popup {
+    composes: shadow font-mono from global;
+    max-width: min(
+      calc(40 * var(--asd14-unit-column)),
+      round(down, var(--available-width), var(--asd14-unit-column))
+    );
+    padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
+      calc(2 * var(--asd14-unit-column) - var(--asd14-border-width-thin));
+    color: var(--asd14-fg-primary);
+    background-color: var(--asd14-bg-secondary);
+    border: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border-radius: var(--asd14-radius-sm);
+  }
+
+  /* A click moves the focus into the popup. The icon's color shows it is open */
+  .popup:focus-visible {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .trigger {
+      transition: var(--asd14-transition-fast);
+      transition-property: color, background-color;
+    }
+  }
+}

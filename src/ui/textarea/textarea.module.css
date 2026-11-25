@@ -1,7 +1,0 @@
-/* The look of `Input`. `rows` sets the height: the lines, and the half rows
-   of `Input` above and below them. The rule turns off resize, so the height stays whole rows */
-.base {
-  composes: base from "../input/input.module.css";
-  height: auto;
-  resize: none;
-}

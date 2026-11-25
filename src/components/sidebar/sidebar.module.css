@@ -1,0 +1,102 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  .base {
+    composes: flex flex-col font-mono from global;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    width: var(--asd14-sidebar-width);
+    height: round(down, 100dvh, var(--asd14-unit-row));
+    border-right: var(--asd14-border-width-thin) solid var(--asd14-bg-tertiary);
+    background-color: var(--asd14-bg-overlay);
+  }
+
+  .header {
+    composes: flex items-center gap-2 font-bold from global;
+    padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+    /* The right border takes its pixel from the padding, so the content stays
+     whole columns */
+    padding-right: calc(
+      2 * var(--asd14-unit-column) - var(--asd14-border-width-thin)
+    );
+    color: var(--asd14-fg-primary);
+  }
+
+  .content {
+    composes: flex flex-col flex-1 gap-1 from global;
+    overflow-y: auto;
+    padding: 0 var(--asd14-unit-column);
+    /* The right border takes its pixel from the padding, so the menu buttons
+     stay whole columns */
+    padding-right: calc(
+      var(--asd14-unit-column) - var(--asd14-border-width-thin)
+    );
+  }
+
+  .footer {
+    composes: flex items-center gap-2 from global;
+    padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+    /* The borders take their pixels from the padding, so the footer stays whole
+     cells */
+    padding-top: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin));
+    padding-right: calc(
+      2 * var(--asd14-unit-column) - var(--asd14-border-width-thin)
+    );
+    border-top: var(--asd14-border-width-thin) solid var(--asd14-bg-tertiary);
+  }
+
+  /* === GROUP === */
+
+  .group-label {
+    margin: 0;
+    padding: 0 var(--asd14-unit-column);
+    font-weight: var(--asd14-font-weight-regular);
+    text-transform: uppercase;
+    color: var(--asd14-fg-tertiary);
+  }
+
+  /* === MENU === */
+
+  .menu {
+    composes: flex flex-col from global;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /*
+ * The menu button is a ghost `Button`. `.menu` raises the specificity above
+ * the Button classes, so these rules win whatever order the bundler loads
+ * the two modules in
+ */
+  .menu .menu-button {
+    justify-content: flex-start;
+    gap: 0 var(--asd14-unit-column);
+    width: 100%;
+    padding: 0 var(--asd14-unit-column);
+    font-weight: var(--asd14-font-weight-regular);
+    text-align: left;
+    text-decoration: none;
+    color: var(--asd14-fg-secondary);
+  }
+
+  .menu .menu-button:hover {
+    background-color: var(--asd14-color-hover);
+    color: var(--asd14-color-on-hover);
+  }
+
+  /* The ring stays inside: the full-width button would clip an outside ring
+   against the overflow of `.content` */
+  .menu .menu-button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .menu .menu-button[aria-current="page"] {
+    font-weight: var(--asd14-font-weight-bold);
+    color: var(--asd14-fg-primary);
+    background-color: var(--asd14-bg-tertiary);
+  }
+}

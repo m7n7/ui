@@ -1,0 +1,135 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /* One row */
+  .base {
+    composes: inline-flex font-mono from global;
+    height: var(--asd14-unit-row);
+    line-height: var(--asd14-unit-row);
+    white-space: nowrap;
+  }
+
+  /* One column of padding on each side of the text */
+  .segment {
+    composes: inline-flex items-center gap-1 from global;
+    position: relative;
+    padding: 0 var(--asd14-unit-column);
+    color: var(--asd14-powerline-fg, var(--asd14-bg-primary));
+    background-color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+  }
+
+  /*
+   * A triangle 1 column by 1 row, in the segment's fill. It covers the column
+   * next to the segment: the padding of its neighbor, or the column past the
+   * row. `crispEdges` keeps its pixels whole, as Cell Lines draws its glyphs
+   */
+  .segment::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    width: var(--asd14-unit-column);
+    height: var(--asd14-unit-row);
+    background-color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+  }
+
+  /* === RIGHT: each segment ends with its triangle === */
+
+  .direction-right {
+    padding-right: var(--asd14-unit-column);
+  }
+
+  .direction-right > .segment + .segment {
+    padding-left: calc(2 * var(--asd14-unit-column));
+  }
+
+  .direction-right > .segment::after {
+    left: 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 0L8 8L0 16Z'/%3E%3C/svg%3E")
+      0 0 / 100% 100% no-repeat;
+  }
+
+  /* === LEFT: each segment starts with its triangle === */
+
+  .direction-left {
+    padding-left: var(--asd14-unit-column);
+  }
+
+  .direction-left > .segment:not(:last-child) {
+    padding-right: calc(2 * var(--asd14-unit-column));
+  }
+
+  .direction-left > .segment::after {
+    right: 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16' shape-rendering='crispEdges'%3E%3Cpath d='M8 0L0 8L8 16Z'/%3E%3C/svg%3E")
+      0 0 / 100% 100% no-repeat;
+  }
+
+  /*
+   * === TRAIL ===
+   *
+   * Three shade glyphs of Cell Lines, in the fill of the segment at that
+   * end, fade the row in from the side the triangles point away from. They
+   * take the row's font. Cell Lines has one weight, so a bold parent does not
+   * smear them
+   */
+
+  .has-trail > .segment::before {
+    position: absolute;
+    top: 0;
+    font-weight: var(--asd14-font-weight-regular);
+    color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+    -webkit-font-smoothing: none;
+  }
+
+  .has-trail.direction-right {
+    padding-left: calc(3 * var(--asd14-unit-column));
+  }
+
+  .has-trail.direction-right > .segment:first-child::before {
+    content: "░▒▓" / "";
+    right: 100%;
+  }
+
+  .has-trail.direction-left {
+    padding-right: calc(3 * var(--asd14-unit-column));
+  }
+
+  .has-trail.direction-left > .segment:last-child::before {
+    content: "▓▒░" / "";
+    left: 100%;
+  }
+
+  /* === TONES === */
+
+  .tone-accent {
+    --asd14-powerline-bg: var(--asd14-color-accent);
+    --asd14-powerline-fg: var(--asd14-color-on-accent);
+  }
+
+  .tone-success {
+    --asd14-powerline-bg: var(--asd14-color-success);
+    --asd14-powerline-fg: var(--asd14-color-on-success);
+  }
+
+  .tone-warning {
+    --asd14-powerline-bg: var(--asd14-color-warning);
+    --asd14-powerline-fg: var(--asd14-color-on-warning);
+  }
+
+  .tone-error {
+    --asd14-powerline-bg: var(--asd14-color-error);
+    --asd14-powerline-fg: var(--asd14-color-on-error);
+  }
+
+  .tone-info {
+    --asd14-powerline-bg: var(--asd14-color-info);
+    --asd14-powerline-fg: var(--asd14-color-on-info);
+  }
+
+  .tone-important {
+    --asd14-powerline-bg: var(--asd14-color-important);
+    --asd14-powerline-fg: var(--asd14-color-on-important);
+  }
+}

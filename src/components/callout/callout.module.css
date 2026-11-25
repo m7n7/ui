@@ -1,0 +1,56 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /**
+ * GitHub-style Callout Component
+ *
+ * Box draws the badge, the fill and the padding, with no frame. Each variant
+ * sets one accent color, for the badge's fill, and the text color on it
+ */
+
+  /* 2 rows before and after set the note apart from the text around it */
+  .base {
+    margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
+      var(--asd14-space-after, calc(2 * var(--asd14-unit-row)));
+    --asd14-box-line-color: var(--asd14-callout-accent);
+    color: var(--asd14-fg-secondary);
+  }
+
+  /* The icon takes 2 columns, then one column of gap before the title */
+  .badge {
+    composes: flex items-center gap-1 from global;
+    color: var(--asd14-callout-on-accent);
+  }
+
+  .default-title {
+    text-transform: uppercase;
+  }
+
+  /* === VARIANTS === */
+
+  .variant-note {
+    --asd14-callout-accent: var(--asd14-color-info);
+    --asd14-callout-on-accent: var(--asd14-color-on-info);
+  }
+
+  .variant-tip {
+    --asd14-callout-accent: var(--asd14-color-success);
+    --asd14-callout-on-accent: var(--asd14-color-on-success);
+  }
+
+  .variant-important {
+    --asd14-callout-accent: var(--asd14-color-important);
+    --asd14-callout-on-accent: var(--asd14-color-on-important);
+  }
+
+  .variant-warning {
+    --asd14-callout-accent: var(--asd14-color-warning);
+    --asd14-callout-on-accent: var(--asd14-color-on-warning);
+  }
+
+  .variant-caution {
+    --asd14-callout-accent: var(--asd14-color-error);
+    --asd14-callout-on-accent: var(--asd14-color-on-error);
+  }
+}

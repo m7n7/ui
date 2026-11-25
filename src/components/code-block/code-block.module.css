@@ -1,0 +1,141 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /* A fill of its own, darker than the page in the dark scheme and lighter in
+   the light one, so the block stands apart from a Box around it. The space
+   is the `pre`'s, see elements.css */
+  .base {
+    margin-block: var(--asd14-space-before, 0)
+      var(--asd14-space-after, var(--asd14-unit-row));
+    --asd14-box-bg: var(--asd14-bg-overlay);
+  }
+
+  /* The copy button places itself against this box */
+  .surface {
+    position: relative;
+  }
+
+  /* The code scrolls, the block keeps the width of its parent. The 3 columns
+   on the right are the copy button's, its 4th is the body's padding: the
+   code scrolls left of them, so a long first line never runs under the
+   button */
+  .code {
+    overflow-x: auto;
+    margin-block: 0;
+    margin-right: calc(3 * var(--asd14-unit-column));
+    color: var(--asd14-fg-primary);
+  }
+
+  /* The scrollbar is one row high. Chromium and Safari draw it from
+   `::-webkit-scrollbar`. A `scrollbar-width` there would replace it, so
+   only the browsers without the pseudo-element take `thin`, the least they
+   offer */
+  .code::-webkit-scrollbar {
+    height: var(--asd14-unit-row);
+  }
+
+  .code::-webkit-scrollbar-track {
+    background-color: var(--asd14-bg-primary);
+  }
+
+  .code::-webkit-scrollbar-thumb {
+    background-color: var(--asd14-fg-muted);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .code {
+      scrollbar-width: thin;
+      scrollbar-color: var(--asd14-fg-muted) var(--asd14-bg-primary);
+    }
+  }
+
+  /* === COPY BUTTON === */
+
+  /*
+ * 4 columns by 2 rows, as Button's `icon` size, the icon in the middle. Its
+ * top row is the body's top padding, its right column the body's right
+ * padding. At rest, the icon takes the color. On hover and focus, the colors
+ * flip: the fill takes the color, the icon its on-color. The fill is the
+ * focus mark, so the button draws no ring
+ */
+  .copy {
+    --asd14-copy-color: var(--asd14-color-accent);
+    --asd14-copy-on-color: var(--asd14-color-on-accent);
+    position: absolute;
+    top: calc(-1 * var(--asd14-unit-row));
+    right: calc(-1 * var(--asd14-unit-column));
+    display: grid;
+    place-items: center;
+    width: calc(4 * var(--asd14-unit-column));
+    height: calc(2 * var(--asd14-unit-row));
+    padding: 0;
+    border: 0;
+    color: var(--asd14-copy-color);
+    background-color: transparent;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .copy {
+      transition: var(--asd14-transition-fast);
+      transition-property: color, background-color;
+    }
+  }
+
+  .copy:hover,
+  .copy:focus-visible {
+    outline: 0;
+    color: var(--asd14-copy-on-color);
+    background-color: var(--asd14-copy-color);
+  }
+
+  /* The check shows for 2 seconds after a copy */
+  .is-copied {
+    --asd14-copy-color: var(--asd14-color-success);
+    --asd14-copy-on-color: var(--asd14-color-on-success);
+  }
+
+  /* === TOKENS, one class per token type of sugar-high ===
+
+   A theme sets a `--asd14-code-*` token only where its color differs from the
+   fallback. The fallbacks follow Gruvbox Material, as Neovim 0.12 draws TSX
+   with its regex syntax, sainnhe/gruvbox-material@11d779b:
+   - A string: green
+   - A component's tag name: orange, apart from the string's green and the
+     attribute's yellow
+   - An attribute name (`Type`) and a type: yellow
+   - A keyword: red
+   - A bracket (`Delimiter`): the foreground, dimmed here
+   - A comment: gray
+   sugar-high gives every tag name and every property one type, so a tag
+   name takes orange and a property an attribute's yellow */
+
+  .keyword {
+    color: var(--asd14-code-keyword, var(--asd14-red));
+  }
+
+  .string {
+    color: var(--asd14-code-string, var(--asd14-green));
+  }
+
+  .class {
+    color: var(--asd14-code-type, var(--asd14-yellow));
+  }
+
+  .entity {
+    color: var(--asd14-code-tag, var(--asd14-orange));
+  }
+
+  .property {
+    color: var(--asd14-code-property, var(--asd14-yellow));
+  }
+
+  .sign {
+    color: var(--asd14-code-punctuation, var(--asd14-fg-tertiary));
+  }
+
+  .comment {
+    color: var(--asd14-code-comment, var(--asd14-fg-muted));
+  }
+}

@@ -1,0 +1,59 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /**
+ * Base UI sets the state attributes, eg. `data-invalid`. This module styles
+ * them with the tokens
+ */
+
+  .label {
+    composes: base from "../label/label.module.css";
+  }
+
+  /* The name on the left, 2 columns apart from the control. The control, the
+   description and the error sit one under the other on the right */
+  .horizontal {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: calc(2 * var(--asd14-unit-column));
+  }
+
+  /* The name centers in the rows of the control, so it shares a baseline with
+   the control's text, eg. half a row down in a 2-row `Input` */
+  .horizontal > .label {
+    grid-column: 1;
+    align-content: center;
+  }
+
+  .horizontal > :not(.label) {
+    grid-column: 2;
+  }
+
+  /* In a horizontal `FieldGroup`, the Field spans the group's 2 columns and
+   takes them as its own, so every name in the group shares one width. Its
+   gap comes from the group */
+  .in-group {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  /* The group is one column under 48 columns, see field-group.module.css: the
+   name sits above the control again */
+  @container asd14-field-group (width < 384px) {
+    .horizontal.in-group > * {
+      grid-column: 1;
+    }
+  }
+
+  /* Base UI renders a `p`, which the global styles give a margin */
+  .description {
+    composes: block font-mono m-0 from global;
+    color: var(--asd14-fg-tertiary);
+  }
+
+  /* The edge of an invalid control turns red too, so the two read as one */
+  .error {
+    composes: block font-mono from global;
+    color: var(--asd14-color-error);
+  }
+}

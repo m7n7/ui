@@ -1,0 +1,201 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /*
+ * One SVG draws the slabs, the cells and the links. A tone sets `--iso-tone`
+ * on its pane. The chain of a hovered or focused target takes the accent color
+ */
+  .base {
+    composes: font-mono from global;
+    container-type: inline-size;
+  }
+
+  /* Under 48 columns the asides stack under the figure, in level order */
+  .figure {
+    display: grid;
+    gap: var(--asd14-unit-row);
+  }
+
+  .svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .level {
+    display: grid;
+    gap: var(--asd14-unit-row);
+  }
+
+  .start,
+  .end {
+    min-width: 0;
+  }
+
+  /* The top of an aside is the level's centre, as a share of the figure's
+   height. The SVG takes the middle half of the width, the asides a quarter
+   each */
+  @container (min-width: 384px) {
+    .figure {
+      display: block;
+      position: relative;
+    }
+
+    .svg {
+      width: 50%;
+      margin: 0 auto;
+    }
+
+    .level {
+      display: contents;
+    }
+
+    .start,
+    .end {
+      position: absolute;
+      top: var(--asd14-iso-top);
+      width: 25%;
+      transform: translateY(-50%);
+    }
+
+    .start {
+      left: 0;
+    }
+
+    .end {
+      right: 0;
+    }
+  }
+
+  .pane {
+    --iso-tone: var(--asd14-color-accent);
+
+    outline: none;
+  }
+
+  .pane[data-asd14-tone="success"] {
+    --iso-tone: var(--asd14-color-success);
+  }
+
+  .pane[data-asd14-tone="warning"] {
+    --iso-tone: var(--asd14-color-warning);
+  }
+
+  .pane[data-asd14-tone="error"] {
+    --iso-tone: var(--asd14-color-error);
+  }
+
+  .pane[data-asd14-tone="info"] {
+    --iso-tone: var(--asd14-color-info);
+  }
+
+  .pane[data-asd14-tone="important"] {
+    --iso-tone: var(--asd14-color-important);
+  }
+
+  .pane[data-asd14-selectable] {
+    cursor: pointer;
+  }
+
+  .side {
+    fill: var(--iso-tone);
+    stroke: var(--asd14-bg-primary);
+    stroke-width: 1;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .top {
+    fill: var(--asd14-inset-bg, var(--asd14-bg-secondary));
+    stroke: var(--asd14-line-color);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .lines {
+    fill: none;
+    stroke: var(--asd14-line-color);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  /* The silhouette of the whole slab, over its faces */
+  .outline {
+    fill: none;
+    stroke: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+
+  .pane[data-asd14-chain] > .outline {
+    stroke: var(--asd14-color-accent);
+  }
+
+  .pane:hover:not(:has(.cell:hover)) > .outline {
+    stroke: var(--asd14-fg-primary);
+  }
+
+  .pane:focus-visible > .outline {
+    stroke: var(--asd14-color-accent);
+  }
+
+  .cell {
+    fill: var(--iso-tone);
+    stroke: var(--asd14-line-color);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    outline: none;
+  }
+
+  .cell[data-asd14-selectable] {
+    cursor: pointer;
+  }
+
+  .cell[data-asd14-chain] {
+    fill: var(--asd14-color-accent);
+    stroke: var(--asd14-color-accent);
+    stroke-width: 2;
+  }
+
+  .link-group {
+    pointer-events: none;
+  }
+
+  .link {
+    stroke: var(--asd14-fg-secondary);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .link[data-asd14-variant="dashed"] {
+    stroke-dasharray: 6 4;
+  }
+
+  [data-asd14-chain] > .link {
+    stroke: var(--asd14-color-accent);
+  }
+
+  .link-label {
+    fill: var(--asd14-fg-secondary);
+    stroke: var(--asd14-bg-primary);
+    stroke-width: 3;
+    paint-order: stroke;
+    font-family: var(--asd14-font-mono);
+  }
+
+  [data-asd14-chain] > .link-label {
+    fill: var(--asd14-color-accent);
+  }
+
+  .arrow-base path {
+    fill: var(--asd14-fg-secondary);
+  }
+
+  .arrow-accent path {
+    fill: var(--asd14-color-accent);
+  }
+}

@@ -1,0 +1,53 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+@layer asd14.components {
+  /* The Box draws the grid's backdrop: `isolation` blends the grid with the
+   Box's fill and the content, and with nothing outside */
+  .base {
+    isolation: isolate;
+  }
+
+  /*
+ * The canvas keeps the font of the parent, eg. the prose font, so the box
+ * shows the children as they render outside it. `flow-root` keeps the margins
+ * of the children inside. The box keeps its size with the grid off, so the
+ * checkbox moves nothing
+ */
+  .canvas {
+    position: relative;
+    display: flow-root;
+  }
+
+  /*
+ * The grid of cells over the children, so a fill of theirs hides no cell. It
+ * takes its color blended with what lies below: `multiply` darkens it in the
+ * light scheme, `screen` lightens it in the dark. The clicks pass through to
+ * the children.
+ *
+ * It covers Box's padding of one cell too, where the edges and the shadows of
+ * the children fall, to the edges of the Box
+ */
+  .canvas-grid::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--asd14-unit-row)) calc(-1 * var(--asd14-unit-column));
+    z-index: 1;
+    mask-size: calc(2 * var(--asd14-unit-column))
+      calc(2 * var(--asd14-unit-row));
+    mix-blend-mode: var(--asd14-grid-blend-mode);
+    pointer-events: none;
+  }
+
+  /* A 1px line on the top and the left edge of each cell */
+  .style-lines::after {
+    mask-image: var(--asd14-grid-lines);
+    background-color: var(--asd14-grid-line-color);
+  }
+
+  /* Every other cell */
+  .style-chessboard::after {
+    mask-image: var(--asd14-grid-chessboard);
+    background-color: var(--asd14-grid-cell-color);
+  }
+}
