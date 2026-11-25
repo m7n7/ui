@@ -28,11 +28,16 @@ Each section writes the next lines of `Button`.
   `asd14.components`. The statement keeps the order when the module loads before
   the stylesheet
   - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
+- Write the module's declarations, and compose no utility. A utility on the
+  element then comes only from the caller, and wins. Stylelint fails a
+  `composes … from global`, except `shadow` and `pxb-*`
+  - Compose another module, eg.
+    `composes: base from "../input/input.module.css"`
 
   ```css
   /* src/components/button/button.module.css */
   /* Fixes the order of the kit's layers, if this file loads first */
-  @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+  @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
   @layer asd14.components {
     .base {
@@ -116,7 +121,15 @@ export * from "./button/button.js"
 ```css
 /* src/components/button/button.module.css */
 .base {
-  composes: inline-flex items-center justify-center gap-2 font-mono font-bold cursor-pointer from global;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+  font-family: var(--asd14-font-mono);
+  font-size: var(--asd14-font-size-mono);
+  line-height: var(--asd14-unit-row);
+  font-weight: var(--asd14-font-weight-bold);
+  cursor: pointer;
   white-space: nowrap;
   border: none;
   /* `.raised` draws a border, a ghost or a link button draws none */

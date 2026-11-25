@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /*
@@ -13,7 +13,10 @@
  */
   /* The space is the `table`'s, see elements.css */
   .base {
-    composes: font-mono snap-x from global;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    width: round(down, 100%, var(--asd14-unit-column));
     margin-block: var(--asd14-space-before, 0)
       var(--asd14-space-after, var(--asd14-unit-row));
     /* Above, the top line takes pixel 7 of the first row. Below, half a row
@@ -45,8 +48,8 @@
  * A cell keeps its text on one line: a column that wraps takes a share of the
  * free width in fractions of a pixel, off the cells.
  *
- * `:where()` keeps the specificity of a class, so a utility, eg.
- * `text-right`, wins
+ * A utility on a cell, eg. `text-right`, wins: asd14.utilities comes after
+ * asd14.components
  */
   .table :where(th, td) {
     /* The lines of the next cells, right and below, take their pixels from the

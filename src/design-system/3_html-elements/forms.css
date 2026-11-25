@@ -41,8 +41,8 @@
 
   /*
    * Every control takes the font of the UI, in the regular weight, also inside
-   * a bold label. The element selectors win over the `font: inherit` of
-   * reset.css, which loads first, and lose to a class
+   * a bold label. asd14.html-elements comes after asd14.reset, so these
+   * rules win over its `font: inherit`, and lose to a component or a utility
    */
   input,
   textarea,
@@ -231,8 +231,8 @@
     cursor: pointer;
   }
 
-  /* The summary spans the padding of the box. The margin names the element,
-     so it wins over the `margin: 0` of reset.css, which loads first */
+  /* The summary spans the padding of the box. asd14.html-elements comes after
+     asd14.reset, so the margin wins over its `margin: 0` */
   :where(details) > summary {
     margin: 0 calc(-1 * var(--asd14-unit-column));
   }

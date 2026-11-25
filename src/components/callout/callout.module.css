@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -19,8 +19,16 @@
 
   /* The icon takes 2 columns, then one column of gap before the title */
   .badge {
-    composes: flex items-center gap-1 from global;
+    display: flex;
+    align-items: center;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
     color: var(--asd14-callout-on-accent);
+  }
+
+  .badge > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   .default-title {

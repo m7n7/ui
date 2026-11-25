@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -67,7 +67,10 @@
    The borders take their pixels from the padding, so the popup stays whole
    cells */
   .popup {
-    composes: shadow font-mono from global;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    composes: shadow from global;
     min-width: var(--anchor-width);
     padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
       calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
@@ -135,8 +138,8 @@
     cursor: pointer;
   }
 
-  /* The keys move the focus over the items, and the highlight marks it. The
-   global ring sits in `@scope`, so it wins over a rule of one class */
+  /* The keys move the focus over the items, and the highlight marks it, so
+   they drop the ring that elements.css draws on every focused element */
   .popup:focus-visible,
   .item:focus-visible {
     outline: none;

@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -49,7 +49,7 @@
   /* The line takes its own row, on pixel 7 of it, as `hr` draws it. The buttons
    sit at the end, 2 columns apart, under it */
   .footer {
-    composes: grid from global;
+    display: grid;
     margin-top: var(--asd14-unit-row);
   }
 

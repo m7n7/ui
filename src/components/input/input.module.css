@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -11,7 +11,10 @@
    below the top, as in a 2-row `Button`. The text shares its cells with the
    edges, so the fill marks the field, not a border */
   .base {
-    composes: block font-mono from global;
+    display: block;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
     width: round(down, 100%, var(--asd14-unit-column));
     height: calc(2 * var(--asd14-unit-row));
     padding: calc(var(--asd14-unit-row) / 2) var(--asd14-unit-column);
@@ -65,7 +68,9 @@
    columns of the icon, and a blank column before the right edge, as the
    input's left padding */
   .end-button {
-    composes: flex items-center justify-center cursor-pointer from global;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: absolute;
     top: 0;
     right: 0;
@@ -74,6 +79,7 @@
     color: var(--asd14-fg-tertiary);
     background-color: transparent;
     border: 0;
+    cursor: pointer;
     /* Its right side is the field's, so it takes the field's right corners */
     border-top-right-radius: var(--asd14-surface-radius);
     border-bottom-right-radius: var(--asd14-surface-radius);

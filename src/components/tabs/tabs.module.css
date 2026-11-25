@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -9,7 +9,8 @@
  */
 
   .row {
-    composes: flex items-center from global;
+    display: flex;
+    align-items: center;
     position: relative;
     height: var(--asd14-unit-row);
   }
@@ -29,7 +30,8 @@
   }
 
   .list {
-    composes: flex items-center from global;
+    display: flex;
+    align-items: center;
     position: relative;
     min-width: 0;
     height: var(--asd14-unit-row);
@@ -51,13 +53,16 @@
   /* One column of padding on each side of the label. Tabs cuts the top
    corners of a `line` tab, `pxb-1-top`: a bar's tab sits in its row */
   .tab {
-    composes: cursor-pointer font-mono snap-content-x from global;
+    cursor: pointer;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    width: calc-size(fit-content, round(up, size, var(--asd14-unit-column)));
     height: var(--asd14-unit-row);
     padding: 0 var(--asd14-unit-column);
     color: var(--asd14-fg-secondary);
     background-color: transparent;
     border: none;
-    line-height: var(--asd14-unit-row);
     white-space: nowrap;
   }
 
@@ -75,9 +80,17 @@
 
   /* The toolbar sits at the end of the row */
   .toolbar {
-    composes: flex items-center gap-2 from global;
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
     margin-left: auto;
     padding: 0 var(--asd14-unit-column);
+  }
+
+  .toolbar > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   /* The panel starts under the line's row */

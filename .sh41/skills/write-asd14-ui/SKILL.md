@@ -82,6 +82,8 @@ color: var(--asd14-code-keyword, var(--asd14-red));
 - Put a design-system file in the folder of its cascade layer. The `N_` of a
   folder is the place of its layer in the statement of `index.css`, which the
   browser reads. Reorder both together
+  - `asd14.components`, the fourth, has no folder there: each component's module
+    sits next to its component
 
 ```text
 src/
@@ -95,7 +97,7 @@ src/
 │   │   ├── themes/        # the palettes, and each theme's semantic overrides
 │   │   └── semantic.css   # the semantic tokens
 │   ├── 3_html-elements/   # asd14.html-elements: the plain elements, eg. h1, a, input
-│   └── 4_utilities/       # asd14.utilities: index.css, then one sublayer per file
+│   └── 5_utilities/       # asd14.utilities: index.css, then one sublayer per file
 ├── index.ts               # the root export: components/
 ├── components/
 │   ├── index.ts           # exports each component
@@ -123,7 +125,7 @@ docs/sandbox/src/
   - It keeps the kit's names apart from the app's, eg. in React DevTools
 - Put each rule in its cascade layer, never `!important`. A later layer wins,
   whatever the specificity: `asd14.reset`, `asd14.tokens`,
-  `asd14.html-elements`, `asd14.utilities`, then `asd14.components`
+  `asd14.html-elements`, `asd14.components`, then `asd14.utilities`
   - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
 - Size every box, gap and position in whole cells, from `--asd14-unit-column`
   and `--asd14-unit-row`

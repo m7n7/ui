@@ -1,22 +1,32 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /* One row */
   .base {
-    composes: inline-flex font-mono from global;
-    height: var(--asd14-unit-row);
+    display: inline-flex;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
+    height: var(--asd14-unit-row);
     white-space: nowrap;
   }
 
   /* One column of padding on each side of the text */
   .segment {
-    composes: inline-flex items-center gap-1 from global;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
     position: relative;
     padding: 0 var(--asd14-unit-column);
     color: var(--asd14-powerline-fg, var(--asd14-bg-primary));
     background-color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+  }
+
+  .segment > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   /*

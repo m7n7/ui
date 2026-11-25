@@ -1,20 +1,27 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /* h1 doubles the size, h2 is uppercase over a `─` rule, h3 is the base.
      The space is the plain heading's, see elements.css: 2 rows before, 1
      after */
   .base {
-    composes: font-heading font-bold from global;
+    font-family: var(--asd14-font-heading, var(--asd14-font-mono));
+    /* stylelint-disable-next-line property-disallowed-list -- the token fits
+       the heading font's glyphs to the columns */
+    letter-spacing: var(
+      --asd14-font-heading-spacing,
+      var(--asd14-font-mono-spacing)
+    );
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-bold);
     margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
       var(--asd14-space-after, var(--asd14-unit-row));
     color: var(--asd14-fg-primary);
   }
 
-  /* A utility sits in `@scope`, so it wins over a module rule of the same
-   specificity. `.base` raises the specificity above the utilities */
-  .base.level-1 {
+  .level-1 {
     font-size: var(--asd14-font-size-mono-double);
     line-height: calc(2 * var(--asd14-unit-row));
   }
@@ -41,6 +48,9 @@
     contain: inline-size;
     white-space: nowrap;
     font-family: var(--asd14-font-mono);
+    /* stylelint-disable-next-line property-disallowed-list -- the code font's
+       spacing, not the heading font's */
+    letter-spacing: var(--asd14-font-mono-spacing);
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
     font-weight: var(--asd14-font-weight-regular);

@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -17,13 +17,26 @@
   /* The summary is the text of the title row. Its `::after` spans the row, so a
    click anywhere on the row opens or closes the body */
   .summary {
-    composes: flex items-center gap-1 font-mono font-bold cursor-pointer from global;
+    display: flex;
+    align-items: center;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-bold);
+    cursor: pointer;
     min-width: 0;
     padding: 0;
     color: inherit;
     background-color: transparent;
     border: none;
     text-align: left;
+  }
+
+  .summary > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   /* The frame of the Box is the positioned ancestor. The row sits where the

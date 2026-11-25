@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -47,13 +47,22 @@
 
   /* Base UI renders a `p`, which the global styles give a margin */
   .description {
-    composes: block font-mono m-0 from global;
+    display: block;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
+    margin-inline: 0;
     color: var(--asd14-fg-tertiary);
   }
 
   /* The edge of an invalid control turns red too, so the two read as one */
   .error {
-    composes: block font-mono from global;
+    display: block;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
     color: var(--asd14-color-error);
   }
 }

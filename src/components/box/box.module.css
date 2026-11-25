@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /*
@@ -14,7 +14,7 @@
  */
 
   .base {
-    composes: snap-x from global;
+    width: round(down, 100%, var(--asd14-unit-column));
     /* CodeBlock sets `--asd14-box-bg` for a fill of its own */
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
     /* The inset fill, other than its Box's, eg. for inline code and the top
@@ -88,7 +88,12 @@
   /* The row covers the frame's top border, so its text sits on the first row
    of cells */
   .header {
-    composes: flex items-center gap-1 font-mono from global;
+    display: flex;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    align-items: center;
     height: var(--asd14-unit-row);
     margin: calc(-1 * var(--asd14-border-width-thin))
       calc(-1 * var(--asd14-border-width-thin)) 0;
@@ -96,14 +101,37 @@
     color: var(--asd14-fg-secondary);
   }
 
+  .header > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
+  }
+
   .title {
-    composes: flex items-center gap-1 font-bold from global;
+    display: flex;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    font-weight: var(--asd14-font-weight-bold);
+    align-items: center;
     white-space: nowrap;
   }
 
+  .title > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
+  }
+
   .toolbar {
-    composes: flex items-center gap-1 from global;
+    display: flex;
+    align-items: center;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
     margin-left: auto;
+  }
+
+  .toolbar > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   /* === BODY === */
@@ -359,13 +387,25 @@
    its top one. It sits on the root's bottom edge, so a Box a grid stretches
    keeps it in its last row. Its items sit at the end, as the toolbar's do */
   .footer {
-    composes: flex items-center justify-end gap-2 font-mono from global;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
     position: absolute;
     inset: auto calc(-1 * var(--asd14-border-width-thin))
       calc(-1 * var(--asd14-border-width-thin));
     height: var(--asd14-unit-row);
     padding: 0 var(--asd14-unit-column);
     color: var(--asd14-fg-secondary);
+  }
+
+  .footer > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   /* One line of text, so a child and its text stay in one row */

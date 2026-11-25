@@ -17,6 +17,14 @@
  * other element
  */
 
+/* The size of a step. The utilities do not set it, and it does not inherit,
+   so a component sets it on the element it cuts, eg. the Infotip's 3px */
+@property --asd14-pxb-unit-size {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 2px;
+}
+
 @scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
   /* One polygon for every class. A corner without a class takes 0 steps:
      its points fall on the corner. `:where()` keeps the specificity at zero,
@@ -41,7 +49,6 @@
     .pxb-1-bottom-left,
     .pxb-2-bottom-left
   ) {
-    --asd14-pxb-unit-size: 2px;
     --asd14-pxb-top-left: 0;
     --asd14-pxb-top-right: 0;
     --asd14-pxb-bottom-right: 0;

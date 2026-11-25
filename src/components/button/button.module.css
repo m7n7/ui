@@ -1,15 +1,29 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   .base {
-    composes: inline-flex items-center justify-center gap-2 font-mono font-bold cursor-pointer from global;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    font-weight: var(--asd14-font-weight-bold);
+    cursor: pointer;
     white-space: nowrap;
     border: none;
     color: var(--asd14-button-fg);
     background-color: var(--asd14-button-bg);
     /* `.raised` draws a border, a ghost or a link button draws none */
     --asd14-button-border-width: 0px;
+  }
+
+  .base > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {

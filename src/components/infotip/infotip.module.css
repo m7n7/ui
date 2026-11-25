@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /* One bold `i` and a column on each side, one row high, in the row of the
@@ -7,7 +7,15 @@
   .trigger {
     --asd14-pxb-unit-size: 3px;
 
-    composes: font-mono font-bold pxb-1 from global;
+    font-family: var(--asd14-font-mono);
+
+    font-size: var(--asd14-font-size-mono);
+
+    line-height: var(--asd14-unit-row);
+
+    font-weight: var(--asd14-font-weight-bold);
+
+    composes: pxb-1 from global;
     display: inline-block;
     height: var(--asd14-unit-row);
     padding: 0 var(--asd14-unit-column);
@@ -30,7 +38,10 @@
    space Base UI measures beside it, in whole columns. The borders take their
    pixels from the padding, so the popup stays whole cells */
   .popup {
-    composes: shadow font-mono from global;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    composes: shadow from global;
     max-width: min(
       calc(40 * var(--asd14-unit-column)),
       round(down, var(--available-width), var(--asd14-unit-column))

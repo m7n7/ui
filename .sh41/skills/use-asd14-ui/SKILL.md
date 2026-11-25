@@ -84,6 +84,8 @@ Tailwind, no CSS-in-JS and no blur.
   `<Callout className="{{mt-1}}">`
 - Compose them into the module class of an element with styles of its own:\
   `composes: {{flex gap-1}} from global;`
+- Restyle a kit component with a utility. It wins over the component's module:\
+  `<Box className="{{p-0}}">`
 - Stop the kit's styles at an element, eg. where another app mounts:\
   `<div data-asd14-boundary />`
 

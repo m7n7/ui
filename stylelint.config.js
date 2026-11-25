@@ -1,6 +1,40 @@
+const VALUE_ALLOWED_LIST = {
+  "border-radius": [
+    "/^var\\(--asd14-(radius-(none|sm)|surface-radius|box-radius)\\)$/",
+  ],
+  "font-size": ["/^var\\(--asd14-font-size-(mono|mono-double|code)\\)$/"],
+  "line-height": [
+    "/^var\\(--asd14-unit-row\\)$/",
+    "/^calc\\(\\d+ \\* var\\(--asd14-unit-row\\)\\)$/",
+  ],
+  "opacity": ["0", "1"],
+  "transition": ["none", "/^var\\(--asd14-transition-(fast|normal|slow)\\)$/"],
+  "transition-property": [
+    "/^(color|background-color|border-color|transform|translate)(, (color|background-color|border-color|transform|translate))*$/",
+  ],
+}
+
 /** @type {import("stylelint").Config} */
 export default {
   ignoreFiles: ["src/design-system/**"],
+  overrides: [
+    {
+      // A kit module composes another module, never a utility: a utility on
+      // a kit element then comes only from the caller, and wins, see
+      // docs/decisions/10. `shadow` and `pxb-*` draw through `::after` and
+      // `clip-path`, which no module sets
+      files: ["src/components/**/*.module.css"],
+      rules: {
+        "declaration-property-value-allowed-list": {
+          ...VALUE_ALLOWED_LIST,
+          composes: [
+            "/^(?!.*from global)/",
+            "/^(shadow|pxb-[\\w-]+)( (shadow|pxb-[\\w-]+))* from global$/",
+          ],
+        },
+      },
+    },
+  ],
   rules: {
     "color-no-hex": true,
     "function-disallowed-list": [
@@ -14,24 +48,7 @@ export default {
       "blur",
     ],
     "property-disallowed-list": ["box-shadow", "letter-spacing", "font"],
-    "declaration-property-value-allowed-list": {
-      "border-radius": [
-        "/^var\\(--asd14-(radius-(none|sm)|surface-radius|box-radius)\\)$/",
-      ],
-      "font-size": ["/^var\\(--asd14-font-size-(mono|mono-double|code)\\)$/"],
-      "line-height": [
-        "/^var\\(--asd14-unit-row\\)$/",
-        "/^calc\\(\\d+ \\* var\\(--asd14-unit-row\\)\\)$/",
-      ],
-      "opacity": ["0", "1"],
-      "transition": [
-        "none",
-        "/^var\\(--asd14-transition-(fast|normal|slow)\\)$/",
-      ],
-      "transition-property": [
-        "/^(color|background-color|border-color|transform|translate)(, (color|background-color|border-color|transform|translate))*$/",
-      ],
-    },
+    "declaration-property-value-allowed-list": VALUE_ALLOWED_LIST,
     "declaration-property-value-disallowed-list": {
       "justify-content": ["space-between"],
     },

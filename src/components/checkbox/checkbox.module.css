@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -9,8 +9,20 @@
 
   /* The label sits one column right of the mark */
   .base {
-    composes: inline-flex items-center gap-1 font-mono cursor-pointer from global;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    cursor: pointer;
     color: var(--asd14-fg-primary);
+  }
+
+  .base > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
   }
 
   /* 3 columns by 1 row: `[`, the indicator and `]`, as `Radio` draws `( )`.
