@@ -3,9 +3,10 @@
 
 # @asd14/ui
 
-> :computer: Terminal/Gruvbox inspired React UI kit :sparkles:
+> :computer: Terminal inspired React UI kit :sparkles:
 
-- :art: [Gruvbox][intro_gruv] color scheme
+- :art: Five themes, eg. [Gruvbox][intro_gruv], each with a dark and a light
+  scheme
 - :zap: [Postcss][intro_postcss] is all you need
 
 [intro_gruv]: https://github.com/morhetz/gruvbox
@@ -28,7 +29,7 @@
 
 - **Terminal-inspired**: Clean, high-contrast design with consistent spacing and
   typography
-- **No transparencies or derivative colors**: Only colors from the Gruvbox
+- **No transparencies or derivative colors**: Only colors from the theme's
   palette
 
 ## Installation
@@ -82,7 +83,7 @@ const MyComponent = () => {
       </Button>
 
       <Callout variant="tip">
-        This uses Gruvbox colors and terminal-style design
+        This uses the theme's colors and terminal-style design
       </Callout>
     </div>
   )
@@ -95,17 +96,18 @@ const App = () => (
 )
 ```
 
-`<ThemeProvider>` holds the theme, the color scheme and the fonts, and keeps them in
-localStorage. `useTheme` reads and sets them, in the shape of `useState`.
-`defaultTheme` sets the theme until the user picks one, `"gruvbox"` by default.
-The theme sets the palette, and the color scheme picks its dark or light tokens.
+`<ThemeProvider>` holds the theme, the color scheme and the fonts, and keeps
+them in localStorage. `useTheme` reads and sets them, in the shape of
+`useState`. `defaultTheme` sets the theme until the user picks one, `"gruvbox"`
+by default. The theme sets the palette, and the color scheme picks its dark or
+light tokens.
 
 There are three fonts: `codeFont` for the code and the whole UI, `bodyFont` for
 the prose and `headingFont` for the headings. The last two use the code font
 when unset.
 
-The library styles apply only inside `<ThemeProvider>`. The rest of the page, and
-other apps on it, keep their own styles. Mark an element with
+The library styles apply only inside `<ThemeProvider>`. The rest of the page,
+and other apps on it, keep their own styles. Mark an element with
 `data-asd14-boundary` to stop the library styles there, eg. the element another
 app mounts into.
 
