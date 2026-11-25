@@ -73,6 +73,10 @@
     padding: calc(4 * var(--asd14-unit-row)) calc(4 * var(--asd14-unit-column));
   }
 
+  .px-0 {
+    padding-left: 0;
+    padding-right: 0;
+  }
   .px-1 {
     padding-left: var(--asd14-unit-column);
     padding-right: var(--asd14-unit-column);
@@ -90,6 +94,10 @@
     padding-right: calc(4 * var(--asd14-unit-column));
   }
 
+  .py-0 {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
   .py-1 {
     padding-top: var(--asd14-unit-row);
     padding-bottom: var(--asd14-unit-row);
