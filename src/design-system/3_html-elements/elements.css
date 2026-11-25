@@ -284,6 +284,36 @@
     color: var(--asd14-bg-primary);
     background-color: var(--asd14-fg-primary);
   }
+
+  /*
+   * A scrollbar is one column wide, or one row high, so a box that scrolls
+   * keeps whole cells for its content. The thumb is a solid block on the
+   * box's own background. Chromium and Safari draw it from
+   * `::-webkit-scrollbar`. A `scrollbar-width` there would replace it, so only
+   * the browsers without the pseudo-element take `thin`, the least they offer.
+   * Firefox on a system with overlay scrollbars draws its own over the content:
+   * it takes no space, so the content keeps whole cells there too
+   */
+  :where(*)::-webkit-scrollbar {
+    width: var(--asd14-unit-column);
+    height: var(--asd14-unit-row);
+  }
+
+  :where(*)::-webkit-scrollbar-track,
+  :where(*)::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+  :where(*)::-webkit-scrollbar-thumb {
+    background-color: var(--asd14-fg-muted);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    :where(*) {
+      scrollbar-width: thin;
+      scrollbar-color: var(--asd14-fg-muted) transparent;
+    }
+  }
 }
 
 /**
