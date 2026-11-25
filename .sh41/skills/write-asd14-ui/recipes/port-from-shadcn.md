@@ -54,7 +54,7 @@ UI's Dialog:
 - A Close button in the title row replaces the close icon
 
 ```tsx
-// src/ui/dialog/dialog.tsx
+// src/components/dialog/dialog.tsx
 const Dialog: FC<DialogProps> = ({
   children,
   className,
@@ -112,7 +112,7 @@ const Dialog: FC<DialogProps> = ({
   the grid
 
 ```css
-/* src/ui/dialog/dialog.module.css */
+/* src/components/dialog/dialog.module.css */
 /* Dots of the shadow color over the page, as the shadow draws them. Each
    pixel is the shadow color or the page, so the browser never blends two
    colors */

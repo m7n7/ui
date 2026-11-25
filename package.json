@@ -23,7 +23,7 @@
   },
   "files": [
     "dist",
-    ".sh41/skills"
+    ".sh41/skills/use-*"
   ],
   "type": "module",
   "exports": {

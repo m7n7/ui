@@ -23,46 +23,45 @@ opacity of 0 or 1; no space-between; no unit in a padding, a margin or a gap
 
 A part of @asd14/ui, the kit: a token, a theme, a component or a sandbox page.
 Each part sits on a grid of cells, each one column 8px wide and one row 16px
-tall, and looks the same in every theme. It is not a screen of an app that uses
-the kit.
+tall, and looks the same in every theme. Each theme has a dark and a light color
+scheme. It is not a screen of an app that uses the kit.
 
-Each theme has a dark and a light color scheme.
+## Input
 
-Cell Lines is the font that draws the line, block and shape glyphs, on the
-pixels of the CSS lines. The code font or the prose font draws every other
-glyph. `CODE_FONTS` and `PROSE_FONTS` in `src/features/theme/utils/fonts.ts`
-list them.
+1. The part to add or change, and the screen of the sandbox or of an app that
+   needs it
+   - Without it, stop and ask the User
 
 ## Token levels
 
 Four levels of tokens, top-down. Each level reads only the levels above it.
 
 ```text
-1. system      src/design-system/system.css, fonts.css
+1. system      src/design-system/2_tokens/system.css, fonts.css
    │           the grid, the type, the borders, the radii, the motion
    ▼
-2. palette     src/design-system/themes/<name>.css
+2. palette     src/design-system/2_tokens/themes/<name>.css
    │           28 colors, with the same names in every theme
    ▼
-3. semantic    src/design-system/semantic.css
+3. semantic    src/design-system/2_tokens/semantic.css
    │           the surfaces, the text, the scheme's hues, the roles (what a
    │           color is for, eg. `--asd14-color-error`), the focus, the fields
    ▼
-4. component   src/ui/<name>/<name>.module.css
+4. component   src/components/<name>/<name>.module.css
                the component's own tokens
 ```
 
 One hue down the levels, in the dark scheme of Gruvbox:
 
 ```css
-/* 2. src/design-system/themes/gruvbox.css */
+/* 2. src/design-system/2_tokens/themes/gruvbox.css */
 --asd14-light-red: #fb4934;
 
-/* 3. src/design-system/semantic.css */
+/* 3. src/design-system/2_tokens/semantic.css */
 --asd14-red: var(--asd14-light-red);
 --asd14-color-error: var(--asd14-red);
 
-/* 4. src/ui/code-block/code-block.module.css */
+/* 4. src/components/code-block/code-block.module.css */
 color: var(--asd14-code-keyword, var(--asd14-red));
 ```
 
@@ -78,38 +77,36 @@ color: var(--asd14-code-keyword, var(--asd14-red));
     `--asd14-code-*` tokens, until level 3 contains syntax colors
 - The why: `docs/decisions/06.share-one-palette-shape-across-themes.md`
 
-## Input
-
-1. The part to add or change, and the screen of the sandbox or of an app that
-   needs it
-   - Without it, stop and ask the User
-
 ## Files
+
+- Put a design-system file in the folder of its cascade layer. The `N_` of a
+  folder is the place of its layer in the statement of `index.css`, which the
+  browser reads. Reorder both together
 
 ```text
 src/
-├── design-system/
-│   ├── index.css          # imports the files below
-│   ├── system.css         # level 1
-│   ├── fonts.css          # level 1: the fonts, and the attributes that pick them
-│   ├── themes/<name>.css  # level 2, and the theme's level-3 overrides
-│   ├── semantic.css       # level 3
-│   ├── elements.css       # the plain elements, eg. h1, hr, a, code
-│   ├── forms.css          # the plain form elements
-│   └── utilities.css      # the global classes, eg. flex, gap-1, shadow
-├── index.ts               # the root export: ui/ and features/
-├── ui/
+├── design-system/        # one folder per cascade layer, numbered in its order
+│   ├── index.css          # the layer order, then each folder into its layer
+│   ├── media.css          # the breakpoints, outside the layers
+│   ├── 1_reset/           # asd14.reset
+│   ├── 2_tokens/          # asd14.tokens
+│   │   ├── system.css     # the system tokens
+│   │   ├── fonts.css      # system tokens: the fonts, and the attributes that pick them
+│   │   ├── themes/        # the palettes, and each theme's semantic overrides
+│   │   └── semantic.css   # the semantic tokens
+│   ├── 3_html-elements/   # asd14.html-elements: the plain elements, eg. h1, a, input
+│   └── 4_utilities/       # asd14.utilities: index.css, then one sublayer per file
+├── index.ts               # the root export: components/
+├── components/
 │   ├── index.ts           # exports each component
 │   ├── <name>/            # one component: <name>.tsx, <name>.module.css
 │   ├── icon/              # one Octicon per file, next to OCTICONS-LICENSE.txt
-├── features/
-│   └── theme/             # ThemeProvider, useTheme, ColorSchemeSwitch
-├── hooks/                 # eg. useLocalState, PortalContainerProvider
+│   └── theme/             # ThemeProvider, ThemeScope, useTheme, useThemeTokens
+├── hooks/                 # eg. useLocalState, useCSSVariables, PortalContainerProvider
 └── icons/                 # the glyph sets, eg. icons.lines
 docs/sandbox/src/
 ├── index.router.tsx       # each page's route
-├── index.pages.ts         # each page's META, for the page picker
-├── utils/routes.ts        # each page's id and path
+├── utils/pages.ts         # PAGE_METAS: each page's META, by its route id
 ├── pages/<name>/          # one page per component or foundation, and its meta.ts
 ├── features/page-picker/  # PagePicker and its groups of pages
 ├── features/example/      # Example: a View tab and a Code tab
@@ -120,10 +117,14 @@ docs/sandbox/src/
 
 - When the sandbox or an app needs a component another could reuse, build it in
   the kit first, as a primitive without their nouns. Then import it, eg.
-  `GridBlock`, which the sandbox examples use
+  `GridBox`, which the sandbox examples use
 - The kit's prefix is `asd14`: `--asd14-*` tokens, `data-asd14-*` attributes and
   `ASD14<Name>` display names, eg. `ASD14Tag`
   - It keeps the kit's names apart from the app's, eg. in React DevTools
+- Put each rule in its cascade layer, never `!important`. A later layer wins,
+  whatever the specificity: `asd14.reset`, `asd14.tokens`,
+  `asd14.html-elements`, `asd14.utilities`, then `asd14.components`
+  - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
 - Size every box, gap and position in whole cells, from `--asd14-unit-column`
   and `--asd14-unit-row`
   - The why: `docs/decisions/07.align-to-an-8x16-cell-grid.md`
@@ -134,7 +135,7 @@ docs/sandbox/src/
   `onCheckedChange` or `onValueChange`
 
   ```tsx
-  // src/ui/checkbox/checkbox.tsx
+  // src/components/checkbox/checkbox.tsx
   <BaseCheckbox.Root checked={isChecked} onCheckedChange={onChange}>
   ```
 
@@ -143,8 +144,6 @@ docs/sandbox/src/
 - An element styled only by utilities takes them in `className`. An element with
   a declaration of its own gets a module class, which composes the utilities it
   needs
-- Put a unit that holds state the app shares in `features/`, eg. the theme. A
-  component in `ui/` never imports from `features/`
 - Portal a popup into `usePortalContainer().container`: the element of the
   nearest `PortalContainerProvider`, which `ThemeProvider` renders. The kit's
   styles apply only inside `ThemeProvider`
@@ -168,6 +167,7 @@ Open one as well, when the problem matches.
 | :--------------------------------------------------------------- | :-------------------------------------------------------- |
 | [add-an-icon.md](recipes/add-an-icon.md)                         | the kit lacks an icon                                     |
 | [port-from-shadcn.md](recipes/port-from-shadcn.md)               | the kit lacks a component that shadcn/ui has              |
+| [show-a-data-flow.md](recipes/show-a-data-flow.md)               | an example renders data in the shape an API returns       |
 | [wrap-a-behavior-library.md](recipes/wrap-a-behavior-library.md) | the component needs keys, focus or ARIA, eg. a disclosure |
 
 ## Verify

@@ -9,10 +9,9 @@ The why: `docs/decisions/02.hold-theme-in-root.md` and
 ## Files
 
 ```text
-src/design-system/themes/<name>.css                     # the theme
-src/design-system/index.css                             # imports it
-src/ui/theme/utils/themes.ts                            # THEME_NAMES lists it
-docs/sandbox/src/features/settings/ui/dialog/index.tsx  # THEME_LABELS names it
+src/design-system/2_tokens/themes/<name>.css  # the theme
+src/design-system/index.css                   # imports it
+src/components/theme/utils/themes.ts          # THEME_NAMES lists it, THEME_LABELS names it
 ```
 
 ## Literate style example
@@ -24,7 +23,7 @@ Each section writes the next lines of `gruvbox.css`.
 - Name the palette, its author and its link in the header
 
 ```css
-/* src/design-system/themes/gruvbox.css */
+/* src/design-system/2_tokens/themes/gruvbox.css */
 /**
  * Gruvbox, by Pavel Pertsev: https://github.com/morhetz/gruvbox
  *
@@ -104,16 +103,16 @@ Each section writes the next lines of `gruvbox.css`.
 
 ### 5. The name
 
-- Import the file, then list its name. The sandbox's settings label each name in
-  `THEME_LABELS`, so the typecheck fails until you add the label
+- Import the file into the `asd14.tokens` layer, then list its name. Name it in
+  `THEME_LABELS` too: the typecheck fails until you do
 
 ```css
 /* src/design-system/index.css */
-@import "./themes/gruvbox.css";
+@import "./2_tokens/themes/gruvbox.css" layer(asd14.tokens);
 ```
 
 ```ts
-// src/ui/theme/utils/themes.ts
+// src/components/theme/utils/themes.ts
 const THEME_NAMES = [
   "gruvbox",
   "gruvbox-material",
@@ -121,10 +120,7 @@ const THEME_NAMES = [
   "melange",
   "mutant",
 ] as const
-```
 
-```tsx
-// docs/sandbox/src/features/settings/ui/dialog/index.tsx
 const THEME_LABELS: Record<ThemeName, string> = {
   "gruvbox": "Gruvbox",
   "gruvbox-material": "Gruvbox Material",

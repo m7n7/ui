@@ -6,7 +6,7 @@ is not a component of an app.
 ## Files
 
 ```text
-src/ui/
+src/components/
 ├── index.ts               # exports each component
 └── button/
     ├── button.tsx
@@ -24,12 +24,29 @@ Each section writes the next lines of `Button`.
 - Name the classes `base`, `variant-<name>` and `size-<name>`, and each element
   by its role, eg. `header`
 - `cn` joins the caller's `className` last, after the module's classes
+- Open the module with the kit's layer statement, then put its rules in
+  `asd14.components`. The statement keeps the order when the module loads before
+  the stylesheet
+  - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
+
+  ```css
+  /* src/components/button/button.module.css */
+  /* Fixes the order of the kit's layers, if this file loads first */
+  @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
+  @layer asd14.components {
+    .base {
+      …
+    }
+  }
+  ```
+
 - Render another element through Base UI's `useRender`: the component takes a
   `render` element, eg. `<Button render={<a href="/docs" />}>`
   - The why: `docs/decisions/05.use-base-ui-as-behavior-library.md`
 
 ```tsx
-// src/ui/button/button.tsx
+// src/components/button/button.tsx
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type { FC } from "react"
@@ -75,7 +92,7 @@ export type { ButtonProps, ButtonVariant, ButtonSize }
 ```
 
 ```ts
-// src/ui/index.ts
+// src/components/index.ts
 export * from "./button/button.js"
 ```
 
@@ -97,7 +114,7 @@ export * from "./button/button.js"
   sits at `left: round(down, 50dvw, var(--asd14-unit-column))`
 
 ```css
-/* src/ui/button/button.module.css */
+/* src/components/button/button.module.css */
 .base {
   composes: inline-flex items-center justify-center gap-2 font-mono font-bold cursor-pointer from global;
   white-space: nowrap;
@@ -202,5 +219,11 @@ export * from "./button/button.js"
 
 ## Verify
 
-- [ ] A bare `p`, `ul` or heading inside the component takes the margin of the
-      element styles. Set its margin in the module
+- [ ] The root's block margin reads the two vars, with the component's own space
+      as the fallback, eg.
+      `margin-block: var(--asd14-space-before, 0) var(--asd14-space-after, var(--asd14-unit-row))`
+  - A component that draws a Markdown block takes that block's space, eg.
+    `Table` takes the `table`'s. Any other takes none, from `reset.css`, and
+    sets no margin
+- [ ] A raw `margin` in the module places the component's own parts, or does
+      pixel work

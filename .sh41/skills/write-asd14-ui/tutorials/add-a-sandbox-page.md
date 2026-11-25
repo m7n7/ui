@@ -1,21 +1,20 @@
 # Add a sandbox page
 
 A page of the docs sandbox: the tokens and the examples of one component, or one
-foundation, eg. the Tokens page. It is not a page of an app.
+part of the design system, eg. the Tokens page. It is not a page of an app.
 
 ## Files
 
 ```text
 docs/sandbox/src/
-├── utils/routes.ts         # ROUTES: each page's id and path
-├── index.router.tsx        # each path's page
-├── index.pages.ts          # PAGE_METAS: each page's META, by its id
-├── features/page-picker/
-│   └── utils/groups.ts     # PAGE_GROUP: the picker group of each page
+├── index.router.tsx        # each page's <Route>
+├── utils/
+│   ├── pages.ts            # PAGE_METAS: each page's META, by its route id
+│   └── page-meta.ts        # PageMeta, and GROUP_LABELS: the picker's groups
 └── pages/<name>/
-    ├── meta.ts             # META: the page's title
-    ├── index.tsx           # the page, flat and literal
-    ├── ui/                 # (optional) the named components of the page
+    ├── meta.ts             # META: the page's title, path and group
+    ├── index.mdx           # the page: the prose in Markdown, the live parts in JSX
+    ├── ui/<name>/          # (optional) a typed component of the page, eg. a demo with state
     ├── utils/              # (optional) a few functions of the page
     └── examples/<name>/    # (optional) an example that shows a data flow
 ```
@@ -24,130 +23,127 @@ docs/sandbox/src/
 
 Each section writes the next lines of the Callout page.
 
-### 1. The route
+### 1. The meta and the route
 
-- Add the page's id and path to `ROUTES`, and its `<Route>` to the router
-- Write its title in its own `meta.ts`, and add its `META` to `PAGE_METAS`. The
-  root passes them to the page picker
-- Give its id a group of the picker, in `PAGE_GROUP`: Overview, Foundations,
-  Containers, Forms or Content. A page in no group fails the typecheck
+- Write the page's title, path and group in its own `meta.ts`. The page owns
+  them
+  - Take the group from `GROUP_LABELS`, eg. `Components :: Content`. A page
+    without one fails the typecheck
+- Add its `META` to `PAGE_METAS`. The picker lists the pages of a group in this
+  order
+- Add its `<Route>` to the router, with the path from `PAGE_METAS`. Pass
+  `MDX_COMPONENTS`: it renders the page's Markdown with the kit, see MDX
 
 ```tsx
-// docs/sandbox/src/utils/routes.ts
-callout: "/callout",
-
-// docs/sandbox/src/index.router.tsx
-<Route path={ROUTES.callout} element={<CalloutPage />} />
-
 // docs/sandbox/src/pages/callout/meta.ts
 const META: PageMeta = {
   title: "Callout",
+  path: "/callout",
+  group: "Components :: Content",
 }
 
-// docs/sandbox/src/index.pages.ts
+// docs/sandbox/src/utils/pages.ts
 callout: CALLOUT_META,
 
-// docs/sandbox/src/features/page-picker/utils/groups.ts
-callout: "Content",
+// docs/sandbox/src/index.router.tsx
+import CalloutPage from "@self/pages/callout/index.mdx"
+
+<Route
+  path={PAGE_METAS.callout.path}
+  element={<CalloutPage components={MDX_COMPONENTS} />}
+/>
 ```
 
 ### 2. The header
 
-- Take the summary from the component's JSDoc, so the page and the code say the
-  same
-- Open the page with `PageHeader`: it renders the title as the heading and as
-  the browser tab's `<title>`, which React moves into `<head>`
+- Open a component's page with `ComponentHeader`. It renders:
+  - the title, as the heading and as the browser tab's `<title>`, which React
+    moves into `<head>`
+  - the summary of the component's JSDoc, so the page and the code say the same
+  - the component's tokens, read from its modules, and where each gets its value
+- Import a file of the kit with `?raw` by its relative path. The package's
+  `exports` reject a path with a query
+- Open any other page with `PageHeader`, and its summary as its children
 
-```tsx
-// docs/sandbox/src/pages/callout/index.tsx
+```mdx
+// docs/sandbox/src/pages/callout/index.mdx
 import { Callout } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
-import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
-import { InlineCode } from "@self/ui/inline-code/index.tsx"
-import { PageHeader } from "@self/ui/page-header/index.tsx"
-import { findCommentSummary } from "@self/utils/source.ts"
-import type { FC } from "react"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 
+import calloutCss from "../../../../../src/components/callout/callout.module.css?raw"
+import calloutSource from "../../../../../src/components/callout/callout.tsx?raw"
 import { META } from "./meta.ts"
-import calloutCss from "../../../../../src/ui/callout/callout.module.css?raw"
-import calloutSource from "../../../../../src/ui/callout/callout.tsx?raw"
 
-const CALLOUT_SUMMARY = findCommentSummary(calloutSource, "Callout")
-
-const CalloutPage: FC = () => (
-  <>
-    <PageHeader title={META.title}>
-      <InlineCode text={CALLOUT_SUMMARY} />
-    </PageHeader>
+<ComponentHeader
+  title={META.title}
+  source={calloutSource}
+  modules={[calloutCss]}
+/>
 ```
 
-### 3. The tokens
+### 3. The examples
 
-- List the component's tokens before its examples. `ComponentTokens` reads them
-  from the module and shows where each gets its value
-
-```tsx
-    <ComponentTokens modules={[calloutCss]} />
-```
-
-### 4. The examples
-
-- Show each example in an `Example`: a View tab, with a Grid checkbox that draws
-  the cells behind it, and a Code tab
+- Write each example's heading and text in Markdown, then show it in an
+  `Example`: a View tab, with a Grid checkbox that draws the cells behind it,
+  and a Code tab
+- Name the tabs for screen readers with the heading, in `aria-label`
 - Write the Code tab by hand: the component's props, in literal usage
+- Write every code example so it renders when pasted into an app that set up the
+  kit: only the kit's names, and a hook call inside a component, with its
+  imports
 - Let the View tab compute, eg. a loop over every icon, while the Code tab shows
   2 or 3 literal usages
-- Write the page flat and literal, so a reader finds each string of the page in
-  its source
-  - Split a page only into named components, in its own `ui/`. Keep its `utils/`
-    small
+- Write no spacing wrapper around a sample. Each block brings its own space, see
+  decision 11. A column of components without their own, eg. Buttons or Fields,
+  takes `stack-N`
 
-```tsx
-    <Example
-      title="Custom title"
-      description="`title` replaces the default title of the variant."
-      code={`
+```mdx
+## Custom title
+
+`title` replaces the default title of the variant.
+
+<Example
+  aria-label="Custom title"
+  code={`
 <Callout variant="tip" title="Shortcut">
   Press / to search.
 </Callout>
 `}>
-      <Callout variant="tip" title="Shortcut">
-        Press / to search.
-      </Callout>
-    </Example>
-  </>
-)
-
-export { CalloutPage }
+  <Callout variant="tip" title="Shortcut">Press / to search.</Callout>
+</Example>
 ```
 
-### 5. A data flow
+## MDX
 
-- Give an example that shows a data flow its own folder, `examples/<name>/`,
-  with `data.ts`, the shape an API returns, and `utils/`, the transform
-- Its Code tab may show the transform file, through a `?raw` import
+`MDX_COMPONENTS` renders Markdown with the kit. Write Markdown, and JSX only for
+what Markdown cannot write, eg. a sample in an `Example`:
 
-```text
-docs/sandbox/src/pages/iso-stack/examples/ontologies/
-├── index.tsx               # OntologiesExample
-├── data.ts                 # ONTOLOGIES, as the builder's API returns them
-└── utils/to-iso-stack.tsx  # toIsoStack: the ontologies to the props of IsoStack
-```
+| Markdown                     | Renders                                    |
+| :--------------------------- | :----------------------------------------- |
+| `## The basics`              | `Heading`, with an `id`, eg. `the-basics`  |
+| `### Gaps`                   | `Heading`                                  |
+| ` ```css title="media.css" ` | `CodeBlock`, with the file name            |
+| A GFM pipe table             | `Table`                                    |
+| `> [!TIP]`, then the text    | `Callout`, eg. `variant="tip"`             |
+| `> [!NOTE] WCAG 2.2`         | `Callout`, with the title `WCAG 2.2`       |
+| `[Grid](/grid)`              | the router's `Link`, which needs no reload |
+| `[Base UI](https://…)`       | an `a` that opens a new tab, with an icon  |
 
-```tsx
-// docs/sandbox/src/pages/iso-stack/examples/ontologies/index.tsx
-import { ONTOLOGIES, ONTOLOGY_EDGES } from "./data.ts"
-import { toIsoStack } from "./utils/to-iso-stack.tsx"
-import toIsoStackSource from "./utils/to-iso-stack.tsx?raw"
-
-const STACK = toIsoStack(ONTOLOGIES, ONTOLOGY_EDGES)
-
-const OntologiesExample: FC = () => (
-  <Example title="Ontologies all the way down" code={toIsoStackSource}>
-    <IsoStack aria-label="Ontologies all the way down" {...STACK} />
-  </Example>
-)
-```
+- Keep the text inside a JSX element on the element's line. MDX wraps text on
+  its own line in a `<p>`, and a `<p>` inside a button, a span or a `PageHeader`
+  breaks the HTML
+- Leave no blank line inside a JSX element. MDX reads what follows it as
+  Markdown
+- Keep the logic out of the MDX: an `export const` in it is JavaScript, and no
+  type checker reads it
+  - Move a component with state, hooks or types into the page's `ui/<name>/`,
+    eg. `pages/disclosure/ui/controlled-disclosure/index.tsx`
+  - Move a function into the page's `utils/`
+  - Keep data computed by one call, eg.
+    `export const BREAKPOINTS = findCustomMedia(mediaCss)`
+- Prettier skips `*.mdx`: it would wrap the text inside JSX onto its own lines.
+  Indent JSX by 2 spaces, and wrap the prose at 80 columns
 
 ## Layout
 
@@ -155,18 +151,12 @@ const OntologiesExample: FC = () => (
   wide, centered under it. Fit a page in the 80 columns: a wider example scrolls
   inside its box
 
-## Foundation pages
-
-- The Tokens page shows levels 1 to 3, each in a kit `Table`
-  - Define the tokens of a section before a table uses them, eg. the surfaces
-    and the text before the contrast matrix
-  - Write a sentence above each table that says what it shows
-  - Put the thresholds in a `Callout`
-- The Icons page lists every glyph and where it comes from: a font, or an SVG
-  component
-
 ## Verify
 
 - [ ] Search the page's source for a sentence you read on the page, eg. the
       description of an example. It is there, as written
 - [ ] The page picker lists the page in its group
+- [ ] Each heading sits 2 rows below the block above it, and each other block 1
+      row, or 2 around a Callout
+- [ ] The browser console shows no error, eg. a `<p>` inside a `<p>` from an MDX
+      page

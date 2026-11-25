@@ -8,8 +8,8 @@ Lines and the code or prose font draw those.
 1. Find the 16px Octicon, eg. `copy`
 2. Copy its paths from `@primer/octicons`, installed in a scratch folder. Add no
    icon package to the kit
-3. Create `src/ui/icon/<name>-icon.tsx`, where `Icon` draws the paths
-4. Export it from `src/ui/index.ts`
+3. Create `src/components/icon/<name>-icon.tsx`, where `Icon` draws the paths
+4. Export it from `src/components/index.ts`
 5. Add it to `OCTICONS`, the list of the Icons page, in
    `docs/sandbox/src/pages/icons/index.tsx`
 
@@ -20,7 +20,7 @@ Lines and the code or prose font draw those.
 ## Example: CopyIcon
 
 ```tsx
-// src/ui/icon/copy-icon.tsx
+// src/components/icon/copy-icon.tsx
 import type { FC } from "react"
 
 import { Icon } from "./icon.js"
@@ -47,6 +47,6 @@ export { CopyIcon }
 ```
 
 ```ts
-// src/ui/index.ts
+// src/components/index.ts
 export * from "./icon/copy-icon.js"
 ```

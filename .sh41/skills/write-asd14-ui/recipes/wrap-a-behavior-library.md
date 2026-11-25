@@ -21,7 +21,7 @@ Base UI's Collapsible handles the keys, the focus and the ARIA. `Box` draws the
 background and the title row.
 
 ```tsx
-// src/ui/disclosure/disclosure.tsx
+// src/components/disclosure/disclosure.tsx
 import { Collapsible } from "@base-ui/react/collapsible"
 import type { FC, ReactNode } from "react"
 
@@ -78,7 +78,7 @@ Disclosure.displayName = "ASD14Disclosure"
 - The summary's mark shows the state Base UI sets on the trigger
 
 ```css
-/* src/ui/disclosure/disclosure.module.css */
+/* src/components/disclosure/disclosure.module.css */
 /* `/ ""` keeps the mark out of the name screen readers read */
 .summary::before {
   content: "▶" / "";

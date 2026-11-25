@@ -44,11 +44,28 @@ Tailwind, no CSS-in-JS and no blur.
   user picks one: `gruvbox`, `gruvbox-material`, `flexoki`, `melange` or
   `mutant`:\
   `<ThemeProvider defaultTheme="{{gruvbox}}">{{<App />}}</ThemeProvider>`
-- Let the user pick the dark, the system or the light scheme:\
-  `<ColorSchemeSwitch />`
+  - `availableThemes`, `availableCodeFonts` and `availableProseFonts` limit what
+    the app offers:
+    `<ThemeProvider availableThemes={["{{gruvbox}}", "{{mutant}}"]}>`
 - Read or set the theme, the scheme or a font in code, in the shape of
   `useState`:\
   `const [{ theme, isDarkMode }, { setTheme, setColorScheme }] = useTheme()`
+- Let the user pick a theme, a scheme or a font: a picker over
+  `availableThemes`, `availableColorSchemes`, `availableCodeFonts` or
+  `availableProseFonts` from `useTheme`, eg. `Tabs`, `RadioGroup` or
+  `TriStateSwitch`:\
+  `tabs={availableThemes.map(({ name, label }) => ({ value: name, label, content }))}`
+- Draw a part in another theme or scheme, eg. a preview:\
+  `<ThemeScope theme="{{mutant}}" colorScheme="{{light}}">{{…}}</ThemeScope>`
+- Read the value of each token in the theme in use, eg. to list them:\
+  `const tokens = useThemeTokens()`
+- Read the custom properties with a prefix on any element, from
+  `@asd14/ui/hooks`:\
+  `const values = useCSSVariables({{element}}, { prefix: "{{--app-}}", deps: [{{theme}}] })`
+- Draw a row of segments, as a terminal's powerline prompt:\
+  `<Powerline><PowerlineSegment tone="{{success}}">{{main}}</PowerlineSegment></Powerline>`
+- Fill the tab row, as a Box's `bar` title:\
+  `<Tabs variant="bar" aria-label="{{Example}}" tabs={{{…}}} />`
 - Draw a border around a group, with its title in the top line:\
   `<Box title="{{Sign in}}" titleVariant="legend">{{…}}</Box>`
 - Name a form control, with its error under it:\
@@ -61,6 +78,10 @@ Tailwind, no CSS-in-JS and no blur.
   `icons.lines.cornerTopLeft`
 - Lay out an element with the global utilities:\
   `<div className="{{flex gap-1}}">`
+- Set N rows between the children of a block:\
+  `<div className="{{stack-1}}">`
+- Set the space before or after one element, in rows:\
+  `<Callout className="{{mt-1}}">`
 - Compose them into the module class of an element with styles of its own:\
   `composes: {{flex gap-1}} from global;`
 - Stop the kit's styles at an element, eg. where another app mounts:\
@@ -72,8 +93,8 @@ Tailwind, no CSS-in-JS and no blur.
 
 - Render one `ThemeProvider` around the app. It stores the theme, the color
   scheme and the code, body and heading fonts in localStorage
-  - The user's choice sets the color scheme, through `ColorSchemeSwitch` or
-    `useTheme`. Without a choice, it follows the system
+  - The user's choice sets the color scheme, through `useTheme`. Without a
+    choice, it follows the system
   - When the app fills the page, pass a class with `min-height: 100dvh`, so the
     background covers it
 - Never portal to `<body>`: the portal renders outside `ThemeProvider`, with no
@@ -88,6 +109,26 @@ Tailwind, no CSS-in-JS and no blur.
   columns on the horizontal one
   - `p-1` pads 16px above and below, and 8px left and right
   - They share Tailwind's names, not its values
+- Each block brings its own space: a heading 2 rows before it and 1 after, a
+  `p`, a list, a `CodeBlock` or a `Table` 1 row after, a `Callout` 2 rows around
+  - Another component, eg. a `Box`, a `Button` or a `Field`, has none
+  - A container's first child has no space before it, and its last child none
+    after
+- Space a column of content in the block flow, or with `stack-N`. Keep `gap-N`
+  for a row, a 2D grid and a component's own parts
+  - `gap-N` is the only space between its children: it removes theirs
+- Change one element's space with `mt-N`, `mb-N`, `my-N` or `m-0`. They win over
+  a stack and over the container's edge
+  - In a CSS module, set `--asd14-space-before` or `--asd14-space-after` on the
+    element, not its margin
+- Switch a layout at a breakpoint with the `sm:`, `md:` and `lg:` utilities, eg.
+  `hidden md:flex`: 640, 768 and 1024px, each a whole number of columns. Each
+  applies from its width up
+  - In a CSS module, use `@media (--asd14-md-up)` from a width up, or
+    `@media (--asd14-md-only)` up to the next breakpoint. `xl`, 1280px, has
+    `-up` only
+  - The names resolve once the app's PostCSS feeds `@asd14/ui/media.css` to
+    every file, eg. with `@csstools/postcss-global-data`
 
 ### Tokens
 
@@ -175,6 +216,8 @@ The kit has four levels of tokens. An app reads two of them:
 
 - A link in prose needs no class: the kit draws it in the accent color,
   underlined
+- A link with `target="_blank"` ends with the `link-external` icon, which screen
+  readers read as "Opens in a new tab". Add `rel="noreferrer"`
 - Render a link in the look of a button through `render`. Base UI fills the
   anchor with the children, so disable `jsx-a11y/anchor-has-content` on that
   line
@@ -196,6 +239,10 @@ The kit has four levels of tokens. An app reads two of them:
   `cn(css["base"], className)`
 - Pass a kit component a `className` for layout only. The kit's CSS module sets
   its look
+- Override the kit with the app's own CSS. The kit's rules sit in cascade
+  layers, so an unlayered rule beats them at any specificity
+  - An app that layers its own CSS names its layers after the kit's:
+    `@layer asd14, app;`
 - Take every color from a token: no hex, no gradient and no blur. Set an
   `opacity` of 0 or 1 only
 - Animate only the colors, `transform` and `translate`, with
@@ -215,14 +262,14 @@ Paths are relative to the package root: the `@asd14/ui` source repo, or
 
 **`dist/`**:
 
-- `index.d.ts`: the root export, `ui/index.d.ts` and `features/theme/index.d.ts`
-- `ui/index.d.ts`: one line per component and icon
-- `features/theme/index.d.ts`: `ThemeProvider`, `useTheme`, `ColorSchemeSwitch`
-  and the names of the themes and the fonts
-- `ui/<folder>/<name>.d.ts`: the props, the defaults and an example of each
-  component, eg. `ui/box/box.d.ts`
-- `ui/icon/<name>-icon.d.ts`: one file per icon, eg. `ui/icon/gear-icon.d.ts`
-  for `GearIcon`
+- `index.d.ts`: the root export, `components/index.d.ts`
+- `components/index.d.ts`: one line per component and icon, and the theme
+- `components/theme/index.d.ts`: `ThemeProvider`, `ThemeScope`, `useTheme`,
+  `useThemeTokens` and the names of the themes and the fonts
+- `components/<folder>/<name>.d.ts`: the props, the defaults and an example of
+  each component, eg. `components/box/box.d.ts`
+- `components/icon/<name>-icon.d.ts`: one file per icon, eg.
+  `components/icon/gear-icon.d.ts` for `GearIcon`
 - `hooks/<folder>/hook.d.ts`: the result and an example of each hook, eg.
   `hooks/local-state/hook.d.ts`
 - `icons/<group>.d.ts`: the glyphs of `icons`, by group, eg. `icons/lines.d.ts`
