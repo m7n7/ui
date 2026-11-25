@@ -1,0 +1,6 @@
+/* At 26.667px, a glyph fills 2 columns and 2 rows */
+.line {
+  font-family: var(--asd14-font-mono);
+  font-size: var(--asd14-font-size-mono-double);
+  line-height: calc(2 * var(--asd14-unit-row));
+}

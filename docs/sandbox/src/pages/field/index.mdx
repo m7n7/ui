@@ -1,0 +1,226 @@
+import { Button, Checkbox, Field, FieldGroup, Input } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import fieldGroupCss from "../../../../../src/components/field/field-group.module.css?raw"
+import fieldCss from "../../../../../src/components/field/field.module.css?raw"
+import fieldSource from "../../../../../src/components/field/field.tsx?raw"
+import { META } from "./meta.ts"
+import { CheckedField } from "./ui/checked-field/index.tsx"
+import { ComboboxField } from "./ui/combobox-field/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={fieldSource}
+  modules={[fieldCss, fieldGroupCss]}
+/>
+
+## States
+
+The name sits on the row above the control, the description or the error on the
+row under it.
+
+<Example
+  aria-label="States"
+  code={`
+<Field label="Name">
+  <Input placeholder="Person" />
+</Field>
+<Field label="Class" description="A noun, in the singular">
+  <Input defaultValue="Organization" />
+</Field>
+<Field label="Version" error="Type a version, eg. 1.0.0">
+  <Input defaultValue="1.0" />
+</Field>
+`}>
+  <div className="stack-2 max-width-sm">
+    <Field label="Name">
+      <Input placeholder="Person" />
+    </Field>
+    <Field label="Class" description="A noun, in the singular">
+      <Input defaultValue="Organization" />
+    </Field>
+    <Field label="Version" error="Type a version, eg. 1.0.0">
+      <Input defaultValue="1.0" />
+    </Field>
+  </div>
+</Example>
+
+## Checked as the user types
+
+Pass `error` while the value is wrong. The control turns red, and screen readers
+read the error after its name.
+
+<Example
+  aria-label="Checked as the user types"
+  code={`
+const [email, setEmail] = useState("ada@")
+const isValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)
+
+<Field
+  label="Email"
+  error={isValid ? undefined : "Type an email, eg. ada@example.com"}>
+  <Input
+    type="email"
+    value={email}
+    onChange={event => setEmail(event.target.value)}
+  />
+</Field>
+`}>
+  <CheckedField />
+</Example>
+
+## With a Combobox
+
+A `Field` names any Base UI control of the kit, eg. a `Combobox`.
+
+<Example
+  aria-label="With a Combobox"
+  code={`
+const [font, setFont] = useState<string | undefined>("fira-code")
+
+<Field label="Text font" description="The font of the UI and the prose">
+  <Combobox
+    groups={[
+      {
+        items: [
+          { value: "jetbrains-mono", label: "JetBrains Mono" },
+          { value: "fira-code", label: "Fira Code" },
+        ],
+      },
+    ]}
+    value={font}
+    onChange={setFont}
+  />
+</Field>
+`}>
+  <ComboboxField />
+</Example>
+
+## Vertical group
+
+A `FieldGroup` puts its Fields one row apart. Each name sits above its control.
+
+<Example
+  aria-label="Vertical group"
+  code={`
+<FieldGroup>
+  <Field label="Name">
+    <Input placeholder="Person" />
+  </Field>
+  <Field label="Class" description="A noun, in the singular">
+    <Input defaultValue="Organization" />
+  </Field>
+  <Checkbox>Abstract</Checkbox>
+</FieldGroup>
+`}>
+  <FieldGroup className="max-width-sm">
+    <Field label="Name">
+      <Input placeholder="Person" />
+    </Field>
+    <Field label="Class" description="A noun, in the singular">
+      <Input defaultValue="Organization" />
+    </Field>
+    <Checkbox>Abstract</Checkbox>
+  </FieldGroup>
+</Example>
+
+## Horizontal group
+
+With `orientation` set to `horizontal`, it puts each name left of its control,
+in one column as wide as the longest name. A row that is not a Field sits under
+the controls.
+
+<Example
+  aria-label="Horizontal group"
+  code={`
+<FieldGroup orientation="horizontal">
+  <Field label="Name">
+    <Input placeholder="Person" />
+  </Field>
+  <Field label="Parent class">
+    <Input defaultValue="Agent" />
+  </Field>
+  <Checkbox>Abstract</Checkbox>
+  <Button type="submit">Save</Button>
+</FieldGroup>
+`}>
+  <FieldGroup className="max-width-md" orientation="horizontal">
+    <Field label="Name">
+      <Input placeholder="Person" />
+    </Field>
+    <Field label="Class" description="A noun, in the singular">
+      <Input defaultValue="Organization" />
+    </Field>
+    <Field label="Parent class">
+      <Input defaultValue="Agent" />
+    </Field>
+    <Checkbox>Abstract</Checkbox>
+    <div className="flex flex-wrap items-center gap-1">
+      <Button type="submit">Save</Button>
+      <Button variant="outline">Cancel</Button>
+    </div>
+  </FieldGroup>
+</Example>
+
+## Error in place of the description
+
+The error takes the description's row, so the Field keeps its height. Write the
+error to say how to fix the value.
+
+<Example
+  aria-label="Error in place of the description"
+  code={`
+<FieldGroup orientation="horizontal">
+  <Field label="Version" description="Major, minor and patch">
+    <Input defaultValue="1.0.0" />
+  </Field>
+  <Field
+    label="Next version"
+    description="Major, minor and patch"
+    error="Type a version, eg. 1.1.0">
+    <Input defaultValue="1.1" />
+  </Field>
+</FieldGroup>
+`}>
+  <FieldGroup className="max-width-md" orientation="horizontal">
+    <Field label="Version" description="Major, minor and patch">
+      <Input defaultValue="1.0.0" />
+    </Field>
+    <Field
+      label="Next version"
+      description="Major, minor and patch"
+      error="Type a version, eg. 1.1.0">
+      <Input defaultValue="1.1" />
+    </Field>
+  </FieldGroup>
+</Example>
+
+## Narrow group
+
+Under 40 columns, a horizontal group puts each name above its control again.
+
+<Example
+  aria-label="Narrow group"
+  code={`
+<div style={{ width: "40ch" }}>
+  <FieldGroup orientation="horizontal">
+    <Field label="Name">
+      <Input placeholder="Person" />
+    </Field>
+    <Checkbox>Abstract</Checkbox>
+  </FieldGroup>
+</div>
+`}>
+  <div className="grid grid-cols-3 gap-2">
+    <FieldGroup orientation="horizontal">
+      <Field label="Name">
+        <Input placeholder="Person" />
+      </Field>
+      <Field label="Class" description="A noun, in the singular">
+        <Input defaultValue="Organization" />
+      </Field>
+      <Checkbox>Abstract</Checkbox>
+    </FieldGroup>
+  </div>
+</Example>

@@ -1,0 +1,93 @@
+import { Radio, RadioGroup } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import radioCss from "../../../../../src/components/radio/radio.module.css?raw"
+import radioSource from "../../../../../src/components/radio/radio.tsx?raw"
+import { META } from "./meta.ts"
+import { RadioGroupDemo } from "./ui/radio-group-demo/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={radioSource}
+  modules={[radioCss]}
+/>
+
+## Group
+
+The user picks one option, and the arrow keys move between them.
+
+<Example
+  aria-label="Group"
+  code={`
+const [cardinality, setCardinality] = useState<string | undefined>("one")
+
+<RadioGroup label="Cardinality" value={cardinality} onChange={setCardinality}>
+  <Radio value="one">One</Radio>
+  <Radio value="many">Many</Radio>
+  <Radio value="none" disabled={true}>
+    None
+  </Radio>
+</RadioGroup>
+`}>
+  <RadioGroupDemo />
+</Example>
+
+## Disabled group
+
+`disabled` on the group dims every option.
+
+<Example
+  aria-label="Disabled group"
+  code={`
+<RadioGroup
+  label="Range"
+  value="text"
+  onChange={() => undefined}
+  disabled={true}>
+  <Radio value="text">Text</Radio>
+  <Radio value="number">Number</Radio>
+</RadioGroup>
+`}>
+  <RadioGroup
+    label="Range"
+    value="text"
+    onChange={() => undefined}
+    disabled={true}>
+    <Radio value="text">Text</Radio>
+    <Radio value="number">Number</Radio>
+  </RadioGroup>
+</Example>
+
+{/* Radios with one `name` form a group */}
+
+## Plain radio
+
+The plain elements take the look of `Radio` and `Checkbox` from the global
+styles.
+
+<Example
+  aria-label="Plain radio"
+  code={`
+<label>
+  <input type="radio" name="cardinality" defaultChecked={true} />
+  One
+</label>
+<label>
+  <input type="radio" name="cardinality" />
+  Many
+</label>
+<label>
+  <input type="checkbox" />
+  Abstract
+</label>
+`}>
+  <div className="stack-1">
+    <div>
+      <label><input type="radio" name="plain-cardinality" defaultChecked={true} />One</label>
+      <label><input type="radio" name="plain-cardinality" />Many</label>
+      <label><input type="radio" name="plain-cardinality" disabled={true} />None</label>
+    </div>
+    <label><input type="checkbox" />Abstract</label>
+  </div>
+</Example>

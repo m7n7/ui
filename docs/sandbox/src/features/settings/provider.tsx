@@ -1,10 +1,10 @@
+import { useShortcuts } from "@asd14/ui/hooks"
 import { useMemo, useState } from "react"
 import type { FC, ReactNode } from "react"
 
 import { SettingsContext } from "./context.ts"
 import type { SettingsContextValue } from "./context.ts"
 import { useGridStyle } from "./hooks/use-grid-style/index.ts"
-import { useHelpKey } from "./hooks/use-help-key/index.ts"
 import { useIsGridShown } from "./hooks/use-is-grid-shown/index.ts"
 import { SettingsDialog } from "./ui/dialog/index.tsx"
 
@@ -28,8 +28,10 @@ const SettingsProvider: FC<SettingsProviderProps> = ({ children }) => {
   const [isGridShown, setIsGridShown] = useIsGridShown()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
-  useHelpKey(() => {
-    setIsDialogOpen(true)
+  useShortcuts({
+    "?,F1": () => {
+      setIsDialogOpen(true)
+    },
   })
 
   const settings = useMemo<SettingsContextValue>(

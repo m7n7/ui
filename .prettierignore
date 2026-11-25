@@ -1,0 +1,3 @@
+# Prettier wraps the text inside JSX onto its own lines, which MDX reads as
+# a paragraph
+*.mdx

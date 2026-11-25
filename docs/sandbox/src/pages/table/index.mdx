@@ -1,0 +1,139 @@
+import { Table } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import tableCss from "../../../../../src/components/table/table.module.css?raw"
+import tableSource from "../../../../../src/components/table/table.tsx?raw"
+import css from "./index.module.css"
+import { META } from "./meta.ts"
+import { HEAD_GLYPHS } from "./utils/head-glyphs.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={tableSource}
+  modules={[tableCss]}
+/>
+
+## Rows
+
+Each cell is whole cells: the text, one blank column on each side, and one
+column for the line.
+
+<Example
+  aria-label="Rows"
+  code={`
+<Table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--asd14-unit-column</td>
+      <td className="text-right">8px</td>
+    </tr>
+  </tbody>
+</Table>
+`}>
+  <Table>
+    <thead>
+      <tr>
+        <th>Token</th>
+        <th>Size</th>
+        <th>Fits</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>--asd14-unit-column</td>
+        <td className="text-right">8px</td>
+        <td>one glyph</td>
+      </tr>
+      <tr>
+        <td>--asd14-unit-row</td>
+        <td className="text-right">16px</td>
+        <td>one line</td>
+      </tr>
+    </tbody>
+  </Table>
+</Example>
+
+## Spans
+
+`rowSpan` and `colSpan` join cells, and the lines go around them.
+
+<Example
+  aria-label="Spans"
+  code={`
+<Table>
+  <tbody>
+    <tr>
+      <td rowSpan={2}>JetBrains Mono</td>
+      <th scope="row">Regular</th>
+    </tr>
+    <tr>
+      <th scope="row">Bold</th>
+    </tr>
+    <tr>
+      <td colSpan={2}>Cell Lines</td>
+    </tr>
+  </tbody>
+</Table>
+`}>
+  <Table>
+    <tbody>
+      <tr>
+        <td rowSpan={2}>JetBrains Mono</td>
+        <th scope="row">Regular</th>
+        <td>13.333px</td>
+      </tr>
+      <tr>
+        <th scope="row">Bold</th>
+        <td>13.333px</td>
+      </tr>
+      <tr>
+        <td colSpan={2}>Cell Lines</td>
+        <td>13.333px</td>
+      </tr>
+    </tbody>
+  </Table>
+</Example>
+
+{/* The head is in glyphs: 2 columns, 8 and 6 cells wide. The body is in
+    CSS, and moves up one row onto the last row of the glyphs */}
+
+## Meets the box glyphs
+
+The body of the table, in CSS, draws its top line over the `├────────┼──────┤`
+of the glyphs.
+
+<Example
+  aria-label="Meets the box glyphs"
+  code={`
+<pre>{"┌────────┬──────┐\\n│ token  │ size │\\n├────────┼──────┤"}</pre>
+{/* margin-top: calc(-1 * var(--asd14-unit-row)) */}
+<Table className={css.body}>
+  <tbody>
+    <tr>
+      <td>column</td>
+      <td className="text-right">8px</td>
+    </tr>
+  </tbody>
+</Table>
+`}>
+  <pre>{HEAD_GLYPHS}</pre>
+  <Table className={css["body"]}>
+    <tbody>
+      <tr>
+        <td>column</td>
+        <td className="text-right">8px</td>
+      </tr>
+      <tr>
+        <td>row</td>
+        <td className="text-right">16px</td>
+      </tr>
+    </tbody>
+  </Table>
+</Example>

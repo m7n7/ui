@@ -17,10 +17,10 @@
     calc(var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin));
 }
 
-/* The title takes the free columns, the rows 56 */
+/* Below 1024px, the rows stack under the title */
 .frame {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) calc(56 * var(--asd14-unit-column));
+  grid-template-columns: 100%;
   border-right: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
   border-bottom: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
 }
@@ -99,9 +99,10 @@
   padding: 0;
 }
 
-/* The rows stack under the title, and the values take the free columns */
-@media (max-width: 1024px) {
+/* From 1024px up, the rows sit right of the title, in 56 columns. The title
+   takes the rest */
+@media (--asd14-lg-up) {
   .frame {
-    grid-template-columns: 100%;
+    grid-template-columns: minmax(0, 1fr) calc(56 * var(--asd14-unit-column));
   }
 }

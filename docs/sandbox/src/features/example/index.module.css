@@ -1,18 +1,20 @@
-/* One row between the heading, the description, the example and its code.
-   The column never grows past the page: a wide sample scrolls in its box */
+/* It ends on one empty row, as a paragraph does. The column never grows past
+   the page, even for a wider sample */
 .example {
-  composes: grid gap-1 from global;
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
+  margin-block: var(--asd14-space-before, 0)
+    var(--asd14-space-after, var(--asd14-unit-row));
 }
 
-/* A sample wider than a phone's page scrolls inside its box. Only there: a
-   scroll box clips the edges of what its children draw past it */
-@media (max-width: 640px) {
+/* Below 640px, a sample wider than the page scrolls in its box. Only there:
+   a scroll box clips what its children draw past its edges */
+.sample {
+  overflow-x: auto;
+}
+
+@media (--asd14-sm-up) {
   .sample {
-    overflow-x: auto;
+    overflow-x: visible;
   }
-}
-
-.description {
-  margin: 0;
 }

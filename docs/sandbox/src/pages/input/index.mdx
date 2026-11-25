@@ -1,0 +1,107 @@
+import { Input, Label } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import inputCss from "../../../../../src/components/input/input.module.css?raw"
+import inputSource from "../../../../../src/components/input/input.tsx?raw"
+import { META } from "./meta.ts"
+import { ControlledInput } from "./ui/controlled-input/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={inputSource}
+  modules={[inputCss]}
+/>
+
+## States
+
+Each `Label` sits one row above its input, with no row between.
+
+<Example
+  aria-label="States"
+  code={`
+<Label htmlFor="empty">Empty</Label>
+<Input id="empty" placeholder="Person" />
+
+<Label htmlFor="invalid">Invalid</Label>
+<Input id="invalid" defaultValue="2 Persons" aria-invalid={true} />
+
+<Label htmlFor="disabled">Disabled</Label>
+<Input id="disabled" defaultValue="Thing" disabled={true} />
+`}>
+  <div className="stack-1 max-width-sm">
+    <div>
+      <Label htmlFor="input-states-empty">Empty</Label>
+      <Input id="input-states-empty" placeholder="Person" />
+    </div>
+    <div>
+      <Label htmlFor="input-states-filled">Filled</Label>
+      <Input id="input-states-filled" defaultValue="Organization" />
+    </div>
+    <div>
+      <Label htmlFor="input-states-invalid">Invalid</Label>
+      <Input
+        id="input-states-invalid"
+        defaultValue="2 Persons"
+        aria-invalid={true}
+      />
+    </div>
+    <div>
+      <Label htmlFor="input-states-disabled">Disabled</Label>
+      <Input
+        id="input-states-disabled"
+        defaultValue="Thing"
+        disabled={true}
+      />
+    </div>
+  </div>
+</Example>
+
+## Controlled
+
+Each glyph takes one column, so the count of glyphs is the width.
+
+<Example
+  aria-label="Controlled"
+  code={`
+const [name, setName] = useState("Person")
+
+<Label htmlFor="name">Class name</Label>
+<Input
+  id="name"
+  value={name}
+  onChange={event => setName(event.target.value)}
+/>
+`}>
+  <ControlledInput />
+</Example>
+
+{/* The label around the input names it */}
+
+## Plain input
+
+The plain elements take the look of `Label` and `Input` from the global styles.
+
+<Example
+  aria-label="Plain input"
+  code={`
+<label>
+  Empty
+  <input placeholder="Person" />
+</label>
+<label>
+  Disabled
+  <input defaultValue="Thing" disabled={true} />
+</label>
+`}>
+  <div className="stack-1 max-width-sm">
+    <label>
+      Empty
+      <input placeholder="Person" />
+    </label>
+    <label>
+      Disabled
+      <input defaultValue="Thing" disabled={true} />
+    </label>
+  </div>
+</Example>

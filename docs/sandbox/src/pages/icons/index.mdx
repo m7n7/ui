@@ -1,0 +1,118 @@
+import { AlertIcon, Button, Callout, CheckIcon, InfoIcon } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+
+import { META } from "./meta.ts"
+import { GlyphIcons } from "./ui/glyph-icons/index.tsx"
+import { GlyphSourcesTable } from "./ui/glyph-sources/index.tsx"
+import { LineGlyphs } from "./ui/line-glyphs/index.tsx"
+import { Octicons } from "./ui/octicons/index.tsx"
+
+<PageHeader title={META.title}>The kit draws with glyphs of two fonts and with SVG. The text font, JetBrains Mono, Fira Code or Monaspace Neon, draws the text. Cell Lines draws the lines, the blocks and the shapes. The Checkbox and Radio marks are SVG, drawn from the pixels of Gohu, so each mark sits on the same pixels in every text font. Cell Lines traces the bitmaps of Gohu, so a 1px line lands on 1 pixel: the text fonts smear it over 2 pixels and draw past the row. Each `*Icon` component, eg. `CheckIcon`, draws one Octicon as an inline SVG on the 16px grid, 2 columns by 1 row, in the color of its text. `Icon` draws any 16×16 path.</PageHeader>
+
+## Where the glyphs come from
+
+Each drawing glyph, the font that draws it, and why. The pixels are of the 8×16 cell.
+
+<Example
+  aria-label="Where the glyphs come from"
+  code={`
+<p>┌─┬┐ ▀▄█ ▲▶ ◆○</p>
+<Checkbox defaultIsChecked={true}>Checked</Checkbox>
+<CheckIcon />
+`}>
+  <GlyphSourcesTable />
+</Example>
+
+## Line glyphs
+
+The single, double and mixed lines join across rows and columns, and the shadow `▒` fills its cells. Cell Lines draws them in each text font.
+
+<LineGlyphs />
+
+## Glyph icons
+
+The glyphs of `icons`, by group. Each takes one cell, so the keys of a group line up.
+
+<Example
+  aria-label="Glyph icons"
+  code={`
+import { icons } from "@asd14/ui/icons"
+
+<span aria-hidden="true">{icons.navigation.triangleRight}</span>
+<span aria-hidden="true">{icons.lines.cornerTopLeft}</span>
+<span aria-hidden="true">{icons.shapes.diamond}</span>
+`}>
+  <GlyphIcons />
+</Example>
+
+## Octicons
+
+Every Octicon component, with the name to import.
+
+<Example
+  aria-label="Octicons"
+  code={`
+import { CheckIcon, CopyIcon, SearchIcon } from "@asd14/ui"
+
+<CheckIcon /> CheckIcon
+<CopyIcon /> CopyIcon
+<SearchIcon /> SearchIcon
+`}>
+  <Octicons />
+</Example>
+
+## With a label
+
+The three icons alone.
+
+<Example
+  aria-label="With a label"
+  code={`
+<InfoIcon label="Info" />
+<CheckIcon label="Check" />
+<AlertIcon label="Alert" />
+`}>
+  <div className="flex items-center gap-2 font-mono">
+    <InfoIcon label="Info" />
+    <CheckIcon label="Check" />
+    <AlertIcon label="Alert" />
+  </div>
+</Example>
+
+## In a button
+
+<Example
+  aria-label="In a button"
+  code={`
+<Button>
+  <CheckIcon /> Save
+</Button>
+`}>
+  <Button><CheckIcon /> Save</Button>
+</Example>
+
+## In text
+
+<Example
+  aria-label="In text"
+  code={`
+<p>
+  The build passed <CheckIcon label="passed" /> with one warning{" "}
+  <AlertIcon label="warning" /> in the log.
+</p>
+`}>
+  <p className="font-mono">The build passed <CheckIcon label="passed" /> with one warning <AlertIcon label="warning" /> in the log.</p>
+</Example>
+
+## In a callout
+
+<Example
+  aria-label="In a callout"
+  code={`
+<Callout variant="warning" title="Disk almost full">
+  The callout draws the icon of its variant.
+</Callout>
+`}>
+  <Callout variant="warning" title="Disk almost full">The callout draws the icon of its variant.</Callout>
+</Example>

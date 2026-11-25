@@ -1,0 +1,280 @@
+import { Box } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import boxCss from "../../../../../src/components/box/box.module.css?raw"
+import boxSource from "../../../../../src/components/box/box.tsx?raw"
+import { META } from "./meta.ts"
+import { BoxGrid } from "./ui/box-grid/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={boxSource}
+  modules={[boxCss]}
+/>
+
+## bar
+
+The title row gets its own background.
+
+<Example
+  aria-label="bar"
+  code={`
+<Box
+  title="Fill"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="Fill, shadow" hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid
+    items={[
+      { title: "Fill" },
+      { title: "Fill, shadow", hasShadow: true },
+    ]}
+  />
+</Example>
+
+## legend
+
+The title sits in the top line, between brackets.
+
+<Example
+  aria-label="legend"
+  code={`
+<Box
+  title="Border"
+  titleVariant="legend"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="No border, shadow" titleVariant="legend" hasBorder={false} hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid titleVariant="legend"
+    items={[
+      { title: "Border" },
+      { title: "Border, shadow", hasShadow: true },
+      { title: "No border", hasBorder: false },
+      { title: "No border, shadow", hasBorder: false, hasShadow: true },
+    ]}
+  />
+</Example>
+
+## legend-center
+
+The title sits in the middle of the top line.
+
+<Example
+  aria-label="legend-center"
+  code={`
+<Box
+  title="Border"
+  titleVariant="legend-center"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="No border, shadow" titleVariant="legend-center" hasBorder={false} hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid titleVariant="legend-center"
+    items={[
+      { title: "Border" },
+      { title: "Border, shadow", hasShadow: true },
+      { title: "No border", hasBorder: false },
+      { title: "No border, shadow", hasBorder: false, hasShadow: true },
+    ]}
+  />
+</Example>
+
+## legend-reverse
+
+The title sits in the top line, in a block of the frame's color.
+
+<Example
+  aria-label="legend-reverse"
+  code={`
+<Box
+  title="Border"
+  titleVariant="legend-reverse"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="No border, shadow" titleVariant="legend-reverse" hasBorder={false} hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid titleVariant="legend-reverse"
+    items={[
+      { title: "Border" },
+      { title: "Border, shadow", hasShadow: true },
+      { title: "No border", hasBorder: false },
+      { title: "No border, shadow", hasBorder: false, hasShadow: true },
+    ]}
+  />
+</Example>
+
+## tab
+
+The title sits in a tab above the box.
+
+<Example
+  aria-label="tab"
+  code={`
+<Box
+  title="Border"
+  titleVariant="tab"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="No border, shadow" titleVariant="tab" hasBorder={false} hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid titleVariant="tab"
+    items={[
+      { title: "Border" },
+      { title: "Border, shadow", hasShadow: true },
+      { title: "No border", hasBorder: false },
+      { title: "No border, shadow", hasBorder: false, hasShadow: true },
+    ]}
+  />
+</Example>
+
+## reverse
+
+The title sits alone, with its text and background colors swapped.
+
+<Example
+  aria-label="reverse"
+  code={`
+<Box
+  title="Fill" titleVariant="reverse"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="Fill, shadow" titleVariant="reverse" hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid titleVariant="reverse"
+    items={[
+      { title: "Fill" },
+      { title: "Fill, shadow", hasShadow: true },
+    ]}
+  />
+</Example>
+
+## rule
+
+A rule sits under the title row.
+
+<Example
+  aria-label="rule"
+  code={`
+<Box
+  title="Fill" titleVariant="rule"
+  toolbar={
+    <Button variant="ghost" size="inline">
+      Copy
+    </Button>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+<Box title="Fill, shadow" titleVariant="rule" hasShadow={true}>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid titleVariant="rule"
+    items={[
+      { title: "Fill" },
+      { title: "Fill, shadow", hasShadow: true },
+    ]}
+  />
+</Example>
+
+## footer
+
+Each item sits in the bottom line, between ┤ and ├. Without a frame, the items sit in the last row.
+
+<Example
+  aria-label="footer"
+  code={`
+<Box
+  title="Border"
+  titleVariant="legend"
+  footer={
+    <>
+      <a href="#reset">Reset</a>
+      <a href="#register">Register</a>
+    </>
+  }>
+  <div className="font-mono">const x = 1</div>
+</Box>
+`}>
+  <BoxGrid
+    slot="footer"
+    items={[
+      { title: "Border", titleVariant: "legend" },
+      { title: "Border, tab", titleVariant: "tab", hasShadow: true },
+      { title: "No border", titleVariant: "legend", hasBorder: false },
+      { title: "Fill" },
+    ]}
+  />
+</Example>
+
+## nested
+
+A Box inside a framed Box draws no frame of its own, and shows by its fill.
+
+<Example
+  aria-label="nested"
+  code={`
+<Box title="Outer" titleVariant="legend">
+  <Box title="Inner legend" titleVariant="legend">
+    <div className="font-mono">const x = 1</div>
+  </Box>
+  <Box title="Inner bar">
+    <div className="font-mono">const y = 2</div>
+  </Box>
+</Box>
+`}>
+  <Box title="Outer" titleVariant="legend">
+    <div className="grid grid-cols-2 gap-2">
+      <Box title="Inner legend" titleVariant="legend">
+        <div className="font-mono">const x = 1</div>
+      </Box>
+      <Box title="Inner bar">
+        <div className="font-mono">const y = 2</div>
+      </Box>
+    </div>
+  </Box>
+</Example>

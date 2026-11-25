@@ -5,7 +5,7 @@ import { CopyButton } from "@self/ui/copy-button/index.tsx"
 import { SiteTitle } from "@self/ui/site-title/index.tsx"
 import { TitleBlock, TitleBlockRow } from "@self/ui/title-block/index.tsx"
 import { PACKAGE } from "@self/utils/package.ts"
-import { ROUTES } from "@self/utils/routes.ts"
+import { PAGE_METAS } from "@self/utils/pages.ts"
 import { Fragment } from "react"
 import type { FC } from "react"
 
@@ -13,7 +13,7 @@ import css from "./index.module.css"
 
 const INSTALL_COMMAND = `npm i ${PACKAGE.name}`
 
-const PAGE_COUNT = Object.keys(ROUTES).length
+const PAGE_COUNT = Object.keys(PAGE_METAS).length
 
 type SiteHeaderProps = {
   /**

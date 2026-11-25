@@ -33,23 +33,6 @@
   composes: block font-mono font-bold from global;
 }
 
-/* An option of the theme list: its name, then its strip of chips */
-.themeOption {
-  composes: grid gap-1 from global;
-  /* The strip starts after the longest name, "Gruvbox Material", 16 columns.
-     `ch` would miss the text font's letter-spacing and leave the grid */
-  grid-template-columns: calc(16 * var(--asd14-unit-column)) max-content;
-}
-
-/* The element carries `data-asd14-color-scheme`, which paints a background, a
-   font and a color on it. The chips need none, and the doubled class outranks
-   the library's `:scope` rule */
-.strip.strip {
-  display: inline-flex;
-  background: none;
-  color: inherit;
-}
-
 /* Inter is proportional, and no `data-asd14-code-font` value sets it */
 .inter {
   font-family: "Inter", sans-serif;

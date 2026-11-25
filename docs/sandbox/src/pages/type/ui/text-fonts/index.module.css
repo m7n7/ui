@@ -1,0 +1,5 @@
+/* Lines of the text font, kept as written */
+.rows {
+  composes: font-mono from global;
+  white-space: pre;
+}

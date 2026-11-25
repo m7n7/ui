@@ -1,0 +1,12 @@
+/* The view, then its code, one row apart. It ends on one empty row, as a
+   paragraph does */
+.sample {
+  composes: stack-1 from global;
+  margin-block: var(--asd14-space-before, 0)
+    var(--asd14-space-after, var(--asd14-unit-row));
+}
+
+/* A view wider than the page scrolls in its box */
+.view {
+  overflow-x: auto;
+}

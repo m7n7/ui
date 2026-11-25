@@ -1,48 +1,71 @@
-import { Button, Tabs } from "@asd14/ui"
-import { Example } from "@self/features/example/index.tsx"
-import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
-import { InlineCode } from "@self/ui/inline-code/index.tsx"
-import { PageHeader } from "@self/ui/page-header/index.tsx"
-import { findCommentSummary } from "@self/utils/source.ts"
-import { useState } from "react"
+import { Button, Heading, Tabs } from "@asd14/ui"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 import type { FC } from "react"
 
 import { META } from "./meta.ts"
-import tabsCss from "../../../../../src/ui/tabs/tabs.module.css?raw"
-import tabsSource from "../../../../../src/ui/tabs/tabs.tsx?raw"
+import { ControlledTabs } from "./ui/controlled-tabs/index.tsx"
+import { Sample } from "./ui/sample/index.tsx"
+import { SETTINGS_TABS } from "./ui/settings-tabs/index.tsx"
+import tabsCss from "../../../../../src/components/tabs/tabs.module.css?raw"
+import tabsSource from "../../../../../src/components/tabs/tabs.tsx?raw"
 
-const TABS_SUMMARY = findCommentSummary(tabsSource, "Tabs")
-
-const SETTINGS_TABS = [
-  { value: "theme", label: "Theme", content: <p>Pick a color scheme.</p> },
-  { value: "grid", label: "Grid", content: <p>Cells are 8×16px.</p> },
+const VARIANT_TABS = [
+  { value: "one", label: "One", content: "1" },
+  { value: "two", label: "Two", content: "2" },
 ]
 
-const ControlledTabs: FC = () => {
-  const [value, setValue] = useState("grid")
-
-  return (
-    <div className="grid gap-1 font-mono">
-      <Tabs
-        aria-label="Settings, controlled"
-        value={value}
-        onChange={setValue}
-        tabs={SETTINGS_TABS}
-      />
-      <span>Selected: {value}</span>
-    </div>
-  )
-}
+const TABS_CODE = `
+const tabs = [
+  { value: "one", label: "One", content: "1" },
+  { value: "two", label: "Two", content: "2" },
+]
+`
 
 const TabsPage: FC = () => (
   <>
-    <PageHeader title={META.title}>
-      <InlineCode text={TABS_SUMMARY} />
-    </PageHeader>
-    <ComponentTokens modules={[tabsCss]} />
-    <Example
-      title="Uncontrolled"
-      description="Tabs keeps the selected tab. `defaultValue` picks the first one."
+    <ComponentHeader
+      title={META.title}
+      source={tabsSource}
+      modules={[tabsCss]}
+    />
+
+    <Heading level={2}>Variants</Heading>
+    <Heading level={3}>line</Heading>
+    <p>
+      A line under the row, and a dimmer fill under the selected tab. The
+      default.
+    </p>
+    <Sample
+      code={`
+${TABS_CODE}
+<Tabs aria-label="Settings" tabs={tabs} />
+`}>
+      <Tabs aria-label="Settings" tabs={VARIANT_TABS} />
+    </Sample>
+
+    <Heading level={3}>bar</Heading>
+    <p>
+      The row gets its own background, as Box&apos;s <code>bar</code> title
+      does.
+    </p>
+    <Sample
+      code={`
+${TABS_CODE}
+<Tabs
+  variant="bar"
+  aria-label="Settings"
+  tabs={tabs}
+/>
+`}>
+      <Tabs variant="bar" aria-label="Settings" tabs={VARIANT_TABS} />
+    </Sample>
+
+    <Heading level={2}>Uncontrolled</Heading>
+    <p>
+      Tabs keeps the selected tab. <code>defaultValue</code> picks the first
+      one.
+    </p>
+    <Sample
       code={`
 <Tabs
   aria-label="Settings"
@@ -54,10 +77,14 @@ const TabsPage: FC = () => (
 />
 `}>
       <Tabs aria-label="Settings" defaultValue="theme" tabs={SETTINGS_TABS} />
-    </Example>
-    <Example
-      title="Controlled"
-      description="Pass `value` with `onChange`, and the text below follows the tab."
+    </Sample>
+
+    <Heading level={2}>Controlled</Heading>
+    <p>
+      Pass <code>value</code> with <code>onChange</code>, and the text below
+      follows the tab.
+    </p>
+    <Sample
       code={`
 const [value, setValue] = useState("grid")
 
@@ -69,10 +96,13 @@ const [value, setValue] = useState("grid")
 />
 `}>
       <ControlledTabs />
-    </Example>
-    <Example
-      title="With a toolbar"
-      description="`toolbar` shows at the end of the tab row."
+    </Sample>
+
+    <Heading level={2}>With a toolbar</Heading>
+    <p>
+      <code>toolbar</code> shows at the end of the tab row.
+    </p>
+    <Sample
       code={`
 <Tabs
   aria-label="Snippet"
@@ -93,7 +123,7 @@ const [value, setValue] = useState("grid")
           </Button>
         }
       />
-    </Example>
+    </Sample>
   </>
 )
 

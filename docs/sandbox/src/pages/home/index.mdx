@@ -1,0 +1,357 @@
+import { Box, Disclosure, Table, Tree } from "@asd14/ui"
+import { formatDocumentTitle } from "@self/utils/page-meta.ts"
+import { PAGE_METAS } from "@self/utils/pages.ts"
+import { Link } from "react-router"
+
+import { META } from "./meta.ts"
+import { ExampleForm } from "./ui/example-form/index.tsx"
+import { SignInForm } from "./ui/sign-in-form/index.tsx"
+
+<title>{formatDocumentTitle(META.title)}</title>
+
+## Contents
+
+1. [Introduction](#introduction)
+2. [The basics](#the-basics)
+3. [Lists](#lists)
+4. [Tables](#tables)
+5. [Forms](#forms)
+6. [Grids](#grids)
+7. [ASCII drawings](#ascii-drawings)
+8. [Media](#media)
+9. [Discussion](#discussion)
+
+## Introduction
+
+@asd14/ui is a kit of React components in the look of a terminal. Each
+component sits on a grid of cells. A cell is 8px wide and 16px high: one glyph
+of the text font at 13.333px.
+
+The colors come from the palette of a theme, eg. Gruvbox, in a dark and a light
+scheme. Base UI is the one behavior library: it owns the keys, the focus and
+the ARIA.
+
+The UI draws its lines, blocks and shapes with plain characters, eg. `┌─┐` and
+`▒`. Cell Lines, a font built from the bitmaps of Gohu, draws them on the
+pixels of the CSS lines, so a glyph meets a border.
+
+The layout of this page follows
+[The Monospace Web](https://owickstrom.github.io/the-monospace-web/) by Oskar
+Wickström.
+
+## The basics
+
+This is a paragraph. Each line of text takes one row. The kit loads no italic
+face, so _emphasis_ takes an underline. **Strong** text is bold. `code` keeps
+the text font, on a fill. A <Link to={PAGE_METAS.prose.path}>link</Link> takes
+the accent color and an underline. On hover, its colors swap.
+
+A rule takes one row of glyphs:
+
+<hr />
+
+A Disclosure hides its body until the user opens it:
+
+<Disclosure title="What the body contains">
+  <p>Any content. The body pads by one cell, as a Box does.</p>
+</Disclosure>
+
+> [!TIP]
+> A Callout stands next to the text it is about.
+
+The Callout keeps 2 rows above and below.
+
+## Lists
+
+A list marker is one glyph and a space:
+
+- Box
+- Disclosure
+- GridBox
+- Sidebar
+
+An ordered list joins the counts of its parents:
+
+1. Install the kit
+   1. `npm install @asd14/ui @base-ui/react`
+2. Import its styles
+   1. `@import "@asd14/ui"`
+3. Render one ThemeProvider around the app
+
+A nested list starts under the text of its parent:
+
+- Fonts
+  - Text fonts
+    - JetBrains Mono
+    - Fira Code
+    - Monaspace Neon
+  - Cell Lines
+- Colors
+
+A Tree draws the lines between its levels:
+
+<Tree
+  items={[
+    {
+      label: <b>src/</b>,
+      children: [
+        { label: "design-system/" },
+        { label: "hooks/" },
+        { label: "icons/" },
+        { label: "ui/" },
+        { label: "utils/" },
+      ],
+    },
+  ]}
+/>
+
+## Tables
+
+A Table draws its lines on the pixels of `│` and `─`. Each cell is whole cells.
+
+{/* JSX, not a GFM table: GFM has no footer */}
+<Table>
+  <thead>
+    <tr>
+      <th>Token</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--asd14-unit-column</td>
+      <td className="text-right">8px</td>
+    </tr>
+    <tr>
+      <td>--asd14-unit-row</td>
+      <td className="text-right">16px</td>
+    </tr>
+    <tr>
+      <td>--asd14-font-size-mono</td>
+      <td className="text-right">13.333px</td>
+    </tr>
+    <tr>
+      <td>--asd14-font-size-mono-double</td>
+      <td className="text-right">26.667px</td>
+    </tr>
+    <tr>
+      <td>--asd14-border-width-thin</td>
+      <td className="text-right">1px</td>
+    </tr>
+    <tr>
+      <td>--asd14-radius-sm</td>
+      <td className="text-right">2px</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colSpan={2}>8px / 0.6 = 13.333px</td>
+    </tr>
+  </tfoot>
+</Table>
+
+## Forms
+
+Each control is whole cells. A Label sits one row above its control. Sign in as
+`demo@example.com` with the password `asd14`. Any other password shows the
+error.
+
+<SignInForm />
+
+### More controls
+
+<ExampleForm />
+
+## Grids
+
+`grid-cols-N` splits a row into N columns of whole cells. `gap-N` sets N rows
+between rows and N columns between columns. `col-span-N` stretches a child over
+N columns and the gaps between them.
+
+<div className="stack-1">
+  <div className="grid grid-cols-1 gap-1">
+    <Box>1/1</Box>
+  </div>
+  <div className="grid grid-cols-2 gap-1">
+    <Box>1/2</Box>
+    <Box>2/2</Box>
+  </div>
+  <div className="grid grid-cols-3 gap-1">
+    <Box>1/3</Box>
+    <Box>2/3</Box>
+    <Box>3/3</Box>
+  </div>
+  <div className="grid grid-cols-4 gap-1">
+    <Box>1/4</Box>
+    <Box>2/4</Box>
+    <Box>3/4</Box>
+    <Box>4/4</Box>
+  </div>
+  <div className="grid grid-cols-6 gap-1">
+    <Box>1/6</Box>
+    <Box>2/6</Box>
+    <Box>3/6</Box>
+    <Box>4/6</Box>
+    <Box>5/6</Box>
+    <Box>6/6</Box>
+  </div>
+  <div className="grid grid-cols-3 gap-1">
+    <Box>col-span-1</Box>
+    <Box className="col-span-2">col-span-2</Box>
+  </div>
+  <div className="grid grid-cols-6 gap-1">
+    <Box className="col-span-2">col-span-2</Box>
+    <Box className="col-span-4">col-span-4</Box>
+  </div>
+</div>
+
+## ASCII drawings
+
+A `pre` keeps each glyph in its cell. Cell Lines draws the box glyphs, so the
+lines join across rows and columns:
+
+<pre>
+  {[
+    "docs/sandbox/src/",
+    "├── features/",
+    "│   ├── page-picker/",
+    "│   └── settings/",
+    "├── layouts/",
+    "│   ├── home/",
+    "│   └── page/",
+    "├── pages/",
+    "│   └── home/",
+    "│       └── index.tsx",
+    "└── index.tsx",
+  ].join("\n")}
+</pre>
+
+In a figure, with a caption:
+
+<figure>
+  <pre>
+    {[
+      "           ┌─────────┐",
+      "           │  glyph  │",
+      "           └────┬────┘",
+      "                │",
+      "                ▼",
+      "      ┌───────────────────┐",
+      "      │   in Cell Lines?  │",
+      "      └──┬─────────────┬──┘",
+      "     yes │             │ no",
+      "         ▼             ▼",
+      "  ┌────────────┐ ┌───────────┐",
+      "  │ Cell Lines │ │ text font │",
+      "  └────────────┘ └───────────┘",
+    ].join("\n")}
+  </pre>
+  <figcaption>Each glyph takes the first font that has it.</figcaption>
+</figure>
+
+The single, double and mixed lines, and the shadow:
+
+<pre>
+  {[
+    "┌─┬┐  ╔═╦╗  ╓─╥╖  ╒═╤╕",
+    "│ ││  ║ ║║  ║ ║║  │ ││",
+    "├─┼┤  ╠═╬╣  ╟─╫╢  ╞═╪╡",
+    "└─┴┘  ╚═╩╝  ╙─╨╜  ╘═╧╛",
+    "┌───────────────────┐",
+    "│  ╔═══╗ Some Text  │▒",
+    "│  ╚═╦═╝ in the box │▒",
+    "╞═╤══╩══╤═══════════╡▒",
+    "│ ├──┬──┤           │▒",
+    "│ └──┴──┘           │▒",
+    "└───────────────────┘▒",
+    " ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒",
+  ].join("\n")}
+</pre>
+
+## Media
+
+The sandbox contains no image file, so the block glyphs draw one. A figure keeps
+2 rows above and below, and 2 columns on each side:
+
+<figure>
+  <pre role="img" aria-label="Two green hills under a yellow sun">
+    <span className="text-warning">
+      {[
+        "                         ▄▄▄",
+        "                        █████",
+        "                         ▀▀▀",
+      ].join("\n")}
+    </span>
+    {"\n"}
+    <span className="text-success">
+      {[
+        "        ▄▄",
+        "     ▄▄████▄▄              ▄▄▄▄",
+        "  ▄▄██████████▄▄       ▄▄████████▄▄",
+        "▄████████████████▄▄▄▄██████████████▄",
+      ].join("\n")}
+    </span>
+    {"\n"}
+    <span className="text-tertiary">
+      {[
+        "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓",
+        "▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒",
+        "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░",
+      ].join("\n")}
+    </span>
+  </pre>
+  <figcaption>Hills at noon, 36 columns by 10 rows.</figcaption>
+</figure>
+
+## Discussion
+
+### It looks like a terminal
+
+The kit sits on a grid of cells. One cell is one glyph of the text font at
+13.333px: `--asd14-unit-column` is 8px wide, and `--asd14-unit-row` is 16px high.
+Every space and size is a whole number of cells.
+
+[/grid](/grid)
+
+### Two fonts
+
+One text font draws the UI, the prose, the headings and the code, at 13.333px on
+one row, or at 26.667px on two rows: JetBrains Mono, Fira Code or Monaspace
+Neon. Cell Lines, built from Gohu, draws the line, block and shape glyphs, on
+the pixels of the CSS lines.
+
+[/type](/type)
+
+### One palette per theme, in a light and a dark scheme
+
+No transparencies or derivative colors: only colors from the theme's palette.
+
+[/callout](/callout)
+
+### Square corners and one shadow
+
+Border radius is 0 or 2px. One shadow, 8px right and 8px down, with no blur, as
+Turbo Pascal drew it. Dots of the shadow color fake its transparency, so the
+browser never blends two colors.
+
+[/grid](/grid)
+
+### Borders sit inside their cells
+
+The borders take their pixels from the padding, so the box stays whole cells.
+
+[/disclosure](/disclosure)
+
+### One behavior library
+
+Base UI is the one behavior library. The peer range of `react` and `react-dom`
+is `^19`.
+
+[/button](/button)
+
+### A tool checks the rules
+
+stylelint checks the grid: a space takes no unit, a font size is one of the font
+size tokens, a line height is one row, and no rule sets `letter-spacing`.
+
+[/grid](/grid)

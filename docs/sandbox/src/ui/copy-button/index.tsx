@@ -1,8 +1,6 @@
 import { Button, CheckIcon, CopyIcon } from "@asd14/ui"
-import { useEffect, useState } from "react"
+import { useCopyToClipboard } from "@asd14/ui/hooks"
 import type { FC } from "react"
-
-const COPIED_DURATION_MS = 2000
 
 type CopyButtonProps = {
   /** The text the button copies to the clipboard */
@@ -18,33 +16,14 @@ type CopyButtonProps = {
  * <CopyButton text="npm i @asd14/ui" />
  */
 const CopyButton: FC<CopyButtonProps> = ({ text }) => {
-  const [isCopied, setIsCopied] = useState(false)
-
-  useEffect(() => {
-    if (!isCopied) {
-      return
-    }
-
-    const timeout = setTimeout(() => {
-      setIsCopied(false)
-    }, COPIED_DURATION_MS)
-
-    return () => {
-      clearTimeout(timeout)
-    }
-  }, [isCopied])
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(text)
-    setIsCopied(true)
-  }
+  const [isCopied, copy] = useCopyToClipboard()
 
   return (
     <Button
       variant="ghost"
       size="inline"
       onClick={() => {
-        void handleCopy()
+        void copy(text)
       }}>
       {isCopied ? <CheckIcon label="Copied" /> : <CopyIcon label="Copy" />}
     </Button>

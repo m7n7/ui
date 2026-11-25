@@ -1,0 +1,81 @@
+import { Button, GearIcon } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import buttonCss from "../../../../../src/components/button/button.module.css?raw"
+import buttonSource from "../../../../../src/components/button/button.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={buttonSource}
+  modules={[buttonCss]}
+/>
+
+## Variants
+
+A raised button casts the shadow. It moves halfway onto it on hover, and fully
+while the user presses it.
+
+<Example
+  aria-label="Variants"
+  code={`
+<Button>Save</Button>
+<Button variant="secondary">Cancel</Button>
+<Button variant="outline">Preview</Button>
+<Button variant="destructive">Delete</Button>
+<Button variant="ghost">Skip</Button>
+<Button variant="link">Read more</Button>
+`}>
+  <div className="flex flex-wrap gap-2">
+    <Button>Save</Button>
+    <Button variant="secondary">Cancel</Button>
+    <Button variant="outline">Preview</Button>
+    <Button variant="destructive">Delete</Button>
+    <Button variant="ghost">Skip</Button>
+    <Button variant="link">Read more</Button>
+  </div>
+</Example>
+
+## Sizes
+
+The height sets the rows, and the label centers in them. `inline` takes the
+cells of its label.
+
+<Example
+  aria-label="Sizes"
+  code={`
+<Button size="sm">Small</Button>
+<Button>Default</Button>
+<Button size="lg">Large</Button>
+<Button size="icon" aria-label="Settings">
+  <GearIcon />
+</Button>
+<Button size="inline" variant="ghost">
+  Inline
+</Button>
+<Button disabled={true}>Disabled</Button>
+`}>
+  <div className="flex flex-wrap items-center gap-2">
+    <Button size="sm">Small</Button>
+    <Button>Default</Button>
+    <Button size="lg">Large</Button>
+    <Button size="icon" aria-label="Settings"><GearIcon /></Button>
+    <Button size="inline" variant="ghost">Inline</Button>
+    <Button disabled={true}>Disabled</Button>
+  </div>
+</Example>
+
+## As a link
+
+Pass `render` to draw another element, eg. a link, in the look of a button.
+
+<Example
+  aria-label="As a link"
+  code={`
+<Button variant="outline" render={<a href="/box" />}>
+  Go to Box
+</Button>
+`}>
+  <Button variant="outline" render={<a href="/box" />}>Go to Box</Button>
+</Example>

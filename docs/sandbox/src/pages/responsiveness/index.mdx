@@ -1,0 +1,131 @@
+import { Infotip, Table } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+
+import mediaCss from "../../../../../src/design-system/media.css?raw"
+import { META } from "./meta.ts"
+import { findCustomMedia } from "./utils/find-custom-media.ts"
+
+export const BREAKPOINTS = findCustomMedia(mediaCss)
+
+<PageHeader title={META.title}>The kit is mobile-first. A style without a media query is for the smallest screen, and a breakpoint adds styles from its width up.</PageHeader>
+
+## Breakpoints
+
+`@asd14/ui/media.css` names each breakpoint as a custom media query.
+
+- An `-up` name matches from its width up
+- An `-only` name matches from its width to the next breakpoint
+
+<Table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Query</th>
+    </tr>
+  </thead>
+  <tbody>
+    {BREAKPOINTS.map(({ name, query }) => (
+      <tr key={name}>
+        <td>
+          <code>{name}</code>
+          {name === "--asd14-xl-up" && (
+            <>
+              {" "}
+              <Infotip label="About xl">
+                <code>xl</code> has <code>-up</code> only, because no
+                breakpoint follows it.
+              </Infotip>
+            </>
+          )}
+        </td>
+        <td>
+          <code>{query}</code>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</Table>
+
+## Utilities
+
+`sm:`, `md:` and `lg:` set `display` from their breakpoint up, to `block`,
+`hidden`, `flex` or `grid`. A class without a prefix sets the base, eg.
+`hidden md:flex` hides an element below 768px, and lays out its children in a
+row from 768px up.
+
+<Example
+  title="The range of the window"
+  description="Resize the window: one line shows at each width."
+  code={`
+<div className="sm:hidden">Below 640px</div>
+<div className="hidden sm:block md:hidden">640px to 767px</div>
+<div className="hidden md:block lg:hidden">768px to 1023px</div>
+<div className="hidden lg:block">1024px and up</div>
+`}>
+  <div className="sm:hidden">Below 640px</div>
+  <div className="hidden sm:block md:hidden">640px to 767px</div>
+  <div className="hidden md:block lg:hidden">768px to 1023px</div>
+  <div className="hidden lg:block">1024px and up</div>
+</Example>
+
+## CSS modules
+
+Write the base for the smallest screen, then change it from a breakpoint up. The
+title block of this site stacks its rows under the title, and moves them right
+of it from 1024px up:
+
+```css title="title-block.module.css"
+.frame {
+  display: grid;
+  grid-template-columns: 100%;
+}
+
+@media (--asd14-lg-up) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr) calc(56 * var(--asd14-unit-column));
+  }
+}
+```
+
+To change one range only, use its `-only` name. Below and above it, the base
+stays:
+
+```css
+/* From 768px to 1023px only, the aside hides */
+@media (--asd14-md-only) {
+  .aside {
+    display: none;
+  }
+}
+```
+
+## Set up an app
+
+PostCSS replaces each name with its query at build time. It finds the
+definitions only in the file it processes:
+
+- The kit's stylesheet, `@asd14/ui`, contains them. Its utilities need no setup
+  in an app built with VBlocks
+- A CSS module of the app does not. Feed `@asd14/ui/media.css` to each module
+  with `@csstools/postcss-global-data`
+
+```sh
+npm install --save-dev @csstools/postcss-global-data
+```
+
+```js title="postcss.config.js"
+import { fileURLToPath } from "node:url"
+import { getPostcssConfig } from "@asd14/vblocks/postcss"
+import postcssGlobalData from "@csstools/postcss-global-data"
+
+const MEDIA = fileURLToPath(import.meta.resolve("@asd14/ui/media.css"))
+
+export default api => ({
+  plugins: [
+    // First, so postcss-preset-env finds the `(--name)` definitions it replaces
+    postcssGlobalData({ files: [MEDIA] }),
+    ...getPostcssConfig(api).plugins,
+  ],
+})
+```

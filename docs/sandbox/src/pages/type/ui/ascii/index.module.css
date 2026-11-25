@@ -1,0 +1,16 @@
+/* Lines of the text font, kept as written */
+.rows {
+  composes: font-mono from global;
+  white-space: pre;
+}
+
+.rows-bold {
+  composes: rows;
+  composes: font-bold from global;
+}
+
+/* Each character on its own: no ligature joins two of them, eg. `<=` */
+.characters {
+  composes: grid gap-1 from global;
+  font-variant-ligatures: none;
+}

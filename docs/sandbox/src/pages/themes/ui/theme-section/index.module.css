@@ -1,0 +1,20 @@
+/* One row between the parts of a section */
+.base {
+  composes: grid gap-1 from global;
+}
+
+/* The grays and the hues stack, then sit side by side from 768px up, 2
+   columns apart */
+.palette,
+.previews {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+}
+
+@media (--asd14-md-up) {
+  .palette,
+  .previews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -11,6 +11,7 @@
    whole pixel: the half pixel of a centered column blurs the grid and splits
    the popups from their inputs */
 .frame {
+  composes: grid gap-2 from global;
   position: relative;
   left: max(
     0px,
@@ -20,9 +21,7 @@
       var(--asd14-border-width-thin)
     )
   );
-  display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: calc(2 * var(--asd14-unit-row));
   width: min(
     round(down, 100%, calc(2 * var(--asd14-unit-column))),
     calc(124 * var(--asd14-unit-column))

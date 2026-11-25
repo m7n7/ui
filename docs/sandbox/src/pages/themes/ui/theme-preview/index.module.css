@@ -1,0 +1,5 @@
+/* The theme's own background, under the Box, which pads its content by one
+   cell */
+.base {
+  display: grid;
+}

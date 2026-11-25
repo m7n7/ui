@@ -3,9 +3,9 @@ import type { FC } from "react"
 
 import css from "./index.module.css"
 import { parseTokens } from "./utils/parse-tokens.ts"
-import fontsCss from "../../../../../src/design-system/fonts.css?raw"
-import semanticCss from "../../../../../src/design-system/semantic.css?raw"
-import systemCss from "../../../../../src/design-system/system.css?raw"
+import fontsCss from "../../../../../src/design-system/2_tokens/fonts.css?raw"
+import semanticCss from "../../../../../src/design-system/2_tokens/semantic.css?raw"
+import systemCss from "../../../../../src/design-system/2_tokens/system.css?raw"
 
 type ComponentTokensProps = {
   /** The CSS text of each module of the component, from a `?raw` import */
@@ -24,7 +24,7 @@ const DECLARERS = {
  * the component sets follow, then the ones it reads.
  *
  * @example
- * import tagCss from "../../../../../src/ui/tag/tag.module.css?raw"
+ * import tagCss from "../../../../../src/components/tag/tag.module.css?raw"
  *
  * <ComponentTokens modules={[tagCss]} />
  */
@@ -36,11 +36,9 @@ const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
   }
 
   return (
-    <section className="grid gap-1">
+    <>
       <Heading level={2}>Tokens</Heading>
-      <p className="m-0">
-        The tokens the component uses, and where each gets its value.
-      </p>
+      <p>The tokens the component uses, and where each gets its value.</p>
       <Table className={css["table"]}>
         <colgroup>
           <col className={css["token"]} />
@@ -64,7 +62,7 @@ const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
           ))}
         </tbody>
       </Table>
-    </section>
+    </>
   )
 }
 

@@ -1,0 +1,74 @@
+import { Label, Textarea } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import textareaCss from "../../../../../src/components/textarea/textarea.module.css?raw"
+import textareaSource from "../../../../../src/components/textarea/textarea.tsx?raw"
+import { META } from "./meta.ts"
+
+export const PERSON_LINES = [
+  "A person, alive or dead,",
+  "real or imagined,",
+  "with a name.",
+].join("\n")
+
+<ComponentHeader
+  title={META.title}
+  source={textareaSource}
+  modules={[textareaCss]}
+/>
+
+## Rows
+
+`rows` sets the lines, and the box is one row taller.
+
+<Example
+  aria-label="Rows"
+  code={`
+<Label htmlFor="title">One row</Label>
+<Textarea id="title" rows={1} placeholder="A label" />
+
+<Label htmlFor="summary">Three rows</Label>
+<Textarea id="summary" rows={3} />
+
+<Label htmlFor="root">Disabled</Label>
+<Textarea id="root" rows={2} disabled={true} />
+`}>
+  <div className="stack-1 max-width-sm">
+    <div>
+      <Label htmlFor="textarea-rows-one">One row</Label>
+      <Textarea id="textarea-rows-one" rows={1} placeholder="A label" />
+    </div>
+    <div>
+      <Label htmlFor="textarea-rows-three">Three rows</Label>
+      <Textarea id="textarea-rows-three" rows={3} defaultValue={PERSON_LINES} />
+    </div>
+    <div>
+      <Label htmlFor="textarea-rows-disabled">Disabled</Label>
+      <Textarea
+        id="textarea-rows-disabled"
+        rows={2}
+        defaultValue="The root of every class."
+        disabled={true}
+      />
+    </div>
+  </div>
+</Example>
+
+## Plain textarea
+
+The plain elements take the look of `Label` and `Textarea` from the global
+styles.
+
+<Example
+  aria-label="Plain textarea"
+  code={`
+<label>
+  Comment
+  <textarea rows={3} placeholder="What the class contains" />
+</label>
+`}>
+  <div className="max-width-sm">
+    <label>Comment<textarea rows={3} placeholder="What the class contains" /></label>
+  </div>
+</Example>

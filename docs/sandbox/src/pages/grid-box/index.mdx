@@ -1,0 +1,57 @@
+import { Button, Checkbox, GridBox } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import gridBoxCss from "../../../../../src/components/grid-box/grid-box.module.css?raw"
+import gridBoxSource from "../../../../../src/components/grid-box/grid-box.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={gridBoxSource}
+  modules={[gridBoxCss]}
+/>
+
+{/* The example draws its own GridBox, with its own Grid, so this one starts off */}
+
+## With a title
+
+`title` names the block in its title row. Check Grid to draw the cells over the text.
+
+<Example
+  aria-label="With a title"
+  code={`
+<GridBox title="Cells">
+  <pre>One glyph per cell, one line per row.</pre>
+</GridBox>
+`}>
+  <GridBox title="Cells">
+    <pre>
+      {[
+        "One glyph per cell, one line per row.",
+        "Check Grid to draw the cells over the text.",
+      ].join("\n")}
+    </pre>
+  </GridBox>
+</Example>
+
+## Grid on at first
+
+`defaultShowGrid` checks Grid at first, so each control shows its rows.
+
+<Example
+  aria-label="Grid on at first"
+  defaultShowGrid={true}
+  code={`
+<GridBox defaultShowGrid={true}>
+  <Button>Save</Button>
+  <Checkbox defaultIsChecked={true}>Remember</Checkbox>
+</GridBox>
+`}>
+  {/* `items-start` lines up the tops, so each height shows its rows */}
+  <div className="flex items-start gap-2">
+    <Button>Save</Button>
+    <Button variant="outline" size="sm">Discard</Button>
+    <Checkbox defaultIsChecked={true}>Remember</Checkbox>
+  </div>
+</Example>

@@ -1,0 +1,66 @@
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import sidebarCss from "../../../../../src/components/sidebar/sidebar.module.css?raw"
+import sidebarSource from "../../../../../src/components/sidebar/sidebar.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={sidebarSource}
+  modules={[sidebarCss]}
+/>
+
+{/* Code alone, not rendered: the sidebar fills the height of the page */}
+
+## App layout
+
+`Sidebar` sits left of `<main>` in a flex row, and fills the height of the page. Each `SidebarMenuButton` renders a link, and `isActive` marks the current page.
+
+```tsx
+import {
+  Button,
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@asd14/ui"
+import type { ReactNode } from "react"
+
+const AppLayout = ({ children }: { children: ReactNode }) => (
+  <div className="flex">
+    <Sidebar aria-label="Main">
+      <SidebarHeader>ontology</SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Model</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children */}
+              <SidebarMenuButton isActive={true} render={<a href="#classes" />}>
+                Classes
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children */}
+              <SidebarMenuButton render={<a href="#properties" />}>
+                Properties
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <Button variant="ghost">Settings</Button>
+      </SidebarFooter>
+    </Sidebar>
+    <main className="flex-1">{children}</main>
+  </div>
+)
+
+export { AppLayout }
+```

@@ -1,0 +1,64 @@
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import dialogCss from "../../../../../src/components/dialog/dialog.module.css?raw"
+import dialogSource from "../../../../../src/components/dialog/dialog.tsx?raw"
+import { META } from "./meta.ts"
+import { ControlledDialog } from "./ui/controlled-dialog/index.tsx"
+import { FooterDialog } from "./ui/footer-dialog/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={dialogSource}
+  modules={[dialogCss]}
+/>
+
+## Controlled
+
+Pass `isOpen` with `onChange`. Esc, a click outside and Close call
+`onChange(false)`.
+
+<Example
+  aria-label="Controlled"
+  code={`
+const [isOpen, setIsOpen] = useState(false)
+
+<Button variant="outline" onClick={() => setIsOpen(true)}>
+  Open
+</Button>
+<Dialog title="Delete class" isOpen={isOpen} onChange={setIsOpen}>
+  <p>Delete the class Person and its 3 links?</p>
+  <Button variant="destructive" onClick={() => setIsOpen(false)}>
+    Delete
+  </Button>
+</Dialog>
+`}>
+  <ControlledDialog />
+</Example>
+
+## Footer
+
+Pass `footer` for the buttons under a line, at the end. `hasCloseButton={false}`
+hides Close in the title row.
+
+<Example
+  aria-label="Footer"
+  code={`
+<Dialog
+  title="Rename class"
+  isOpen={isOpen}
+  onChange={setIsOpen}
+  hasCloseButton={false}
+  footer={
+    <>
+      <Button variant="secondary" onClick={() => setIsOpen(false)}>
+        Cancel
+      </Button>
+      <Button onClick={() => setIsOpen(false)}>Rename</Button>
+    </>
+  }>
+  <p>Rename the class Person?</p>
+</Dialog>
+`}>
+  <FooterDialog />
+</Example>

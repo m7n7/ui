@@ -1,52 +1,25 @@
 import {
   Button,
-  CODE_FONTS,
-  ColorSchemeSwitch,
   Combobox,
   Dialog,
   Label,
-  PROSE_FONTS,
   Radio,
   RadioGroup,
   Tabs,
-  THEME_NAMES,
   isCodeFont,
   isProseFont,
-  isThemeName,
   useTheme,
 } from "@asd14/ui"
-import type { ProseFont, ThemeName } from "@asd14/ui"
-import { Chip } from "@self/ui/chip/index.tsx"
+import type { AvailableFont } from "@asd14/ui"
+import { ColorSchemeSwitch } from "@self/ui/color-scheme-switch/index.tsx"
+import { ThemeRadioGroup } from "@self/ui/theme-radio-group/index.tsx"
 import type { FC } from "react"
 
 import css from "./index.module.css"
 import { useSettings } from "../../hook.ts"
 import { isGridStyle } from "../../hooks/use-grid-style/index.ts"
 
-const THEME_LABELS: Record<ThemeName, string> = {
-  "gruvbox": "Gruvbox",
-  "gruvbox-material": "Gruvbox Material",
-  "flexoki": "Flexoki",
-  "melange": "Melange",
-  "mutant": "Mutant",
-}
-
-const FONT_LABELS: Record<ProseFont, string> = {
-  "monaspace-neon": "Monaspace Neon",
-  "jetbrains-mono": "JetBrains Mono",
-  "fira-code": "Fira Code",
-  "inter": "Inter",
-}
-
 const SAME_AS_CODE = "same-as-code"
-
-const STRIP_TOKENS = [
-  "--asd14-color-accent",
-  "--asd14-color-success",
-  "--asd14-color-warning",
-  "--asd14-color-error",
-  "--asd14-color-info",
-]
 
 const GRID_STYLE_GROUPS = [
   {
@@ -66,24 +39,30 @@ const SettingsDialog: FC = () => {
   const [{ isDialogOpen, gridStyle }, { setIsDialogOpen, setGridStyle }] =
     useSettings()
   const [
-    { theme, isDarkMode, codeFont, bodyFont, headingFont },
-    { setTheme, setCodeFont, setBodyFont, setHeadingFont },
+    {
+      codeFont,
+      availableCodeFonts,
+      bodyFont,
+      headingFont,
+      availableProseFonts,
+    },
+    { setCodeFont, setBodyFont, setHeadingFont },
   ] = useTheme()
-  const colorScheme = isDarkMode ? "dark" : "light"
 
-  const renderFontLabel = (font: ProseFont) =>
-    font === "inter" ? (
-      <span className={css["inter"]}>{FONT_LABELS[font]}</span>
+  // Each font's label, drawn in the font
+  const renderFontLabel = ({ name, label }: AvailableFont) =>
+    name === "inter" ? (
+      <span className={css["inter"]}>{label}</span>
     ) : (
-      <span data-asd14-code-font={font}>{FONT_LABELS[font]}</span>
+      <span data-asd14-code-font={name}>{label}</span>
     )
 
   const proseRadios = [
     <Radio key={SAME_AS_CODE} value={SAME_AS_CODE}>
       <span data-asd14-code-font={codeFont}>Same as code</span>
     </Radio>,
-    ...PROSE_FONTS.map(font => (
-      <Radio key={font} value={font}>
+    ...availableProseFonts.map(font => (
+      <Radio key={font.name} value={font.name}>
         {renderFontLabel(font)}
       </Radio>
     )),
@@ -101,8 +80,8 @@ const SettingsDialog: FC = () => {
                 setCodeFont(value)
               }
             }}>
-            {CODE_FONTS.map(font => (
-              <Radio key={font} value={font}>
+            {availableCodeFonts.map(font => (
+              <Radio key={font.name} value={font.name}>
                 {renderFontLabel(font)}
               </Radio>
             ))}
@@ -133,30 +112,7 @@ const SettingsDialog: FC = () => {
           </RadioGroup>
         </div>
         <div className={css["column"]}>
-          <RadioGroup
-            label="Theme"
-            value={theme}
-            onChange={value => {
-              if (isThemeName(value)) {
-                setTheme(value)
-              }
-            }}>
-            {THEME_NAMES.map(name => (
-              <Radio key={name} value={name}>
-                <span className={css["themeOption"]}>
-                  {THEME_LABELS[name]}
-                  <span
-                    className={css["strip"]}
-                    data-asd14-theme={name}
-                    data-asd14-color-scheme={colorScheme}>
-                    {STRIP_TOKENS.map(token => (
-                      <Chip key={token} background={`var(${token})`} />
-                    ))}
-                  </span>
-                </span>
-              </Radio>
-            ))}
-          </RadioGroup>
+          <ThemeRadioGroup />
           <div>
             {/* The switch names itself to screen readers */}
             <span className={css["label"]} aria-hidden="true">

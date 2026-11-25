@@ -1,0 +1,37 @@
+import { CodeBlock } from "@asd14/ui"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+
+import switchSource from "../../ui/color-scheme-switch/index.tsx?raw"
+import { META } from "./meta.ts"
+import { ThemeTabs } from "./ui/theme-tabs/index.tsx"
+
+<PageHeader title={META.title}>Each theme fills the same 28 palette colors, level 2, and sets a token of level 3 only where its design needs it. A tab switches the theme of the whole sandbox, through `useTheme`.</PageHeader>
+
+<ThemeTabs />
+
+## In code
+
+`useTheme` lists `availableThemes`, the themes the `ThemeProvider` offers. The tabs read the theme in use and set it. The toolbar holds the sandbox's scheme switch: a `TriStateSwitch` over the scheme of `useTheme`.
+
+```tsx title="theme-tabs.tsx"
+import { Tabs, useTheme } from "@asd14/ui"
+
+const ThemeTabs = () => {
+  const [{ theme, availableThemes }, { setTheme }] = useTheme()
+
+  return (
+    <Tabs
+      aria-label="Theme"
+      value={theme}
+      onChange={setTheme}
+      tabs={availableThemes.map(({ name, label }) => ({
+        value: name,
+        label,
+        content: <p>{label} is in use.</p>,
+      }))}
+    />
+  )
+}
+```
+
+<CodeBlock title="ui/color-scheme-switch/index.tsx">{switchSource.trim()}</CodeBlock>

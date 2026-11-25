@@ -11,13 +11,13 @@ const GRID_STYLE_PROPS = {
 }
 
 /**
- * Keep the style of the grid, of the page and of each GridBlock, in
+ * Keep the style of the grid, of the page and of each GridBox, in
  * `localStorage`. A stored value that is no longer a choice reads as lines.
  *
  * @example
  * const [gridStyle, setGridStyle] = useGridStyle()
  *
- * <GridBlock gridStyle={gridStyle} />
+ * <GridBox gridStyle={gridStyle} />
  */
 const useGridStyle = () =>
   useLocalState<GridStyle>("asd14-sandbox-grid-style", GRID_STYLE_PROPS)

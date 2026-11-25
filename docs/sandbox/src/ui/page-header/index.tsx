@@ -11,7 +11,8 @@ type PageHeaderProps = {
 
 /**
  * The header of a page: its title, as the heading and the browser tab's title,
- * then its summary.
+ * then its summary. It renders no wrapper, so the heading and the summary take
+ * their space in the page's flow.
  *
  * @example
  * <PageHeader title={META.title}>
@@ -19,13 +20,13 @@ type PageHeaderProps = {
  * </PageHeader>
  */
 const PageHeader: FC<PageHeaderProps> = ({ title, children }) => (
-  <header className="grid gap-1">
+  <>
     <title>{formatDocumentTitle(title)}</title>
     <Heading level={1} hasRule={true}>
       {title}
     </Heading>
-    <p className="m-0 text-secondary">{children}</p>
-  </header>
+    <p className="text-secondary">{children}</p>
+  </>
 )
 
 export { PageHeader }

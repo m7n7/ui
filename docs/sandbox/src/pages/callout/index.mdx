@@ -1,0 +1,73 @@
+import { Callout } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import calloutCss from "../../../../../src/components/callout/callout.module.css?raw"
+import calloutSource from "../../../../../src/components/callout/callout.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={calloutSource}
+  modules={[calloutCss]}
+/>
+
+## Variants
+
+Each variant sets one accent color, for the badge. The fill marks the box.
+
+<Example
+  aria-label="Variants"
+  code={`
+<Callout variant="note">Read the summary before the details.</Callout>
+<Callout variant="tip">Press Tab to move to the next field.</Callout>
+<Callout variant="important">Save before you close the window.</Callout>
+<Callout variant="warning">The import replaces every row.</Callout>
+<Callout variant="caution">You cannot undo a deleted project.</Callout>
+`}>
+  <Callout variant="note">Read the summary before the details.</Callout>
+  <Callout variant="tip">Press Tab to move to the next field.</Callout>
+  <Callout variant="important">Save before you close the window.</Callout>
+  <Callout variant="warning">The import replaces every row.</Callout>
+  <Callout variant="caution">You cannot undo a deleted project.</Callout>
+</Example>
+
+## Custom title
+
+`title` replaces the default title of the variant.
+
+<Example
+  aria-label="Custom title"
+  code={`
+<Callout variant="tip" title="Shortcut">
+  Press / to search.
+</Callout>
+`}>
+  <Callout variant="tip" title="Shortcut">Press / to search.</Callout>
+</Example>
+
+## Space
+
+A Callout has 2 rows before and after it, to set the note apart from the text
+around it. As the first or the last child of its container, it has none on that
+side. A parent's `stack-*` or a caller's `mt-*` or `mb-*` changes it.
+
+<Example
+  aria-label="Space"
+  code={`
+<p>The import reads one row per line.</p>
+<Callout variant="warning">The import replaces every row.</Callout>
+<p>Export the table first, to keep a copy.</p>
+<div className="stack-1">
+  <Callout variant="note">One row apart, in a stack.</Callout>
+  <Callout variant="tip">The stack sets the space.</Callout>
+</div>
+`}>
+  <p>The import reads one row per line.</p>
+  <Callout variant="warning">The import replaces every row.</Callout>
+  <p>Export the table first, to keep a copy.</p>
+  <div className="stack-1">
+    <Callout variant="note">One row apart, in a stack.</Callout>
+    <Callout variant="tip">The stack sets the space.</Callout>
+  </div>
+</Example>

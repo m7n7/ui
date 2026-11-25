@@ -21,11 +21,8 @@ const OntologiesExample: FC = () => {
   const [selected, setSelected] = useState<IsoSelectTarget>()
 
   return (
-    <Example
-      title="Ontologies all the way down"
-      description="The Code tab shows `toIsoStack`, which turns ontologies, each a graph with positions in px, into the props of IsoStack. Hover a cell to draw its chain in the accent color."
-      code={toIsoStackSource}>
-      <div className="grid gap-1 font-mono">
+    <Example aria-label="Ontologies all the way down" code={toIsoStackSource}>
+      <div className="stack-1 font-mono">
         <IsoStack
           aria-label="Ontologies all the way down"
           {...STACK}

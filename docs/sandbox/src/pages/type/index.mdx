@@ -1,0 +1,105 @@
+import { Heading } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+import { PAGE_METAS } from "@self/utils/pages.ts"
+import { Link } from "react-router"
+
+import { META } from "./meta.ts"
+import { Ascii } from "./ui/ascii/index.tsx"
+import { DoubleSize } from "./ui/double-size/index.tsx"
+import { TextFonts } from "./ui/text-fonts/index.tsx"
+
+<PageHeader title={META.title}>One text font draws the UI, the prose, the headings and the code, at 13.333px on one row, or at 26.667px on two rows: JetBrains Mono, Fira Code or Monaspace Neon, each with a regular and a bold face. Each fills one column per glyph and puts its baseline on pixel 13 of the row. Cell Lines draws the line, block and shape glyphs in each.{" "}<Link to={PAGE_METAS.icons.path}>{PAGE_METAS.icons.path}</Link> lists the font of each line, block and shape glyph.</PageHeader>
+
+## ASCII
+
+The printable ASCII characters of the text font, from space, 0x20, to `~`, 0x7E,
+32 per row.
+
+<Example
+  aria-label="ASCII"
+  code={`
+<p className="font-mono">{"!\\"#$%&'()*+,-./0123456789:;<=>?"}</p>
+<p className="font-mono font-bold">{"@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\\\]^_"}</p>
+`}>
+  <Ascii />
+</Example>
+
+## Double size
+
+At 26.667px, each glyph fills 2 columns and 2 rows.
+
+<Example
+  aria-label="Double size"
+  code={`
+<p
+  style={{
+    fontSize: "var(--asd14-font-size-mono-double)",
+    lineHeight: "calc(2 * var(--asd14-unit-row))",
+  }}>
+  The quick brown fox jumps over the lazy dog
+</p>
+`}>
+  <DoubleSize />
+</Example>
+
+## Headings
+
+One size above the base, so the levels below `h1` step down by case and color.
+
+<Example
+  aria-label="Headings"
+  code={`
+<Heading level={1}>Level 1, at 26.667px</Heading>
+<Heading level={2}>Level 2, in uppercase</Heading>
+<Heading level={3}>Level 3, the base</Heading>
+<h4>Level 4, a plain h4 in the secondary color</h4>
+`}>
+  <Heading level={1}>Level 1, at 26.667px</Heading>
+  <Heading level={2}>Level 2, in uppercase</Heading>
+  <Heading level={3}>Level 3, the base</Heading>
+  <h4>Level 4, a plain h4 in the secondary color</h4>
+</Example>
+
+## Text fonts
+
+The three text fonts. `setCodeFont("fira-code")` from `useTheme` picks one for
+the app, `data-asd14-code-font="fira-code"` for one element. Each fills one cell
+per glyph.
+
+<Example
+  aria-label="Text fonts"
+  code={`
+<p data-asd14-code-font="fira-code">The quick brown fox jumps over the lazy dog</p>
+<p data-asd14-code-font="jetbrains-mono">{"const unit = { column: 8, row: 16 }"}</p>
+<p data-asd14-code-font="monaspace-neon">{"// 0O 1lI {} [] () => != ==="}</p>
+`}>
+  <TextFonts />
+</Example>
+
+## Prose
+
+The prose and the code beside it, one line per row.
+
+<Example
+  aria-label="Prose"
+  code={`
+<p>
+  The text font draws the prose at 13.333px, one row per line. The code next
+  to it takes the same font and the same rows.
+</p>
+<pre>{"$ grep unit- system.css\\n  --asd14-unit-column: 8px;"}</pre>
+`}>
+  <div className="flex items-start gap-2">
+    <p className="max-width-sm">The text font draws the prose at 13.333px, one row per line. The code next to it takes the same font and the same rows. So each line of code sits beside a line of prose.</p>
+    <pre>
+      {[
+        "$ grep unit- system.css",
+        "  --asd14-unit-column: 8px;",
+        "  --asd14-unit-row: 16px;",
+        "$ grep font-size-mono: system.css",
+        "  --asd14-font-size-mono: calc(var(--asd14-unit-column) / 0.6);",
+      ].join("\n")}
+    </pre>
+  </div>
+</Example>

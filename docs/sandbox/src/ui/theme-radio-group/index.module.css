@@ -1,0 +1,16 @@
+/* An option: its name, then its strip of chips. The strip starts after the
+   longest name, "Gruvbox Material", 16 columns. `ch` would miss the text
+   font's letter-spacing and leave the grid */
+.option {
+  composes: grid gap-1 from global;
+  grid-template-columns: calc(16 * var(--asd14-unit-column)) max-content;
+}
+
+/* The strip carries `data-asd14-color-scheme`, which paints a background, a
+   font and a color on it. The chips need none. The sandbox's CSS sits outside
+   the kit's layers, so this rule beats the kit's `:scope` rule */
+.strip {
+  display: inline-flex;
+  background: none;
+  color: inherit;
+}

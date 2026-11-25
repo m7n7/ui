@@ -1,0 +1,29 @@
+import { Heading } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import headingCss from "../../../../../src/components/heading/heading.module.css?raw"
+import headingSource from "../../../../../src/components/heading/heading.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={headingSource}
+  modules={[headingCss]}
+/>
+
+## Levels
+
+`h1` doubles the size, `h2` is uppercase, and `h3` is the base.
+
+<Example
+  aria-label="Levels"
+  code={`
+<Heading level={1}>Project settings</Heading>
+<Heading level={2}>Members</Heading>
+<Heading level={3}>Invitations</Heading>
+`}>
+  <Heading level={1}>Project settings</Heading>
+  <Heading level={2}>Members</Heading>
+  <Heading level={3}>Invitations</Heading>
+</Example>

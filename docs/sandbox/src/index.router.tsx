@@ -1,37 +1,41 @@
 import { HomeLayout } from "@self/layouts/home/index.tsx"
 import { PageLayout } from "@self/layouts/page/index.tsx"
-import { BoxPage } from "@self/pages/box/index.tsx"
-import { ButtonPage } from "@self/pages/button/index.tsx"
-import { CalloutPage } from "@self/pages/callout/index.tsx"
-import { CheckboxPage } from "@self/pages/checkbox/index.tsx"
-import { CodeBlockPage } from "@self/pages/code-block/index.tsx"
-import { ColorSchemeSwitchPage } from "@self/pages/color-scheme-switch/index.tsx"
-import { ComboboxPage } from "@self/pages/combobox/index.tsx"
-import { DialogPage } from "@self/pages/dialog/index.tsx"
-import { DisclosurePage } from "@self/pages/disclosure/index.tsx"
-import { FieldPage } from "@self/pages/field/index.tsx"
-import { GridPage } from "@self/pages/grid/index.tsx"
-import { GridBlockPage } from "@self/pages/grid-block/index.tsx"
-import { HeadingPage } from "@self/pages/heading/index.tsx"
-import { HomePage } from "@self/pages/home/index.tsx"
-import { IconsPage } from "@self/pages/icons/index.tsx"
-import { InputPage } from "@self/pages/input/index.tsx"
-import { IsoStackPage } from "@self/pages/iso-stack/index.tsx"
-import { LabelPage } from "@self/pages/label/index.tsx"
-import { NotFoundPage } from "@self/pages/not-found/index.tsx"
-import { PasswordInputPage } from "@self/pages/password-input/index.tsx"
-import { ProsePage } from "@self/pages/prose/index.tsx"
-import { RadioPage } from "@self/pages/radio/index.tsx"
-import { SidebarPage } from "@self/pages/sidebar/index.tsx"
-import { TablePage } from "@self/pages/table/index.tsx"
+import BoxPage from "@self/pages/box/index.mdx"
+import ButtonPage from "@self/pages/button/index.mdx"
+import CalloutPage from "@self/pages/callout/index.mdx"
+import CheckboxPage from "@self/pages/checkbox/index.mdx"
+import CodeBlockPage from "@self/pages/code-block/index.mdx"
+import ComboboxPage from "@self/pages/combobox/index.mdx"
+import DialogPage from "@self/pages/dialog/index.mdx"
+import DisclosurePage from "@self/pages/disclosure/index.mdx"
+import FieldPage from "@self/pages/field/index.mdx"
+import GridPage from "@self/pages/grid/index.mdx"
+import GridBoxPage from "@self/pages/grid-box/index.mdx"
+import HeadingPage from "@self/pages/heading/index.mdx"
+import HomePage from "@self/pages/home/index.mdx"
+import IconsPage from "@self/pages/icons/index.mdx"
+import InputPage from "@self/pages/input/index.mdx"
+import IsoStackPage from "@self/pages/iso-stack/index.mdx"
+import LabelPage from "@self/pages/label/index.mdx"
+import NotFoundPage from "@self/pages/not-found/index.mdx"
+import { META as NOT_FOUND_META } from "@self/pages/not-found/meta.ts"
+import PasswordInputPage from "@self/pages/password-input/index.mdx"
+import { PowerlinePage } from "@self/pages/powerline/index.tsx"
+import ProsePage from "@self/pages/prose/index.mdx"
+import RadioPage from "@self/pages/radio/index.mdx"
+import ResponsivenessPage from "@self/pages/responsiveness/index.mdx"
+import SidebarPage from "@self/pages/sidebar/index.mdx"
+import TablePage from "@self/pages/table/index.mdx"
 import { TabsPage } from "@self/pages/tabs/index.tsx"
-import { TagPage } from "@self/pages/tag/index.tsx"
-import { TextareaPage } from "@self/pages/textarea/index.tsx"
-import { TokensPage } from "@self/pages/tokens/index.tsx"
-import { TreePage } from "@self/pages/tree/index.tsx"
-import { TriStateSwitchPage } from "@self/pages/tri-state-switch/index.tsx"
-import { TypePage } from "@self/pages/type/index.tsx"
-import { ROUTES } from "@self/utils/routes.ts"
+import TagPage from "@self/pages/tag/index.mdx"
+import TextareaPage from "@self/pages/textarea/index.mdx"
+import ThemesPage from "@self/pages/themes/index.mdx"
+import TokensPage from "@self/pages/tokens/index.mdx"
+import TreePage from "@self/pages/tree/index.mdx"
+import TriStateSwitchPage from "@self/pages/tri-state-switch/index.mdx"
+import TypePage from "@self/pages/type/index.mdx"
+import { MDX_COMPONENTS } from "@self/ui/mdx-components/index.ts"
+import { PAGE_METAS } from "@self/utils/pages.ts"
 import type { FC } from "react"
 import {
   Route,
@@ -48,46 +52,138 @@ const router = createBrowserRouter(
     <Route element={<Layout />} errorElement={<ErrorBoundary />}>
       {/* Entry */}
       <Route element={<HomeLayout />}>
-        <Route path={ROUTES.home} element={<HomePage />} />
+        <Route
+          path={PAGE_METAS.home.path}
+          element={<HomePage components={MDX_COMPONENTS} />}
+        />
       </Route>
 
       {/* Docs pages */}
       <Route element={<PageLayout />}>
-        <Route path={ROUTES.grid} element={<GridPage />} />
-        <Route path={ROUTES.icons} element={<IconsPage />} />
-        <Route path={ROUTES.prose} element={<ProsePage />} />
-        <Route path={ROUTES.tokens} element={<TokensPage />} />
-        <Route path={ROUTES.type} element={<TypePage />} />
-        <Route path={ROUTES.box} element={<BoxPage />} />
-        <Route path={ROUTES.dialog} element={<DialogPage />} />
-        <Route path={ROUTES.disclosure} element={<DisclosurePage />} />
-        <Route path={ROUTES.tabs} element={<TabsPage />} />
-        <Route path={ROUTES.gridBlock} element={<GridBlockPage />} />
-        <Route path={ROUTES.sidebar} element={<SidebarPage />} />
-        <Route path={ROUTES.button} element={<ButtonPage />} />
-        <Route path={ROUTES.checkbox} element={<CheckboxPage />} />
         <Route
-          path={ROUTES.colorSchemeSwitch}
-          element={<ColorSchemeSwitchPage />}
+          path={PAGE_METAS.grid.path}
+          element={<GridPage components={MDX_COMPONENTS} />}
         />
-        <Route path={ROUTES.combobox} element={<ComboboxPage />} />
-        <Route path={ROUTES.field} element={<FieldPage />} />
-        <Route path={ROUTES.input} element={<InputPage />} />
-        <Route path={ROUTES.label} element={<LabelPage />} />
-        <Route path={ROUTES.passwordInput} element={<PasswordInputPage />} />
-        <Route path={ROUTES.radio} element={<RadioPage />} />
-        <Route path={ROUTES.textarea} element={<TextareaPage />} />
-        <Route path={ROUTES.triStateSwitch} element={<TriStateSwitchPage />} />
-        <Route path={ROUTES.callout} element={<CalloutPage />} />
-        <Route path={ROUTES.codeBlock} element={<CodeBlockPage />} />
-        <Route path={ROUTES.heading} element={<HeadingPage />} />
-        <Route path={ROUTES.isoStack} element={<IsoStackPage />} />
-        <Route path={ROUTES.table} element={<TablePage />} />
-        <Route path={ROUTES.tag} element={<TagPage />} />
-        <Route path={ROUTES.tree} element={<TreePage />} />
+        <Route
+          path={PAGE_METAS.icons.path}
+          element={<IconsPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.prose.path}
+          element={<ProsePage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.responsiveness.path}
+          element={<ResponsivenessPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.themes.path}
+          element={<ThemesPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.tokens.path}
+          element={<TokensPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.type.path}
+          element={<TypePage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.box.path}
+          element={<BoxPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.dialog.path}
+          element={<DialogPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.disclosure.path}
+          element={<DisclosurePage components={MDX_COMPONENTS} />}
+        />
+        <Route path={PAGE_METAS.tabs.path} element={<TabsPage />} />
+        <Route
+          path={PAGE_METAS.gridBox.path}
+          element={<GridBoxPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.sidebar.path}
+          element={<SidebarPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.button.path}
+          element={<ButtonPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.checkbox.path}
+          element={<CheckboxPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.combobox.path}
+          element={<ComboboxPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.field.path}
+          element={<FieldPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.input.path}
+          element={<InputPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.label.path}
+          element={<LabelPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.passwordInput.path}
+          element={<PasswordInputPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.radio.path}
+          element={<RadioPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.textarea.path}
+          element={<TextareaPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.triStateSwitch.path}
+          element={<TriStateSwitchPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.callout.path}
+          element={<CalloutPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.codeBlock.path}
+          element={<CodeBlockPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.heading.path}
+          element={<HeadingPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.isoStack.path}
+          element={<IsoStackPage components={MDX_COMPONENTS} />}
+        />
+        <Route path={PAGE_METAS.powerline.path} element={<PowerlinePage />} />
+        <Route
+          path={PAGE_METAS.table.path}
+          element={<TablePage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.tag.path}
+          element={<TagPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.tree.path}
+          element={<TreePage components={MDX_COMPONENTS} />}
+        />
 
         {/* Every other path */}
-        <Route path="*" element={<NotFoundPage />} />
+        <Route
+          path={NOT_FOUND_META.path}
+          element={<NotFoundPage components={MDX_COMPONENTS} />}
+        />
       </Route>
     </Route>
   )

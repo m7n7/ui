@@ -1,0 +1,81 @@
+import { Tag } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import tagCss from "../../../../../src/components/tag/tag.module.css?raw"
+import tagSource from "../../../../../src/components/tag/tag.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={tagSource}
+  modules={[tagCss]}
+/>
+
+## Labels
+
+Reverse video: the text takes the page's color, and the background the text's.
+
+<Example
+  aria-label="Labels"
+  code={`
+<Tag>tsx</Tag> save.tsx
+<Tag>beta</Tag>
+<Tag>v4.0.0</Tag>
+`}>
+  <div className="flex items-center gap-1 font-mono">
+    <Tag>tsx</Tag>
+    <span>save.tsx</span>
+    <Tag>beta</Tag>
+    <Tag>v4.0.0</Tag>
+  </div>
+</Example>
+
+## Shapes
+
+Each end draws its shape inside the column of padding, so the size stays whole
+cells.
+
+<Example
+  aria-label="Shapes"
+  code={`
+<Tag shape="square">square</Tag>
+<Tag shape="round">round</Tag>
+<Tag shape="triangle">triangle</Tag>
+<Tag shape="ribbon">ribbon</Tag>
+<Tag shape="slant-top">slant-top</Tag>
+<Tag shape="slant-bottom">slant-bottom</Tag>
+`}>
+  <div className="flex flex-wrap items-center gap-2 font-mono">
+    <Tag shape="square">square</Tag>
+    <Tag shape="round">round</Tag>
+    <Tag shape="triangle">triangle</Tag>
+    <Tag shape="ribbon">ribbon</Tag>
+    <Tag shape="slant-top">slant-top</Tag>
+    <Tag shape="slant-bottom">slant-bottom</Tag>
+  </div>
+</Example>
+
+## Tones
+
+The fill is the role color, the text its on-color.
+
+<Example
+  aria-label="Tones"
+  code={`
+<Tag tone="accent">accent</Tag>
+<Tag tone="success">success</Tag>
+<Tag tone="warning">warning</Tag>
+<Tag tone="error">error</Tag>
+<Tag tone="info">info</Tag>
+<Tag tone="important">important</Tag>
+`}>
+  <div className="flex flex-wrap items-center gap-2 font-mono">
+    <Tag tone="accent">accent</Tag>
+    <Tag tone="success">success</Tag>
+    <Tag tone="warning">warning</Tag>
+    <Tag tone="error">error</Tag>
+    <Tag tone="info">info</Tag>
+    <Tag tone="important">important</Tag>
+  </div>
+</Example>

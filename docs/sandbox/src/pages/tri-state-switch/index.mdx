@@ -1,0 +1,36 @@
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import triStateSwitchCss from "../../../../../src/components/tri-state-switch/tri-state-switch.module.css?raw"
+import triStateSwitchSource from "../../../../../src/components/tri-state-switch/tri-state-switch.tsx?raw"
+import { META } from "./meta.ts"
+import { TextSize } from "./ui/text-size/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={triStateSwitchSource}
+  modules={[triStateSwitchCss]}
+/>
+
+## Text size
+
+A track with three positions, and a thumb that slides to the checked one.
+
+<Example
+  aria-label="Text size"
+  code={`
+const [size, setSize] = useState<"sm" | "md" | "lg">("md")
+
+<TriStateSwitch
+  label="Text size"
+  options={[
+    { value: "sm", label: "Small", icon: "S" },
+    { value: "md", label: "Medium", icon: "M" },
+    { value: "lg", label: "Large", icon: "L" },
+  ]}
+  value={size}
+  onChange={setSize}
+/>
+`}>
+  <TextSize />
+</Example>

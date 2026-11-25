@@ -1,0 +1,8 @@
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+import { PAGE_METAS } from "@self/utils/pages.ts"
+import { Link } from "react-router"
+
+import { META } from "./meta.ts"
+import { RequestedPath } from "./ui/requested-path/index.tsx"
+
+<PageHeader title={META.title}>No page at <RequestedPath />. Pick one above, or go to the <Link to={PAGE_METAS.home.path}>home page</Link>.</PageHeader>

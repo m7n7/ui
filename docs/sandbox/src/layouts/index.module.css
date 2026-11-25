@@ -1,18 +1,22 @@
-/* The header and the page in one box, 2 rows apart, under the grid. The box
-   starts at the column's top-left corner */
+/*
+ * The header and the page in one box, 2 rows apart, under the grid.
+ * The box starts at the column's top-left corner
+ */
 .base {
   composes: grid gap-2 from global;
   grid-template-columns: minmax(0, 1fr);
 }
 
-/* The page: its sections one under the other, 2 rows apart, at most 80
-   columns, centered under the header. The layout column has an even number
-   of columns, so `margin-inline: auto` leaves whole columns on both sides
-   and the content stays on the grid's cells. A section never grows past the
-   content: a wide example scrolls inside its own box */
+/*
+ * The page: its sections one under the other at most 80 columns, centered
+ * under the header.
+ *
+ * The layout column has an even number of columns, so `margin-inline: auto`
+ * leaves whole columns on both sides and the content stays on the grid's
+ * cells. A section never grows past the content: a wide example scrolls inside
+ * its own box
+ */
 .content {
-  composes: grid gap-2 from global;
-  grid-template-columns: minmax(0, 1fr);
   max-width: var(--asd14-content-width);
   margin-inline: auto;
 }

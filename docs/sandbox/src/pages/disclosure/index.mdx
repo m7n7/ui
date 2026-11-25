@@ -1,0 +1,78 @@
+import { Disclosure } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import disclosureCss from "../../../../../src/components/disclosure/disclosure.module.css?raw"
+import disclosureSource from "../../../../../src/components/disclosure/disclosure.tsx?raw"
+import { META } from "./meta.ts"
+import { ControlledDisclosure } from "./ui/controlled-disclosure/index.tsx"
+
+<ComponentHeader
+  title={META.title}
+  source={disclosureSource}
+  modules={[disclosureCss]}
+/>
+
+## Closed and open
+
+The summary starts with `▶` while closed and `▼` while open.
+
+<Example
+  aria-label="Closed and open"
+  code={`
+<Disclosure title="Properties">
+  <p>name, comment, subClassOf</p>
+</Disclosure>
+<Disclosure title="Superclasses" defaultIsOpen={true}>
+  <p>Agent, then Thing.</p>
+</Disclosure>
+`}>
+  <Disclosure title="Properties">
+    <p>name, comment, subClassOf</p>
+  </Disclosure>
+  <Disclosure title="Superclasses" defaultIsOpen={true}>
+    <p>Agent, then Thing.</p>
+  </Disclosure>
+</Example>
+
+## Controlled
+
+Pass `isOpen` with `onChange`, and the text below follows the body.
+
+<Example
+  aria-label="Controlled"
+  code={`
+const [isOpen, setIsOpen] = useState(false)
+
+<Disclosure title="Instances" isOpen={isOpen} onChange={setIsOpen}>
+  Ada Lovelace
+</Disclosure>
+`}>
+  <ControlledDisclosure />
+</Example>
+
+## Plain details
+
+The plain elements take the look of `Disclosure` from the global styles.
+
+<Example
+  aria-label="Plain details"
+  code={`
+<details>
+  <summary>Properties</summary>
+  <p>name, comment, subClassOf</p>
+</details>
+<details open={true}>
+  <summary>Superclasses</summary>
+  <p>Agent, then Thing.</p>
+</details>
+`}>
+  <details>
+    <summary>Properties</summary>
+    <p>name, comment, subClassOf</p>
+  </details>
+  <details open={true}>
+    <summary>Superclasses</summary>
+    <p>Agent, then Thing.</p>
+  </details>
+</Example>

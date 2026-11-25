@@ -1,0 +1,93 @@
+import { Button, Callout } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+
+import { META } from "./meta.ts"
+import { Cells } from "./ui/cells/index.tsx"
+import { Sizes } from "./ui/sizes/index.tsx"
+
+<PageHeader title={META.title}>The kit sits on a grid of cells. One cell is one glyph of the text font at 13.333px: `--asd14-unit-column` is 8px wide, and `--asd14-unit-row` is 16px high. Every space and size is a whole number of cells, eg. `calc(2 * var(--asd14-unit-row))`.</PageHeader>
+
+## Cells
+
+A cell is 8px wide and 16px high.
+
+<Example
+  aria-label="Cells"
+  defaultShowGrid={true}
+  code={`
+<pre>
+  {"One glyph per cell, one line per row.\\n┌──────┐\\n│ cell │\\n└──────┘"}
+</pre>
+`}>
+  <Cells />
+</Example>
+
+## Spacing
+
+`p-N` pads by N cells, and `gap-N` sets N rows between rows and N columns between columns.
+
+<Example
+  aria-label="Spacing"
+  defaultShowGrid={true}
+  code={`
+<div className="p-1 bg-primary">p-1</div>
+<div className="py-1 px-2 bg-primary">py-1 px-2</div>
+
+<div className="flex gap-1">
+  <div className="bg-primary">one</div>
+  <div className="bg-primary">two</div>
+</div>
+`}>
+  <div className="stack-2 font-mono">
+    <div className="flex items-start gap-2">
+      <div className="p-1 bg-primary">p-1</div>
+      <div className="p-2 bg-primary">p-2</div>
+      <div className="py-1 px-2 bg-primary">py-1 px-2</div>
+    </div>
+    <div className="flex items-start gap-1">
+      <div className="bg-primary">one</div>
+      <div className="bg-primary">two</div>
+      <div className="bg-primary">three</div>
+    </div>
+    <div className="flex flex-col items-start gap-1">
+      <div className="bg-primary">one</div>
+      <div className="bg-primary">two</div>
+      <div className="bg-primary">three</div>
+    </div>
+  </div>
+</Example>
+
+## Sizes
+
+`items-start` lines up the tops, so each height shows its rows.
+
+<Example
+  aria-label="Sizes"
+  defaultShowGrid={true}
+  code={`
+<div className="flex items-start gap-2">
+  <Button size="sm">Small</Button>
+  <Button>Default</Button>
+  <Button size="lg">Large</Button>
+</div>
+`}>
+  <Sizes />
+</Example>
+
+## Shadow
+
+The shadow sits 1 column right and half a row down.
+
+<Example
+  aria-label="Shadow"
+  defaultShowGrid={true}
+  code={`
+<Button>Save</Button>
+<Callout>The shadow sits 1 column right and half a row down.</Callout>
+`}>
+  <div className="flex">
+    <Button>Save</Button>
+  </div>
+  <Callout className="max-width-lg">The shadow sits 1 column right and half a row down.</Callout>
+</Example>

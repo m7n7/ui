@@ -50,8 +50,7 @@ const LINKS: IsoLink[] = [
 
 const SideBySideExample: FC = () => (
   <Example
-    title="Side-by-side panes"
-    description="A level with 2 panes, above a level with 1, linked by cells."
+    aria-label="Side-by-side panes"
     code={`
 <IsoStack
   aria-label="Two panes over one"

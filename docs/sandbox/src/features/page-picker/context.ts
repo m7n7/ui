@@ -1,5 +1,5 @@
 import type { PageMeta } from "@self/utils/page-meta.ts"
-import type { RouteId } from "@self/utils/routes.ts"
+import type { RouteId } from "@self/utils/pages.ts"
 import { createContext } from "react"
 
 type PagePickerContextValue = Readonly<Record<RouteId, PageMeta>>

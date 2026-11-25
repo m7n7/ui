@@ -1,0 +1,113 @@
+import { Box, CodeBlock } from "@asd14/ui"
+import { InlineCode } from "@self/ui/inline-code/index.tsx"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+
+import { META } from "./meta.ts"
+import { CodeTokensTable } from "./ui/code-tokens-table/index.tsx"
+import { ContrastMatrix } from "./ui/contrast-matrix/index.tsx"
+import { PalettePair } from "./ui/palette-pair/index.tsx"
+import { RoleFillTable } from "./ui/role-fill-table/index.tsx"
+import { RoleTextTable } from "./ui/role-text-table/index.tsx"
+import { SchemeTable } from "./ui/scheme-table/index.tsx"
+import { ValueTable } from "./ui/value-table/index.tsx"
+import { TOKEN_COMMENTS } from "./utils/token-comments.ts"
+import {
+  DARK_HUES,
+  DARKS,
+  LIGHT_HUES,
+  LIGHTS,
+} from "./utils/token-names.ts"
+
+<PageHeader title={META.title}>The colors and other tokens of the design system, read from the style sheets and shown for the current theme and color scheme. Change either in the settings.</PageHeader>
+
+## Palette
+
+<PalettePair
+  left={{ title: "Darks", names: DARKS }}
+  right={{ title: "Lights", names: LIGHTS }}
+/>
+
+<PalettePair
+  left={{ title: "Dark hues", names: DARK_HUES }}
+  right={{ title: "Light hues", names: LIGHT_HUES }}
+/>
+
+## Hues of the scheme
+
+<SchemeTable group="hues" />
+
+## Surfaces and text
+
+### Surfaces
+
+<SchemeTable group="surfaces" />
+
+### Text
+
+<SchemeTable group="text" />
+
+## Contrast
+
+A cell is a text color, its row, on a surface, its column, drawn in those
+colors and labelled with their contrast. Names leave out the `--asd14-` prefix,
+to fit 80 columns.
+
+<ContrastMatrix />
+
+> [!NOTE] WCAG 2.2
+>
+> - 4.5:1 for text (AA)
+> - 3:1 for large text and UI parts such as borders and icons (AA)
+> - 7:1 for text (AAA)
+> - A "low" tag marks a cell under 4.5:1
+
+## Roles
+
+### Roles
+
+<SchemeTable group="roles" />
+
+### On roles
+
+<p><InlineCode text={TOKEN_COMMENTS["--asd14-color-on-accent"] ?? ""} /></p>
+
+<SchemeTable group="onRoles" />
+
+## Roles in use
+
+A role is a fill with its on-role text, or a text color on a surface. Each cell
+is drawn in the pair's colors and labelled with their contrast. Names leave out
+the `--asd14-color-` prefix. The matrix splits in two to fit 80 columns. The
+thresholds are in the note under Contrast.
+
+### As a fill
+
+<RoleFillTable />
+
+### As text
+
+<RoleTextTable />
+
+## Code
+
+<CodeTokensTable />
+
+<Box>
+  <CodeBlock language="ts">{"const greet = (name: string) => `Hello, ${name}` // a comment"}</CodeBlock>
+</Box>
+
+## Grid and type
+
+<ValueTable prefixes={["--asd14-unit-", "--asd14-font-"]} />
+
+## Lines and shape
+
+<ValueTable
+  prefixes={[
+    "--asd14-border-",
+    "--asd14-radius-",
+    "--asd14-shadow-",
+    "--asd14-focus-",
+    "--asd14-transition-",
+  ]}
+/>

@@ -1,0 +1,111 @@
+import { Example } from "@self/features/example/index.tsx"
+import { PageHeader } from "@self/ui/page-header/index.tsx"
+
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>The global styles draw the elements of prose on the grid: headings, emphasis, lists, the horizontal rule and the figure. A list marker is one glyph and a space. The rule is one row of <code>─</code>, which Cell Lines draws.</PageHeader>
+
+## Headings and emphasis
+
+The `h2` takes a row of `─` under it, the `h3` none. `em` and `i` take an
+underline.
+
+<Example
+  aria-label="Headings and emphasis"
+  code={`
+<h2>A plain h2</h2>
+<p>
+  The kit loads no italic face, so <em>emphasis</em> takes an underline.
+</p>
+<h3>A plain h3</h3>
+`}>
+
+## A plain h2
+
+The kit loads no italic face, so *emphasis* takes an underline, as <i>man</i>
+shows italic in a terminal.
+
+### A plain h3
+
+The h3 stays bold, with no rule.
+
+</Example>
+
+## Lists
+
+The marker is one glyph and a space.
+
+<Example
+  aria-label="Lists"
+  code={`
+<ul>
+  <li>
+    The marker is one glyph and a space
+    <ul>
+      <li>A nested list starts under the text of its parent</li>
+    </ul>
+  </li>
+</ul>
+<ol>
+  <li>
+    CSS counters draw the count
+    <ol>
+      <li>A nested count joins the counts of its parents</li>
+    </ol>
+  </li>
+</ol>
+`}>
+  <div className="grid grid-cols-2 gap-2">
+
+- The marker is one glyph and a space
+  - A nested list starts under the text of its parent
+    - The third level
+  - The second item
+- The second item
+
+1. CSS counters draw the count
+   1. A nested count joins the counts of its parents
+      1. The third level
+   2. The second item
+2. The second item
+
+  </div>
+</Example>
+
+## Rule
+
+The rule takes one row, with one row above and one below.
+
+<Example
+  aria-label="Rule"
+  code={`
+<p>The rule takes one row, with one row above and one below.</p>
+<hr />
+<p>Cell Lines draws it with <code>─</code> glyphs.</p>
+`}>
+
+The rule takes one row, with one row above and one below.
+
+---
+
+Cell Lines draws it with `─` glyphs, so it joins the box glyphs.
+
+</Example>
+
+## Figure
+
+A figure keeps two rows above and below, and two columns on each side.
+
+<Example
+  aria-label="Figure"
+  code={`
+<figure>
+  <pre>{"┌──────┬──────┐\\n│ unit │ size │\\n└──────┴──────┘"}</pre>
+  <figcaption>Two rows above and below, two columns on each side.</figcaption>
+</figure>
+`}>
+  <figure>
+    <pre>{"┌──────┬──────┐\n│ unit │ size │\n└──────┴──────┘"}</pre>
+    <figcaption>Two rows above and below, two columns on each side.</figcaption>
+  </figure>
+</Example>

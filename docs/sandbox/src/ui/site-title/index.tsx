@@ -40,7 +40,7 @@ const SiteTitle: FC<SiteTitleProps> = ({ description, tagline }) => (
       </Link>
     </h1>
     <p className="text-secondary">{description}</p>
-    <p className="m-0 text-tertiary">{tagline}</p>
+    <p className="text-tertiary">{tagline}</p>
   </>
 )
 

@@ -1,0 +1,110 @@
+import {
+  AlertIcon,
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  CheckIcon,
+  CheckboxIcon,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  CircleIcon,
+  CopyIcon,
+  DashIcon,
+  DeviceDesktopIcon,
+  DotFillIcon,
+  EyeClosedIcon,
+  EyeIcon,
+  FileDirectoryIcon,
+  FileIcon,
+  GearIcon,
+  HomeFillIcon,
+  HomeIcon,
+  InfoIcon,
+  KebabHorizontalIcon,
+  LightBulbIcon,
+  LinkExternalIcon,
+  MarkGithubIcon,
+  MoonIcon,
+  PlusIcon,
+  QuestionIcon,
+  ReportIcon,
+  SearchIcon,
+  SquareIcon,
+  StopIcon,
+  SunIcon,
+  TriangleDownIcon,
+  TriangleLeftIcon,
+  TriangleRightIcon,
+  TriangleUpIcon,
+  XIcon,
+} from "@asd14/ui"
+import type { FC } from "react"
+
+import css from "./index.module.css"
+
+const OCTICONS = [
+  ["AlertIcon", AlertIcon],
+  ["ArrowDownIcon", ArrowDownIcon],
+  ["ArrowLeftIcon", ArrowLeftIcon],
+  ["ArrowRightIcon", ArrowRightIcon],
+  ["ArrowUpIcon", ArrowUpIcon],
+  ["CheckIcon", CheckIcon],
+  ["CheckboxIcon", CheckboxIcon],
+  ["ChevronDownIcon", ChevronDownIcon],
+  ["ChevronLeftIcon", ChevronLeftIcon],
+  ["ChevronRightIcon", ChevronRightIcon],
+  ["ChevronUpIcon", ChevronUpIcon],
+  ["CircleIcon", CircleIcon],
+  ["CopyIcon", CopyIcon],
+  ["DashIcon", DashIcon],
+  ["DeviceDesktopIcon", DeviceDesktopIcon],
+  ["DotFillIcon", DotFillIcon],
+  ["EyeClosedIcon", EyeClosedIcon],
+  ["EyeIcon", EyeIcon],
+  ["FileDirectoryIcon", FileDirectoryIcon],
+  ["FileIcon", FileIcon],
+  ["GearIcon", GearIcon],
+  ["HomeFillIcon", HomeFillIcon],
+  ["HomeIcon", HomeIcon],
+  ["InfoIcon", InfoIcon],
+  ["KebabHorizontalIcon", KebabHorizontalIcon],
+  ["LightBulbIcon", LightBulbIcon],
+  ["LinkExternalIcon", LinkExternalIcon],
+  ["MarkGithubIcon", MarkGithubIcon],
+  ["MoonIcon", MoonIcon],
+  ["PlusIcon", PlusIcon],
+  ["QuestionIcon", QuestionIcon],
+  ["ReportIcon", ReportIcon],
+  ["SearchIcon", SearchIcon],
+  ["SquareIcon", SquareIcon],
+  ["StopIcon", StopIcon],
+  ["SunIcon", SunIcon],
+  ["TriangleDownIcon", TriangleDownIcon],
+  ["TriangleLeftIcon", TriangleLeftIcon],
+  ["TriangleRightIcon", TriangleRightIcon],
+  ["TriangleUpIcon", TriangleUpIcon],
+  ["XIcon", XIcon],
+] as const
+
+/**
+ * Every Octicon component of the kit, with the name to import. The icon is
+ * decorative: the visible name beside it already names it, so a `label` would
+ * make a screen reader say the name twice.
+ *
+ * @example
+ * <Octicons />
+ */
+const Octicons: FC = () => (
+  <ul className={css["grid"]}>
+    {OCTICONS.map(([name, Icon]) => (
+      <li key={name} className={css["cell"]}>
+        <Icon /> {name}
+      </li>
+    ))}
+  </ul>
+)
+
+export { Octicons }

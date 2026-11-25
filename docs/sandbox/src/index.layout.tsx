@@ -1,6 +1,8 @@
 import { Callout, ThemeProvider } from "@asd14/ui"
+import { KeyboardProvider } from "@asd14/ui/hooks"
 import { PagePickerProvider } from "@self/features/page-picker/index.ts"
 import { SettingsProvider } from "@self/features/settings/index.ts"
+import { PAGE_METAS } from "@self/utils/pages.ts"
 import type { FC, ReactNode } from "react"
 import {
   Link,
@@ -11,7 +13,6 @@ import {
 } from "react-router"
 
 import css from "./index.layout.module.css"
-import { PAGE_METAS } from "./index.pages.ts"
 
 type ProvidersProps = {
   children: ReactNode
@@ -23,24 +24,12 @@ type ProvidersProps = {
  */
 const Providers: FC<ProvidersProps> = ({ children }) => (
   <ThemeProvider className={css["canvas"]}>
-    <SettingsProvider>
-      <PagePickerProvider pages={PAGE_METAS}>{children}</PagePickerProvider>
-    </SettingsProvider>
+    <KeyboardProvider>
+      <SettingsProvider>
+        <PagePickerProvider pages={PAGE_METAS}>{children}</PagePickerProvider>
+      </SettingsProvider>
+    </KeyboardProvider>
   </ThemeProvider>
-)
-
-/**
- * The root of every route: the providers, then the layout of the current
- * route, in a column in the middle of the page. A new page starts at its top,
- * and Back restores the scroll of the last one.
- */
-const Layout: FC = () => (
-  <Providers>
-    <div className={css["frame"]}>
-      <Outlet />
-    </div>
-    <ScrollRestoration />
-  </Providers>
 )
 
 /**
@@ -71,14 +60,28 @@ const ErrorBoundary: FC = () => {
     <Providers>
       <main className={css["frame"]}>
         <Callout variant="caution" title="The page failed">
-          <p className="m-0">{formatError(error)}</p>
+          <p>{formatError(error)}</p>
         </Callout>
-        <p className="m-0">
+        <p>
           <Link to="/">Go to the home page</Link>
         </p>
       </main>
     </Providers>
   )
 }
+
+/**
+ * The root of every route: the providers, then the layout of the current
+ * route, in a column in the middle of the page. A new page starts at its top,
+ * and Back restores the scroll of the last one.
+ */
+const Layout: FC = () => (
+  <Providers>
+    <div className={css["frame"]}>
+      <Outlet />
+    </div>
+    <ScrollRestoration />
+  </Providers>
+)
 
 export { ErrorBoundary, Layout }

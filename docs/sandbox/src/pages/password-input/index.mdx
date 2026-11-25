@@ -1,0 +1,60 @@
+import { Field, PasswordInput } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import passwordInputCss from "../../../../../src/components/password-input/password-input.module.css?raw"
+import passwordInputSource from "../../../../../src/components/password-input/password-input.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={passwordInputSource}
+  modules={[passwordInputCss]}
+/>
+
+## States
+
+A click on the eye shows the password, a second click hides it.
+
+<Example
+  aria-label="States"
+  code={`
+<Field label="Password">
+  <PasswordInput autoComplete="new-password" placeholder="secret" />
+</Field>
+<Field label="Invalid" error="Type at least 6 characters">
+  <PasswordInput autoComplete="off" defaultValue="grv" />
+</Field>
+<Field label="Disabled">
+  <PasswordInput autoComplete="off" defaultValue="gruvbox" disabled={true} />
+</Field>
+`}>
+  <div className="stack-2 max-width-sm">
+    <Field label="Password">
+      <PasswordInput autoComplete="new-password" placeholder="secret" />
+    </Field>
+    <Field label="Filled" description="At least 6 characters">
+      <PasswordInput autoComplete="off" defaultValue="gruvbox" />
+    </Field>
+    <Field label="Invalid" error="Type at least 6 characters">
+      <PasswordInput autoComplete="off" defaultValue="grv" />
+    </Field>
+    <Field label="Disabled">
+      <PasswordInput autoComplete="off" defaultValue="gruvbox" disabled={true} />
+    </Field>
+  </div>
+</Example>
+
+## Another language
+
+`toggleLabel` names the eye for screen readers, eg. in the language of the page.
+
+<Example
+  aria-label="Another language"
+  code={`
+<PasswordInput aria-label="Wachtwoord" toggleLabel="Toon wachtwoord" />
+`}>
+  <div className="max-width-sm">
+    <PasswordInput aria-label="Wachtwoord" toggleLabel="Toon wachtwoord" />
+  </div>
+</Example>

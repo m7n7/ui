@@ -1,6 +1,5 @@
-/* 2 rows of block glyphs, then one blank row */
+/* 2 rows of block glyphs, then the blank row of a heading */
 .name {
-  margin: 0 0 var(--asd14-unit-row);
   font-size: var(--asd14-font-size-mono);
   font-weight: var(--asd14-font-weight-regular);
   line-height: var(--asd14-unit-row);

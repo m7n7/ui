@@ -1,0 +1,58 @@
+import { CodeBlock } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+
+import codeBlockCss from "../../../../../src/components/code-block/code-block.module.css?raw"
+import codeBlockSource from "../../../../../src/components/code-block/code-block.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={codeBlockSource}
+  modules={[codeBlockCss]}
+/>
+
+## Languages
+
+`language` sets the colors and the label, and `title` adds a file name after it.
+
+<Example
+  aria-label="Languages"
+  code={`
+<CodeBlock title="save.tsx">
+  {\`<Button onClick={save}>Save</Button>\`}
+</CodeBlock>
+<CodeBlock language="css" title="save.module.css">
+  {".save {\\n  margin-left: auto;\\n}"}
+</CodeBlock>
+<CodeBlock language="sh">npm install @asd14/ui</CodeBlock>
+`}>
+  <CodeBlock title="save.tsx">
+    {`<Button onClick={save}>Save</Button>`}
+  </CodeBlock>
+  <CodeBlock language="css" title="save.module.css">
+    {".save {\n  margin-left: auto;\n}"}
+  </CodeBlock>
+  <CodeBlock language="sh">npm install @asd14/ui</CodeBlock>
+</Example>
+
+## TSX
+
+Strings are green, tag names orange, attribute names yellow, the signs between
+them dim.
+
+<Example
+  aria-label="TSX"
+  code={`
+<CodeBlock title="icons.tsx">
+  {\`<InfoIcon label="Info" />\`}
+</CodeBlock>
+`}>
+  <CodeBlock title="icons.tsx">
+    {`<div className="flex items-center gap-2 font-mono">
+  <InfoIcon label="Info" />
+  <CheckIcon label="Check" />
+  <AlertIcon label="Alert" />
+</div>`}
+  </CodeBlock>
+</Example>
