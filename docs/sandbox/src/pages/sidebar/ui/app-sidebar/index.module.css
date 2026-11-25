@@ -1,0 +1,13 @@
+/* The Sidebar fills the height of the page. Here it fills a box of 16 rows,
+   2 short of its groups, so the groups scroll 2 rows between the header and
+   the footer */
+.layout {
+  composes: flex from global;
+  height: calc(16 * var(--asd14-unit-row));
+}
+
+/* Relative, not sticky: the Sidebar's lines draw from its box */
+.sidebar {
+  position: relative;
+  height: 100%;
+}

@@ -1,8 +1,11 @@
+import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 
 import sidebarCss from "../../../../../src/components/sidebar/sidebar.module.css?raw"
 import sidebarSource from "../../../../../src/components/sidebar/sidebar.tsx?raw"
 import { META } from "./meta.ts"
+import { AppSidebar } from "./ui/app-sidebar/index.tsx"
+import appSidebarSource from "./ui/app-sidebar/index.tsx?raw"
 
 <ComponentHeader
   title={META.title}
@@ -10,57 +13,12 @@ import { META } from "./meta.ts"
   modules={[sidebarCss]}
 />
 
-{/* Code alone, not rendered: the sidebar fills the height of the page */}
-
 ## App layout
 
-`Sidebar` sits left of `<main>` in a flex row, and fills the height of the page. Each `SidebarMenuButton` renders a link, and `isActive` marks the current page.
+`Sidebar` sits left of the page in a flex row, and fills the height of the page. `isActive` marks the current item. In an app, `render={<a href={…} />}` makes each `SidebarMenuButton` a link, and the current path picks the active one. An icon sits one column left of its label.
 
-```tsx
-import {
-  Button,
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@asd14/ui"
-import type { ReactNode } from "react"
+The example fills a box of 16 rows instead of the page, 2 rows short of its groups. The groups scroll between the header and the footer, one row at a time. Click an item to mark it.
 
-const AppLayout = ({ children }: { children: ReactNode }) => (
-  <div className="flex">
-    <Sidebar aria-label="Main">
-      <SidebarHeader>ontology</SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Model</SidebarGroupLabel>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children */}
-              <SidebarMenuButton isActive={true} render={<a href="#classes" />}>
-                Classes
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children */}
-              <SidebarMenuButton render={<a href="#properties" />}>
-                Properties
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarGroup>
-      </SidebarContent>
-      <SidebarFooter>
-        <Button variant="ghost">Settings</Button>
-      </SidebarFooter>
-    </Sidebar>
-    <main className="flex-1">{children}</main>
-  </div>
-)
-
-export { AppLayout }
-```
+<Example aria-label="App layout" code={appSidebarSource}>
+  <AppSidebar />
+</Example>
