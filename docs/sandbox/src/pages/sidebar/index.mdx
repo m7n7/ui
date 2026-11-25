@@ -17,7 +17,7 @@ import appSidebarSource from "./ui/app-sidebar/index.tsx?raw"
 
 `Sidebar` sits left of the page in a flex row, and fills the height of the page. `isActive` marks the current item. In an app, `render={<a href={…} />}` makes each `SidebarMenuButton` a link, and the current path picks the active one. An icon sits one column left of its label.
 
-The example fills a box of 16 rows instead of the page, 2 rows short of its groups. The groups scroll between the header and the footer, one row at a time. Click an item to mark it.
+The example fills a box of 16 rows instead of the page, 2 rows short of its groups. The groups scroll between the header and the footer, and each scroll rests on a row. Click an item to mark it.
 
 <Example aria-label="App layout" code={appSidebarSource}>
   <AppSidebar />

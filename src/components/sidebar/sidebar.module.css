@@ -81,9 +81,10 @@
     --asd14-space-after: 0;
   }
 
-  /* The content scrolls one row at a time, so each row stops on the grid.
+  /* A scroll of the content rests on a row, so each row stops on the grid.
    Each row is a snap point: a group at the row of the gap above it, its label
-   and each item at their own. `always` stops a scroll at the next row */
+   and each item at their own. The browser picks the distance, eg. 3 rows per
+   wheel notch, and snaps to the nearest row */
   .content {
     scroll-snap-type: y mandatory;
   }
@@ -96,7 +97,6 @@
   .group-label,
   .menu-item {
     scroll-snap-align: start;
-    scroll-snap-stop: always;
   }
 
   .footer {
