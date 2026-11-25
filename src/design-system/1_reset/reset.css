@@ -28,8 +28,12 @@
     box-sizing: border-box;
   }
 
+  /* No space around an element, unless a parent or a caller sets it, see
+     system.css. A `dialog` keeps the browser's `margin: auto`, which centers
+     it */
   *:not(dialog) {
-    margin: 0;
+    margin-block: var(--asd14-space-before, 0) var(--asd14-space-after, 0);
+    margin-inline: 0;
   }
 
   img,

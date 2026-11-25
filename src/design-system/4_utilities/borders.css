@@ -1,0 +1,46 @@
+/* Borders: width, radius and style */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  /* Border width */
+  .border {
+    border-width: var(--asd14-border-width-thin);
+  }
+  .border-2 {
+    border-width: var(--asd14-border-width-thick);
+  }
+  .border-0 {
+    border-width: 0;
+  }
+
+  .border-t {
+    border-top-width: var(--asd14-border-width-thin);
+  }
+  .border-r {
+    border-right-width: var(--asd14-border-width-thin);
+  }
+  .border-b {
+    border-bottom-width: var(--asd14-border-width-thin);
+  }
+  .border-l {
+    border-left-width: var(--asd14-border-width-thin);
+  }
+
+  /* Border radius */
+  .rounded-none {
+    border-radius: var(--asd14-radius-none);
+  }
+  .rounded-sm {
+    border-radius: var(--asd14-radius-sm);
+  }
+
+  /* Border style */
+  .border-solid {
+    border-style: solid;
+  }
+  .border-dashed {
+    border-style: dashed;
+  }
+  .border-dotted {
+    border-style: dotted;
+  }
+}

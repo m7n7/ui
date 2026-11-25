@@ -6,6 +6,25 @@
  * live in the levels above: the palette in themes/, the roles in semantic.css
  */
 
+/*
+ * The space before and after a block, in the block axis. Every element reads
+ * them in its margin, with its own space as the fallback, eg. a `p` reads
+ * `var(--asd14-space-before, 0) var(--asd14-space-after, 1 row)`. A parent or
+ * a caller sets them to change the space, eg. `stack-1` or `mt-2`.
+ *
+ * They do not inherit, so a value reaches only the element it is set on. They
+ * have no initial value, so an unset one falls back to the element's own
+ */
+@property --asd14-space-before {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --asd14-space-after {
+  syntax: "*";
+  inherits: false;
+}
+
 [data-asd14-color-scheme] {
   /* === SPACING === */
 

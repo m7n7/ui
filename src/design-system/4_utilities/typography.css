@@ -1,0 +1,46 @@
+/* Type: font weights, font families and text alignment */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  /* Font weights */
+  .font-regular {
+    font-weight: var(--asd14-font-weight-regular);
+  }
+  .font-bold {
+    font-weight: var(--asd14-font-weight-bold);
+  }
+
+  /* The font family, with the size and the line where one glyph fills one
+     cell */
+  .font-mono {
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+  }
+
+  /* The font of the headings, the code font when none is chosen. The rule
+     under a heading is drawn in the code font, so it takes its spacing */
+  .font-heading {
+    font-family: var(--asd14-font-heading, var(--asd14-font-mono));
+    letter-spacing: var(
+      --asd14-font-heading-spacing,
+      var(--asd14-font-mono-spacing)
+    );
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+  }
+
+  .font-heading::after {
+    letter-spacing: var(--asd14-font-mono-spacing);
+  }
+
+  /* Text alignment */
+  .text-left {
+    text-align: left;
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-right {
+    text-align: right;
+  }
+}

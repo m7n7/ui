@@ -86,7 +86,8 @@
     background-color: var(--asd14-bg-overlay);
     border: 0;
     border-radius: var(--asd14-surface-radius);
-    box-shadow: inset 0 0 0 var(--asd14-border-width-thin) var(--asd14-surface-line-color);
+    box-shadow: inset 0 0 0 var(--asd14-border-width-thin)
+      var(--asd14-surface-line-color);
   }
 
   :where(input, textarea, select):focus {
@@ -117,7 +118,9 @@
   /* An invalid field turns its edge red, drawn as the focus ring: on its own
      edge pixels, so nothing shifts. The text keeps its color. The focus ring
      wins on a focused field, since both use the outline */
-  :where(:is(input, textarea, select)[aria-invalid="true"]:not(:focus-visible)) {
+  :where(
+    :is(input, textarea, select)[aria-invalid="true"]:not(:focus-visible)
+  ) {
     outline: var(--asd14-border-width-thick) solid var(--asd14-color-error);
     outline-offset: var(--asd14-focus-offset);
   }
@@ -198,10 +201,12 @@
    * A filled box, as `Disclosure` draws it with the `bar` title style. The
    * summary is the title row, on `--asd14-bg-tertiary`, across the box. Closed,
    * the box is 1 row. Open, the body follows one row below the summary, with
-   * one cell of padding
+   * one cell of padding. It ends on one empty row, as a paragraph does
    */
   :where(details) {
     width: round(down, 100%, var(--asd14-unit-column));
+    margin-block: var(--asd14-space-before, 0)
+      var(--asd14-space-after, var(--asd14-unit-row));
     padding: 0 var(--asd14-unit-column);
     background-color: var(--asd14-bg-secondary);
   }
@@ -250,15 +255,8 @@
     content: "▼" / "";
   }
 
-  /* The last child ends on the padding, eg. a `p` with its margin. `:where()`
-     leaves the specificity of one pseudo-class, above the `p` rule */
-  :where(details) > :last-child {
-    margin-bottom: 0;
-  }
-
   :where(summary:hover) {
     background-color: var(--asd14-color-hover);
     color: var(--asd14-color-on-hover);
   }
-
 }

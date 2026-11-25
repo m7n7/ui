@@ -1,28 +1,36 @@
 /**
- * Gruvbox Design System Entry Point
+ * Design system entry point
  *
- * Import this file to get the complete design system:
- * - media.css
- * - reset.css
- * - system.css, level 1: grid, type, borders, radii and transitions
- * - semantic.css, level 3: the roles of the colors
- * - elements.css, the styles of the plain elements
- * - themes/*.css, level 2: each theme's palette and its exceptions
- * - forms.css
- * - fonts.css
- * - utilities.css
+ * Import this file to get the complete design system. Each folder is one
+ * cascade layer, numbered in the order of the statement below. A later layer
+ * wins, whatever the specificity. An app's own unlayered CSS beats them all:
+ *
+ * - 1_reset/: asd14.reset
+ * - 2_tokens/: asd14.tokens, the custom properties. Each kind reads only the
+ *   kinds above it, see docs/decisions/06:
+ *   - system.css, fonts.css: the system, eg. the grid and the type
+ *   - themes/: each theme's palette, and the semantic tokens it overrides
+ *   - semantic.css: the semantic tokens, eg. the roles of the colors
+ *   - The component tokens live in each component's CSS module
+ * - 3_html-elements/: asd14.html-elements, the plain HTML elements
+ * - 4_utilities/: asd14.utilities, one sublayer per file
+ * - Each component's CSS module, in src/components/: asd14.components
+ *
+ * media.css stays out of the layers: it holds only `@custom-media` rules
  */
 
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.utilities, asd14.components;
+
 @import "./media.css";
-@import "./reset.css";
-@import "./system.css";
-@import "./semantic.css";
-@import "./elements.css";
-@import "./themes/gruvbox.css";
-@import "./themes/gruvbox-material.css";
-@import "./themes/flexoki.css";
-@import "./themes/melange.css";
-@import "./themes/mutant.css";
-@import "./forms.css";
-@import "./fonts.css";
-@import "./utilities.css";
+@import "./1_reset/reset.css" layer(asd14.reset);
+@import "./2_tokens/system.css" layer(asd14.tokens);
+@import "./2_tokens/semantic.css" layer(asd14.tokens);
+@import "./2_tokens/themes/gruvbox.css" layer(asd14.tokens);
+@import "./2_tokens/themes/gruvbox-material.css" layer(asd14.tokens);
+@import "./2_tokens/themes/flexoki.css" layer(asd14.tokens);
+@import "./2_tokens/themes/melange.css" layer(asd14.tokens);
+@import "./2_tokens/themes/mutant.css" layer(asd14.tokens);
+@import "./2_tokens/fonts.css" layer(asd14.tokens);
+@import "./3_html-elements/elements.css" layer(asd14.html-elements);
+@import "./3_html-elements/forms.css" layer(asd14.html-elements);
+@import "./4_utilities/index.css" layer(asd14.utilities);

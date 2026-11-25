@@ -1,0 +1,20 @@
+/**
+ * Utility classes, one sublayer of asd14.utilities per group
+ *
+ * All utilities are global, to avoid CSS modules scoping. They apply inside the
+ * scheme element only, see elements.css. A later sublayer wins, so
+ * `md:flex`, in responsive, wins over `hidden`, in layout
+ */
+
+@layer layout, spacing, colors, typography, borders, pixel-corners, shadow, positioning, interactions, responsive;
+
+@import "./layout.css" layer(layout);
+@import "./spacing.css" layer(spacing);
+@import "./colors.css" layer(colors);
+@import "./typography.css" layer(typography);
+@import "./borders.css" layer(borders);
+@import "./pixel-corners.css" layer(pixel-corners);
+@import "./shadow.css" layer(shadow);
+@import "./positioning.css" layer(positioning);
+@import "./interactions.css" layer(interactions);
+@import "./responsive.css" layer(responsive);

@@ -1,0 +1,16 @@
+/* Positioning: the `position` of a box */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  .relative {
+    position: relative;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .sticky {
+    position: sticky;
+  }
+}

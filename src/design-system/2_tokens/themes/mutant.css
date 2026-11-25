@@ -61,8 +61,9 @@
   --asd14-dark-aqua: #1f7a3f;
   --asd14-dark-orange: #c8321c;
 
-  /* The accent is the text color, as Mutant's fills are black in light */
-  --asd14-color-accent: var(--asd14-fg-primary);
+  /* The accent is the tomato, as Mutant marks what matters with it. White text
+     on the light one, and dark0 on the dark one, keep 4.5:1 */
+  --asd14-color-accent: var(--asd14-orange);
 
   /* The focus fill alone shows the focus, and a hover takes the same fill */
   --asd14-field-focus-ring: none;
@@ -70,7 +71,6 @@
 
   /* A keyword takes the error color, a string the success color, a type
      the warning color, a tag the accent and a property the info color */
-  --asd14-code-tag: var(--asd14-color-accent);
   --asd14-code-property: var(--asd14-blue);
 }
 

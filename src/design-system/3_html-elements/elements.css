@@ -10,7 +10,7 @@
  * eg. the element another app mounts into:
  *
  * <div data-asd14-theme="gruvbox" data-asd14-color-scheme="dark">  - Gruvbox dark
- *   <div data-asd14-boundary>                                   - Not Gruvbox
+ *   <div data-asd14-boundary>                                   - No kit styles
  */
 
 /* === GLOBAL STYLES, INSIDE THE SCHEME ELEMENT ONLY === */
@@ -23,6 +23,17 @@
     font-family: var(--asd14-font-mono);
     color: var(--asd14-fg-primary);
     background-color: var(--asd14-bg-primary);
+  }
+
+  /* A container's first child has no space before it, and its last child
+     none after it, so the container's padding is the only space at its
+     edges. A parent's `stack-*` and a caller's `mt-*` or `mb-*` still win */
+  :first-child {
+    --asd14-space-before: 0;
+  }
+
+  :last-child {
+    --asd14-space-after: 0;
   }
 
   /* The kit loads no italic face, so emphasis takes an underline and no
@@ -49,6 +60,20 @@
     background-color: var(--asd14-color-accent);
   }
 
+  /* A link that opens a new tab ends with the Octicon `link-external`, as
+     `LinkExternalIcon` draws it: 2 columns by 1 row, in the link's color.
+     Screen readers read its alt text as part of the link's name */
+  :where(a[href][target="_blank"]:not([class]))::after {
+    content: "" / "Opens in a new tab";
+    display: inline-block;
+    width: calc(2 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    vertical-align: top;
+    background-color: currentcolor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+
   h1,
   h2,
   h3,
@@ -56,12 +81,17 @@
   h5,
   h6 {
     font-family: var(--asd14-font-heading, var(--asd14-font-mono));
-    letter-spacing: var(--asd14-font-heading-spacing, var(--asd14-font-mono-spacing));
+    letter-spacing: var(
+      --asd14-font-heading-spacing,
+      var(--asd14-font-mono-spacing)
+    );
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
     font-weight: var(--asd14-font-weight-bold);
-    margin-bottom: var(--asd14-unit-row);
-    margin-top: var(--asd14-unit-row);
+    /* 2 rows set a section apart from the one above, 1 row ties the heading
+       to its text */
+    margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
+      var(--asd14-space-after, var(--asd14-unit-row));
   }
 
   /* One size above the base, 2 columns by 2 rows per glyph, so the levels
@@ -121,8 +151,16 @@
     background-color: var(--asd14-inset-bg, var(--asd14-bg-secondary));
   }
 
-  p {
-    margin-bottom: var(--asd14-unit-row);
+  /* A block of prose ends on one empty row, as a paragraph does in a
+     terminal */
+  p,
+  ul,
+  ol,
+  pre,
+  table,
+  blockquote {
+    margin-block: var(--asd14-space-before, 0)
+      var(--asd14-space-after, var(--asd14-unit-row));
   }
 
   /* The prose takes the body font, the code font when none is chosen. Code
@@ -132,7 +170,10 @@
   dd,
   blockquote {
     font-family: var(--asd14-font-body, var(--asd14-font-mono));
-    letter-spacing: var(--asd14-font-body-spacing, var(--asd14-font-mono-spacing));
+    letter-spacing: var(
+      --asd14-font-body-spacing,
+      var(--asd14-font-mono-spacing)
+    );
   }
 
   /*
@@ -140,14 +181,6 @@
    * and the text starts on a column. The list pads by its marker width, so a
    * nested list starts under the text of its parent
    */
-  ul,
-  ol {
-    margin-bottom: var(--asd14-unit-row);
-  }
-
-  li > :is(ul, ol) {
-    margin-bottom: 0;
-  }
 
   li::marker {
     font-family: var(--asd14-font-mono);
@@ -206,7 +239,8 @@
     display: block;
     width: round(down, 100%, var(--asd14-unit-column));
     height: var(--asd14-unit-row);
-    margin: var(--asd14-unit-row) 0;
+    margin-block: var(--asd14-space-before, var(--asd14-unit-row))
+      var(--asd14-space-after, var(--asd14-unit-row));
     border: 0;
     overflow: hidden;
     /* The long text adds nothing to the width of the parent */
@@ -225,12 +259,17 @@
   }
 
   figure {
-    margin: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+    margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
+      var(--asd14-space-after, calc(2 * var(--asd14-unit-row)));
+    margin-inline: calc(2 * var(--asd14-unit-column));
   }
 
   figcaption {
     font-family: var(--asd14-font-body, var(--asd14-font-mono));
-    letter-spacing: var(--asd14-font-body-spacing, var(--asd14-font-mono-spacing));
+    letter-spacing: var(
+      --asd14-font-body-spacing,
+      var(--asd14-font-mono-spacing)
+    );
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
     color: var(--asd14-fg-tertiary);

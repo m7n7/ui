@@ -1,5 +1,5 @@
 /**
- * Build Cell Lines, the web font of `src/design-system/fonts/` that draws the
+ * Build Cell Lines, the web font of `src/design-system/2_tokens/fonts/` that draws the
  * line, block and shape glyphs on the 8×16px cell. It traces the glyphs of
  * the Gohu bitmap font, one square per lit pixel.
  *
@@ -38,7 +38,7 @@ const SHAPES = [
 const GOHU_URL = "https://github.com/hchargois/gohufont"
 const FONTS_DIR = path.join(
   import.meta.dirname,
-  "../../src/design-system/fonts"
+  "../../src/design-system/2_tokens/fonts"
 )
 // The created and modified time of the font, so a rebuild writes the same
 // bytes
@@ -201,7 +201,7 @@ type WrittenFont = {
 }
 
 /**
- * Write Cell Lines into `src/design-system/fonts/`.
+ * Write Cell Lines into `src/design-system/2_tokens/fonts/`.
  *
  * @returns The font it wrote
  */

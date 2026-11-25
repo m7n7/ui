@@ -1,0 +1,227 @@
+/* Layout: display, widths, flex and grid */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  /* Display */
+  .flex {
+    display: flex;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .block {
+    display: block;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .hidden {
+    display: none;
+  }
+
+  /* Snap the width down to whole columns, so a bordered box ends on a cell */
+  .snap-x {
+    width: round(down, 100%, var(--asd14-unit-column));
+  }
+
+  /* Round a width the content sets up to whole columns, eg. a tab's label.
+     A browser without `calc-size` keeps the content's width */
+  .snap-content-x {
+    width: calc-size(fit-content, round(up, size, var(--asd14-unit-column)));
+  }
+
+  /* Width constraints */
+  .max-width-sm {
+    max-width: calc(48 * var(--asd14-unit-column)); /* 384px */
+  }
+  .max-width-md {
+    max-width: calc(56 * var(--asd14-unit-column)); /* 448px */
+  }
+  .max-width-lg {
+    max-width: calc(64 * var(--asd14-unit-column)); /* 512px */
+  }
+  .max-width-xl {
+    max-width: calc(72 * var(--asd14-unit-column)); /* 576px */
+  }
+  .max-width-2xl {
+    max-width: calc(84 * var(--asd14-unit-column)); /* 672px */
+  }
+  .max-width-3xl {
+    max-width: calc(96 * var(--asd14-unit-column)); /* 768px */
+  }
+  .max-width-4xl {
+    max-width: calc(112 * var(--asd14-unit-column)); /* 896px */
+  }
+  .max-width-5xl {
+    max-width: calc(128 * var(--asd14-unit-column)); /* 1024px */
+  }
+  .max-width-6xl {
+    max-width: calc(144 * var(--asd14-unit-column)); /* 1152px */
+  }
+  .max-width-7xl {
+    max-width: calc(160 * var(--asd14-unit-column)); /* 1280px */
+  }
+
+  /* Flex utilities */
+  .flex-row {
+    flex-direction: row;
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .flex-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .items-start {
+    align-items: flex-start;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-stretch {
+    align-items: stretch;
+  }
+
+  .justify-start {
+    justify-content: flex-start;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-around {
+    justify-content: space-around;
+  }
+
+  .flex-1 {
+    flex: 1 1 0%;
+  }
+  .flex-auto {
+    flex: 1 1 auto;
+  }
+  .flex-none {
+    flex: none;
+  }
+
+  /* Grid utilities */
+  /* Each column takes a whole number of columns of the grid, so a bordered
+     child ends on a cell. The space left over sits after the last column.
+     `gap-N` sets `--asd14-gap-column`, which the track sizes subtract */
+  .grid-cols-1 {
+    grid-template-columns: repeat(
+      1,
+      round(
+        down,
+        calc((100% - 0 * var(--asd14-gap-column, 0px)) / 1),
+        var(--asd14-unit-column)
+      )
+    );
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(
+      2,
+      round(
+        down,
+        calc((100% - 1 * var(--asd14-gap-column, 0px)) / 2),
+        var(--asd14-unit-column)
+      )
+    );
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(
+      3,
+      round(
+        down,
+        calc((100% - 2 * var(--asd14-gap-column, 0px)) / 3),
+        var(--asd14-unit-column)
+      )
+    );
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(
+      4,
+      round(
+        down,
+        calc((100% - 3 * var(--asd14-gap-column, 0px)) / 4),
+        var(--asd14-unit-column)
+      )
+    );
+  }
+  .grid-cols-6 {
+    grid-template-columns: repeat(
+      6,
+      round(
+        down,
+        calc((100% - 5 * var(--asd14-gap-column, 0px)) / 6),
+        var(--asd14-unit-column)
+      )
+    );
+  }
+  .grid-cols-12 {
+    grid-template-columns: repeat(
+      12,
+      round(
+        down,
+        calc((100% - 11 * var(--asd14-gap-column, 0px)) / 12),
+        var(--asd14-unit-column)
+      )
+    );
+  }
+
+  /* A child spans N columns of the grid, and the gaps between them. Each
+     column and each gap is whole cells, so the span is too */
+  .col-span-1 {
+    grid-column: span 1 / span 1;
+  }
+  .col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+  .col-span-3 {
+    grid-column: span 3 / span 3;
+  }
+  .col-span-4 {
+    grid-column: span 4 / span 4;
+  }
+  .col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+  .col-span-6 {
+    grid-column: span 6 / span 6;
+  }
+  .col-span-7 {
+    grid-column: span 7 / span 7;
+  }
+  .col-span-8 {
+    grid-column: span 8 / span 8;
+  }
+  .col-span-9 {
+    grid-column: span 9 / span 9;
+  }
+  .col-span-10 {
+    grid-column: span 10 / span 10;
+  }
+  .col-span-11 {
+    grid-column: span 11 / span 11;
+  }
+  .col-span-12 {
+    grid-column: span 12 / span 12;
+  }
+  /* Every column, from the first line to the last */
+  .col-span-full {
+    grid-column: 1 / -1;
+  }
+}

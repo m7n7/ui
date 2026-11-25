@@ -1,0 +1,23 @@
+/* Interactions: the cursor and the text selection */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .cursor-default {
+    cursor: default;
+  }
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
+
+  .select-none {
+    user-select: none;
+  }
+  .select-text {
+    user-select: text;
+  }
+  .select-all {
+    user-select: all;
+  }
+}

@@ -1,0 +1,200 @@
+/*
+ * Pixel corners: each corner of a box loses a staircase of square steps, as a
+ * bitmap font rounds a corner. `pxb-1` cuts 1 step, `pxb-2` cuts 2:
+ *
+ *   pxb-1       pxb-2
+ *   ·██████·    ··████··
+ *   ████████    ·██████·
+ *   ████████    ████████
+ *
+ * A step is `--asd14-pxb-unit-size` square, 2px unless a component sets its
+ * own on its element, eg. the Infotip's 3px. Two classes add up, eg.
+ * `pxb-1-top pxb-2-bottom`.
+ *
+ * The cut hides what the element paints past the staircase, eg. the corner of
+ * its border and the strips of the `shadow` utility. A focused element drops
+ * the cut, so the focus ring draws outside it, against the page, as on every
+ * other element
+ */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  /* One polygon for every class. A corner without a class takes 0 steps:
+     its points fall on the corner. `:where()` keeps the specificity at zero,
+     so each class below sets its own corners */
+  :where(
+    .pxb-1,
+    .pxb-2,
+    .pxb-1-top,
+    .pxb-2-top,
+    .pxb-1-right,
+    .pxb-2-right,
+    .pxb-1-bottom,
+    .pxb-2-bottom,
+    .pxb-1-left,
+    .pxb-2-left,
+    .pxb-1-top-left,
+    .pxb-2-top-left,
+    .pxb-1-top-right,
+    .pxb-2-top-right,
+    .pxb-1-bottom-right,
+    .pxb-2-bottom-right,
+    .pxb-1-bottom-left,
+    .pxb-2-bottom-left
+  ) {
+    --asd14-pxb-unit-size: 2px;
+    --asd14-pxb-top-left: 0;
+    --asd14-pxb-top-right: 0;
+    --asd14-pxb-bottom-right: 0;
+    --asd14-pxb-bottom-left: 0;
+    /* The first and the second step of each corner, 0 where it cuts fewer */
+    --asd14-pxb-tl1: calc(
+      min(var(--asd14-pxb-top-left), 1) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-tl2: calc(
+      max(var(--asd14-pxb-top-left) - 1, 0) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-tr1: calc(
+      min(var(--asd14-pxb-top-right), 1) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-tr2: calc(
+      max(var(--asd14-pxb-top-right) - 1, 0) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-br1: calc(
+      min(var(--asd14-pxb-bottom-right), 1) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-br2: calc(
+      max(var(--asd14-pxb-bottom-right) - 1, 0) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-bl1: calc(
+      min(var(--asd14-pxb-bottom-left), 1) * var(--asd14-pxb-unit-size)
+    );
+    --asd14-pxb-bl2: calc(
+      max(var(--asd14-pxb-bottom-left) - 1, 0) * var(--asd14-pxb-unit-size)
+    );
+    clip-path: polygon(
+      /* Top left, from the left edge to the top edge */ 0
+        calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)),
+      var(--asd14-pxb-tl1) calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)),
+      var(--asd14-pxb-tl1) var(--asd14-pxb-tl1),
+      calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)) var(--asd14-pxb-tl1),
+      calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)) 0,
+      /* Top right */ calc(100% - var(--asd14-pxb-tr1) - var(--asd14-pxb-tr2)) 0,
+      calc(100% - var(--asd14-pxb-tr1) - var(--asd14-pxb-tr2))
+        var(--asd14-pxb-tr1),
+      calc(100% - var(--asd14-pxb-tr1)) var(--asd14-pxb-tr1),
+      calc(100% - var(--asd14-pxb-tr1))
+        calc(var(--asd14-pxb-tr1) + var(--asd14-pxb-tr2)),
+      100% calc(var(--asd14-pxb-tr1) + var(--asd14-pxb-tr2)),
+      /* Bottom right */ 100%
+        calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2)),
+      calc(100% - var(--asd14-pxb-br1))
+        calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2)),
+      calc(100% - var(--asd14-pxb-br1)) calc(100% - var(--asd14-pxb-br1)),
+      calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2))
+        calc(100% - var(--asd14-pxb-br1)),
+      calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2)) 100%,
+      /* Bottom left */ calc(var(--asd14-pxb-bl1) + var(--asd14-pxb-bl2)) 100%,
+      calc(var(--asd14-pxb-bl1) + var(--asd14-pxb-bl2))
+        calc(100% - var(--asd14-pxb-bl1)),
+      var(--asd14-pxb-bl1) calc(100% - var(--asd14-pxb-bl1)),
+      var(--asd14-pxb-bl1)
+        calc(100% - var(--asd14-pxb-bl1) - var(--asd14-pxb-bl2)),
+      0 calc(100% - var(--asd14-pxb-bl1) - var(--asd14-pxb-bl2))
+    );
+  }
+
+  :where(
+    .pxb-1,
+    .pxb-2,
+    .pxb-1-top,
+    .pxb-2-top,
+    .pxb-1-right,
+    .pxb-2-right,
+    .pxb-1-bottom,
+    .pxb-2-bottom,
+    .pxb-1-left,
+    .pxb-2-left,
+    .pxb-1-top-left,
+    .pxb-2-top-left,
+    .pxb-1-top-right,
+    .pxb-2-top-right,
+    .pxb-1-bottom-right,
+    .pxb-2-bottom-right,
+    .pxb-1-bottom-left,
+    .pxb-2-bottom-left
+  ):focus-visible {
+    clip-path: none;
+  }
+
+  /* All four corners */
+  .pxb-1 {
+    --asd14-pxb-top-left: 1;
+    --asd14-pxb-top-right: 1;
+    --asd14-pxb-bottom-right: 1;
+    --asd14-pxb-bottom-left: 1;
+  }
+  .pxb-2 {
+    --asd14-pxb-top-left: 2;
+    --asd14-pxb-top-right: 2;
+    --asd14-pxb-bottom-right: 2;
+    --asd14-pxb-bottom-left: 2;
+  }
+  /* The two corners of one side */
+  .pxb-1-top {
+    --asd14-pxb-top-left: 1;
+    --asd14-pxb-top-right: 1;
+  }
+  .pxb-2-top {
+    --asd14-pxb-top-left: 2;
+    --asd14-pxb-top-right: 2;
+  }
+  .pxb-1-right {
+    --asd14-pxb-top-right: 1;
+    --asd14-pxb-bottom-right: 1;
+  }
+  .pxb-2-right {
+    --asd14-pxb-top-right: 2;
+    --asd14-pxb-bottom-right: 2;
+  }
+  .pxb-1-bottom {
+    --asd14-pxb-bottom-right: 1;
+    --asd14-pxb-bottom-left: 1;
+  }
+  .pxb-2-bottom {
+    --asd14-pxb-bottom-right: 2;
+    --asd14-pxb-bottom-left: 2;
+  }
+  .pxb-1-left {
+    --asd14-pxb-top-left: 1;
+    --asd14-pxb-bottom-left: 1;
+  }
+  .pxb-2-left {
+    --asd14-pxb-top-left: 2;
+    --asd14-pxb-bottom-left: 2;
+  }
+  /* One corner */
+  .pxb-1-top-left {
+    --asd14-pxb-top-left: 1;
+  }
+  .pxb-2-top-left {
+    --asd14-pxb-top-left: 2;
+  }
+  .pxb-1-top-right {
+    --asd14-pxb-top-right: 1;
+  }
+  .pxb-2-top-right {
+    --asd14-pxb-top-right: 2;
+  }
+  .pxb-1-bottom-right {
+    --asd14-pxb-bottom-right: 1;
+  }
+  .pxb-2-bottom-right {
+    --asd14-pxb-bottom-right: 2;
+  }
+  .pxb-1-bottom-left {
+    --asd14-pxb-bottom-left: 1;
+  }
+  .pxb-2-bottom-left {
+    --asd14-pxb-bottom-left: 2;
+  }
+}

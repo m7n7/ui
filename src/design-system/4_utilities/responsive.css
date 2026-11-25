@@ -1,0 +1,48 @@
+/* Responsive: `display` from a breakpoint up, eg. `md:flex` */
+
+@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+  @media (--asd14-sm-up) {
+    .sm\:block {
+      display: block;
+    }
+    .sm\:hidden {
+      display: none;
+    }
+    .sm\:flex {
+      display: flex;
+    }
+    .sm\:grid {
+      display: grid;
+    }
+  }
+
+  @media (--asd14-md-up) {
+    .md\:block {
+      display: block;
+    }
+    .md\:hidden {
+      display: none;
+    }
+    .md\:flex {
+      display: flex;
+    }
+    .md\:grid {
+      display: grid;
+    }
+  }
+
+  @media (--asd14-lg-up) {
+    .lg\:block {
+      display: block;
+    }
+    .lg\:hidden {
+      display: none;
+    }
+    .lg\:flex {
+      display: flex;
+    }
+    .lg\:grid {
+      display: grid;
+    }
+  }
+}

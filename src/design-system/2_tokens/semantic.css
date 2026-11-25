@@ -31,7 +31,7 @@
      block than the page: the darkest color nearly vanishes on it */
   --asd14-shadow-color: var(--asd14-dark3);
 
-  /* The grid of GridBlock lightens every other cell, or the lines of the
+  /* The grid of GridBox lightens every other cell, or the lines of the
      cells, below it, by one step, so the fills stay apart */
   --asd14-grid-cell-color: var(--asd14-dark0);
   /* A line is 1px, so it takes a larger step than a cell */
@@ -69,7 +69,7 @@
   /* Shadow, for the `shadow` utility and the Dialog backdrop */
   --asd14-shadow-color: var(--asd14-dark0-hard);
 
-  /* The grid of GridBlock darkens every other cell, or the lines of the
+  /* The grid of GridBox darkens every other cell, or the lines of the
      cells, below it, by one step, so the fills stay apart */
   --asd14-grid-cell-color: var(--asd14-light0-soft);
   /* A line is 1px, so it takes a larger step than a cell */
