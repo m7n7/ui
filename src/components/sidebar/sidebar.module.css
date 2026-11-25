@@ -101,9 +101,14 @@
   /*
  * The menu button is a ghost `Button`. `.menu` raises the specificity above
  * the Button classes, so these rules win whatever order the bundler loads
- * the two modules in
+ * the two modules in. `flex` makes it a block: an inline button sits on the
+ * baseline of its item, and the item grows by the descent of the font.
+ * Chrome lays out an icon in a flex button 3px past the button's bottom, so
+ * the content would scroll 3px further. `contain: layout` keeps it inside
  */
   .menu .menu-button {
+    display: flex;
+    contain: layout;
     justify-content: flex-start;
     gap: 0 var(--asd14-unit-column);
     width: 100%;
