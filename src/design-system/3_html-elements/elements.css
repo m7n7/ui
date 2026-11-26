@@ -144,11 +144,10 @@
     line-height: var(--asd14-unit-row);
   }
 
-  /* Inline code sits on a fill, so it stands apart from the text around it.
-     A Box on `bg-secondary` sets `--asd14-inset-bg`, so the fill still shows.
-     Code in a `pre` takes the fill of its block */
+  /* Inline code sits on the inset fill, so it stands apart from the text
+     around it. Code in a `pre` takes the fill of its block */
   :where(code:not(pre code)) {
-    background-color: var(--asd14-inset-bg, var(--asd14-bg-secondary));
+    background-color: var(--asd14-bg-inset);
   }
 
   /* A block of prose ends on one empty row, as a paragraph does in a

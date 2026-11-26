@@ -127,6 +127,10 @@
   /* The ring of a focused field. A theme sets `none` when the focus fill
      alone shows the focus */
   --asd14-field-focus-ring: var(--asd14-focus-ring);
+  /* The fill of a part that sets itself apart from the fill around it, eg.
+     inline code. A component with a fill of its own sets it for the elements
+     inside it, eg. Box */
+  --asd14-bg-inset: var(--asd14-bg-secondary);
 }
 
 /*

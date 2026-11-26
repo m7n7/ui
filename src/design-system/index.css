@@ -15,13 +15,16 @@
  * - 3_html-elements/: asd14.html-elements, the plain HTML elements
  * - asd14.components: each component's CSS module, in src/components/, so it
  *   has no folder here
- * - 5_utilities/: asd14.utilities, one sublayer per file. Last, so a utility
+ * - asd14.children: a component's rules for its children's parts, in its CSS
+ *   module, so it has no folder here either. After the components, so a parent
+ *   wins over its child, see docs/decisions/12
+ * - 6_utilities/: asd14.utilities, one sublayer per file. Last, so a utility
  *   wins over a component, see docs/decisions/10
  *
  * media.css stays out of the layers: it holds only `@custom-media` rules
  */
 
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @import "./media.css";
 @import "./1_reset/reset.css" layer(asd14.reset);
@@ -34,4 +37,4 @@
 @import "./2_tokens/fonts.css" layer(asd14.tokens);
 @import "./3_html-elements/elements.css" layer(asd14.html-elements);
 @import "./3_html-elements/forms.css" layer(asd14.html-elements);
-@import "./5_utilities/index.css" layer(asd14.utilities);
+@import "./6_utilities/index.css" layer(asd14.utilities);

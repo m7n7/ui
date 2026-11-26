@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -71,11 +71,16 @@
     color: var(--asd14-color-on-hover);
   }
 
-  /* The reverse fill of Box's `reverse` title and the Dialog's title badge */
+  /* The reverse fill of Box's `reverse` title and the Dialog's title badge.
+   The text takes the fill around the tabs: the page's, or a Box's */
   .tab[data-active] {
-    color: var(--asd14-box-fill, var(--asd14-bg-primary));
+    color: var(--asd14-bg-primary);
     font-weight: var(--asd14-font-weight-bold);
-    background-color: var(--asd14-box-line-color, var(--asd14-fg-secondary));
+    background-color: var(--asd14-fg-secondary);
+  }
+
+  .is-in-box > .row > .list > .tab[data-active] {
+    color: var(--asd14-bg-secondary);
   }
 
   /* The toolbar sits at the end of the row */

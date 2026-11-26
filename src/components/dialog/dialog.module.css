@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
   /**
@@ -42,8 +42,8 @@
   /* The focused window casts the shadow solid, as decision 04 says. Base UI
    draws a `div`, not a modal `<dialog>`, so the `:modal` rule of the `shadow`
    utility misses it */
-  .base :global(.shadow)::after {
-    mask: none;
+  .base {
+    --asd14-shadow-mask: none;
   }
 
   /* The line takes its own row, on pixel 7 of it, as `hr` draws it. The buttons

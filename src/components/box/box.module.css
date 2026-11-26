@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
   /*
@@ -17,10 +17,10 @@
     width: round(down, 100%, var(--asd14-unit-column));
     /* CodeBlock sets `--asd14-box-bg` for a fill of its own */
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
-    /* The inset fill, other than its Box's, eg. for inline code and the top
-     of an IsoStack slab. On `bg-primary` it keeps its own `bg-secondary`.
-     CodeBlock's fill holds no inline code */
-    --asd14-inset-bg: var(--asd14-bg-tertiary);
+    /* The inset fill, other than its Box's, for the elements inside it, eg.
+     inline code and the top of an IsoStack slab. CodeBlock's fill holds no
+     inline code */
+    --asd14-bg-inset: var(--asd14-bg-tertiary);
     /* Callout sets `--asd14-box-line-color` for a frame of its own color. It
      colors the frame, the rule, the tab and the legend-reverse block */
     --asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-color));
@@ -38,22 +38,22 @@
    its own. The fills alternate by depth */
   .base .base {
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
-    --asd14-inset-bg: initial;
+    --asd14-bg-inset: var(--asd14-bg-secondary);
   }
 
   .base .base .base {
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
-    --asd14-inset-bg: var(--asd14-bg-tertiary);
+    --asd14-bg-inset: var(--asd14-bg-tertiary);
   }
 
   .base .base .base .base {
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
-    --asd14-inset-bg: initial;
+    --asd14-bg-inset: var(--asd14-bg-secondary);
   }
 
   /* A bar title has its own `bg-tertiary` fill */
   .variant-bar > .header {
-    --asd14-inset-bg: initial;
+    --asd14-bg-inset: var(--asd14-bg-secondary);
   }
 
   .frame {

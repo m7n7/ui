@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
   /*
@@ -94,7 +94,7 @@
   }
 
   .top {
-    fill: var(--asd14-inset-bg, var(--asd14-bg-secondary));
+    fill: var(--asd14-bg-inset);
     stroke: var(--asd14-line-color);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;

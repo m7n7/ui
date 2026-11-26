@@ -15,6 +15,9 @@
    *
    * It takes its unit's corners, so a rounded unit casts a rounded shadow.
    *
+   * `--asd14-shadow-mask` sets the dots, and `none` casts it solid. A modal
+   * dialog sets it for every unit inside it.
+   *
    * `--asd14-shadow-x` and `--asd14-shadow-y` move the shadow from its place, 1
    * column right and half a row down. A unit that moves sets them to move back
    * as far, so its shadow stays where it was, eg. a hovered Button.
@@ -49,11 +52,10 @@
     /* The chessboard at 1px a square: the shadow color on every other
        pixel, so the browser never blends two colors */
     background: var(--asd14-shadow-color);
-    mask: var(--asd14-grid-chessboard) 0 0 / 2px 2px;
+    mask: var(--asd14-shadow-mask, var(--asd14-grid-chessboard) 0 0 / 2px 2px);
     pointer-events: none;
   }
-  :modal.shadow::after,
-  :modal .shadow::after {
-    mask: none;
+  :modal {
+    --asd14-shadow-mask: none;
   }
 }

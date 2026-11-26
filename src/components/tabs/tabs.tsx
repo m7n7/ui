@@ -40,6 +40,14 @@ type TabsProps<TValue extends string = string> = {
    * @default "line"
    */
   "variant"?: TabsVariant
+  /**
+   * Whether the tabs sit on a Box's fill, so the text of the selected tab
+   * takes that fill
+   *
+   * @default false
+   */
+  // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
+  "isInBox"?: boolean
 }
 
 /**
@@ -68,9 +76,15 @@ const Tabs = <TValue extends string = string>({
   onChange,
   toolbar,
   variant = "line",
+  isInBox = false,
 }: TabsProps<TValue>) => (
   <BaseTabs.Root
-    className={cn("font-mono", css[`variant-${variant}`], className)}
+    className={cn(
+      "font-mono",
+      css[`variant-${variant}`],
+      isInBox && css["is-in-box"],
+      className
+    )}
     value={value}
     defaultValue={
       value === undefined ? (defaultValue ?? tabs[0]?.value) : undefined

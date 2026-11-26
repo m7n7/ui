@@ -1,5 +1,5 @@
 /* Fixes the order of the kit's layers, if this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
   .base {
@@ -131,16 +131,18 @@
     padding: 0;
     list-style: none;
   }
+}
 
+@layer asd14.children {
   /*
- * The menu button is a ghost `Button`. `.menu` raises the specificity above
- * the Button classes, so these rules win whatever order the bundler loads
- * the two modules in. `flex` makes it a block: an inline button sits on the
- * baseline of its item, and the item grows by the descent of the font.
+ * The menu button is a ghost `Button`, Sidebar's child, so these rules sit in
+ * `asd14.children` and win over Button's own, see decisions/12. `flex` makes
+ * it a block: an inline button sits on the baseline of its item, and the
+ * item grows by the descent of the font.
  * Chrome lays out an icon in a flex button 3px past the button's bottom, so
  * the content would scroll 3px further. `contain: layout` keeps it inside
  */
-  .menu .menu-button {
+  .menu-button {
     display: flex;
     contain: layout;
     justify-content: flex-start;
@@ -153,18 +155,18 @@
     color: var(--asd14-fg-secondary);
   }
 
-  .menu .menu-button:hover {
+  .menu-button:hover {
     background-color: var(--asd14-color-hover);
     color: var(--asd14-color-on-hover);
   }
 
   /* The ring stays inside: the full-width button would clip an outside ring
    against the overflow of `.content` */
-  .menu .menu-button:focus-visible {
+  .menu-button:focus-visible {
     outline-offset: -2px;
   }
 
-  .menu .menu-button[aria-current="page"] {
+  .menu-button[aria-current="page"] {
     font-weight: var(--asd14-font-weight-bold);
     color: var(--asd14-fg-primary);
     background-color: var(--asd14-bg-tertiary);

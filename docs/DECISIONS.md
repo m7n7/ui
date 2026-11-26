@@ -1,5 +1,6 @@
 # Decisions - @asd14/ui
 
+- [12. A component owns its look and its children's](decisions/12.a-component-owns-its-look-and-its-childrens.md)
 - [11. Space blocks through two vars](decisions/11.space-blocks-through-two-vars.md)
 - [10. Ship the CSS in cascade layers](decisions/10.ship-the-css-in-cascade-layers.md)
 - [09. Draw icons and marks as SVG, one component per icon](decisions/09.draw-icons-as-svg-components.md)
