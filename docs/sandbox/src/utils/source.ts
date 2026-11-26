@@ -4,7 +4,7 @@
  *
  * @example
  * findCommentSummary(buttonSource, "Button")
- * // => "Button component with multiple variants and sizes. …"
+ * // => "A rectangle of various looks, tones and sizes, which the user clicks to run an action."
  */
 const findCommentSummary = (source: string, name: string): string => {
   const lines = source.split("\n")

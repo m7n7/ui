@@ -46,9 +46,8 @@ type ButtonProps = useRender.ComponentProps<"button"> & {
   )
 
 /**
- * Pass `render` to draw another element, eg. a link, in the look of a
- * button. Size `inline` is one row high with no side padding, so the button
- * is as wide as its label. It accepts only the `ghost` and `link` variants.
+ * A rectangle of various looks, tones and sizes, which the user clicks to run
+ * an action.
  *
  * @example
  * <Button tone="error" size="sm">Delete</Button>
