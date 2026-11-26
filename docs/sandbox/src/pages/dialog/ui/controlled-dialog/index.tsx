@@ -15,7 +15,7 @@ const ControlledDialog: FC = () => {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => {
           setIsOpen(true)
         }}>
@@ -25,7 +25,7 @@ const ControlledDialog: FC = () => {
         <p className="font-mono">Delete the class Person and its 3 links?</p>
         <div className="flex gap-2">
           <Button
-            variant="destructive"
+            tone="error"
             onClick={() => {
               setIsOpen(false)
             }}>

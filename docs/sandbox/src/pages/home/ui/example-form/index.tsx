@@ -78,9 +78,9 @@ const ExampleForm: FC = () => {
       <div className="flex flex-wrap items-start gap-2">
         <Button type="submit">Save</Button>
         <Button variant="secondary">Preview</Button>
-        <Button variant="outline">Cancel</Button>
+        <Button variant="secondary">Cancel</Button>
         <Button variant="ghost">Reset</Button>
-        <Button variant="destructive">Delete</Button>
+        <Button tone="error">Delete</Button>
         <Button variant="link">Help</Button>
       </div>
     </form>

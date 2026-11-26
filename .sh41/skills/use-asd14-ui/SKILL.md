@@ -238,7 +238,7 @@ The kit has four levels of tokens. An app reads two of them:
 
 ```tsx
 {/* eslint-disable-next-line jsx-a11y/anchor-has-content -- Base UI fills the anchor with the children */}
-<Button variant="outline" render={<a href="/settings" />}>
+<Button variant="secondary" render={<a href="/settings" />}>
   Settings
 </Button>
 ```

@@ -164,7 +164,7 @@ const SignInForm: FC = () => {
               {isPending ? "Signing in…" : "Sign in"}
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               onClick={() => {
                 setStatus("github")
               }}>

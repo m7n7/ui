@@ -23,12 +23,12 @@ Pass `isOpen` with `onChange`. Esc, a click outside and Close call
   code={`
 const [isOpen, setIsOpen] = useState(false)
 
-<Button variant="outline" onClick={() => setIsOpen(true)}>
+<Button variant="secondary" onClick={() => setIsOpen(true)}>
   Open
 </Button>
 <Dialog title="Delete class" isOpen={isOpen} onChange={setIsOpen}>
   <p>Delete the class Person and its 3 links?</p>
-  <Button variant="destructive" onClick={() => setIsOpen(false)}>
+  <Button tone="error" onClick={() => setIsOpen(false)}>
     Delete
   </Button>
 </Dialog>

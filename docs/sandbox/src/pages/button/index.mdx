@@ -1,4 +1,4 @@
-import { Button, GearIcon } from "@asd14/ui"
+import { Button, GearIcon, Input } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 
@@ -14,33 +14,103 @@ import { META } from "./meta.ts"
 
 ## Variants
 
-A raised button casts the shadow. It moves halfway onto it on hover, and fully
-while the user presses it.
+`variant` sets the look.
+
+- `solid`, `secondary` and `input` are raised: they cast a shadow
+  - On hover they move halfway onto it, and on press all the way
+- `ghost` and `link` do not draw a fill
+  - On hover, `ghost` fills and `link` underlines
 
 <Example
   aria-label="Variants"
   code={`
-<Button>Save</Button>
-<Button variant="secondary">Cancel</Button>
-<Button variant="outline">Preview</Button>
-<Button variant="destructive">Delete</Button>
-<Button variant="ghost">Skip</Button>
-<Button variant="link">Read more</Button>
+<Button variant="solid">Solid</Button>
+<Button variant="secondary">Secondary</Button>
+<Button variant="input">Input</Button>
+<Button variant="ghost">Ghost</Button>
+<Button variant="link">Link</Button>
 `}>
   <div className="flex flex-wrap gap-2">
-    <Button>Save</Button>
-    <Button variant="secondary">Cancel</Button>
-    <Button variant="outline">Preview</Button>
-    <Button variant="destructive">Delete</Button>
-    <Button variant="ghost">Skip</Button>
-    <Button variant="link">Read more</Button>
+    <Button variant="solid">Solid</Button>
+    <Button variant="secondary">Secondary</Button>
+    <Button variant="input">Input</Button>
+    <Button variant="ghost">Ghost</Button>
+    <Button variant="link">Link</Button>
+  </div>
+</Example>
+
+## Tones
+
+`tone` sets the role color, eg. `error` for a destructive action.
+
+- `solid` fills with it
+- `link` colors its text with it
+- `secondary`, `input` and `ghost` ignore it
+
+<Example
+  aria-label="Tones"
+  code={`
+<Button tone="accent">Accent</Button>
+<Button tone="success">Success</Button>
+<Button tone="warning">Warning</Button>
+<Button tone="error">Error</Button>
+<Button tone="info">Info</Button>
+<Button tone="important">Important</Button>
+
+<Button variant="link" tone="accent">Accent</Button>
+<Button variant="link" tone="success">Success</Button>
+<Button variant="link" tone="warning">Warning</Button>
+<Button variant="link" tone="error">Error</Button>
+<Button variant="link" tone="info">Info</Button>
+<Button variant="link" tone="important">Important</Button>
+`}>
+  <div className="stack-1">
+    <div className="flex flex-wrap gap-2">
+      <Button tone="accent">Accent</Button>
+      <Button tone="success">Success</Button>
+      <Button tone="warning">Warning</Button>
+      <Button tone="error">Error</Button>
+      <Button tone="info">Info</Button>
+      <Button tone="important">Important</Button>
+    </div>
+    <div className="flex flex-wrap gap-2">
+      <Button variant="link" tone="accent">Accent</Button>
+      <Button variant="link" tone="success">Success</Button>
+      <Button variant="link" tone="warning">Warning</Button>
+      <Button variant="link" tone="error">Error</Button>
+      <Button variant="link" tone="info">Info</Button>
+      <Button variant="link" tone="important">Important</Button>
+    </div>
+  </div>
+</Example>
+
+## Next to a field
+
+`input` variant uses a field's fill, border and corner radius, as the theme sets them.
+
+<Example
+  aria-label="Next to a field"
+  code={`
+<div className="flex gap-1">
+  <Input className="flex-1" aria-label="Folder" defaultValue="~/notes" />
+  <Button variant="input">Browse</Button>
+</div>
+`}>
+  <div className="flex gap-1">
+    <Input className="flex-1" aria-label="Folder" defaultValue="~/notes" />
+    <Button variant="input">Browse</Button>
   </div>
 </Example>
 
 ## Sizes
 
-The height sets the rows, and the label centers in them. `inline` takes the
-cells of its label.
+`size` sets the height in rows.
+
+- Label is centered in that height
+- `inline` is one row high and as wide as its label, for a button inside a line
+of text
+  - Only `ghost` and `link` accept it. A raised button's shadow would
+  cover the next word and the line below
 
 <Example
   aria-label="Sizes"
@@ -54,7 +124,6 @@ cells of its label.
 <Button size="inline" variant="ghost">
   Inline
 </Button>
-<Button disabled={true}>Disabled</Button>
 `}>
   <div className="flex flex-wrap items-center gap-2">
     <Button size="sm">Small</Button>
@@ -62,7 +131,24 @@ cells of its label.
     <Button size="lg">Large</Button>
     <Button size="icon" aria-label="Settings"><GearIcon /></Button>
     <Button size="inline" variant="ghost">Inline</Button>
-    <Button disabled={true}>Disabled</Button>
+  </div>
+</Example>
+
+## Disabled
+
+`disabled` dims the label. A raised button turns gray and keeps its shadow.
+
+<Example
+  aria-label="Disabled"
+  code={`
+<Button disabled={true}>Solid</Button>
+<Button variant="secondary" disabled={true}>Secondary</Button>
+<Button variant="ghost" disabled={true}>Ghost</Button>
+`}>
+  <div className="flex flex-wrap gap-2">
+    <Button disabled={true}>Solid</Button>
+    <Button variant="secondary" disabled={true}>Secondary</Button>
+    <Button variant="ghost" disabled={true}>Ghost</Button>
   </div>
 </Example>
 
@@ -73,9 +159,9 @@ Pass `render` to draw another element, eg. a link, in the look of a button.
 <Example
   aria-label="As a link"
   code={`
-<Button variant="outline" render={<a href="/box" />}>
+<Button variant="secondary" render={<a href="/box" />}>
   Go to Box
 </Button>
 `}>
-  <Button variant="outline" render={<a href="/box" />}>Go to Box</Button>
+  <Button variant="secondary" render={<a href="/box" />}>Go to Box</Button>
 </Example>

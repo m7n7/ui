@@ -105,7 +105,8 @@
     content: "";
     position: absolute;
     inset: 0;
-    border: var(--asd14-border-width-thin) solid var(--asd14-button-bg);
+    border: var(--asd14-border-width-thin) solid
+      var(--asd14-button-line, var(--asd14-button-bg));
     pointer-events: none;
   }
 
@@ -146,30 +147,31 @@
 
   /* === STYLE VARIANTS === */
 
-  .variant-default {
+  /* `data-asd14-tone` sets the tone, see semantic.css */
+  .variant-solid {
     composes: raised;
-    --asd14-button-fg: var(--asd14-color-on-accent);
-    --asd14-button-bg: var(--asd14-color-accent);
-  }
-
-  .variant-destructive {
-    composes: raised;
-    --asd14-button-fg: var(--asd14-color-on-error);
-    --asd14-button-bg: var(--asd14-color-error);
-  }
-
-  /* The fill of `Input`, not a line: the label shares its cells with the
-   edges */
-  .variant-outline {
-    composes: raised;
-    --asd14-button-fg: var(--asd14-fg-primary);
-    --asd14-button-bg: var(--asd14-bg-overlay);
+    --asd14-button-fg: var(--asd14-on-tone);
+    --asd14-button-bg: var(--asd14-tone);
   }
 
   .variant-secondary {
     composes: raised;
     --asd14-button-fg: var(--asd14-fg-primary);
     --asd14-button-bg: var(--asd14-bg-tertiary);
+  }
+
+  /* A field's fill, its line and its corners, as a theme draws them. The label
+   shares its cells with the edges, as a field's text does */
+  .variant-input {
+    composes: raised;
+    --asd14-button-fg: var(--asd14-fg-primary);
+    --asd14-button-bg: var(--asd14-bg-overlay);
+    --asd14-button-line: var(--asd14-line-surface);
+  }
+
+  .variant-input,
+  .variant-input::before {
+    border-radius: var(--asd14-surface-radius);
   }
 
   .variant-ghost {
@@ -183,7 +185,7 @@
   }
 
   .variant-link {
-    --asd14-button-fg: var(--asd14-color-accent);
+    --asd14-button-fg: var(--asd14-tone);
     --asd14-button-bg: transparent;
     text-decoration: none;
   }

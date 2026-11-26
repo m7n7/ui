@@ -21,7 +21,7 @@ void describe("ui/button :: Button :: valid", () => {
 
   void test("given [a variant and a size] should [add their classes]", () => {
     render(
-      <Button variant="destructive" size="sm">
+      <Button variant="secondary" size="sm">
         Delete
       </Button>
     )
@@ -29,7 +29,7 @@ void describe("ui/button :: Button :: valid", () => {
     const { classList } = screen.getByRole("button", { name: "Delete" })
 
     ok(classList.contains("base"))
-    ok(classList.contains("variant-destructive"))
+    ok(classList.contains("variant-secondary"))
     ok(classList.contains("size-sm"))
   })
 
@@ -54,7 +54,7 @@ void describe("ui/button :: Button :: valid", () => {
           Docs
         </Button>
         {/* @ts-expect-error -- size inline has no pixel for the border of a raised variant */}
-        <Button variant="outline" size="inline">
+        <Button variant="input" size="inline">
           Copy
         </Button>
       </>
@@ -75,7 +75,7 @@ void describe("ui/button :: Button :: valid", () => {
 
     strictEqual(link.getAttribute("href"), "/docs")
     strictEqual(link.getAttribute("type"), null)
-    ok(link.classList.contains("variant-default"))
+    ok(link.classList.contains("variant-solid"))
   })
 
   void test("given [a ref] should [point it at the button]", () => {
@@ -105,6 +105,6 @@ void describe("ui/button :: Button :: edge", () => {
     const { classList } = screen.getByRole("button", { name: "Save" })
 
     ok(classList.contains("ml-auto"))
-    ok(classList.contains("variant-default"))
+    ok(classList.contains("variant-solid"))
   })
 })
