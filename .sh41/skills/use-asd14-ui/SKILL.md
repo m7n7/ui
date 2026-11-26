@@ -24,8 +24,8 @@ Tailwind, no CSS-in-JS and no blur.
   and other apps on it, keep their own styles
 - Every size, gap and position is a whole number of cells, 8px wide and 16px
   tall
-- One code font draws the UI and the code: Monaspace Neon by default, JetBrains
-  Mono or Fira Code
+- One code font draws the UI and the code: JetBrains Mono by default, Fira Code
+  or Gohu
 - A second font, Cell Lines, draws the line, block and shape glyphs, so lines
   join across cells
 - Each icon is its own SVG component in its own file, so an app bundles only the
