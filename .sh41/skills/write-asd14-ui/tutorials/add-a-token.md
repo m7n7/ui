@@ -91,7 +91,7 @@ one component reads. It is not a palette color: a theme sets those.
 ```
 
 - Name a token that several components read by its role, never after the first
-  component that read it, eg. `--asd14-inset-bg`, the background of inline code
+  component that read it, eg. `--asd14-bg-inset`, the background of inline code
   and of the top of an IsoStack slab
 
 ### 3. The Tokens page

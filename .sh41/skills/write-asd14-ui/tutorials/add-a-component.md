@@ -25,8 +25,8 @@ Each section writes the next lines of `Button`.
   by its role, eg. `header`
 - `cn` joins the caller's `className` last, after the module's classes
 - Open the module with the kit's layer statement, then put its rules in
-  `asd14.components`. The statement keeps the order when the module loads before
-  the stylesheet
+  `asd14.components`, and its rules for a child's parts in `asd14.children`. The
+  statement keeps the order when the module loads before the stylesheet
   - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
 - Write the module's declarations, and compose no utility. A utility on the
   element then comes only from the caller, and wins. Stylelint fails a
@@ -37,7 +37,7 @@ Each section writes the next lines of `Button`.
   ```css
   /* src/components/button/button.module.css */
   /* Fixes the order of the kit's layers, if this file loads first */
-  @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.utilities;
+  @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
   @layer asd14.components {
     .base {

@@ -97,7 +97,7 @@ src/
 │   │   ├── themes/        # the palettes, and each theme's semantic overrides
 │   │   └── semantic.css   # the semantic tokens
 │   ├── 3_html-elements/   # asd14.html-elements: the plain elements, eg. h1, a, input
-│   └── 5_utilities/       # asd14.utilities: index.css, then one sublayer per file
+│   └── 6_utilities/       # asd14.utilities: index.css, then one sublayer per file
 ├── index.ts               # the root export: components/
 ├── components/
 │   ├── index.ts           # exports each component
@@ -130,8 +130,16 @@ docs/sandbox/src/
     could
 - Put each rule in its cascade layer, never `!important`. A later layer wins,
   whatever the specificity: `asd14.reset`, `asd14.tokens`,
-  `asd14.html-elements`, `asd14.components`, then `asd14.utilities`
+  `asd14.html-elements`, `asd14.components`, `asd14.children`, then
+  `asd14.utilities`
   - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
+- Style a component's own elements and its children's parts, never a
+  grandchild's. A child opens its root through `className`, and an inner part
+  through a key of `classNames`. The parent writes its rules for them in
+  `asd14.children`
+  - The why: `docs/decisions/12.a-component-owns-its-look-and-its-childrens.md`
+- Never read another component's token. Read a level-3 token, or take a prop,
+  eg. Tabs' `isInBox`
 - Size every box, gap and position in whole cells, from `--asd14-unit-column`
   and `--asd14-unit-row`
   - The why: `docs/decisions/07.align-to-an-8x16-cell-grid.md`
@@ -149,8 +157,7 @@ docs/sandbox/src/
 - Leave the background of a container to its content, eg. the Tabs panel sets
   none
 - An element styled only by utilities takes them in `className`. An element with
-  a declaration of its own gets a module class, which composes the utilities it
-  needs
+  a declaration of its own gets a module class, with every declaration it needs
 - Portal a popup into `usePortalContainer().container`: the element of the
   nearest `PortalContainerProvider`, which `ThemeProvider` renders. The kit's
   styles apply only inside `ThemeProvider`
