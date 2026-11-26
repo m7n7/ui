@@ -1,6 +1,12 @@
-import { EyeIcon, Heading, PencilIcon, Table, useThemeTokens } from "@asd14/ui"
+import {
+  EyeIcon,
+  Heading,
+  PencilIcon,
+  Table,
+  Tabs,
+  useThemeTokens,
+} from "@asd14/ui"
 import { TokenValue } from "@self/ui/token-value/index.tsx"
-import { Fragment } from "react"
 import type { FC } from "react"
 
 import css from "./index.module.css"
@@ -89,100 +95,117 @@ const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
 
   const { own, byFile } = groupRows(rows)
 
+  const ownTab =
+    own.length === 0
+      ? []
+      : [
+          {
+            value: "own",
+            label: `Own (${own.length})`,
+            content: (
+              <Table className={css["table"]}>
+                <colgroup>
+                  <col className={css["token"]} />
+                  <col className={css["kind"]} />
+                  <col />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Kind</th>
+                    <th>Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {own.map(({ token, kind, value }) => (
+                    <tr key={token}>
+                      <td>{token}</td>
+                      <td>{kind}</td>
+                      <td>
+                        <TokenValue value={value} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            ),
+          },
+        ]
+
+  const fileTabs = SOURCES.flatMap(({ file, title }) => {
+    const fileRows = byFile.get(file) ?? []
+
+    return fileRows.length === 0
+      ? []
+      : [
+          {
+            value: file,
+            label: `${file} (${fileRows.length})`,
+            content: (
+              <>
+                <p>{title}</p>
+                <Table className={css["table"]}>
+                  <colgroup>
+                    <col className={css["token-with-use"]} />
+                    <col />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>Token</th>
+                      <th>Value</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {fileRows.map(({ token, kind, value }) => {
+                      // An override shows the value the component sets, a
+                      // read the value in the theme and the color scheme in
+                      // use. A token each element sets, eg. a tone, has none
+                      // to read
+                      const shown =
+                        kind === "Overrides"
+                          ? value
+                          : PER_ELEMENT_TOKENS.has(token)
+                            ? undefined
+                            : values[token]
+
+                      return (
+                        <tr key={token}>
+                          <td>
+                            {kind === "Overrides" ? (
+                              <PencilIcon label="Overrides" />
+                            ) : (
+                              <EyeIcon label="Reads" />
+                            )}{" "}
+                            {token}
+                          </td>
+                          <td>
+                            {shown ? (
+                              <TokenValue value={shown} />
+                            ) : (
+                              "set on the element"
+                            )}
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </Table>
+              </>
+            ),
+          },
+        ]
+  })
+
+  // The first tab opens: the component's own tokens, else its first file
   return (
     <>
       <Heading level={2}>Tokens</Heading>
       <p>
         The tokens of the component, then the ones it reads or overrides, by the
-        file that claims them.
+        file that claims them. <EyeIcon /> reads the token, <PencilIcon />{" "}
+        overrides it.
       </p>
-      <p>
-        <EyeIcon /> reads the token, <PencilIcon /> overrides it.
-      </p>
-      {own.length === 0 ? undefined : (
-        <>
-          <Heading level={3}>Own</Heading>
-          <Table className={css["table"]}>
-            <colgroup>
-              <col className={css["token"]} />
-              <col className={css["kind"]} />
-              <col />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>Token</th>
-                <th>Kind</th>
-                <th>Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              {own.map(({ token, kind, value }) => (
-                <tr key={token}>
-                  <td>{token}</td>
-                  <td>{kind}</td>
-                  <td>
-                    <TokenValue value={value} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </>
-      )}
-      {SOURCES.map(({ file, title }) => {
-        const fileRows = byFile.get(file) ?? []
-
-        return fileRows.length === 0 ? undefined : (
-          <Fragment key={file}>
-            <Heading level={3}>{`${title}: ${file}`}</Heading>
-            <Table className={css["table"]}>
-              <colgroup>
-                <col className={css["token-with-use"]} />
-                <col />
-              </colgroup>
-              <thead>
-                <tr>
-                  <th>Token</th>
-                  <th>Value</th>
-                </tr>
-              </thead>
-              <tbody>
-                {fileRows.map(({ token, kind, value }) => {
-                  // An override shows the value the component sets, a read
-                  // the value in the theme and the color scheme in use. A
-                  // token each element sets, eg. a tone, has none to read
-                  const shown =
-                    kind === "Overrides"
-                      ? value
-                      : PER_ELEMENT_TOKENS.has(token)
-                        ? undefined
-                        : values[token]
-
-                  return (
-                    <tr key={token}>
-                      <td>
-                        {kind === "Overrides" ? (
-                          <PencilIcon label="Overrides" />
-                        ) : (
-                          <EyeIcon label="Reads" />
-                        )}{" "}
-                        {token}
-                      </td>
-                      <td>
-                        {shown ? (
-                          <TokenValue value={shown} />
-                        ) : (
-                          "set on the element"
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </Table>
-          </Fragment>
-        )
-      })}
+      <Tabs aria-label="Tokens" tabs={[...ownTab, ...fileTabs]} />
     </>
   )
 }
