@@ -25,7 +25,7 @@
     );
     right: 0;
     left: 0;
-    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
     pointer-events: none;
   }
 
@@ -67,8 +67,8 @@
   }
 
   .tab:not([data-active]):hover {
-    background-color: var(--asd14-color-hover);
-    color: var(--asd14-color-on-hover);
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
   }
 
   /* The reverse fill of Box's `reverse` title and the Dialog's title badge.

@@ -50,7 +50,7 @@
       calc(2 * var(--asd14-unit-column) - var(--asd14-border-width-thin));
     color: var(--asd14-fg-primary);
     background-color: var(--asd14-bg-secondary);
-    border: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
     border-radius: var(--asd14-radius-sm);
   }
 

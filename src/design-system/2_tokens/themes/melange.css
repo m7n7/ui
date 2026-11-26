@@ -77,7 +77,7 @@
      on bg, so it only marks muted text */
   --asd14-fg-secondary: var(--asd14-light3);
   --asd14-fg-tertiary: var(--asd14-light3);
-  --asd14-line-color: var(--asd14-light3);
+  --asd14-line-primary: var(--asd14-light3);
 
   /* The "c" cyan, which no slot holds */
   --asd14-code-type: #7b9695;

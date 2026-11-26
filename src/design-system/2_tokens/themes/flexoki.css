@@ -81,7 +81,7 @@
 
   /* base-600 is 5.0:1 on paper, 4.0:1 on base-100 */
   --asd14-fg-tertiary: var(--asd14-dark4);
-  --asd14-line-color: var(--asd14-dark4);
+  --asd14-line-primary: var(--asd14-dark4);
 
   /* Orange, not yellow: yellow is 3.4:1 on paper, orange 4.7:1. The code's
      yellow type stays 3.4:1, the palette's only yellow for light */

@@ -87,11 +87,11 @@
     border: 0;
     border-radius: var(--asd14-surface-radius);
     box-shadow: inset 0 0 0 var(--asd14-border-width-thin)
-      var(--asd14-surface-line-color);
+      var(--asd14-line-surface);
   }
 
   :where(input, textarea, select):focus {
-    background-color: var(--asd14-field-focus-bg);
+    background-color: var(--asd14-bg-field-focus);
   }
 
   :where(input, textarea):is(:focus, :focus-visible) {
@@ -259,7 +259,7 @@
   }
 
   :where(summary:hover) {
-    background-color: var(--asd14-color-hover);
-    color: var(--asd14-color-on-hover);
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
   }
 }

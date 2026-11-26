@@ -57,7 +57,8 @@
     content: "";
     height: calc(var(--asd14-unit-row) / 2);
     margin-bottom: calc(var(--asd14-unit-row) / 2);
-    border-bottom: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border-bottom: var(--asd14-border-width-thin) solid
+      var(--asd14-line-primary);
     box-sizing: border-box;
   }
 

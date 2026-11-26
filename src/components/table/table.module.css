@@ -34,7 +34,7 @@
     max-width: calc(100% - var(--asd14-unit-column) / 2);
     border-collapse: separate;
     border-spacing: 0;
-    border: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
     border-radius: var(--asd14-radius-sm);
   }
 
@@ -58,8 +58,8 @@
       calc(3 * var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin))
       calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin))
       calc(3 * var(--asd14-unit-column) / 2);
-    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-color);
-    border-left: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
+    border-left: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
     line-height: var(--asd14-unit-row);
     white-space: nowrap;
     vertical-align: middle;

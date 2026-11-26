@@ -36,6 +36,6 @@
   /* `pre` keeps the blank columns of the levels */
   .lines {
     white-space: pre;
-    color: var(--asd14-line-color);
+    color: var(--asd14-line-primary);
   }
 }

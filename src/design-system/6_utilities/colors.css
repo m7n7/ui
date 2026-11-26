@@ -54,7 +54,7 @@
 
   /* Border colors */
   .border-primary {
-    border-color: var(--asd14-line-color);
+    border-color: var(--asd14-line-primary);
   }
   .border-secondary {
     border-color: var(--asd14-fg-muted);

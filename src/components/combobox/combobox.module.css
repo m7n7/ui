@@ -53,8 +53,8 @@
   }
 
   .trigger:hover {
-    background-color: var(--asd14-color-hover);
-    color: var(--asd14-color-on-hover);
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
   }
 
   .trigger[data-popup-open] {
@@ -76,7 +76,7 @@
       calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
     color: var(--asd14-fg-primary);
     background-color: var(--asd14-bg-secondary);
-    border: var(--asd14-border-width-thin) solid var(--asd14-line-color);
+    border: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
     border-radius: var(--asd14-radius-sm);
   }
 
@@ -90,7 +90,7 @@
     /* The surface line, inside the edge */
     /* stylelint-disable-next-line property-disallowed-list */
     box-shadow: inset 0 0 0 var(--asd14-border-width-thin)
-      var(--asd14-surface-line-color);
+      var(--asd14-line-surface);
   }
 
   /* At most 12 rows, and never past the viewport, in whole rows */
@@ -133,8 +133,8 @@
   }
 
   .item[data-highlighted] {
-    background-color: var(--asd14-color-hover);
-    color: var(--asd14-color-on-hover);
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
     cursor: pointer;
   }
 

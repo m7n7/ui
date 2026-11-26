@@ -34,8 +34,8 @@ Sources:
    | `rounded-md`: 6px                       | `--asd14-radius-sm` on a border, else none                 |
    | `shadow-*`                              | the `shadow` utility                                       |
    | `bg-background`                         | `--asd14-bg-primary`                                       |
-   | `bg-popover`, `border`                  | `--asd14-bg-secondary`, `--asd14-line-color`               |
-   | `bg-accent`, `text-accent-foreground`   | `--asd14-color-hover`, `--asd14-color-on-hover`            |
+   | `bg-popover`, `border`                  | `--asd14-bg-secondary`, `--asd14-line-primary`             |
+   | `bg-accent`, `text-accent-foreground`   | `--asd14-bg-hover`, `--asd14-fg-hover`                     |
    | `bg-primary`, `text-primary-foreground` | `--asd14-color-accent`, `--asd14-color-on-accent`          |
    | `text-muted-foreground`                 | `--asd14-fg-tertiary`                                      |
    | `border-input`                          | no border: the background of a field, `--asd14-bg-overlay` |

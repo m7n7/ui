@@ -167,8 +167,8 @@ export * from "./button/button.js"
 
 ### 5. Hover
 
-- Give a hover the background `--asd14-color-hover`, and color its text with
-  `--asd14-color-on-hover`. A theme may change both
+- Give a hover the background `--asd14-bg-hover`, and color its text with
+  `--asd14-fg-hover`. A theme may change both
 
 ```css
 .variant-ghost {
@@ -177,8 +177,8 @@ export * from "./button/button.js"
 }
 
 .variant-ghost:hover {
-  background-color: var(--asd14-color-hover);
-  color: var(--asd14-color-on-hover);
+  background-color: var(--asd14-bg-hover);
+  color: var(--asd14-fg-hover);
 }
 ```
 

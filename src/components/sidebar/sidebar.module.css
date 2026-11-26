@@ -156,8 +156,8 @@
   }
 
   .menu-button:hover {
-    background-color: var(--asd14-color-hover);
-    color: var(--asd14-color-on-hover);
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
   }
 
   /* The ring stays inside: the full-width button would clip an outside ring

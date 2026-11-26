@@ -23,7 +23,7 @@
     --asd14-bg-inset: var(--asd14-bg-tertiary);
     /* Callout sets `--asd14-box-line-color` for a frame of its own color. It
      colors the frame, the rule, the tab and the legend-reverse block */
-    --asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-color));
+    --asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-primary));
     --asd14-box-frame-margin: 0;
     /* The corners of the border, for a child on them, eg. Disclosure's row. A
      Box without a border has square corners */

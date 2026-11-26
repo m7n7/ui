@@ -91,7 +91,7 @@ Disclosure.displayName = "ASD14Disclosure"
 }
 
 .summary:hover {
-  background-color: var(--asd14-color-hover);
-  color: var(--asd14-color-on-hover);
+  background-color: var(--asd14-bg-hover);
+  color: var(--asd14-fg-hover);
 }
 ```

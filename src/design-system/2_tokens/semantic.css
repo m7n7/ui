@@ -25,7 +25,7 @@
   --asd14-fg-secondary: var(--asd14-light2);
   --asd14-fg-tertiary: var(--asd14-light4);
   --asd14-fg-muted: var(--asd14-dark4);
-  --asd14-line-color: var(--asd14-light4);
+  --asd14-line-primary: var(--asd14-light4);
 
   /* Shadow, for the `shadow` utility and the Dialog backdrop. A lighter
      block than the page: the darkest color nearly vanishes on it */
@@ -64,7 +64,7 @@
   --asd14-fg-secondary: var(--asd14-dark2);
   --asd14-fg-tertiary: var(--asd14-dark3);
   --asd14-fg-muted: var(--asd14-light4);
-  --asd14-line-color: var(--asd14-dark3);
+  --asd14-line-primary: var(--asd14-dark3);
 
   /* Shadow, for the `shadow` utility and the Dialog backdrop */
   --asd14-shadow-color: var(--asd14-dark0-hard);
@@ -115,15 +115,15 @@
   /* The ring sits outside its element, with a gap */
   --asd14-focus-offset: 2px;
   /* The fill of a clickable element on hover, and the text on it */
-  --asd14-color-hover: var(--asd14-bg-tertiary);
-  --asd14-color-on-hover: var(--asd14-fg-primary);
+  --asd14-bg-hover: var(--asd14-bg-tertiary);
+  --asd14-fg-hover: var(--asd14-fg-primary);
   /* A field or a filled surface draws its line inside its edge, so its size
      stays whole cells. No line by default */
-  --asd14-surface-line-color: transparent;
+  --asd14-line-surface: transparent;
   /* The corners of a surface line: a theme that draws the line rounds them */
   --asd14-surface-radius: var(--asd14-radius-none);
   /* The fill of a focused field: its own fill by default */
-  --asd14-field-focus-bg: var(--asd14-bg-overlay);
+  --asd14-bg-field-focus: var(--asd14-bg-overlay);
   /* The ring of a focused field. A theme sets `none` when the focus fill
      alone shows the focus */
   --asd14-field-focus-ring: var(--asd14-focus-ring);

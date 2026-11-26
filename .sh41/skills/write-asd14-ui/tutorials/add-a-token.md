@@ -42,8 +42,8 @@ one component reads. It is not a palette color: a theme sets those.
 - Map a surface, a text color or a hue twice, from the palette: in the dark
   block and in the light block
 - Write a role once, in the block both schemes share, from other level-3 tokens
-- Pair a background with the color of the text on it, eg. `--asd14-color-hover`
-  and `--asd14-color-on-hover`
+- Pair a background with the color of the text on it, eg. `--asd14-bg-hover` and
+  `--asd14-fg-hover`
 
 ```css
 /* src/design-system/2_tokens/semantic.css */
@@ -57,8 +57,8 @@ one component reads. It is not a palette color: a theme sets those.
 
 [data-asd14-color-scheme] {
   /* The background of a clickable element on hover, and the text on it */
-  --asd14-color-hover: var(--asd14-bg-tertiary);
-  --asd14-color-on-hover: var(--asd14-fg-primary);
+  --asd14-bg-hover: var(--asd14-bg-tertiary);
+  --asd14-fg-hover: var(--asd14-fg-primary);
 }
 ```
 

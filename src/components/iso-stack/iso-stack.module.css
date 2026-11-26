@@ -95,14 +95,14 @@
 
   .top {
     fill: var(--asd14-bg-inset);
-    stroke: var(--asd14-line-color);
+    stroke: var(--asd14-line-primary);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
 
   .lines {
     fill: none;
-    stroke: var(--asd14-line-color);
+    stroke: var(--asd14-line-primary);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
     pointer-events: none;
@@ -132,7 +132,7 @@
 
   .cell {
     fill: var(--asd14-iso-pane-fill);
-    stroke: var(--asd14-line-color);
+    stroke: var(--asd14-line-primary);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
     outline: none;

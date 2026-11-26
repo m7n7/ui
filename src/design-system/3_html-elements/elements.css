@@ -249,7 +249,7 @@
     letter-spacing: var(--asd14-font-mono-spacing);
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
-    color: var(--asd14-line-color);
+    color: var(--asd14-line-primary);
     -webkit-font-smoothing: none;
   }
 

@@ -74,7 +74,7 @@
   --asd14-fg-primary: var(--asd14-dark2);
   --asd14-fg-secondary: var(--asd14-dark3);
   --asd14-fg-tertiary: var(--asd14-dark4);
-  --asd14-line-color: var(--asd14-dark4);
+  --asd14-line-primary: var(--asd14-dark4);
   --asd14-shadow-color: var(--asd14-dark2);
 
   /* bg0 is 3.5:1 on yellow, dark bg0 3.7:1, accepted for bold Tag text */
