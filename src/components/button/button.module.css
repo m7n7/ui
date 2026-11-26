@@ -29,6 +29,15 @@
       transition: var(--asd14-transition-fast);
       transition-property: color, background-color, border-color, translate;
     }
+
+    /* The shadow moves back at the same pace, so it stays still, and its
+       strips narrow with it */
+    .base::after {
+      transition: var(--asd14-transition-fast);
+      /* stylelint-disable-next-line declaration-property-value-allowed-list -- the
+         strips must narrow at the pace the shadow moves */
+      transition-property: translate, clip-path;
+    }
   }
 
   /* Dim the text only: an `opacity` would fade the shadow too */
@@ -103,17 +112,27 @@
   /* The fill stays: the darker hover fills fail the text contrast. The button
    moves half the way onto its shadow instead */
   .raised:hover {
+    /* The shadow moves back as far, so it stays where it was */
+    --asd14-shadow-x: calc(var(--asd14-unit-column) / 2);
+    --asd14-shadow-y: calc(var(--asd14-unit-row) / 4);
+
     translate: calc(var(--asd14-unit-column) / 2)
       calc(var(--asd14-unit-row) / 4);
   }
 
+  /* The button lands on its shadow, which flattens under it: its offset and
+   its strips go to 0. It stays shown, so on release it moves back with the
+   button. The press itself is at once */
   .raised:active {
+    --asd14-shadow-x: 0px;
+    --asd14-shadow-y: 0px;
+
     translate: var(--asd14-unit-column) calc(var(--asd14-unit-row) / 2);
     transition: none;
   }
 
   .raised:active::after {
-    display: none;
+    transition: none;
   }
 
   /* A raised button turns gray, so its muted label stays readable */

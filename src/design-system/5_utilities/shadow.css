@@ -15,6 +15,10 @@
    *
    * It takes its unit's corners, so a rounded unit casts a rounded shadow.
    *
+   * `--asd14-shadow-x` and `--asd14-shadow-y` move the shadow from its place, 1
+   * column right and half a row down. A unit that moves sets them to move back
+   * as far, so its shadow stays where it was, eg. a hovered Button.
+   *
    * `:where()` keeps the specificity at zero, so a unit's own `position` wins.
    * The browser positions a dialog and a popover itself, so the utility
    * leaves them alone
@@ -28,16 +32,19 @@
     inset: calc(
       var(--asd14-shadow-border-width, var(--asd14-border-width-thin)) * -1
     );
-    translate: var(--asd14-unit-column) calc(var(--asd14-unit-row) / 2);
+    translate: var(--asd14-shadow-x, var(--asd14-unit-column))
+      var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2));
     border-radius: inherit;
+    /* Only the strips outside the unit: as wide as the shadow's offset, so
+       the shadow never draws over its unit */
     clip-path: polygon(
-      calc(100% - var(--asd14-unit-column)) 0,
+      calc(100% - var(--asd14-shadow-x, var(--asd14-unit-column))) 0,
       100% 0,
       100% 100%,
       0 100%,
-      0 calc(100% - var(--asd14-unit-row) / 2),
-      calc(100% - var(--asd14-unit-column))
-        calc(100% - var(--asd14-unit-row) / 2)
+      0 calc(100% - var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2))),
+      calc(100% - var(--asd14-shadow-x, var(--asd14-unit-column)))
+        calc(100% - var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2)))
     );
     /* The chessboard at 1px a square: the shadow color on every other
        pixel, so the browser never blends two colors */
