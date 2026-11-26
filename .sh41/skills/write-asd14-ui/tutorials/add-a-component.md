@@ -211,8 +211,7 @@ export * from "./button/button.js"
 .raised {
   composes: shadow from global;
   --asd14-button-border-width: var(--asd14-border-width-thin);
-  border: var(--asd14-button-border-width) solid
-    var(--asd14-button-border, var(--asd14-button-bg));
+  border: var(--asd14-button-border-width) solid var(--asd14-button-bg);
 }
 ```
 

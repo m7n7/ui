@@ -39,8 +39,6 @@
   .base .base {
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
     --asd14-inset-bg: initial;
-    --asd14-box-padding-inline: initial;
-    --asd14-box-body-bleed: initial;
   }
 
   .base .base .base {
@@ -97,7 +95,7 @@
     height: var(--asd14-unit-row);
     margin: calc(-1 * var(--asd14-border-width-thin))
       calc(-1 * var(--asd14-border-width-thin)) 0;
-    padding: 0 var(--asd14-box-padding-inline, var(--asd14-unit-column));
+    padding: 0 var(--asd14-unit-column);
     color: var(--asd14-fg-secondary);
   }
 
@@ -142,14 +140,6 @@
     --asd14-box-line-color: initial;
     padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
       calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
-    /* A parent that sets `--asd14-box-padding-inline` gets whole-cell padding. The
-     body bleeds over the frame's border, so the content stays on a cell. A Box
-     inside takes the default again, see `.base .base` */
-    padding-inline: var(
-      --asd14-box-padding-inline,
-      calc(var(--asd14-unit-column) - var(--asd14-border-width-thin))
-    );
-    margin-inline: var(--asd14-box-body-bleed, 0);
   }
 
   .header + .body {
@@ -175,13 +165,8 @@
 
   /* The swapped colors start on the first column, so the title starts on the
    body's column */
-  /* A parent sets `--asd14-box-padding-inline`, eg. Dialog: the badge then starts
-   one column in, so its text lines up with the body */
   .variant-reverse > .header {
-    padding-left: calc(
-      var(--asd14-box-padding-inline, var(--asd14-unit-column)) -
-        var(--asd14-unit-column)
-    );
+    padding-left: 0;
   }
 
   /* The fill takes the color a parent sets for the box's lines, eg. Callout's

@@ -98,8 +98,4 @@
   --asd14-transition-fast: 150ms ease;
   --asd14-transition-normal: 250ms ease;
   --asd14-transition-slow: 350ms ease;
-
-  /* === LAYOUT === */
-
-  --asd14-sidebar-width: calc(32 * var(--asd14-unit-column));
 }

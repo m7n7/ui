@@ -3,6 +3,9 @@
 
 @layer asd14.components {
   .base {
+    /* The width of the sidebar, in whole columns */
+    --asd14-sidebar-width: calc(32 * var(--asd14-unit-column));
+
     display: flex;
     flex-direction: column;
     font-family: var(--asd14-font-mono);

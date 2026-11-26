@@ -51,9 +51,6 @@
     font-family: var(--asd14-font-mono);
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
-    margin-inline: 0;
     color: var(--asd14-fg-tertiary);
   }
 
