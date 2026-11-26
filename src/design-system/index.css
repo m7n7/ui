@@ -31,7 +31,6 @@
 @import "./2_tokens/themes/gruvbox-material.css" layer(asd14.tokens);
 @import "./2_tokens/themes/flexoki.css" layer(asd14.tokens);
 @import "./2_tokens/themes/melange.css" layer(asd14.tokens);
-@import "./2_tokens/themes/mutant.css" layer(asd14.tokens);
 @import "./2_tokens/fonts.css" layer(asd14.tokens);
 @import "./3_html-elements/elements.css" layer(asd14.html-elements);
 @import "./3_html-elements/forms.css" layer(asd14.html-elements);

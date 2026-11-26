@@ -1,24 +1,10 @@
 import type { ParseJsonProps } from "../../../utils/parse-json.js"
 
-/** The themes, each a palette and its semantic tokens, see design-system/2_tokens/themes/ */
-const THEME_NAMES = [
-  "gruvbox",
-  "gruvbox-material",
-  "flexoki",
-  "melange",
-  "mutant",
-] as const
-
-type ThemeName = (typeof THEME_NAMES)[number]
-
-/** The name of each theme, as a UI shows it */
-const THEME_LABELS: Record<ThemeName, string> = {
-  "gruvbox": "Gruvbox",
-  "gruvbox-material": "Gruvbox Material",
-  "flexoki": "Flexoki",
-  "melange": "Melange",
-  "mutant": "Mutant",
-}
+/**
+ * The name of a theme: the value of `data-asd14-theme` its CSS matches, eg.
+ * `"gruvbox"`. An app may add its own, see `THEMES`
+ */
+type ThemeName = string
 
 /** A theme the provider offers */
 type AvailableTheme = {
@@ -29,23 +15,21 @@ type AvailableTheme = {
 }
 
 /**
- * Pair each theme with its label, in order.
+ * The kit's themes, each a palette and its semantic tokens, see
+ * design-system/2_tokens/themes/. An app adds its own theme by shipping its
+ * CSS, in the palette shape of decision 06, and listing it next to them.
  *
  * @example
- * toAvailableThemes(["mutant"]) // => [{ name: "mutant", label: "Mutant" }]
+ * <ThemeProvider
+ *   availableThemes={[...THEMES, { name: "mine", label: "Mine" }]}
+ * />
  */
-const toAvailableThemes = (names: readonly ThemeName[]): AvailableTheme[] =>
-  names.map(name => ({ name, label: THEME_LABELS[name] }))
-
-/**
- * Check that a value is a theme name, eg. one read from storage or a form.
- *
- * @example
- * isThemeName("flexoki") // => true
- * isThemeName("solarized") // => false
- */
-const isThemeName = (value: unknown): value is ThemeName =>
-  THEME_NAMES.some(name => name === value)
+const THEMES = [
+  { name: "gruvbox", label: "Gruvbox" },
+  { name: "gruvbox-material", label: "Gruvbox Material" },
+  { name: "flexoki", label: "Flexoki" },
+  { name: "melange", label: "Melange" },
+] as const satisfies readonly AvailableTheme[]
 
 /** The `asd14` prefix keeps the key apart from the app's keys */
 const THEME_KEY = "asd14-theme"
@@ -55,16 +39,16 @@ const THEME_KEY = "asd14-theme"
  * `availableThemes` reads as `defaultTheme`.
  *
  * @example
- * toThemeProps("mutant", ["mutant"]).defaultValue // => "mutant"
+ * toThemeProps("gruvbox", THEMES).defaultValue // => "gruvbox"
  */
 const toThemeProps = (
   defaultTheme: ThemeName,
-  availableThemes: readonly ThemeName[]
+  availableThemes: readonly AvailableTheme[]
 ): ParseJsonProps<ThemeName> => ({
   isValid: (value): value is ThemeName =>
-    isThemeName(value) && availableThemes.includes(value),
+    availableThemes.some(({ name }) => name === value),
   defaultValue: defaultTheme,
 })
 
-export { THEME_KEY, THEME_NAMES, isThemeName, toAvailableThemes, toThemeProps }
+export { THEME_KEY, THEMES, toThemeProps }
 export type { AvailableTheme, ThemeName }

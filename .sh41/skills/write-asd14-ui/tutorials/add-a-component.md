@@ -167,8 +167,7 @@ export * from "./button/button.js"
 ### 5. Hover
 
 - Give a hover the background `--asd14-color-hover`, and color its text with
-  `--asd14-color-on-hover`. A theme may change both, eg. Mutant gives it a
-  yellow background
+  `--asd14-color-on-hover`. A theme may change both
 
 ```css
 .variant-ghost {

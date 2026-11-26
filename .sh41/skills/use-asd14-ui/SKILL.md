@@ -41,12 +41,15 @@ Tailwind, no CSS-in-JS and no blur.
 - Import the components and the icons from the root:\
   `import { {{Box}}, {{GearIcon}} } from "@asd14/ui"`
 - Render the root once, around the app. `defaultTheme` sets the theme until the
-  user picks one: `gruvbox`, `gruvbox-material`, `flexoki`, `melange` or
-  `mutant`:\
+  user picks one: `gruvbox`, `gruvbox-material`, `flexoki` or `melange`:\
   `<ThemeProvider defaultTheme="{{gruvbox}}">{{<App />}}</ThemeProvider>`
   - `availableThemes`, `availableCodeFonts` and `availableProseFonts` limit what
     the app offers:
-    `<ThemeProvider availableThemes={["{{gruvbox}}", "{{mutant}}"]}>`
+    `<ThemeProvider availableThemes={THEMES.filter(({ name }) => name !== "{{melange}}")}>`
+- Add a theme of the app: its CSS on `[data-asd14-theme="{{mine}}"]`, in the
+  kit's layer, then its entry next to the kit's:\
+  `@import "{{./themes/mine.css}}" layer(asd14.tokens);`\
+  `<ThemeProvider availableThemes={[...THEMES, { name: "{{mine}}", label: "{{Mine}}" }]}>`
 - Read or set the theme, the scheme or a font in code, in the shape of
   `useState`:\
   `const [{ theme, isDarkMode }, { setTheme, setColorScheme }] = useTheme()`
@@ -56,7 +59,7 @@ Tailwind, no CSS-in-JS and no blur.
   `TriStateSwitch`:\
   `tabs={availableThemes.map(({ name, label }) => ({ value: name, label, content }))}`
 - Draw a part in another theme or scheme, eg. a preview:\
-  `<ThemeScope theme="{{mutant}}" colorScheme="{{light}}">{{…}}</ThemeScope>`
+  `<ThemeScope theme="{{flexoki}}" colorScheme="{{light}}">{{…}}</ThemeScope>`
 - Read the value of each token in the theme in use, eg. to list them:\
   `const tokens = useThemeTokens()`
 - Read the custom properties with a prefix on any element, from

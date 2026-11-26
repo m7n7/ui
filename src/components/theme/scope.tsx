@@ -35,7 +35,7 @@ type ThemeScopeProps = {
  *
  * @example
  * ```tsx
- * <ThemeScope theme="mutant" colorScheme="light">
+ * <ThemeScope theme="flexoki" colorScheme="light">
  *   <Button>Save</Button>
  * </ThemeScope>
  * ```

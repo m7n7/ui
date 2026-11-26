@@ -23,13 +23,8 @@ import {
   toProseFontProps,
 } from "./utils/fonts.js"
 import type { CodeFont, ProseFont } from "./utils/fonts.js"
-import {
-  THEME_KEY,
-  THEME_NAMES,
-  toAvailableThemes,
-  toThemeProps,
-} from "./utils/themes.js"
-import type { ThemeName } from "./utils/themes.js"
+import { THEME_KEY, THEMES, toThemeProps } from "./utils/themes.js"
+import type { AvailableTheme, ThemeName } from "./utils/themes.js"
 import { useLocalState } from "../../hooks/local-state/hook.js"
 
 type ThemeProviderProps = {
@@ -38,16 +33,17 @@ type ThemeProviderProps = {
   /**
    * The theme until the user picks one. It is one of `availableThemes`
    *
-   * @default "mutant"
+   * @default "gruvbox"
    */
   defaultTheme?: ThemeName
   /**
-   * The themes the app offers, in order. `useTheme` lists them, and a stored
-   * theme outside them reads as `defaultTheme`
+   * The themes the app offers, in order, each with its label. `useTheme` lists
+   * them, and a stored theme outside them reads as `defaultTheme`. An app's own
+   * theme needs its CSS, eg. `[data-asd14-theme="mine"] { … }`
    *
-   * @default THEME_NAMES, every theme of the kit
+   * @default THEMES, every theme of the kit
    */
-  availableThemes?: readonly ThemeName[]
+  availableThemes?: readonly AvailableTheme[]
   /**
    * The code font until the user picks one. It is one of `availableCodeFonts`
    *
@@ -97,8 +93,8 @@ type ThemeProviderProps = {
  * ```tsx
  * <ThemeProvider
  *   className={css.page}
- *   defaultTheme="mutant"
- *   availableThemes={["gruvbox", "mutant"]}>
+ *   defaultTheme="mine"
+ *   availableThemes={[...THEMES, { name: "mine", label: "Mine" }]}>
  *   <App />
  *   <div data-asd14-boundary id="other-app" />
  * </ThemeProvider>
@@ -107,13 +103,13 @@ type ThemeProviderProps = {
 const ThemeProvider: FC<ThemeProviderProps> = ({
   children,
   className,
-  defaultTheme = "mutant",
-  availableThemes = THEME_NAMES,
+  defaultTheme = "gruvbox",
+  availableThemes = THEMES,
   defaultCodeFont = "monaspace-neon",
   availableCodeFonts = CODE_FONTS,
   availableProseFonts = PROSE_FONTS,
 }) => {
-  if (!availableThemes.includes(defaultTheme)) {
+  if (!availableThemes.some(({ name }) => name === defaultTheme)) {
     throw new Error(
       `ThemeProvider: defaultTheme "${defaultTheme}" is not one of availableThemes`
     )
@@ -161,10 +157,6 @@ const ThemeProvider: FC<ThemeProviderProps> = ({
     colorScheme === "system" ? isSystemDarkMode : colorScheme === "dark"
 
   // Each with its label, for a picker
-  const labeledThemes = useMemo(
-    () => toAvailableThemes(availableThemes),
-    [availableThemes]
-  )
   const labeledCodeFonts = useMemo(
     () => toAvailableFonts(availableCodeFonts),
     [availableCodeFonts]
@@ -178,7 +170,7 @@ const ThemeProvider: FC<ThemeProviderProps> = ({
     () => [
       {
         theme,
-        availableThemes: labeledThemes,
+        availableThemes,
         colorScheme,
         availableColorSchemes: COLOR_SCHEMES,
         isDarkMode,
@@ -192,7 +184,7 @@ const ThemeProvider: FC<ThemeProviderProps> = ({
     ],
     [
       theme,
-      labeledThemes,
+      availableThemes,
       colorScheme,
       isDarkMode,
       codeFont,

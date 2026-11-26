@@ -13,5 +13,5 @@ export type { AvailableFont, CodeFont, ProseFont } from "./utils/fonts.js"
 
 export type { ColorScheme } from "./utils/color-schemes.js"
 
-export { THEME_NAMES, isThemeName } from "./utils/themes.js"
+export { THEMES } from "./utils/themes.js"
 export type { AvailableTheme, ThemeName } from "./utils/themes.js"

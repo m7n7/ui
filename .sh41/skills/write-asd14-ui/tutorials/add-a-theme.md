@@ -9,9 +9,10 @@ The why: `docs/decisions/02.hold-theme-in-root.md` and
 ## Files
 
 ```text
-src/design-system/2_tokens/themes/<name>.css  # the theme
-src/design-system/index.css                   # imports it
-src/components/theme/utils/themes.ts          # THEME_NAMES lists it, THEME_LABELS names it
+src/design-system/2_tokens/themes/<name>.css           # the theme
+src/design-system/index.css                            # imports it
+src/components/theme/utils/themes.ts                   # THEMES lists it, with its label
+docs/sandbox/src/pages/themes/ui/theme-tabs/index.tsx  # THEME_SOURCES shows its file
 ```
 
 ## Literate style example
@@ -103,8 +104,10 @@ Each section writes the next lines of `gruvbox.css`.
 
 ### 5. The name
 
-- Import the file into the `asd14.tokens` layer, then list its name. Name it in
-  `THEME_LABELS` too: the typecheck fails until you do
+- Import the file into the `asd14.tokens` layer, then list it in `THEMES`, with
+  its label
+- Add its file to the sandbox's `THEME_SOURCES`: the typecheck fails until you
+  do
 
 ```css
 /* src/design-system/index.css */
@@ -113,20 +116,21 @@ Each section writes the next lines of `gruvbox.css`.
 
 ```ts
 // src/components/theme/utils/themes.ts
-const THEME_NAMES = [
-  "gruvbox",
-  "gruvbox-material",
-  "flexoki",
-  "melange",
-  "mutant",
-] as const
+const THEMES = [
+  { name: "gruvbox", label: "Gruvbox" },
+  { name: "gruvbox-material", label: "Gruvbox Material" },
+  { name: "flexoki", label: "Flexoki" },
+  { name: "melange", label: "Melange" },
+] as const satisfies readonly AvailableTheme[]
+```
 
-const THEME_LABELS: Record<ThemeName, string> = {
-  "gruvbox": "Gruvbox",
-  "gruvbox-material": "Gruvbox Material",
-  "flexoki": "Flexoki",
-  "melange": "Melange",
-  "mutant": "Mutant",
+```tsx
+// docs/sandbox/src/pages/themes/ui/theme-tabs/index.tsx
+import gruvboxCss from "../../../../../../../src/design-system/2_tokens/themes/gruvbox.css?raw"
+
+const THEME_SOURCES: Record<KitThemeName, string> = {
+  "gruvbox": gruvboxCss,
+  …
 }
 ```
 

@@ -1,4 +1,4 @@
-import { Radio, RadioGroup, isThemeName, useTheme } from "@asd14/ui"
+import { Radio, RadioGroup, useTheme } from "@asd14/ui"
 import { Chip } from "@self/ui/chip/index.tsx"
 import type { FC } from "react"
 
@@ -25,14 +25,7 @@ const ThemeRadioGroup: FC = () => {
   const [{ theme, availableThemes, isDarkMode }, { setTheme }] = useTheme()
 
   return (
-    <RadioGroup
-      label="Theme"
-      value={theme}
-      onChange={value => {
-        if (isThemeName(value)) {
-          setTheme(value)
-        }
-      }}>
+    <RadioGroup label="Theme" value={theme} onChange={setTheme}>
       {availableThemes.map(({ name, label }) => (
         <Radio key={name} value={name}>
           <span className={css["option"]}>

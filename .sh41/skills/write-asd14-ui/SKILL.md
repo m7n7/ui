@@ -73,8 +73,8 @@ color: var(--asd14-code-keyword, var(--asd14-red));
   - A theme overrides a level-3 token only where its own design needs it: in its
     own block, or in one scheme's block when the value differs by scheme. Write
     why in the comment, with the contrast ratio when one drove the choice
-  - Known exception: Flexoki, Melange and Mutant set the level-4
-    `--asd14-code-*` tokens, until level 3 contains syntax colors
+  - Known exception: Flexoki and Melange set the level-4 `--asd14-code-*`
+    tokens, until level 3 contains syntax colors
 - The why: `docs/decisions/06.share-one-palette-shape-across-themes.md`
 
 ## Files

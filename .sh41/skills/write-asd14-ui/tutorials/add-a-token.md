@@ -63,11 +63,10 @@ one component reads. It is not a palette color: a theme sets those.
 ```
 
 ```css
-/* src/design-system/2_tokens/themes/mutant.css */
-[data-asd14-theme="mutant"] {
-  /* The focus background alone shows the focus, and a hover takes the same background */
-  --asd14-field-focus-ring: none;
-  --asd14-color-hover: var(--asd14-field-focus-bg);
+/* src/design-system/2_tokens/themes/gruvbox.css */
+[data-asd14-theme="gruvbox"][data-asd14-color-scheme="dark"] {
+  /* dark0-hard is 4.77:1 on light red, dark0 4.3:1 */
+  --asd14-color-on-error: var(--asd14-bg-overlay);
 }
 ```
 

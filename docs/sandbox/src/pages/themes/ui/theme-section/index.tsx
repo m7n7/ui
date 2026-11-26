@@ -31,7 +31,7 @@ const linkURLs = (text: string): ReactNode[] =>
   )
 
 type ThemeSectionProps = {
-  /** The text of the theme's file, eg. `themes/mutant.css` */
+  /** The text of the theme's file, eg. `themes/flexoki.css` */
   source: string
 }
 
@@ -41,7 +41,7 @@ type ThemeSectionProps = {
  * schemes. The chips read the palette of the theme around them.
  *
  * @example
- * <ThemeSection source={mutantCss} />
+ * <ThemeSection source={flexokiCss} />
  */
 const ThemeSection: FC<ThemeSectionProps> = ({ source }) => {
   const { summary, palette, overrides } = useMemo(
