@@ -11,6 +11,10 @@
  * traces the glyphs of Gohu, as the Gohu faces do, see
  * tools/gohu-fonts/build.ts
  *
+ * Every face waits for its file, `font-display: block`, so the first paint
+ * never draws in a fallback font, off the grid. An app preloads the files of
+ * its default fonts, so the wait stays short
+ *
  * The other files are the official releases, unmodified. Each license sits next to
  * its fonts in fonts/
  *
@@ -39,7 +43,7 @@
   ascent-override: 97.5%;
   descent-override: 22.5%;
   line-gap-override: 0%;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -50,7 +54,7 @@
   ascent-override: 97.5%;
   descent-override: 22.5%;
   line-gap-override: 0%;
-  font-display: swap;
+  font-display: block;
 }
 
 /* Fira Code: a glyph is 1200 of 1950 units, 0.615em. 97.5% scales it to 8px
@@ -65,7 +69,7 @@
   ascent-override: 100%;
   descent-override: 23.077%;
   line-gap-override: 0%;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -77,7 +81,7 @@
   ascent-override: 100%;
   descent-override: 23.077%;
   line-gap-override: 0%;
-  font-display: swap;
+  font-display: block;
 }
 
 /*
@@ -106,7 +110,7 @@
   unicode-range:
     U+2022, U+2190-2193, U+2500-259F, U+25B2, U+25B6, U+25BC, U+25C0, U+25C6,
     U+25CA, U+25CB, U+2665;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -117,7 +121,7 @@
   ascent-override: 97.5%;
   descent-override: 22.5%;
   line-gap-override: 0%;
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -128,7 +132,7 @@
   ascent-override: 97.5%;
   descent-override: 22.5%;
   line-gap-override: 0%;
-  font-display: swap;
+  font-display: block;
 }
 
 /* Gohu: a glyph is 1200 of 2000 units, 0.6em, so 8px at 13.333px, with every
@@ -138,7 +142,7 @@
   font-style: normal;
   font-weight: 400;
   src: url("./fonts/Gohu-Regular.woff2") format("woff2");
-  font-display: swap;
+  font-display: block;
 }
 
 @font-face {
@@ -146,7 +150,7 @@
   font-style: normal;
   font-weight: 700;
   src: url("./fonts/Gohu-Bold.woff2") format("woff2");
-  font-display: swap;
+  font-display: block;
 }
 
 /* === FONT CHOICES === */

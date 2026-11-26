@@ -38,6 +38,12 @@ Tailwind, no CSS-in-JS and no blur.
   `npm install @asd14/ui @base-ui/react`
 - Load the styles once, in the app's global CSS:\
   `@import "@asd14/ui";`
+- Preload the default fonts in the app's HTML. The text waits for its font file,
+  so the preload shortens the wait. With VBlocks, the files sit at
+  `/fonts/<name>.woff2`:\
+  `<link rel="preload" href="/fonts/{{JetBrainsMono-Regular}}.woff2" as="font" type="font/woff2" crossorigin />`
+  - The regular and the bold face of the default code font, and
+    `CellLines-Regular`
 - Import the components and the icons from the root:\
   `import { {{Box}}, {{GearIcon}} } from "@asd14/ui"`
 - Render the root once, around the app. `defaultTheme` sets the theme until the
