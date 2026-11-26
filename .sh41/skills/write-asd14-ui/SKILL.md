@@ -152,6 +152,11 @@ docs/sandbox/src/
   <BaseCheckbox.Root checked={isChecked} onCheckedChange={onChange}>
   ```
 
+- Name a boolean prop by what it describes, without the component's noun: `is…`
+  for the component's own state, eg. `isOpen`, `has…` for a part it draws, eg.
+  Box's `hasBorder` or GridBox's `hasGrid`
+- Offer both modes: `value` with `onChange`, or `defaultValue`, and `isX` with
+  `onChange`, or `defaultIsX`
 - Leave the background of a container to its content, eg. the Tabs panel sets
   none
 - An element styled only by utilities takes them in `className`. An element with
