@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react"
 
 import css from "./tree.module.css"
-import { lines } from "../../icons/lines.js"
+import { lines } from "../../glyphs/lines.js"
 import { cn } from "../../utils/cn.js"
 
 type TreeItem = {

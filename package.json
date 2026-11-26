@@ -31,9 +31,9 @@
       "types": "./dist/hooks/index.d.ts",
       "import": "./dist/hooks/index.js"
     },
-    "./icons": {
-      "types": "./dist/icons/index.d.ts",
-      "import": "./dist/icons/index.js"
+    "./glyphs": {
+      "types": "./dist/glyphs/index.d.ts",
+      "import": "./dist/glyphs/index.js"
     },
     ".": {
       "style": "./dist/styles/index.css",

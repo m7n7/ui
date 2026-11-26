@@ -3,7 +3,7 @@ import { Example } from "@self/features/example/index.tsx"
 import { PageHeader } from "@self/ui/page-header/index.tsx"
 
 import { META } from "./meta.ts"
-import { GlyphIcons } from "./ui/glyph-icons/index.tsx"
+import { GlyphSets } from "./ui/glyph-sets/index.tsx"
 import { GlyphSourcesTable } from "./ui/glyph-sources/index.tsx"
 import { LineGlyphs } from "./ui/line-glyphs/index.tsx"
 import { Octicons } from "./ui/octicons/index.tsx"
@@ -30,20 +30,20 @@ The single, double and mixed lines join across rows and columns, and the shadow 
 
 <LineGlyphs />
 
-## Glyph icons
+## Glyph sets
 
-The glyphs of `icons`, by group. Each takes one cell, so the keys of a group line up.
+The glyphs of `@asd14/ui/glyphs`, by set. Each takes one cell, so the keys of a set line up.
 
 <Example
-  aria-label="Glyph icons"
+  aria-label="Glyph sets"
   code={`
-import { icons } from "@asd14/ui/icons"
+import { glyphs } from "@asd14/ui/glyphs"
 
-<span aria-hidden="true">{icons.navigation.triangleRight}</span>
-<span aria-hidden="true">{icons.lines.cornerTopLeft}</span>
-<span aria-hidden="true">{icons.shapes.diamond}</span>
+<span aria-hidden="true">{glyphs.navigation.triangleRight}</span>
+<span aria-hidden="true">{glyphs.lines.cornerTopLeft}</span>
+<span aria-hidden="true">{glyphs.shapes.diamond}</span>
 `}>
-  <GlyphIcons />
+  <GlyphSets />
 </Example>
 
 ## Octicons

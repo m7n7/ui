@@ -11,7 +11,7 @@ Lines and the code or prose font draw those.
 3. Create `src/components/icon/<name>-icon.tsx`, where `Icon` draws the paths
 4. Export it from `src/components/index.ts`
 5. Add it to `OCTICONS`, the list of the Icons page, in
-   `docs/sandbox/src/pages/icons/index.tsx`
+   `docs/sandbox/src/pages/icons/ui/octicons/index.tsx`
 
 - Keep `OCTICONS-LICENSE.txt` next to the icons
 - The why of one file per icon:

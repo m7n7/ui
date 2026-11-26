@@ -1,4 +1,4 @@
-import { icons } from "@asd14/ui/icons"
+import { glyphs } from "@asd14/ui/glyphs"
 import type { FC } from "react"
 
 /**
@@ -14,13 +14,13 @@ const Cells: FC = () => (
       "One glyph per cell, one line per row.",
       "A cell is 8px wide and 16px high.",
       "",
-      icons.lines.cornerTopLeft +
-        icons.lines.horizontal.repeat(6) +
-        icons.lines.cornerTopRight,
-      `${icons.lines.vertical} cell ${icons.lines.vertical}`,
-      icons.lines.cornerBottomLeft +
-        icons.lines.horizontal.repeat(6) +
-        icons.lines.cornerBottomRight,
+      glyphs.lines.cornerTopLeft +
+        glyphs.lines.horizontal.repeat(6) +
+        glyphs.lines.cornerTopRight,
+      `${glyphs.lines.vertical} cell ${glyphs.lines.vertical}`,
+      glyphs.lines.cornerBottomLeft +
+        glyphs.lines.horizontal.repeat(6) +
+        glyphs.lines.cornerBottomRight,
     ].join("\n")}
   </pre>
 )

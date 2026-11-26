@@ -74,8 +74,8 @@ Tailwind, no CSS-in-JS and no blur.
   `<FieldGroup orientation="{{vertical|horizontal}}">{{<Field … />}}</FieldGroup>`
 - Draw an icon, with its name for screen readers:\
   `<CopyIcon label="{{Copy}}" />`
-- Draw a box glyph, from `@asd14/ui/icons`:\
-  `icons.lines.cornerTopLeft`
+- Draw a box glyph, from `@asd14/ui/glyphs`:\
+  `glyphs.lines.cornerTopLeft`
 - Lay out an element with the global utilities:\
   `<div className="{{flex gap-1}}">`
 - Set N rows between the children of a block:\
@@ -274,6 +274,6 @@ Paths are relative to the package root: the `@asd14/ui` source repo, or
   `components/icon/gear-icon.d.ts` for `GearIcon`
 - `hooks/<folder>/hook.d.ts`: the result and an example of each hook, eg.
   `hooks/local-state/hook.d.ts`
-- `icons/<group>.d.ts`: the glyphs of `icons`, by group, eg. `icons/lines.d.ts`
+- `glyphs/<set>.d.ts`: the glyphs of `glyphs`, by set, eg. `glyphs/lines.d.ts`
 - `styles/index.css`: every token and every utility class, under comments that
   say what they are for

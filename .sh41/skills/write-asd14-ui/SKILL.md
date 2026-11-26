@@ -105,7 +105,7 @@ src/
 │   ├── icon/              # one Octicon per file, next to OCTICONS-LICENSE.txt
 │   └── theme/             # ThemeProvider, ThemeScope, useTheme, useThemeTokens
 ├── hooks/                 # eg. useLocalState, useCSSVariables, PortalContainerProvider
-└── icons/                 # the glyph sets, eg. icons.lines
+└── glyphs/                # the glyph sets, eg. glyphs.lines
 docs/sandbox/src/
 ├── index.router.tsx       # each page's route
 ├── utils/pages.ts         # PAGE_METAS: each page's META, by its route id
