@@ -1,6 +1,7 @@
 import { Input, Label } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import inputCss from "../../../../../src/components/input/input.module.css?raw"
 import inputSource from "../../../../../src/components/input/input.tsx?raw"
@@ -10,7 +11,6 @@ import { ControlledInput } from "./ui/controlled-input/index.tsx"
 <ComponentHeader
   title={META.title}
   source={inputSource}
-  modules={[inputCss]}
 />
 
 ## States
@@ -105,3 +105,5 @@ The plain elements take the look of `Label` and `Input` from the global styles.
     </label>
   </div>
 </Example>
+
+<ComponentTokens modules={[inputCss]} />

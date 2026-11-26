@@ -1,6 +1,7 @@
 import { Radio, RadioGroup } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import radioCss from "../../../../../src/components/radio/radio.module.css?raw"
 import radioSource from "../../../../../src/components/radio/radio.tsx?raw"
@@ -10,7 +11,6 @@ import { RadioGroupDemo } from "./ui/radio-group-demo/index.tsx"
 <ComponentHeader
   title={META.title}
   source={radioSource}
-  modules={[radioCss]}
 />
 
 ## Group
@@ -101,3 +101,5 @@ styles.
     <label><input type="checkbox" />Abstract</label>
   </div>
 </Example>
+
+<ComponentTokens modules={[radioCss]} />

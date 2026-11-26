@@ -1,6 +1,7 @@
 import { Table } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import tableCss from "../../../../../src/components/table/table.module.css?raw"
 import tableSource from "../../../../../src/components/table/table.tsx?raw"
@@ -11,7 +12,6 @@ import { HEAD_GLYPHS } from "./utils/head-glyphs.ts"
 <ComponentHeader
   title={META.title}
   source={tableSource}
-  modules={[tableCss]}
 />
 
 ## Rows
@@ -137,3 +137,5 @@ of the glyphs.
     </tbody>
   </Table>
 </Example>
+
+<ComponentTokens modules={[tableCss]} />

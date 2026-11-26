@@ -1,6 +1,7 @@
 import { Callout } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import calloutCss from "../../../../../src/components/callout/callout.module.css?raw"
 import calloutSource from "../../../../../src/components/callout/callout.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={calloutSource}
-  modules={[calloutCss]}
 />
 
 ## Variants
@@ -71,3 +71,5 @@ side. A parent's `stack-*` or a caller's `mt-*` or `mb-*` changes it.
     <Callout variant="tip">The stack sets the space.</Callout>
   </div>
 </Example>
+
+<ComponentTokens modules={[calloutCss]} />

@@ -1,6 +1,7 @@
 import { Box } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import boxCss from "../../../../../src/components/box/box.module.css?raw"
 import boxSource from "../../../../../src/components/box/box.tsx?raw"
@@ -10,7 +11,6 @@ import { BoxGrid } from "./ui/box-grid/index.tsx"
 <ComponentHeader
   title={META.title}
   source={boxSource}
-  modules={[boxCss]}
 />
 
 ## bar
@@ -278,3 +278,5 @@ A Box inside a framed Box draws no frame of its own, and shows by its fill.
     </div>
   </Box>
 </Example>
+
+<ComponentTokens modules={[boxCss]} />

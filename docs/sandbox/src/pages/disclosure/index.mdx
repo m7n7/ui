@@ -1,6 +1,7 @@
 import { Disclosure } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import disclosureCss from "../../../../../src/components/disclosure/disclosure.module.css?raw"
 import disclosureSource from "../../../../../src/components/disclosure/disclosure.tsx?raw"
@@ -10,7 +11,6 @@ import { ControlledDisclosure } from "./ui/controlled-disclosure/index.tsx"
 <ComponentHeader
   title={META.title}
   source={disclosureSource}
-  modules={[disclosureCss]}
 />
 
 ## Closed and open
@@ -76,3 +76,5 @@ The plain elements take the look of `Disclosure` from the global styles.
     <p>Agent, then Thing.</p>
   </details>
 </Example>
+
+<ComponentTokens modules={[disclosureCss]} />

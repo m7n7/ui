@@ -1,6 +1,7 @@
 import { Heading } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import headingCss from "../../../../../src/components/heading/heading.module.css?raw"
 import headingSource from "../../../../../src/components/heading/heading.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={headingSource}
-  modules={[headingCss]}
 />
 
 ## Levels
@@ -27,3 +27,5 @@ import { META } from "./meta.ts"
   <Heading level={2}>Members</Heading>
   <Heading level={3}>Invitations</Heading>
 </Example>
+
+<ComponentTokens modules={[headingCss]} />

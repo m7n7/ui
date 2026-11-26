@@ -1,6 +1,7 @@
 import { CodeBlock } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import codeBlockCss from "../../../../../src/components/code-block/code-block.module.css?raw"
 import codeBlockSource from "../../../../../src/components/code-block/code-block.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={codeBlockSource}
-  modules={[codeBlockCss]}
 />
 
 ## Languages
@@ -56,3 +56,5 @@ them dim.
 </div>`}
   </CodeBlock>
 </Example>
+
+<ComponentTokens modules={[codeBlockCss]} />

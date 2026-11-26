@@ -1,5 +1,6 @@
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import triStateSwitchCss from "../../../../../src/components/tri-state-switch/tri-state-switch.module.css?raw"
 import triStateSwitchSource from "../../../../../src/components/tri-state-switch/tri-state-switch.tsx?raw"
@@ -9,7 +10,6 @@ import { TextSize } from "./ui/text-size/index.tsx"
 <ComponentHeader
   title={META.title}
   source={triStateSwitchSource}
-  modules={[triStateSwitchCss]}
 />
 
 ## Text size
@@ -34,3 +34,5 @@ const [size, setSize] = useState<"sm" | "md" | "lg">("md")
 `}>
   <TextSize />
 </Example>
+
+<ComponentTokens modules={[triStateSwitchCss]} />

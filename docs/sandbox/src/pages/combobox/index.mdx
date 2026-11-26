@@ -1,6 +1,7 @@
 import { Combobox } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import comboboxCss from "../../../../../src/components/combobox/combobox.module.css?raw"
 import comboboxSource from "../../../../../src/components/combobox/combobox.tsx?raw"
@@ -11,7 +12,6 @@ import { FONT_GROUPS, KIT_GROUPS, ONTOLOGY_GROUPS } from "./utils/groups.ts"
 <ComponentHeader
   title={META.title}
   source={comboboxSource}
-  modules={[comboboxCss]}
 />
 
 ## Grouped items
@@ -176,3 +176,5 @@ const [value, setValue] = useState<string>()
     hasPopupBorder={false}
   />
 </Example>
+
+<ComponentTokens modules={[comboboxCss]} />

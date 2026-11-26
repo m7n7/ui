@@ -1,6 +1,7 @@
 import { Tag } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import tagCss from "../../../../../src/components/tag/tag.module.css?raw"
 import tagSource from "../../../../../src/components/tag/tag.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={tagSource}
-  modules={[tagCss]}
 />
 
 ## Labels
@@ -79,3 +79,5 @@ The fill is the role color, the text its on-color.
     <Tag tone="important">important</Tag>
   </div>
 </Example>
+
+<ComponentTokens modules={[tagCss]} />

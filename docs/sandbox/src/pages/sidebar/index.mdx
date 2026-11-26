@@ -1,5 +1,6 @@
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import sidebarCss from "../../../../../src/components/sidebar/sidebar.module.css?raw"
 import sidebarSource from "../../../../../src/components/sidebar/sidebar.tsx?raw"
@@ -10,7 +11,6 @@ import appSidebarSource from "./ui/app-sidebar/index.tsx?raw"
 <ComponentHeader
   title={META.title}
   source={sidebarSource}
-  modules={[sidebarCss]}
 />
 
 ## App layout
@@ -22,3 +22,5 @@ The example fills a box of 16 rows instead of the page, 2 rows short of its grou
 <Example aria-label="App layout" code={appSidebarSource}>
   <AppSidebar />
 </Example>
+
+<ComponentTokens modules={[sidebarCss]} />

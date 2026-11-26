@@ -1,5 +1,6 @@
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import buttonCss from "../../../../../src/components/button/button.module.css?raw"
 import buttonSource from "../../../../../src/components/button/button.tsx?raw"
@@ -20,7 +21,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={buttonSource}
-  modules={[buttonCss]}
 />
 
 ## Variants
@@ -85,3 +85,5 @@ Pass `render` to draw another element, eg. a link, in the look of a button.
 <Example aria-label="As a link" code={asALinkCode}>
   <AsALink />
 </Example>
+
+<ComponentTokens modules={[buttonCss]} />

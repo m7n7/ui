@@ -1,6 +1,7 @@
 import { Field, PasswordInput } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import passwordInputCss from "../../../../../src/components/password-input/password-input.module.css?raw"
 import passwordInputSource from "../../../../../src/components/password-input/password-input.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={passwordInputSource}
-  modules={[passwordInputCss]}
 />
 
 ## States
@@ -58,3 +58,5 @@ A click on the eye shows the password, a second click hides it.
     <PasswordInput aria-label="Wachtwoord" toggleLabel="Toon wachtwoord" />
   </div>
 </Example>
+
+<ComponentTokens modules={[passwordInputCss]} />

@@ -1,5 +1,6 @@
 import { Button, Heading, Tabs } from "@asd14/ui"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 import type { FC } from "react"
 
 import { META } from "./meta.ts"
@@ -23,11 +24,7 @@ const tabs = [
 
 const TabsPage: FC = () => (
   <>
-    <ComponentHeader
-      title={META.title}
-      source={tabsSource}
-      modules={[tabsCss]}
-    />
+    <ComponentHeader title={META.title} source={tabsSource} />
 
     <Heading level={2}>Variants</Heading>
     <Heading level={3}>line</Heading>
@@ -124,6 +121,8 @@ const [value, setValue] = useState("grid")
         }
       />
     </Sample>
+
+    <ComponentTokens modules={[tabsCss]} />
   </>
 )
 

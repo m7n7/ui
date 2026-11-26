@@ -7,6 +7,7 @@ import {
 } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 import type { FC } from "react"
 
 import { META } from "./meta.ts"
@@ -15,11 +16,7 @@ import powerlineSource from "../../../../../src/components/powerline/powerline.t
 
 const PowerlinePage: FC = () => (
   <>
-    <ComponentHeader
-      title={META.title}
-      source={powerlineSource}
-      modules={[powerlineCss]}
-    />
+    <ComponentHeader title={META.title} source={powerlineSource} />
 
     <Heading level={2}>Tones</Heading>
     <p>
@@ -117,6 +114,8 @@ const PowerlinePage: FC = () => (
         {"body { margin: 0 }"}
       </CodeBlock>
     </Example>
+
+    <ComponentTokens modules={[powerlineCss]} />
   </>
 )
 

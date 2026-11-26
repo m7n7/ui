@@ -1,6 +1,7 @@
 import { Checkbox, CheckboxGroup } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import checkboxCss from "../../../../../src/components/checkbox/checkbox.module.css?raw"
 import checkboxSource from "../../../../../src/components/checkbox/checkbox.tsx?raw"
@@ -11,7 +12,6 @@ import { ControlledCheckbox } from "./ui/controlled-checkbox/index.tsx"
 <ComponentHeader
   title={META.title}
   source={checkboxSource}
-  modules={[checkboxCss]}
 />
 
 ## States
@@ -87,3 +87,5 @@ Pass `defaultValue`, and the group keeps its own state.
     <Checkbox value="baseline">Baseline</Checkbox>
   </CheckboxGroup>
 </Example>
+
+<ComponentTokens modules={[checkboxCss]} />

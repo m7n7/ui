@@ -1,6 +1,7 @@
 import { Button, Checkbox, GridBox } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import gridBoxCss from "../../../../../src/components/grid-box/grid-box.module.css?raw"
 import gridBoxSource from "../../../../../src/components/grid-box/grid-box.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={gridBoxSource}
-  modules={[gridBoxCss]}
 />
 
 {/* The example draws its own GridBox, with its own Grid, so this one starts off */}
@@ -55,3 +55,5 @@ import { META } from "./meta.ts"
     <Checkbox defaultIsChecked={true}>Remember</Checkbox>
   </div>
 </Example>
+
+<ComponentTokens modules={[gridBoxCss]} />

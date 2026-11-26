@@ -1,6 +1,7 @@
 import { Label, Textarea } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import textareaSource from "../../../../../src/components/textarea/textarea.tsx?raw"
 import { META } from "./meta.ts"
@@ -14,7 +15,6 @@ export const PERSON_LINES = [
 <ComponentHeader
   title={META.title}
   source={textareaSource}
-  modules={[]}
 />
 
 ## Rows
@@ -71,3 +71,5 @@ styles.
     <label>Comment<textarea rows={3} placeholder="What the class contains" /></label>
   </div>
 </Example>
+
+<ComponentTokens modules={[]} />

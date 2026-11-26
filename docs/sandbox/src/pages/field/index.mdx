@@ -1,6 +1,7 @@
 import { Button, Checkbox, Field, FieldGroup, Input } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import fieldGroupCss from "../../../../../src/components/field/field-group.module.css?raw"
 import fieldCss from "../../../../../src/components/field/field.module.css?raw"
@@ -12,7 +13,6 @@ import { ComboboxField } from "./ui/combobox-field/index.tsx"
 <ComponentHeader
   title={META.title}
   source={fieldSource}
-  modules={[fieldCss, fieldGroupCss]}
 />
 
 ## States
@@ -224,3 +224,5 @@ Under 48 columns, a horizontal group puts each name above its control again.
     </FieldGroup>
   </div>
 </Example>
+
+<ComponentTokens modules={[fieldCss, fieldGroupCss]} />

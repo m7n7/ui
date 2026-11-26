@@ -1,5 +1,6 @@
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import dialogCss from "../../../../../src/components/dialog/dialog.module.css?raw"
 import dialogSource from "../../../../../src/components/dialog/dialog.tsx?raw"
@@ -10,7 +11,6 @@ import { FooterDialog } from "./ui/footer-dialog/index.tsx"
 <ComponentHeader
   title={META.title}
   source={dialogSource}
-  modules={[dialogCss]}
 />
 
 ## Controlled
@@ -62,3 +62,5 @@ hides Close in the title row.
 `}>
   <FooterDialog />
 </Example>
+
+<ComponentTokens modules={[dialogCss]} />

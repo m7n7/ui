@@ -1,6 +1,7 @@
 import { Tree } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import treeCss from "../../../../../src/components/tree/tree.module.css?raw"
 import treeSource from "../../../../../src/components/tree/tree.tsx?raw"
@@ -9,7 +10,6 @@ import { META } from "./meta.ts"
 <ComponentHeader
   title={META.title}
   source={treeSource}
-  modules={[treeCss]}
 />
 
 ## Classes
@@ -91,3 +91,5 @@ Two top items, and labels that are not plain text.
     ]}
   />
 </Example>
+
+<ComponentTokens modules={[treeCss]} />
