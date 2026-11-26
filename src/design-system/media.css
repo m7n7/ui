@@ -5,7 +5,8 @@
  * replaces each `(--name)` with its query at build time. It resolves only the
  * definitions it sees in the same file, so:
  *
- * - The design-system stylesheet `@import`s this file first
+ * - The design-system stylesheet `@import`s this file first. The kit's build
+ *   resolves the names, so the shipped stylesheet needs no plugin
  * - An app that uses the names in its CSS modules feeds this file to every
  *   module, eg. with @csstools/postcss-global-data
  */
