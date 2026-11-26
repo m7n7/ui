@@ -103,12 +103,17 @@ export * from "./button/button.js"
 
 ### 3. Cells
 
-- Compose `font-mono` for the UI's text: the code font, one glyph per column and
-  one line per row. An inline component, one row high, needs no `line-height` or
-  `height` of its own
+- Write the declarations of `font-mono` for the UI's text: the code font, one
+  glyph per column and one line per row
 - Set a block's height in rows and its side padding in columns. Center the label
   in its rows
-- Subtract the border's width from the padding, so the size stays whole cells
+- Draw the line of an element a caller can pad, eg. the root, as a border on a
+  pseudo-element over its edge pixel. It takes no space, so a caller's `px-1`
+  keeps whole cells. Never draw it with `background-color`: forced colors drop
+  it
+  - On an element only the component styles, subtract the border's width from
+    the padding instead
+  - The why: `docs/decisions/07a.draw-a-line-inside-the-cells.md`
 - Draw a border only around a padding of one cell or more
 - Draw a line inside a cell on the pixel of its Cell Lines glyph: `│` on pixel 3
   of the column, `─` on pixel 7 of the row
@@ -132,16 +137,12 @@ export * from "./button/button.js"
   cursor: pointer;
   white-space: nowrap;
   border: none;
-  /* `.raised` draws a border, a ghost or a link button draws none */
-  --asd14-button-border-width: 0px;
 }
 
 /* The height sets the rows, the label centers in them */
 .size-default {
   height: calc(2 * var(--asd14-unit-row));
-  /* The border takes its pixel from the padding, so the width stays whole
-     columns */
-  padding: 0 calc(2 * var(--asd14-unit-column) - var(--asd14-button-border-width));
+  padding: 0 calc(2 * var(--asd14-unit-column));
 }
 ```
 
@@ -194,8 +195,9 @@ export * from "./button/button.js"
   - Lines inside stay straight, eg. a table's inner lines or the Tabs row
   - Where one line runs on into another, the corner between them stays square,
     eg. a tab's left line into its Box
-- Cast the shadow with `composes: shadow from global`. It needs a 1px border. A
-  child scrolls, never the component
+- Cast the shadow with `composes: shadow from global`. It starts at the outer
+  edge of a 1px border. A component without one, or with its edge as an overlay,
+  sets `--asd14-shadow-border-width: 0px`. A child scrolls, never the component
   - The why: `docs/decisions/04.cast-turbo-pascal-shadow.md`
 - Draw a component's background and title row with `Box`, eg. Callout and
   Disclosure. Box draws only the outermost border, so a nested `Box` shows by
@@ -206,12 +208,19 @@ export * from "./button/button.js"
 ```css
 /*
  * A raised button casts the shadow, and moves onto it while the user
- * presses it. The `shadow` utility needs a 1px border, each variant colors it
+ * presses it. Its edge draws over its outer pixels and takes no space
  */
 .raised {
   composes: shadow from global;
-  --asd14-button-border-width: var(--asd14-border-width-thin);
-  border: var(--asd14-button-border-width) solid var(--asd14-button-bg);
+  --asd14-shadow-border-width: 0px;
+}
+
+.raised::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--asd14-border-width-thin) solid var(--asd14-button-bg);
+  pointer-events: none;
 }
 ```
 

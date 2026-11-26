@@ -21,7 +21,8 @@
 
   /*
  * The lines draw over the edge pixel of their part and take no space, so a
- * padding, the part's or a caller's utility, stays whole cells
+ * padding, the part's or a caller's utility, stays whole cells. Each is a
+ * border, which forced colors keep, see decisions/07a
  */
   .base::after,
   .header::after,
@@ -29,28 +30,22 @@
     content: "";
     position: absolute;
     pointer-events: none;
-    background-color: var(--asd14-bg-tertiary);
+    border: 0 solid var(--asd14-bg-tertiary);
   }
 
   .base::after {
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: var(--asd14-border-width-thin);
+    inset: 0 0 0 auto;
+    border-right-width: var(--asd14-border-width-thin);
   }
 
   .header::after {
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: var(--asd14-border-width-thin);
+    inset: auto 0 0;
+    border-bottom-width: var(--asd14-border-width-thin);
   }
 
   .footer::after {
-    top: 0;
-    right: 0;
-    left: 0;
-    height: var(--asd14-border-width-thin);
+    inset: 0 0 auto;
+    border-top-width: var(--asd14-border-width-thin);
   }
 
   .header {

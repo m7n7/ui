@@ -12,7 +12,10 @@ type TableProps = {
 /**
  * Table on the grid of cells. Each line of text sits on a row, and each line
  * between cells sits where Cell Lines draws `│` and `─`, so a table drawn with
- * `┌─┬─┐` meets it. A table wider than its box scrolls inside it.
+ * `┌─┬─┐` meets it. A table wider than its box scrolls inside it. Keep the
+ * cells' own padding: their lines take their pixels from it, so a padding
+ * utility on a cell, eg. `px-1`, moves its lines off the other rows. An
+ * alignment utility, eg. `text-right`, is fine.
  *
  * @example
  * <Table>

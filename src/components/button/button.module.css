@@ -16,8 +16,6 @@
     border: none;
     color: var(--asd14-button-fg);
     background-color: var(--asd14-button-bg);
-    /* `.raised` draws a border, a ghost or a link button draws none */
-    --asd14-button-border-width: 0px;
   }
 
   .base > :where(*) {
@@ -51,33 +49,27 @@
   /* The height sets the rows, the label centers in them */
   .size-default {
     height: calc(2 * var(--asd14-unit-row));
-    /* The border takes its pixel from the padding, so the width stays whole
-     columns */
-    padding: 0
-      calc(2 * var(--asd14-unit-column) - var(--asd14-button-border-width));
+    padding: 0 calc(2 * var(--asd14-unit-column));
   }
 
   .size-sm {
     height: var(--asd14-unit-row);
-    /* The border takes its pixel from the padding, so the width stays whole
-     columns */
-    padding: 0
-      calc(2 * var(--asd14-unit-column) - var(--asd14-button-border-width));
+    padding: 0 calc(2 * var(--asd14-unit-column));
   }
 
   .size-lg {
     height: calc(3 * var(--asd14-unit-row));
-    /* The border takes its pixel from the padding, so the width stays whole
-     columns */
-    padding: 0
-      calc(4 * var(--asd14-unit-column) - var(--asd14-button-border-width));
+    padding: 0 calc(4 * var(--asd14-unit-column));
   }
 
   /* One row, no side padding: the button takes the cells of its label, like a
-   word in text. The border is 0, as the padding cannot give it a pixel */
+   word in text. It draws no edge, which would lie over the label's pixels */
   .base.size-inline {
     height: var(--asd14-unit-row);
     padding: 0;
+  }
+
+  .base.size-inline::before {
     border-width: 0;
   }
 
@@ -91,12 +83,21 @@
 
   /*
  * A raised button casts the shadow, and moves onto it while the user
- * presses it. The `shadow` utility needs a 1px border, each variant colors it
+ * presses it. Its edge draws over its outer pixels and takes no space, so the
+ * padding stays whole columns, eg. a caller's `px-1`. The shadow starts at
+ * that edge. Each variant colors it, see decisions/07a
  */
   .raised {
     composes: shadow from global;
-    --asd14-button-border-width: var(--asd14-border-width-thin);
-    border: var(--asd14-button-border-width) solid var(--asd14-button-bg);
+    --asd14-shadow-border-width: 0px;
+  }
+
+  .raised::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--asd14-border-width-thin) solid var(--asd14-button-bg);
+    pointer-events: none;
   }
 
   /* The fill stays: the darker hover fills fail the text contrast. The button
@@ -118,6 +119,9 @@
   /* A raised button turns gray, so its muted label stays readable */
   .raised:disabled {
     background-color: var(--asd14-bg-tertiary);
+  }
+
+  .raised:disabled::before {
     border-color: var(--asd14-bg-tertiary);
   }
 

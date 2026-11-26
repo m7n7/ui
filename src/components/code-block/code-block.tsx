@@ -74,7 +74,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
     <Box
       className={cn(css["base"], className)}
       title={
-        <Powerline>
+        <Powerline hasTrail={true}>
           <PowerlineSegment>{language}</PowerlineSegment>
           {title && <PowerlineSegment tone="accent">{title}</PowerlineSegment>}
         </Powerline>

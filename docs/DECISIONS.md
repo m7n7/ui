@@ -5,6 +5,7 @@
 - [09. Draw icons and marks as SVG, one component per icon](decisions/09.draw-icons-as-svg-components.md)
 - [08. Draw text with a text font, lines with Cell Lines](decisions/08.draw-lines-with-cell-lines.md)
 - [07. Align every size to an 8×16 cell grid](decisions/07.align-to-an-8x16-cell-grid.md)
+  - [07a. Draw a line inside the cells](decisions/07a.draw-a-line-inside-the-cells.md)
 - [06. Share one palette shape across themes, in four token levels](decisions/06.share-one-palette-shape-across-themes.md)
 - [05. Use Base UI as the one behavior library](decisions/05.use-base-ui-as-behavior-library.md)
 - [04. Cast one Turbo Pascal shadow](decisions/04.cast-turbo-pascal-shadow.md)
