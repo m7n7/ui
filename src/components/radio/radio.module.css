@@ -25,31 +25,38 @@
     --asd14-space-after: 0;
   }
 
-  /* 3 columns by 1 row: `(`, the indicator and `)`. The SVG draws the round
-   mark, so no border needs a radius, and the mark sits on the same pixels in
-   every text font */
+  /* 3 columns by 1 row, drawn with glyphs, as a plain radio draws them:
+   `(`, the indicator, `•`, and `)`, all in the code font, see
+   forms.css. `/ ""` keeps the glyphs out of the name screen readers read */
   .mark {
-    display: inline-flex;
+    font-family: var(--asd14-font-mono-plain);
+    display: inline-grid;
+    grid-template-columns: repeat(3, var(--asd14-unit-column));
     flex-shrink: 0;
+    height: var(--asd14-unit-row);
     color: var(--asd14-fg-tertiary);
   }
 
-  /* Whole cells, so each unit of the viewBox lands on one pixel */
-  .drawing {
-    display: block;
-    width: calc(3 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
-    fill: currentcolor;
+  .mark::before {
+    content: "(" / "";
+  }
+
+  .mark::after {
+    content: ")" / "";
+    grid-column: 3;
   }
 
   .base:hover .mark:not([data-disabled]) {
     color: var(--asd14-fg-secondary);
   }
 
-  /* `•` fills rows 6 to 9 and `(`, `)` rows 2 to 13, both centered on pixel
-   8 of the row */
   .indicator {
+    grid-column: 2;
     color: var(--asd14-fg-primary);
+  }
+
+  .indicator::before {
+    content: "•" / "";
   }
 
   /* === DISABLED === */

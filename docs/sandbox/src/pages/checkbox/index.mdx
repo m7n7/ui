@@ -1,10 +1,11 @@
-import { Checkbox } from "@asd14/ui"
+import { Checkbox, CheckboxGroup } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 
 import checkboxCss from "../../../../../src/components/checkbox/checkbox.module.css?raw"
 import checkboxSource from "../../../../../src/components/checkbox/checkbox.tsx?raw"
 import { META } from "./meta.ts"
+import { CheckboxGroupDemo } from "./ui/checkbox-group-demo/index.tsx"
 import { ControlledCheckbox } from "./ui/controlled-checkbox/index.tsx"
 
 <ComponentHeader
@@ -46,4 +47,43 @@ const [isGridShown, setIsGridShown] = useState(false)
 </Checkbox>
 `}>
   <ControlledCheckbox />
+</Example>
+
+## Group
+
+A group holds the values of its checked options. Pass `value` with
+`onChange`, and the text below follows the boxes.
+
+<Example
+  aria-label="Group"
+  code={`
+const [layers, setLayers] = useState(["grid"])
+
+<CheckboxGroup label="Show" value={layers} onChange={setLayers}>
+  <Checkbox value="grid">Grid</Checkbox>
+  <Checkbox value="baseline">Baseline</Checkbox>
+  <Checkbox value="rulers" disabled={true}>
+    Rulers
+  </Checkbox>
+</CheckboxGroup>
+`}>
+  <CheckboxGroupDemo />
+</Example>
+
+## Uncontrolled group
+
+Pass `defaultValue`, and the group keeps its own state.
+
+<Example
+  aria-label="Uncontrolled group"
+  code={`
+<CheckboxGroup label="Show" defaultValue={["grid"]}>
+  <Checkbox value="grid">Grid</Checkbox>
+  <Checkbox value="baseline">Baseline</Checkbox>
+</CheckboxGroup>
+`}>
+  <CheckboxGroup label="Show" defaultValue={["grid"]}>
+    <Checkbox value="grid">Grid</Checkbox>
+    <Checkbox value="baseline">Baseline</Checkbox>
+  </CheckboxGroup>
 </Example>

@@ -133,8 +133,9 @@
   /* === CHECKBOX === */
 
   /* 3 columns by 1 row, drawn with glyphs, as the radio: `[ ]`, and checked
-     `[■]`, all in the text font. `/ ""` keeps the glyphs out of the name
-     screen readers read */
+     `[■]`. The code font draws all of them, without Cell Lines: its glyphs
+     are heavier, and centered on the row. `Checkbox` draws the same glyphs.
+     `/ ""` keeps the glyphs out of the name screen readers read */
   :where(input[type="checkbox"]) {
     appearance: none;
     display: inline-block;
@@ -147,6 +148,7 @@
   }
 
   :where(input[type="checkbox"])::before {
+    font-family: var(--asd14-font-mono-plain);
     content: "[ ]" / "";
     white-space: pre;
   }
@@ -158,9 +160,9 @@
 
   /* === RADIO === */
 
-  /* 3 columns by 1 row, drawn with glyphs: `( )`, and checked `(•)`, its `•`
-     from Cell Lines. `/ ""` keeps the glyphs out of the name screen readers
-     read */
+  /* 3 columns by 1 row, drawn with glyphs: `( )`, and checked `(•)`, in the
+     code font, as the checkbox. `Radio` draws the same glyphs. `/ ""` keeps
+     the glyphs out of the name screen readers read */
   :where(input[type="radio"]) {
     appearance: none;
     display: inline-block;
@@ -173,6 +175,7 @@
   }
 
   :where(input[type="radio"])::before {
+    font-family: var(--asd14-font-mono-plain);
     content: "( )" / "";
     white-space: pre;
   }

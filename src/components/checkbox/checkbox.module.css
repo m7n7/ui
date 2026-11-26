@@ -25,21 +25,25 @@
     --asd14-space-after: 0;
   }
 
-  /* 3 columns by 1 row: `[`, the indicator and `]`, as `Radio` draws `( )`.
-   An SVG draws them, so the mark sits on the same pixels in every text
-   font */
+  /* 3 columns by 1 row, drawn with glyphs, as a plain checkbox draws them:
+   `[`, the indicator, `■`, and `]`, all in the code font, see
+   forms.css. `/ ""` keeps the glyphs out of the name screen readers read */
   .box {
-    display: inline-flex;
+    font-family: var(--asd14-font-mono-plain);
+    display: inline-grid;
+    grid-template-columns: repeat(3, var(--asd14-unit-column));
     flex-shrink: 0;
+    height: var(--asd14-unit-row);
     color: var(--asd14-fg-tertiary);
   }
 
-  /* Whole cells, so each unit of the viewBox lands on one pixel */
-  .drawing {
-    display: block;
-    width: calc(3 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
-    fill: currentcolor;
+  .box::before {
+    content: "[" / "";
+  }
+
+  .box::after {
+    content: "]" / "";
+    grid-column: 3;
   }
 
   .base:hover .box:not([data-disabled]) {
@@ -50,10 +54,13 @@
     outline: var(--asd14-focus-ring);
   }
 
-  /* `■` fills rows 5 to 9 and `[`, `]` rows 2 to 12, both centered on pixel
-   7.5 of the row */
   .indicator {
+    grid-column: 2;
     color: var(--asd14-fg-primary);
+  }
+
+  .indicator::before {
+    content: "■" / "";
   }
 
   /* === DISABLED === */
@@ -66,5 +73,18 @@
   .box[data-disabled],
   .box[data-disabled] .indicator {
     color: var(--asd14-fg-muted);
+  }
+
+  /* === GROUP === */
+
+  /* The name, then one option per row. Each option keeps its own width, so a
+   click beside its label checks nothing */
+  .group {
+    display: grid;
+    justify-items: start;
+  }
+
+  .legend {
+    composes: base from "../label/label.module.css";
   }
 }

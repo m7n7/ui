@@ -16,7 +16,7 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
     what: "Text",
     glyphs: "Aa 01 [ ] ( )",
     font: "The text font",
-    why: "JetBrains Mono, Fira Code or Monaspace Neon, picked in Settings",
+    why: "JetBrains Mono, Fira Code or Gohu, picked in Settings",
   },
   {
     what: "Box drawing",
@@ -43,12 +43,6 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
     why: "Full pixels, the text fonts smear them",
   },
   {
-    what: "Square",
-    glyphs: "■",
-    font: "The text font",
-    why: "Gohu's is 4×6. The Checkbox mark draws its own 4×5, in SVG",
-  },
-  {
     what: "Dots, chevrons, minus",
     glyphs: "· … › ❯ −",
     font: "The text font",
@@ -57,19 +51,18 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
   {
     what: "Checkbox mark",
     glyphs: <Checkbox defaultIsChecked={true}>Checked</Checkbox>,
-    font: "SVG, Gohu's pixels",
-    why: "Gohu's `[` `]` on rows 2 to 12 and a 4×5 `■` on rows 5 to 9, all centered on pixel 7.5. The text fonts center `[` `]` on 7.6 to 9.5, so the mark moved with the font",
+    font: "The text font, without Cell Lines",
+    why: "JetBrains Mono and Fira Code draw `[` `■` `]` heavier than Gohu, centered on the row",
   },
   {
     what: "Radio mark",
-    // One option, picked, so `onChange` has nothing to change
     glyphs: (
-      <RadioGroup label="Radio" value="picked" onChange={() => undefined}>
+      <RadioGroup label="Radio" defaultValue="picked">
         <Radio value="picked">Picked</Radio>
       </RadioGroup>
     ),
-    font: "SVG, Gohu's pixels",
-    why: "Gohu's `(` `)` on rows 2 to 13 and its 4×4 `•` on rows 6 to 9, all centered on pixel 8. The text fonts center `(` `)` on 7.9 to 9.6",
+    font: "The text font, without Cell Lines",
+    why: "JetBrains Mono and Fira Code draw `(` `•` `)` heavier than Gohu, centered on the row",
   },
   {
     what: "Icon components",

@@ -2,32 +2,11 @@
 @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
-  /* h1 doubles the size, h2 is uppercase over a `─` rule, h3 is the base.
-     The space is the plain heading's, see elements.css: 2 rows before, 1
-     after */
+  /* The plain `h1`, `h2` and `h3` set the font, the size, the case and the
+     space, see elements.css. This module adds the color, and the rule under
+     the text, which the plain `h2` draws only without a class */
   .base {
-    font-family: var(--asd14-font-heading, var(--asd14-font-mono));
-    /* stylelint-disable-next-line property-disallowed-list -- the token fits
-       the heading font's glyphs to the columns */
-    letter-spacing: var(
-      --asd14-font-heading-spacing,
-      var(--asd14-font-mono-spacing)
-    );
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
-    margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
-      var(--asd14-space-after, var(--asd14-unit-row));
     color: var(--asd14-fg-primary);
-  }
-
-  .level-1 {
-    font-size: var(--asd14-font-size-mono-double);
-    line-height: calc(2 * var(--asd14-unit-row));
-  }
-
-  .level-2 {
-    text-transform: uppercase;
   }
 
   /*

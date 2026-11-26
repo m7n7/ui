@@ -8,7 +8,7 @@ import { GlyphSourcesTable } from "./ui/glyph-sources/index.tsx"
 import { LineGlyphs } from "./ui/line-glyphs/index.tsx"
 import { Octicons } from "./ui/octicons/index.tsx"
 
-<PageHeader title={META.title}>The kit draws with glyphs of two fonts and with SVG. The text font, JetBrains Mono, Fira Code or Monaspace Neon, draws the text. Cell Lines draws the lines, the blocks and the shapes. The Checkbox and Radio marks are SVG, drawn from the pixels of Gohu, so each mark sits on the same pixels in every text font. Cell Lines traces the bitmaps of Gohu, so a 1px line lands on 1 pixel: the text fonts smear it over 2 pixels and draw past the row. Each `*Icon` component, eg. `CheckIcon`, draws one Octicon as an inline SVG on the 16px grid, 2 columns by 1 row, in the color of its text. `Icon` draws any 16×16 path.</PageHeader>
+<PageHeader title={META.title}>The kit draws with glyphs of two fonts and with SVG. The text font, JetBrains Mono, Fira Code or Gohu, draws the text. Cell Lines draws the lines, the blocks and the shapes. The Checkbox and Radio marks take the text font alone, which draws them heavier and centered. Cell Lines traces the bitmaps of Gohu, so a 1px line lands on 1 pixel: the text fonts smear it over 2 pixels and draw past the row. Each `*Icon` component, eg. `CheckIcon`, draws one Octicon as an inline SVG on the 16px grid, 2 columns by 1 row, in the color of its text. `Icon` draws any 16×16 path.</PageHeader>
 
 ## Where the glyphs come from
 

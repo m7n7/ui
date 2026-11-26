@@ -33,20 +33,8 @@ type RadioProps = {
 const Radio: FC<RadioProps> = ({ children, className, value, disabled }) => (
   <label className={cn(css["base"], className)}>
     <BaseRadio.Root className={css["mark"]} value={value} disabled={disabled}>
-      {/* Gohu's `(`, `•` and `)`, one pixel per unit. Base UI renders the
-          indicator only when the option is picked */}
-      <svg
-        className={css["drawing"]}
-        viewBox="0 0 24 16"
-        shapeRendering="crispEdges"
-        aria-hidden={true}>
-        <path d="M4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v2h-1zM1 6h1v4h-1zM2 10h1v2h-1zM3 12h1v1h-1zM4 13h1v1h-1z" />
-        <BaseRadio.Indicator
-          className={css["indicator"]}
-          render={<path d="M11 6h2v1h-2zM10 7h4v2h-4zM11 9h2v1h-2z" />}
-        />
-        <path d="M18 2h1v1h-1zM19 3h1v1h-1zM20 4h1v2h-1zM21 6h1v4h-1zM20 10h1v2h-1zM19 12h1v1h-1zM18 13h1v1h-1z" />
-      </svg>
+      {/* Base UI renders the indicator only when the option is picked */}
+      <BaseRadio.Indicator className={css["indicator"]} />
     </BaseRadio.Root>
     {children}
   </label>
@@ -60,10 +48,15 @@ type RadioGroupProps = {
   className?: string
   /** Visible name of the group, one row above the options. Screen readers read it too */
   label: string
-  /** The value of the picked option. `undefined` picks none */
-  value: string | undefined
+  /**
+   * The value of the picked option, `undefined` for none. Pass it with
+   * `onChange`. Leave the key out, and the group keeps its own state
+   */
+  value?: string
+  /** The value of the option picked at first, when the group keeps its own state */
+  defaultValue?: string
   /** RadioGroup calls it with the option's value when the user picks it */
-  onChange: (value: string) => void
+  onChange?: (value: string) => void
   /** Identifies the value when a form submits it */
   name?: string
   /**
@@ -76,45 +69,59 @@ type RadioGroupProps = {
 
 /**
  * Group of `Radio` options, one per row, under its name. The user picks one.
- * The arrow keys move between the options.
+ * The arrow keys move between the options. Pass `value` and `onChange` to
+ * hold the state, or `defaultValue` to let the group hold it.
  *
  * @example
  * <RadioGroup label="Cardinality" value={cardinality} onChange={setCardinality}>
  *   <Radio value="one">One</Radio>
  *   <Radio value="many">Many</Radio>
  * </RadioGroup>
+ *
+ * @example
+ * <RadioGroup label="Cardinality" defaultValue="one">
+ *   <Radio value="one">One</Radio>
+ *   <Radio value="many">Many</Radio>
+ * </RadioGroup>
  */
-const RadioGroup: FC<RadioGroupProps> = ({
-  children,
-  className,
-  label,
-  value,
-  onChange,
-  name,
-  disabled,
-}) => (
-  // The fieldset's legend names the group, as Base UI's docs compose them
-  <Fieldset.Root
-    className={cn(css["group"], className)}
-    disabled={disabled}
-    render={
-      <BaseRadioGroup
-        // Base UI keeps its own state for an `undefined` value, and picks
-        // none for `null`
-        value={value ?? null}
-        onValueChange={nextValue => {
-          if (nextValue !== null) {
-            onChange(nextValue)
-          }
-        }}
-        name={name}
-        disabled={disabled}
-      />
-    }>
-    <Fieldset.Legend className={css["legend"]}>{label}</Fieldset.Legend>
-    {children}
-  </Fieldset.Root>
-)
+const RadioGroup: FC<RadioGroupProps> = props => {
+  const {
+    children,
+    className,
+    label,
+    value,
+    defaultValue,
+    onChange,
+    name,
+    disabled: isDisabled,
+  } = props
+  // A `value` key, even `undefined`, holds the state: Base UI picks none for
+  // `null`, and keeps its own state for `undefined`
+  const isControlled = "value" in props
+
+  return (
+    // The fieldset's legend names the group, as Base UI's docs compose them
+    <Fieldset.Root
+      className={cn(css["group"], className)}
+      disabled={isDisabled}
+      render={
+        <BaseRadioGroup
+          value={isControlled ? (value ?? null) : undefined}
+          defaultValue={defaultValue}
+          onValueChange={nextValue => {
+            if (typeof nextValue === "string") {
+              onChange?.(nextValue)
+            }
+          }}
+          name={name}
+          disabled={isDisabled}
+        />
+      }>
+      <Fieldset.Legend className={css["legend"]}>{label}</Fieldset.Legend>
+      {children}
+    </Fieldset.Root>
+  )
+}
 
 RadioGroup.displayName = "ASD14RadioGroup"
 

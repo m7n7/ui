@@ -33,6 +33,24 @@ const [cardinality, setCardinality] = useState<string | undefined>("one")
   <RadioGroupDemo />
 </Example>
 
+## Uncontrolled group
+
+Pass `defaultValue`, and the group keeps its own state.
+
+<Example
+  aria-label="Uncontrolled group"
+  code={`
+<RadioGroup label="Cardinality" defaultValue="one">
+  <Radio value="one">One</Radio>
+  <Radio value="many">Many</Radio>
+</RadioGroup>
+`}>
+  <RadioGroup label="Cardinality" defaultValue="one">
+    <Radio value="one">One</Radio>
+    <Radio value="many">Many</Radio>
+  </RadioGroup>
+</Example>
+
 ## Disabled group
 
 `disabled` on the group dims every option.
@@ -40,20 +58,12 @@ const [cardinality, setCardinality] = useState<string | undefined>("one")
 <Example
   aria-label="Disabled group"
   code={`
-<RadioGroup
-  label="Range"
-  value="text"
-  onChange={() => undefined}
-  disabled={true}>
+<RadioGroup label="Range" defaultValue="text" disabled={true}>
   <Radio value="text">Text</Radio>
   <Radio value="number">Number</Radio>
 </RadioGroup>
 `}>
-  <RadioGroup
-    label="Range"
-    value="text"
-    onChange={() => undefined}
-    disabled={true}>
+  <RadioGroup label="Range" defaultValue="text" disabled={true}>
     <Radio value="text">Text</Radio>
     <Radio value="number">Number</Radio>
   </RadioGroup>
