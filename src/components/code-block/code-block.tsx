@@ -48,8 +48,8 @@ type CodeBlockProps = {
  * Block of code with its colors, its language, and a button that copies it.
  * It is a Box without a visible border, on a fill of its own, so it stands
  * apart from a Box around it. Its title row is a Powerline: the language,
- * then the `title` in the accent color. Each token type takes a hue, which a theme
- * can change with its `--asd14-code-*` token, eg. `--asd14-code-keyword`.
+ * then the `title` in the accent color. Each token type takes a syntax role,
+ * which a theme can change, eg. `--asd14-syntax-keyword`.
  *
  * The copy button sits at the top right of the code, as a copy icon in the
  * accent color, named "Copy". On hover and focus, its colors flip: the

@@ -7,8 +7,8 @@ import { ROLES, HUES } from "../../utils/token-names.ts"
 import css from "../tables.module.css"
 
 type SchemeTableProps = {
-  /** The tokens to list: the hues, the surfaces, the text, the roles or the on-roles */
-  group: "hues" | "surfaces" | "text" | "roles" | "onRoles"
+  /** The tokens to list: the hues, the surfaces, the text, the roles, the on-roles or the syntax roles */
+  group: "hues" | "surfaces" | "text" | "roles" | "onRoles" | "syntax"
 }
 
 // A palette token by name, with its chip
@@ -51,6 +51,8 @@ const SchemeTable: FC<SchemeTableProps> = ({ group }) => {
         theme,
         ROLES.map(role => `--asd14-color-on-${role}`)
       ),
+    syntax: () =>
+      findSchemeTokens(theme, namesOf("--asd14-syntax-"), { hasPurpose: true }),
   }[group]()
 
   return (

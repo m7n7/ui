@@ -52,9 +52,9 @@
 
   /* The roles of the Flexoki syntax sample: a keyword green, a string cyan,
      a variable (here a property) blue */
-  --asd14-code-keyword: var(--asd14-green);
-  --asd14-code-string: var(--asd14-aqua);
-  --asd14-code-property: var(--asd14-blue);
+  --asd14-syntax-keyword: var(--asd14-green);
+  --asd14-syntax-string: var(--asd14-aqua);
+  --asd14-syntax-property: var(--asd14-blue);
 }
 
 [data-asd14-theme="flexoki"][data-asd14-color-scheme="dark"] {

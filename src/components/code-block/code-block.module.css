@@ -75,44 +75,35 @@
 
   /* === TOKENS, one class per token type of sugar-high ===
 
-   A theme sets a `--asd14-code-*` token only where its color differs from the
-   fallback. The fallbacks follow Gruvbox Material, as Neovim 0.12 draws TSX
-   with its regex syntax, sainnhe/gruvbox-material@11d779b:
-   - A string: green
-   - A component's tag name: orange, apart from the string's green and the
-     attribute's yellow
-   - An attribute name (`Type`) and a type: yellow
-   - A keyword: red
-   - A bracket (`Delimiter`): the foreground, dimmed here
-   - A comment: gray
-   sugar-high gives every tag name and every property one type, so a tag
-   name takes orange and a property an attribute's yellow */
+   Each type takes its syntax role, see semantic.css. sugar-high gives every
+   tag name and every property one type, so a tag name takes the tag role and
+   a property the property role */
 
   .keyword {
-    color: var(--asd14-code-keyword, var(--asd14-red));
+    color: var(--asd14-syntax-keyword);
   }
 
   .string {
-    color: var(--asd14-code-string, var(--asd14-green));
+    color: var(--asd14-syntax-string);
   }
 
   .class {
-    color: var(--asd14-code-type, var(--asd14-yellow));
+    color: var(--asd14-syntax-type);
   }
 
   .entity {
-    color: var(--asd14-code-tag, var(--asd14-orange));
+    color: var(--asd14-syntax-tag);
   }
 
   .property {
-    color: var(--asd14-code-property, var(--asd14-yellow));
+    color: var(--asd14-syntax-property);
   }
 
   .sign {
-    color: var(--asd14-code-punctuation, var(--asd14-fg-tertiary));
+    color: var(--asd14-syntax-punctuation);
   }
 
   .comment {
-    color: var(--asd14-code-comment, var(--asd14-fg-muted));
+    color: var(--asd14-syntax-comment);
   }
 }

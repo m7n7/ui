@@ -59,10 +59,10 @@ One hue down the levels, in the dark scheme of Gruvbox:
 
 /* 3. src/design-system/2_tokens/semantic.css */
 --asd14-red: var(--asd14-light-red);
---asd14-color-error: var(--asd14-red);
+--asd14-syntax-keyword: var(--asd14-red);
 
-/* 4. src/components/code-block/code-block.module.css */
-color: var(--asd14-code-keyword, var(--asd14-red));
+/* 4. src/components/box/box.module.css */
+--asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-primary));
 ```
 
 - A component reads levels 1 and 3, never 2
@@ -73,8 +73,6 @@ color: var(--asd14-code-keyword, var(--asd14-red));
   - A theme overrides a level-3 token only where its own design needs it: in its
     own block, or in one scheme's block when the value differs by scheme. Write
     why in the comment, with the contrast ratio when one drove the choice
-  - Known exception: Flexoki and Melange set the level-4 `--asd14-code-*`
-    tokens, until level 3 contains syntax colors
 - The why: `docs/decisions/06.share-one-palette-shape-across-themes.md`
 
 ## Files

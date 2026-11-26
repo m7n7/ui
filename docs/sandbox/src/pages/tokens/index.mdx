@@ -3,7 +3,6 @@ import { InlineCode } from "@self/ui/inline-code/index.tsx"
 import { PageHeader } from "@self/ui/page-header/index.tsx"
 
 import { META } from "./meta.ts"
-import { CodeTokensTable } from "./ui/code-tokens-table/index.tsx"
 import { ContrastMatrix } from "./ui/contrast-matrix/index.tsx"
 import { PalettePair } from "./ui/palette-pair/index.tsx"
 import { RoleFillTable } from "./ui/role-fill-table/index.tsx"
@@ -90,7 +89,7 @@ thresholds are in the note under Contrast.
 
 ## Code
 
-<CodeTokensTable />
+<SchemeTable group="syntax" />
 
 <Box>
   <CodeBlock language="ts">{"const greet = (name: string) => `Hello, ${name}` // a comment"}</CodeBlock>

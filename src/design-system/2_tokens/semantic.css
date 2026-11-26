@@ -131,6 +131,26 @@
      inline code. A component with a fill of its own sets it for the elements
      inside it, eg. Box */
   --asd14-bg-inset: var(--asd14-bg-secondary);
+
+  /* The syntax roles of code, eg. in a CodeBlock. The defaults follow Gruvbox
+     Material, as Neovim 0.12 draws TSX with its regex syntax,
+     sainnhe/gruvbox-material@11d779b. A theme overrides a role where its own
+     syntax colors differ */
+  /* A keyword, eg. `const` */
+  --asd14-syntax-keyword: var(--asd14-red);
+  /* A string */
+  --asd14-syntax-string: var(--asd14-green);
+  /* A type, eg. a class name */
+  --asd14-syntax-type: var(--asd14-yellow);
+  /* A tag name, eg. a component's, apart from the string's green and the
+     property's yellow */
+  --asd14-syntax-tag: var(--asd14-orange);
+  /* A property, eg. an attribute name */
+  --asd14-syntax-property: var(--asd14-yellow);
+  /* A bracket or an operator, the foreground dimmed */
+  --asd14-syntax-punctuation: var(--asd14-fg-tertiary);
+  /* A comment */
+  --asd14-syntax-comment: var(--asd14-fg-muted);
 }
 
 /*

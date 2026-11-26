@@ -147,7 +147,7 @@ The kit has four levels of tokens. An app reads two of them:
 | 1, system    | the grid, the type, the borders, the radii, the motion | `--asd14-unit-row`, `--asd14-font-mono`, `--asd14-radius-sm`                     |
 | 2, palette   | the theme's raw colors, which an app does not read     | `--asd14-light-red`                                                              |
 | 3, semantic  | the surfaces, the text, the scheme's hues, the roles   | `--asd14-bg-secondary`, `--asd14-fg-muted`, `--asd14-red`, `--asd14-color-error` |
-| 4, component | a component's own tokens, which an app does not read   | `--asd14-code-keyword`                                                           |
+| 4, component | a component's own tokens, which an app does not read   | `--asd14-box-line`                                                               |
 
 ```css
 /* An app's CSS module */

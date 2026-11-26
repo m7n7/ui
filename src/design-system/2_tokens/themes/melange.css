@@ -58,11 +58,11 @@
   /* The roles of melange.nvim: a keyword (`Statement`) the "c" yellow, a
      string the blue, a type the cyan, a function (here a tag) the "b"
      yellow, a preprocessor word (here a property) the green */
-  --asd14-code-keyword: var(--asd14-orange);
-  --asd14-code-string: var(--asd14-blue);
-  --asd14-code-type: var(--asd14-aqua);
-  --asd14-code-tag: var(--asd14-yellow);
-  --asd14-code-property: var(--asd14-green);
+  --asd14-syntax-keyword: var(--asd14-orange);
+  --asd14-syntax-string: var(--asd14-blue);
+  --asd14-syntax-type: var(--asd14-aqua);
+  --asd14-syntax-tag: var(--asd14-yellow);
+  --asd14-syntax-property: var(--asd14-green);
 }
 
 [data-asd14-theme="melange"][data-asd14-color-scheme="dark"] {
@@ -80,7 +80,7 @@
   --asd14-line-primary: var(--asd14-light3);
 
   /* The "c" cyan, which no slot holds */
-  --asd14-code-type: #7b9695;
+  --asd14-syntax-type: #7b9695;
 }
 
 [data-asd14-theme="melange"][data-asd14-color-scheme="light"] {
