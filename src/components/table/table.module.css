@@ -71,8 +71,13 @@
   }
 
   /* The table draws the outer top and left lines on the pixels the first row
-   and the first column drew them on, so those cells draw none */
-  .table > :is(thead, tbody):first-child > tr:first-child > :where(th, td) {
+   and the first column drew them on, so those cells draw none. The first row
+   group is the one with no row group before it: a `colgroup` or a `caption`
+   may come first */
+  .table
+    > :is(thead, tbody):not(:is(thead, tbody) ~ *)
+    > tr:first-child
+    > :where(th, td) {
     border-top: 0;
   }
 
