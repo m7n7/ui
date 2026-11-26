@@ -37,13 +37,13 @@ import { META } from "./meta.ts"
 
 ## Grid on at first
 
-`defaultShowGrid` checks Grid at first, so each control shows its rows.
+`defaultHasGrid` checks Grid at first, so each control shows its rows.
 
 <Example
   aria-label="Grid on at first"
-  defaultShowGrid={true}
+  defaultHasGrid={true}
   code={`
-<GridBox defaultShowGrid={true}>
+<GridBox defaultHasGrid={true}>
   <Button>Save</Button>
   <Checkbox defaultIsChecked={true}>Remember</Checkbox>
 </GridBox>

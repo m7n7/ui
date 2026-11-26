@@ -20,12 +20,12 @@ type ExampleProps = {
    */
   "children": ReactNode
   /**
-   * Whether the example's Grid shows at first
+   * Whether the example draws the grid at first
    *
    * @default false
    */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
-  "defaultShowGrid"?: boolean
+  "defaultHasGrid"?: boolean
 }
 
 /**
@@ -54,10 +54,10 @@ const Example: FC<ExampleProps> = ({
   "aria-label": ariaLabel,
   code,
   children,
-  defaultShowGrid = false,
+  defaultHasGrid = false,
 }) => {
   const [{ gridStyle }] = useSettings()
-  const [isGridShown, setIsGridShown] = useState(defaultShowGrid)
+  const [hasGrid, setHasGrid] = useState(defaultHasGrid)
 
   return (
     <Tabs
@@ -66,7 +66,7 @@ const Example: FC<ExampleProps> = ({
       aria-label={ariaLabel}
       defaultValue="view"
       toolbar={
-        <Checkbox isChecked={isGridShown} onChange={setIsGridShown}>
+        <Checkbox isChecked={hasGrid} onChange={setHasGrid}>
           Grid
         </Checkbox>
       }
@@ -77,7 +77,7 @@ const Example: FC<ExampleProps> = ({
           content: (
             <GridBox
               className={css["sample"]}
-              isGridShown={isGridShown}
+              hasGrid={hasGrid}
               gridStyle={gridStyle}>
               {children}
             </GridBox>

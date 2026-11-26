@@ -1,3 +1,4 @@
+import { Combobox } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 
@@ -121,13 +122,12 @@ const [value, setValue] = useState<string | undefined>("person")
 
 ## Flat list
 
-One group with no `label` lists its items with no name above them.
+One group with no `label` lists its items with no name above them. With
+`defaultValue` and no `value`, the combobox keeps its own state.
 
 <Example
   aria-label="Flat list"
   code={`
-const [value, setValue] = useState<string | undefined>("gohu")
-
 <Combobox
   aria-label="Font"
   groups={[
@@ -138,11 +138,10 @@ const [value, setValue] = useState<string | undefined>("gohu")
       ],
     },
   ]}
-  value={value}
-  onChange={setValue}
+  defaultValue="gohu"
 />
 `}>
-  <ControlledCombobox label="Font" groups={FONT_GROUPS} initialValue="gohu" />
+  <Combobox aria-label="Font" groups={FONT_GROUPS} defaultValue="gohu" />
 </Example>
 
 ## Without the border

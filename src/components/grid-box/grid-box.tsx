@@ -22,18 +22,18 @@ type GridBoxProps = {
    */
   title?: string
   /**
-   * Whether the grid shows at first. The "Grid" checkbox in the toolbar
-   * shows and hides it
+   * Whether the box draws the grid at first. The "Grid" checkbox in the
+   * toolbar shows and hides it
    *
    * @default false
    */
-  defaultShowGrid?: boolean
+  defaultHasGrid?: boolean
   /**
-   * Whether the grid shows, set by the parent. The GridBox then draws no
-   * "Grid" checkbox: the parent places its own, eg. in a `Tabs` toolbar.
+   * Whether the box draws the grid, set by the parent. The GridBox then draws
+   * no "Grid" checkbox: the parent places its own, eg. in a `Tabs` toolbar.
    * Leave it out to let the checkbox in the toolbar decide
    */
-  isGridShown?: boolean
+  hasGrid?: boolean
   /**
    * How the grid draws the cells
    *
@@ -70,14 +70,14 @@ const GridBox: FC<GridBoxProps> = ({
   children,
   className,
   title,
-  defaultShowGrid = false,
+  defaultHasGrid = false,
   gridStyle = "lines",
-  isGridShown: controlledIsGridShown,
+  hasGrid: controlledHasGrid,
   toolbar,
 }) => {
-  const [isOwnGridShown, setIsOwnGridShown] = useState(defaultShowGrid)
-  const isControlled = controlledIsGridShown !== undefined
-  const isGridShown = controlledIsGridShown ?? isOwnGridShown
+  const [hasOwnGrid, setHasOwnGrid] = useState(defaultHasGrid)
+  const isControlled = controlledHasGrid !== undefined
+  const hasGrid = controlledHasGrid ?? hasOwnGrid
 
   return (
     <Box
@@ -89,7 +89,7 @@ const GridBox: FC<GridBoxProps> = ({
         ) : (
           <>
             {toolbar}
-            <Checkbox isChecked={isGridShown} onChange={setIsOwnGridShown}>
+            <Checkbox isChecked={hasGrid} onChange={setHasOwnGrid}>
               Grid
             </Checkbox>
           </>
@@ -98,8 +98,8 @@ const GridBox: FC<GridBoxProps> = ({
       <div
         className={cn(
           css["canvas"],
-          isGridShown && css["canvas-grid"],
-          isGridShown && css[`style-${gridStyle}`]
+          hasGrid && css["canvas-grid"],
+          hasGrid && css[`style-${gridStyle}`]
         )}>
         {children}
       </div>

@@ -37,12 +37,17 @@ type ComboboxProps = {
   "aria-label"?: string
   /** The items, in groups. An empty query lists them in this order */
   "groups": readonly ComboboxGroup[]
-  /** The value of the picked item. `undefined` picks none */
-  "value": string | undefined
+  /**
+   * The value of the picked item, `undefined` for none. Pass it with
+   * `onChange`. Leave the key out, and the combobox keeps its own state
+   */
+  "value"?: string
+  /** The value of the item picked at first, when the combobox keeps its own state */
+  "defaultValue"?: string
   /** Text in the input while it is empty */
   "placeholder"?: string
   /** Combobox calls it with the item's value when the user picks it */
-  "onChange": (value: string) => void
+  "onChange"?: (value: string) => void
   /**
    * Draw a 1px border around the list. Leave it out where the list opens next
    * to lines of its own, eg. a table, so the border does not double them
@@ -230,27 +235,36 @@ const ListPositioner: FC<ListPositionerProps> = ({ container, children }) => {
  *   hasPopupBorder={false}
  * />
  */
-const Combobox: FC<ComboboxProps> = ({
-  className,
-  id,
-  "aria-label": ariaLabel,
-  groups,
-  value,
-  placeholder,
-  onChange,
-  hasPopupBorder = true,
-}) => {
+const Combobox: FC<ComboboxProps> = props => {
+  const {
+    className,
+    id,
+    "aria-label": ariaLabel,
+    groups,
+    value,
+    defaultValue,
+    placeholder,
+    onChange,
+    hasPopupBorder = true,
+  } = props
+  // A `value` key, even `undefined`, holds the state: Base UI picks none for
+  // `null`, and keeps its own state for `undefined`
+  const isControlled = "value" in props
   const entryGroups = useMemo(() => toEntryGroups(groups), [groups])
-  const selectedEntry = useMemo(
-    () =>
-      entryGroups
-        .flatMap(group => group.items)
-        .find(entry => entry.value === value),
-    [entryGroups, value]
+  const entries = useMemo(
+    () => entryGroups.flatMap(group => group.items),
+    [entryGroups]
   )
+  const selectedEntry = useMemo(
+    () => entries.find(entry => entry.value === value),
+    [entries, value]
+  )
+  const defaultEntry = entries.find(entry => entry.value === defaultValue)
   // Base UI fills the input with the picked item's label, and reports each
   // change of the input after that
-  const [query, setQuery] = useState(selectedEntry?.label ?? "")
+  const [query, setQuery] = useState(
+    (isControlled ? selectedEntry : defaultEntry)?.label ?? ""
+  )
   const trimmedQuery = query.trim()
 
   // Base UI clears the input and the picked item on Esc with the list closed.
@@ -289,15 +303,14 @@ const Combobox: FC<ComboboxProps> = ({
       // lists every group instead
       filteredItems={rankedGroups}
       filter={null}
-      // Base UI keeps its own state for an `undefined` value, and picks none
-      // for `null`
-      value={selectedEntry ?? null}
+      value={isControlled ? (selectedEntry ?? null) : undefined}
+      defaultValue={isControlled ? undefined : (defaultEntry ?? null)}
       isItemEqualToValue={(item, selected) => item.value === selected.value}
       autoHighlight={true}
       onInputValueChange={setQuery}
       onValueChange={entry => {
         if (entry !== null) {
-          onChange(entry.value)
+          onChange?.(entry.value)
         }
       }}>
       <div className={cn(css["base"], className)}>
