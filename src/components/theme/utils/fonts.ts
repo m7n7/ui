@@ -1,7 +1,7 @@
 import type { ParseJsonProps } from "../../../utils/parse-json.js"
 
 /** The code fonts, each on the grid of cells. They set the code and the whole UI */
-const CODE_FONTS = ["monaspace-neon", "jetbrains-mono", "fira-code"] as const
+const CODE_FONTS = ["jetbrains-mono", "fira-code", "gohu"] as const
 
 /** The fonts of the prose and the headings: the code fonts and Inter, which is proportional */
 const PROSE_FONTS = [...CODE_FONTS, "inter"] as const
@@ -12,9 +12,9 @@ type ProseFont = (typeof PROSE_FONTS)[number]
 
 /** The name of each font, as a UI shows it */
 const FONT_LABELS: Record<ProseFont, string> = {
-  "monaspace-neon": "Monaspace Neon",
   "jetbrains-mono": "JetBrains Mono",
   "fira-code": "Fira Code",
+  "gohu": "Gohu",
   "inter": "Inter",
 }
 

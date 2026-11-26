@@ -47,7 +47,7 @@ type ThemeProviderProps = {
   /**
    * The code font until the user picks one. It is one of `availableCodeFonts`
    *
-   * @default "monaspace-neon"
+   * @default "jetbrains-mono"
    */
   defaultCodeFont?: CodeFont
   /**
@@ -105,7 +105,7 @@ const ThemeProvider: FC<ThemeProviderProps> = ({
   className,
   defaultTheme = "gruvbox",
   availableThemes = THEMES,
-  defaultCodeFont = "monaspace-neon",
+  defaultCodeFont = "jetbrains-mono",
   availableCodeFonts = CODE_FONTS,
   availableProseFonts = PROSE_FONTS,
 }) => {

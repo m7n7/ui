@@ -56,7 +56,7 @@ const ExampleForm: FC = () => {
                 items: [
                   { value: "jetbrains-mono", label: "JetBrains Mono" },
                   { value: "fira-code", label: "Fira Code" },
-                  { value: "monaspace-neon", label: "Monaspace Neon" },
+                  { value: "gohu", label: "Gohu" },
                 ],
               },
             ]}

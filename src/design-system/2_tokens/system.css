@@ -62,10 +62,14 @@
   /* The font of the UI and the code. The `data-asd14-code-font` attribute
      picks it, see fonts.css. Cell Lines draws the line, block and shape
      glyphs in each */
-  --asd14-font-mono: "Cell Lines", "Monaspace Neon", monospace;
+  --asd14-font-mono: "Cell Lines", "JetBrains Mono", monospace;
+
+  /* The code font alone, without Cell Lines, for the glyphs it draws heavier
+     and centered, eg. the checkbox and radio marks */
+  --asd14-font-mono-plain: "JetBrains Mono", monospace;
 
   /* The letter-spacing that makes 80 glyphs of the code font 640px */
-  --asd14-font-mono-spacing: 0.0076px;
+  --asd14-font-mono-spacing: 0.0031px;
 
   /* `--asd14-font-body` and `--asd14-font-heading`, and their `-spacing` tokens,
      are set only when the `data-asd14-body-font` or `data-asd14-heading-font`

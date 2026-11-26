@@ -3,16 +3,15 @@
  *
  * Three text fonts, one at a time, each in a regular and a bold face:
  *
- * Monaspace Neon 1.400 - by GitHub (OFL-1.1), the static faces of normal
- *   width, the default
- * JetBrains Mono 2.304 - by JetBrains (OFL-1.1)
+ * JetBrains Mono 2.304 - by JetBrains (OFL-1.1), the default
  * Fira Code 6.2 - by The Fira Code Project Authors (OFL-1.1)
+ * Gohu - by Hugo Chargois (WTFPL-2), a bitmap font, traced
  *
  * Cell Lines draws the line, block and shape glyphs in every text font. It
- * traces the glyphs of Gohu, by Hugo Chargois (WTFPL-2), see
- * tools/cell-lines/build.ts
+ * traces the glyphs of Gohu, as the Gohu faces do, see
+ * tools/gohu-fonts/build.ts
  *
- * The files are the official releases, unmodified. Each license sits next to
+ * The other files are the official releases, unmodified. Each license sits next to
  * its fonts in fonts/
  *
  * `ThemeProvider` sets `data-asd14-code-font`, `data-asd14-body-font` and
@@ -81,33 +80,6 @@
   font-display: swap;
 }
 
-/* Monaspace Neon: a glyph is 1240 of 2000 units, 0.62em. 96.774194% scales
-   it to 8px at 13.333px, as at a font size of 12.903px. The overrides scale
-   with it: 100.75% and 23.25% of 12.903px are 13px and 3px */
-@font-face {
-  font-family: "Monaspace Neon";
-  font-style: normal;
-  font-weight: 400;
-  src: url("./fonts/MonaspaceNeon-Regular.woff2") format("woff2");
-  size-adjust: 96.774194%;
-  ascent-override: 100.75%;
-  descent-override: 23.25%;
-  line-gap-override: 0%;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Monaspace Neon";
-  font-style: normal;
-  font-weight: 700;
-  src: url("./fonts/MonaspaceNeon-Bold.woff2") format("woff2");
-  size-adjust: 96.774194%;
-  ascent-override: 100.75%;
-  descent-override: 23.25%;
-  line-gap-override: 0%;
-  font-display: swap;
-}
-
 /*
  * Cell Lines, first in every text stack. The outline fonts smear a 1px line
  * over 2 pixels and draw past the row. Cell Lines draws `│` on pixel 3 of the
@@ -159,13 +131,30 @@
   font-display: swap;
 }
 
+/* Gohu: a glyph is 1200 of 2000 units, 0.6em, so 8px at 13.333px, with every
+   edge on a whole pixel. Its baseline sits on pixel 13, as Cell Lines' does */
+@font-face {
+  font-family: "Gohu";
+  font-style: normal;
+  font-weight: 400;
+  src: url("./fonts/Gohu-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gohu";
+  font-style: normal;
+  font-weight: 700;
+  src: url("./fonts/Gohu-Bold.woff2") format("woff2");
+  font-display: swap;
+}
+
 /* === FONT CHOICES === */
 
-/* Chrome sets a JetBrains Mono glyph 7.9969px wide and a Monaspace Neon
-   glyph 7.9924px, not 8px: it rounds the font size in steps, so
-   `size-adjust` cannot reach 8px. The letter-spacing adds the rest, so 80
-   glyphs measure 640px and a text row ends where a Cell Lines row ends.
-   Fira Code measures 8px, so it sets 0 */
+/* Chrome sets a JetBrains Mono glyph 7.9969px wide, not 8px: it rounds the
+   font size in steps. The letter-spacing adds the rest, so 80 glyphs measure
+   640px and a text row ends where a Cell Lines row ends. Fira Code and Gohu
+   measure 8px, so they set 0 */
 
 /* On the root, two selectors outrank the default in system.css. On an element
    inside it, one does: the default reaches it only by inheritance. The
@@ -175,6 +164,7 @@
 [data-asd14-color-scheme][data-asd14-code-font="jetbrains-mono"],
 [data-asd14-code-font="jetbrains-mono"] {
   --asd14-font-mono: "Cell Lines", "JetBrains Mono", monospace;
+  --asd14-font-mono-plain: "JetBrains Mono", monospace;
   --asd14-font-mono-spacing: 0.0031px;
   font-family: var(--asd14-font-mono);
   letter-spacing: var(--asd14-font-mono-spacing);
@@ -183,26 +173,23 @@
 [data-asd14-color-scheme][data-asd14-code-font="fira-code"],
 [data-asd14-code-font="fira-code"] {
   --asd14-font-mono: "Cell Lines", "Fira Code", monospace;
+  --asd14-font-mono-plain: "Fira Code", monospace;
   --asd14-font-mono-spacing: 0;
   font-family: var(--asd14-font-mono);
   letter-spacing: var(--asd14-font-mono-spacing);
 }
 
-[data-asd14-color-scheme][data-asd14-code-font="monaspace-neon"],
-[data-asd14-code-font="monaspace-neon"] {
-  --asd14-font-mono: "Cell Lines", "Monaspace Neon", monospace;
-  --asd14-font-mono-spacing: 0.0076px;
+[data-asd14-color-scheme][data-asd14-code-font="gohu"],
+[data-asd14-code-font="gohu"] {
+  --asd14-font-mono: "Cell Lines", "Gohu", monospace;
+  --asd14-font-mono-plain: "Gohu", monospace;
+  --asd14-font-mono-spacing: 0;
   font-family: var(--asd14-font-mono);
   letter-spacing: var(--asd14-font-mono-spacing);
 }
 
 /* The body and the heading font. Inter is proportional, so prose in it leaves
    the column grid. The rows still hold */
-[data-asd14-body-font="monaspace-neon"] {
-  --asd14-font-body: "Cell Lines", "Monaspace Neon", monospace;
-  --asd14-font-body-spacing: 0.0076px;
-}
-
 [data-asd14-body-font="jetbrains-mono"] {
   --asd14-font-body: "Cell Lines", "JetBrains Mono", monospace;
   --asd14-font-body-spacing: 0.0031px;
@@ -213,14 +200,14 @@
   --asd14-font-body-spacing: 0;
 }
 
+[data-asd14-body-font="gohu"] {
+  --asd14-font-body: "Cell Lines", "Gohu", monospace;
+  --asd14-font-body-spacing: 0;
+}
+
 [data-asd14-body-font="inter"] {
   --asd14-font-body: "Inter", sans-serif;
   --asd14-font-body-spacing: normal;
-}
-
-[data-asd14-heading-font="monaspace-neon"] {
-  --asd14-font-heading: "Cell Lines", "Monaspace Neon", monospace;
-  --asd14-font-heading-spacing: 0.0076px;
 }
 
 [data-asd14-heading-font="jetbrains-mono"] {
@@ -230,6 +217,11 @@
 
 [data-asd14-heading-font="fira-code"] {
   --asd14-font-heading: "Cell Lines", "Fira Code", monospace;
+  --asd14-font-heading-spacing: 0;
+}
+
+[data-asd14-heading-font="gohu"] {
+  --asd14-font-heading: "Cell Lines", "Gohu", monospace;
   --asd14-font-heading-spacing: 0;
 }
 

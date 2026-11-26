@@ -8,7 +8,7 @@ import css from "./index.module.css"
 const TEXT_FONTS = [
   ["jetbrains-mono", "JetBrains Mono"],
   ["fira-code", "Fira Code"],
-  ["monaspace-neon", "Monaspace Neon"],
+  ["gohu", "Gohu"],
 ] as const
 
 /**

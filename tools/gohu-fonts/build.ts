@@ -1,9 +1,11 @@
 /**
- * Build Cell Lines, the web font of `src/design-system/2_tokens/fonts/` that draws the
- * line, block and shape glyphs on the 8×16px cell. It traces the glyphs of
- * the Gohu bitmap font, one square per lit pixel.
+ * Build the web fonts of `src/design-system/2_tokens/fonts/` that trace the
+ * Gohu bitmap font, one square per lit pixel, on the 8×16px cell:
  *
- * Run it with `npm run build:cell-lines`.
+ * - Cell Lines: the line, block and shape glyphs
+ * - Gohu, regular and bold: every glyph, a code font
+ *
+ * Run it with `npm run build:gohu-fonts`.
  */
 
 import { readFile, writeFile } from "node:fs/promises"
@@ -169,28 +171,49 @@ const pickCellLinesGlyphs = (bdf: BdfFont): BdfGlyph[] => [
 ]
 
 /**
- * Convert the Gohu BDF font into Cell Lines, an outline font of its line,
- * block and shape glyphs, on the pixels of the cell.
+ * Pick every glyph of a BDF font, with the box drawing and block glyphs filled
+ * to the cell's rows, as Cell Lines draws them.
  */
-const toCellLinesFont = (
+const pickGohuGlyphs = (bdf: BdfFont): BdfGlyph[] =>
+  bdf.glyphs.map(glyph =>
+    isBoxOrBlock(glyph.codePoint) ? toLineFilledGlyph(glyph) : glyph
+  )
+
+/**
+ * Convert glyphs of a Gohu BDF font into an outline font, on the pixels of
+ * the cell.
+ */
+const toOutlineFont = (
   bdf: BdfFont,
-  { license }: { license: string }
+  {
+    glyphs,
+    familyName,
+    styleName,
+    weightClass,
+    license,
+  }: {
+    glyphs: BdfGlyph[]
+    familyName: string
+    styleName: string
+    weightClass: number
+    license: string
+  }
 ): Font => {
   const shift = measureBaselineShift(bdf)
-  const glyphs = [
+  const outlineGlyphs = [
     toNotdefGlyph(getBdfGlyph(bdf, SPACE).advance * UNITS_PER_PIXEL),
-    ...pickCellLinesGlyphs(bdf)
+    ...glyphs
       .toSorted((a, b) => a.codePoint - b.codePoint)
       .map(glyph => toOutlineGlyph(glyph, { shift })),
   ]
   return new Font({
-    familyName: "Cell Lines",
-    styleName: "Regular",
-    weightClass: 400,
-    ...toVerticalFields(glyphs),
+    familyName,
+    styleName,
+    weightClass,
+    ...toVerticalFields(outlineGlyphs),
     license,
     licenseURL: GOHU_URL,
-    glyphs,
+    glyphs: outlineGlyphs,
   })
 }
 
@@ -201,26 +224,78 @@ type WrittenFont = {
 }
 
 /**
- * Write Cell Lines into `src/design-system/2_tokens/fonts/`.
+ * Write a font into `src/design-system/2_tokens/fonts/` as WOFF2.
  *
  * @returns The font it wrote
  */
-const writeFont = async (): Promise<WrittenFont> => {
-  const [gohuText, gohuLicense] = await Promise.all([
-    // The BDF file comes from hchargois/gohufont master at commit e7f4d2c,
-    // "fixed heights for ЪЫЬЮЯ", which is newer than its latest release, 2.1
-    readFile(path.join(import.meta.dirname, "gohufont-uni-14.bdf"), "utf8"),
-    readFile(path.join(FONTS_DIR, "GOHUFONT-LICENSE.txt"), "utf8"),
-  ])
-
-  const fileName = "CellLines-Regular.woff2"
-  const font = toCellLinesFont(parseBdf(gohuText), { license: gohuLicense })
+const writeFont = async (
+  font: Font,
+  { fileName }: { fileName: string }
+): Promise<WrittenFont> => {
   const woff2 = await wawoff2.compress(
     toFixedTimeSfnt(new Uint8Array(font.toArrayBuffer()), FONT_TIME)
   )
   await writeFile(path.join(FONTS_DIR, fileName), woff2)
 
   return { fileName, font, byteLength: woff2.byteLength }
+}
+
+/**
+ * Write Cell Lines, Gohu Regular and Gohu Bold.
+ *
+ * @returns The fonts it wrote
+ */
+const writeFonts = async (): Promise<WrittenFont[]> => {
+  const [regularText, boldText, license] = await Promise.all([
+    // The BDF files come from hchargois/gohufont master at commit e7f4d2c,
+    // "fixed heights for ЪЫЬЮЯ", which is newer than its latest release, 2.1
+    readFile(path.join(import.meta.dirname, "gohufont-uni-14.bdf"), "utf8"),
+    readFile(path.join(import.meta.dirname, "gohufont-uni-14b.bdf"), "utf8"),
+    readFile(path.join(FONTS_DIR, "GOHUFONT-LICENSE.txt"), "utf8"),
+  ])
+  const regular = parseBdf(regularText)
+  const bold = parseBdf(boldText)
+
+  const fonts: [Font, string][] = [
+    [
+      toOutlineFont(regular, {
+        glyphs: pickCellLinesGlyphs(regular),
+        familyName: "Cell Lines",
+        styleName: "Regular",
+        weightClass: 400,
+        license,
+      }),
+      "CellLines-Regular.woff2",
+    ],
+    [
+      toOutlineFont(regular, {
+        glyphs: pickGohuGlyphs(regular),
+        familyName: "Gohu",
+        styleName: "Regular",
+        weightClass: 400,
+        license,
+      }),
+      "Gohu-Regular.woff2",
+    ],
+    [
+      toOutlineFont(bold, {
+        glyphs: pickGohuGlyphs(bold),
+        familyName: "Gohu",
+        styleName: "Bold",
+        weightClass: 700,
+        license,
+      }),
+      "Gohu-Bold.woff2",
+    ],
+  ]
+
+  // wawoff2 compresses one font at a time: two calls at once write a broken
+  // file
+  const written: WrittenFont[] = []
+  for (const [font, fileName] of fonts) {
+    written.push(await writeFont(font, { fileName }))
+  }
+  return written
 }
 
 /**
@@ -248,4 +323,4 @@ const formatReport = ({ fileName, font, byteLength }: WrittenFont): string => {
   ].join("\n")
 }
 
-console.log(formatReport(await writeFont()))
+console.log((await writeFonts()).map(font => formatReport(font)).join("\n\n"))

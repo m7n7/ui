@@ -7,7 +7,7 @@ import css from "./index.module.css"
 const TEXT_FONTS = [
   ["jetbrains-mono", "JetBrains Mono 2.304, at 13.333px"],
   ["fira-code", "Fira Code 6.2, at 13.333px, scaled by 97.5%"],
-  ["monaspace-neon", "Monaspace Neon 1.400, at 13.333px, scaled by 96.774%"],
+  ["gohu", "Gohu, traced from its bitmaps, at 13.333px"],
 ] as const
 
 /**
