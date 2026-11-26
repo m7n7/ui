@@ -79,6 +79,33 @@
     background-color: var(--asd14-fg-secondary);
   }
 
+  /*
+ * A line tab reaches down to the line: its label row, then half a row, which
+ * the line draws over. A hovered tab fills both, so the hover reaches the
+ * line as the selected tab's indicator does. The selected tab fills its label
+ * row only, and the indicator shows under it
+ */
+  .variant-line .tab {
+    align-self: flex-start;
+    height: calc(3 * var(--asd14-unit-row) / 2);
+    padding-bottom: calc(var(--asd14-unit-row) / 2);
+    position: relative;
+    isolation: isolate;
+  }
+
+  .variant-line .tab[data-active] {
+    background-color: transparent;
+  }
+
+  .variant-line .tab[data-active]::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: var(--asd14-unit-row);
+    background-color: var(--asd14-fg-secondary);
+  }
+
   .is-in-box > .row > .list > .tab[data-active] {
     color: var(--asd14-bg-secondary);
   }

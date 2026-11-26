@@ -70,6 +70,21 @@
     font-weight: var(--asd14-font-weight-bold);
   }
 
+  /* The header row sits on the inset fill, apart from the surface around the
+   table: the page's or a Box's. Its outer cells round their corners with the
+   table's */
+  .table > thead :where(th) {
+    background-color: var(--asd14-bg-inset);
+  }
+
+  .table > thead > tr:first-child > :where(th):first-child {
+    border-top-left-radius: var(--asd14-radius-sm);
+  }
+
+  .table > thead > tr:first-child > :where(th):last-child {
+    border-top-right-radius: var(--asd14-radius-sm);
+  }
+
   /* The table draws the outer top and left lines on the pixels the first row
    and the first column drew them on, so those cells draw none. The first row
    group is the one with no row group before it: a `colgroup` or a `caption`
