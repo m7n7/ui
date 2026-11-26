@@ -29,12 +29,7 @@ const PowerlineSegment: FC<PowerlineSegmentProps> = ({
   tone,
   className,
 }) => (
-  <span
-    className={cn(
-      css["segment"],
-      tone === undefined ? undefined : css[`tone-${tone}`],
-      className
-    )}>
+  <span className={cn(css["segment"], className)} data-asd14-tone={tone}>
     {children}
   </span>
 )

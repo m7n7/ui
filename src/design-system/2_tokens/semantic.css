@@ -128,3 +128,52 @@
      alone shows the focus */
   --asd14-field-focus-ring: var(--asd14-focus-ring);
 }
+
+/*
+ * A tone: one role's color, and the text on it, on the element that sets
+ * `data-asd14-tone`, eg. `<span data-asd14-tone="error">`. A component maps
+ * them into its own tokens, eg. Tag's fill.
+ *
+ * They do not inherit, so a tone reaches only the element that sets it, never
+ * a component inside it. They have no initial value, so an element without a
+ * tone reads its own color
+ */
+@property --asd14-tone {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --asd14-on-tone {
+  syntax: "*";
+  inherits: false;
+}
+
+[data-asd14-tone="accent"] {
+  --asd14-tone: var(--asd14-color-accent);
+  --asd14-on-tone: var(--asd14-color-on-accent);
+}
+
+[data-asd14-tone="success"] {
+  --asd14-tone: var(--asd14-color-success);
+  --asd14-on-tone: var(--asd14-color-on-success);
+}
+
+[data-asd14-tone="warning"] {
+  --asd14-tone: var(--asd14-color-warning);
+  --asd14-on-tone: var(--asd14-color-on-warning);
+}
+
+[data-asd14-tone="error"] {
+  --asd14-tone: var(--asd14-color-error);
+  --asd14-on-tone: var(--asd14-color-on-error);
+}
+
+[data-asd14-tone="info"] {
+  --asd14-tone: var(--asd14-color-info);
+  --asd14-on-tone: var(--asd14-color-on-info);
+}
+
+[data-asd14-tone="important"] {
+  --asd14-tone: var(--asd14-color-important);
+  --asd14-on-tone: var(--asd14-color-on-important);
+}

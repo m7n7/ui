@@ -5,7 +5,7 @@
   /* Reverse video: the text takes the page's color, and the background the
    text's. A parent or a tone sets --asd14-tag-bg and --asd14-tag-fg */
   .base {
-    --tag-end: var(--asd14-unit-column);
+    --asd14-tag-end: var(--asd14-unit-column);
 
     display: inline-block;
 
@@ -34,11 +34,11 @@
 
   .triangle {
     clip-path: polygon(
-      var(--tag-end) 0,
-      calc(100% - var(--tag-end)) 0,
+      var(--asd14-tag-end) 0,
+      calc(100% - var(--asd14-tag-end)) 0,
       100% 50%,
-      calc(100% - var(--tag-end)) 100%,
-      var(--tag-end) 100%,
+      calc(100% - var(--asd14-tag-end)) 100%,
+      var(--asd14-tag-end) 100%,
       0 50%
     );
   }
@@ -47,10 +47,10 @@
     clip-path: polygon(
       0 0,
       100% 0,
-      calc(100% - var(--tag-end)) 50%,
+      calc(100% - var(--asd14-tag-end)) 50%,
       100% 100%,
       0 100%,
-      var(--tag-end) 50%
+      var(--asd14-tag-end) 50%
     );
   }
 
@@ -58,57 +58,24 @@
     clip-path: polygon(
       0 0,
       100% 0,
-      calc(100% - var(--tag-end)) 100%,
-      var(--tag-end) 100%
+      calc(100% - var(--asd14-tag-end)) 100%,
+      var(--asd14-tag-end) 100%
     );
   }
 
   .slant-bottom {
     clip-path: polygon(
-      var(--tag-end) 0,
-      calc(100% - var(--tag-end)) 0,
+      var(--asd14-tag-end) 0,
+      calc(100% - var(--asd14-tag-end)) 0,
       100% 100%,
       0 100%
     );
   }
 
-  .tone-accent,
-  .tone-success,
-  .tone-warning,
-  .tone-error,
-  .tone-info,
-  .tone-important {
-    --asd14-tag-fg: var(--tone-fg);
-    --asd14-tag-bg: var(--tone-bg);
-  }
-
-  .tone-accent {
-    --tone-bg: var(--asd14-color-accent);
-    --tone-fg: var(--asd14-color-on-accent);
-  }
-
-  .tone-success {
-    --tone-bg: var(--asd14-color-success);
-    --tone-fg: var(--asd14-color-on-success);
-  }
-
-  .tone-warning {
-    --tone-bg: var(--asd14-color-warning);
-    --tone-fg: var(--asd14-color-on-warning);
-  }
-
-  .tone-error {
-    --tone-bg: var(--asd14-color-error);
-    --tone-fg: var(--asd14-color-on-error);
-  }
-
-  .tone-info {
-    --tone-bg: var(--asd14-color-info);
-    --tone-fg: var(--asd14-color-on-info);
-  }
-
-  .tone-important {
-    --tone-bg: var(--asd14-color-important);
-    --tone-fg: var(--asd14-color-on-important);
+  /* A tone fills the tag with the role's color, and its text with the color on
+   it */
+  .base[data-asd14-tone] {
+    --asd14-tag-fg: var(--asd14-on-tone);
+    --asd14-tag-bg: var(--asd14-tone);
   }
 }

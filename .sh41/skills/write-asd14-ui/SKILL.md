@@ -123,6 +123,11 @@ docs/sandbox/src/
 - The kit's prefix is `asd14`: `--asd14-*` tokens, `data-asd14-*` attributes and
   `ASD14<Name>` display names, eg. `ASD14Tag`
   - It keeps the kit's names apart from the app's, eg. in React DevTools
+- Set a value that cascades tokens to an element and its children with a
+  `data-asd14-<key>` attribute, eg. `data-asd14-theme="flexoki"` or
+  `data-asd14-tone="error"`. Keep classes for utilities, which set properties
+  - An attribute holds one value, so two tones cannot both apply, as two classes
+    could
 - Put each rule in its cascade layer, never `!important`. A later layer wins,
   whatever the specificity: `asd14.reset`, `asd14.tokens`,
   `asd14.html-elements`, `asd14.components`, then `asd14.utilities`

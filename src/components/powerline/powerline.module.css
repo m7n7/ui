@@ -113,33 +113,9 @@
 
   /* === TONES === */
 
-  .tone-accent {
-    --asd14-powerline-bg: var(--asd14-color-accent);
-    --asd14-powerline-fg: var(--asd14-color-on-accent);
-  }
-
-  .tone-success {
-    --asd14-powerline-bg: var(--asd14-color-success);
-    --asd14-powerline-fg: var(--asd14-color-on-success);
-  }
-
-  .tone-warning {
-    --asd14-powerline-bg: var(--asd14-color-warning);
-    --asd14-powerline-fg: var(--asd14-color-on-warning);
-  }
-
-  .tone-error {
-    --asd14-powerline-bg: var(--asd14-color-error);
-    --asd14-powerline-fg: var(--asd14-color-on-error);
-  }
-
-  .tone-info {
-    --asd14-powerline-bg: var(--asd14-color-info);
-    --asd14-powerline-fg: var(--asd14-color-on-info);
-  }
-
-  .tone-important {
-    --asd14-powerline-bg: var(--asd14-color-important);
-    --asd14-powerline-fg: var(--asd14-color-on-important);
+  /* A tone fills the segment and its triangle with the role's color */
+  .segment[data-asd14-tone] {
+    --asd14-powerline-bg: var(--asd14-tone);
+    --asd14-powerline-fg: var(--asd14-on-tone);
   }
 }

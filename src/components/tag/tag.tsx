@@ -36,12 +36,8 @@ type TagProps = {
  */
 const Tag: FC<TagProps> = ({ children, shape = "square", tone, className }) => (
   <span
-    className={cn(
-      css["base"],
-      css[shape],
-      tone === undefined ? undefined : css[`tone-${tone}`],
-      className
-    )}>
+    className={cn(css["base"], css[shape], className)}
+    data-asd14-tone={tone}>
     {children}
   </span>
 )

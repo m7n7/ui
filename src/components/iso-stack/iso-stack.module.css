@@ -3,8 +3,8 @@
 
 @layer asd14.components {
   /*
- * One SVG draws the slabs, the cells and the links. A tone sets `--iso-tone`
- * on its pane. The chain of a hovered or focused target takes the accent color
+ * One SVG draws the slabs, the cells and the links. A pane's tone sets its
+ * fill. The chain of a hovered or focused target takes the accent color
  */
   .base {
     font-family: var(--asd14-font-mono);
@@ -70,30 +70,15 @@
     }
   }
 
+  /* A pane takes the accent, or the color of its tone */
   .pane {
-    --iso-tone: var(--asd14-color-accent);
+    --asd14-iso-pane-fill: var(--asd14-color-accent);
 
     outline: none;
   }
 
-  .pane[data-asd14-tone="success"] {
-    --iso-tone: var(--asd14-color-success);
-  }
-
-  .pane[data-asd14-tone="warning"] {
-    --iso-tone: var(--asd14-color-warning);
-  }
-
-  .pane[data-asd14-tone="error"] {
-    --iso-tone: var(--asd14-color-error);
-  }
-
-  .pane[data-asd14-tone="info"] {
-    --iso-tone: var(--asd14-color-info);
-  }
-
-  .pane[data-asd14-tone="important"] {
-    --iso-tone: var(--asd14-color-important);
+  .pane[data-asd14-tone] {
+    --asd14-iso-pane-fill: var(--asd14-tone);
   }
 
   .pane[data-asd14-selectable] {
@@ -101,7 +86,7 @@
   }
 
   .side {
-    fill: var(--iso-tone);
+    fill: var(--asd14-iso-pane-fill);
     stroke: var(--asd14-bg-primary);
     stroke-width: 1;
     stroke-linejoin: round;
@@ -146,7 +131,7 @@
   }
 
   .cell {
-    fill: var(--iso-tone);
+    fill: var(--asd14-iso-pane-fill);
     stroke: var(--asd14-line-color);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;

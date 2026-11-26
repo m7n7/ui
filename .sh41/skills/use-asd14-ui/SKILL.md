@@ -60,6 +60,9 @@ Tailwind, no CSS-in-JS and no blur.
   `tabs={availableThemes.map(({ name, label }) => ({ value: name, label, content }))}`
 - Draw a part in another theme or scheme, eg. a preview:\
   `<ThemeScope theme="{{flexoki}}" colorScheme="{{light}}">{{…}}</ThemeScope>`
+- Color an element by a role, its fill in `--asd14-tone` and its text in
+  `--asd14-on-tone`:\
+  `<span data-asd14-tone="{{warning}}">`
 - Read the value of each token in the theme in use, eg. to list them:\
   `const tokens = useThemeTokens()`
 - Read the custom properties with a prefix on any element, from
