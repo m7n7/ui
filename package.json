@@ -76,6 +76,7 @@
     "build:docs": "npm run build && vblocks build --prefix docs/sandbox"
   },
   "dependencies": {
+    "@asd14/m": "^9.1.0",
     "@swc/helpers": "^0.5.24",
     "sugar-high": "^2.7.0"
   },

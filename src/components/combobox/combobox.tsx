@@ -1,3 +1,4 @@
+import { fuzzyMatch } from "@asd14/m"
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox"
 import type { BaseUIEvent } from "@base-ui/react/types"
 import { useMemo, useState } from "react"
@@ -7,7 +8,6 @@ import css from "./combobox.module.css"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
 import { useViewportColumnInset } from "../../hooks/viewport-column-inset/hook.js"
 import { cn } from "../../utils/cn.js"
-import { fuzzyMatch } from "../../utils/fuzzy-match.js"
 import { TriangleDownIcon } from "../icon/triangle-down-icon.js"
 
 type ComboboxItem = {

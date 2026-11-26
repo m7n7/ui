@@ -1,7 +1,6 @@
+import { isDeepEqual } from "@asd14/m"
 import { useMemo, useState } from "react"
 import type { DependencyList } from "react"
-
-import { isDeepEqual } from "../../utils/is-deep-equal.js"
 
 /**
  * Memoize a value like `useMemo`, and compare `deps` deep. A new but

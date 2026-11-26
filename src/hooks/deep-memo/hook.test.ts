@@ -5,7 +5,7 @@ import { cleanup, renderHook } from "@testing-library/react"
 import { useDeepMemo } from "./hook.js"
 
 // One dep, an array, new on each render. The tests check the hook's memo, not
-// the deep comparison, which `utils/is-deep-equal.test.ts` covers
+// the deep comparison, which the tests of `isDeepEqual` in @asd14/m cover
 type Deps = number[]
 
 type MemoProps = {
