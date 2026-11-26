@@ -9,7 +9,7 @@ type FieldGroupProps = {
   /**
    * `vertical` puts each Field's label above its control. `horizontal` puts
    * it left of the control, in a column as wide as the longest label. A
-   * group under 40 columns wide stacks its Fields as `vertical` does
+   * group under 48 columns wide stacks its Fields as `vertical` does
    *
    * @default "vertical"
    */

@@ -259,11 +259,11 @@ The kit has four levels of tokens. An app reads two of them:
 Paths are relative to the package root: the `@asd14/ui` source repo, or
 `node_modules/@asd14/ui/` in an app. `docs/` exists only in the repo.
 
-**`README.md`**, 119 lines:
+**`README.md`**, 121 lines:
 
-- "## Installation" L:34-50
-  - "### Peer dependencies" L:40-50
-- "## Usage" L:52-110
+- "## Installation" L:35-51
+  - "### Peer dependencies" L:41-51
+- "## Usage" L:53-112
 
 **`dist/`**:
 
