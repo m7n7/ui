@@ -2,6 +2,7 @@ import { Table, useThemeTokens } from "@asd14/ui"
 import type { FC } from "react"
 
 import { findContrastRatio } from "../../utils/contrast.ts"
+import { SURFACES, TEXTS } from "../../utils/token-names.ts"
 import { ContrastTags } from "../contrast-tags/index.tsx"
 import css from "../tables.module.css"
 
@@ -15,9 +16,8 @@ import css from "../tables.module.css"
  */
 const ContrastMatrix: FC = () => {
   const values = useThemeTokens()
-  const names = Object.keys(values)
-  const surfaces = names.filter(name => name.startsWith("--asd14-bg-"))
-  const texts = names.filter(name => name.startsWith("--asd14-fg-"))
+  const surfaces = SURFACES
+  const texts = TEXTS
 
   return (
     <Table>

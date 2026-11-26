@@ -17,8 +17,17 @@ const ROLES = [
   "error",
   "info",
   "important",
-  "hover",
 ] as const
+
+// The surfaces text sits on, and the text colors, for the contrast tables.
+// The other `bg-*` and `fg-*` fill a part or a state, eg. `bg-inset` and
+// `bg-hover`
+const SURFACES = ["overlay", "primary", "secondary", "tertiary"].map(
+  step => `--asd14-bg-${step}`
+)
+const TEXTS = ["primary", "secondary", "tertiary", "muted"].map(
+  step => `--asd14-fg-${step}`
+)
 
 // The 28 colors every theme sets, with the same names. Down the darks, then
 // down the lights, runs from the darkest color to the brightest
@@ -27,4 +36,4 @@ const LIGHTS = STEPS.map(step => `--asd14-light${step}`).toReversed()
 const DARK_HUES = HUES.map(hue => `--asd14-dark-${hue}`)
 const LIGHT_HUES = HUES.map(hue => `--asd14-light-${hue}`)
 
-export { DARK_HUES, DARKS, HUES, LIGHT_HUES, LIGHTS, ROLES }
+export { DARK_HUES, DARKS, HUES, LIGHT_HUES, LIGHTS, ROLES, SURFACES, TEXTS }

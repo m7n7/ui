@@ -2,7 +2,7 @@ import { Table, useThemeTokens } from "@asd14/ui"
 import type { FC } from "react"
 
 import { findContrastRatio } from "../../utils/contrast.ts"
-import { ROLES } from "../../utils/token-names.ts"
+import { ROLES, SURFACES } from "../../utils/token-names.ts"
 import { ContrastTags } from "../contrast-tags/index.tsx"
 import css from "../tables.module.css"
 
@@ -15,9 +15,7 @@ import css from "../tables.module.css"
  */
 const RoleTextTable: FC = () => {
   const values = useThemeTokens()
-  const surfaces = Object.keys(values).filter(name =>
-    name.startsWith("--asd14-bg-")
-  )
+  const surfaces = SURFACES
 
   return (
     <Table>
@@ -37,17 +35,14 @@ const RoleTextTable: FC = () => {
             <td className={css["name"]}>{role}</td>
             {surfaces.map(bg => (
               <td key={bg}>
-                {/* hover is a fill: it is not text on a surface */}
-                {role === "hover" ? undefined : (
-                  <ContrastTags
-                    foreground={`var(--asd14-color-${role})`}
-                    background={`var(${bg})`}
-                    ratio={findContrastRatio(
-                      values[`--asd14-color-${role}`] ?? "",
-                      values[bg] ?? ""
-                    )}
-                  />
-                )}
+                <ContrastTags
+                  foreground={`var(--asd14-color-${role})`}
+                  background={`var(${bg})`}
+                  ratio={findContrastRatio(
+                    values[`--asd14-color-${role}`] ?? "",
+                    values[bg] ?? ""
+                  )}
+                />
               </td>
             ))}
           </tr>
