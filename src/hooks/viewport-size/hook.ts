@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react"
+import { debounce } from "@asd14/m"
+import { useCallback, useMemo, useSyncExternalStore } from "react"
 
 type ViewportSize = {
   /** Without the vertical scrollbar, as `document.documentElement.clientWidth` */
@@ -9,48 +10,47 @@ type ViewportSize = {
 
 type UseViewportSizeFn = (props?: {
   /**
-   * Milliseconds without a resize before the size updates
+   * Milliseconds without a resize before the component renders again
    *
    * @default 100
    */
   delay?: number
 }) => ViewportSize
 
-const readViewportSize = (): ViewportSize => ({
-  width: document.documentElement.clientWidth,
-  height: document.documentElement.clientHeight,
-})
+const readWidth = () => document.documentElement.clientWidth
+const readHeight = () => document.documentElement.clientHeight
+const readServerSize = () => 0
 
 /**
  * Read the size of the viewport without its scrollbars. While the window
- * resizes, the size waits until no resize came for `delay` milliseconds.
+ * resizes, the component renders again once no resize came for `delay`
+ * milliseconds. A server render, and the hydration after it, read 0 × 0.
  *
  * @example
  * const { width } = useViewportSize()
  * // => 1280
  */
 const useViewportSize: UseViewportSizeFn = ({ delay = 100 } = {}) => {
-  const [size, setSize] = useState(readViewportSize)
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const handleResize = debounce({ wait: delay }, onChange)
 
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout> | undefined
+      window.addEventListener("resize", handleResize)
 
-    const handleResize = () => {
-      clearTimeout(timeout)
-      timeout = setTimeout(() => {
-        setSize(readViewportSize())
-      }, delay)
-    }
+      return () => {
+        window.removeEventListener("resize", handleResize)
+      }
+    },
+    [delay]
+  )
 
-    window.addEventListener("resize", handleResize)
+  // Each snapshot is a number, which React compares by value, so it needs no
+  // cache to stay the same between renders
+  const width = useSyncExternalStore(subscribe, readWidth, readServerSize)
+  const height = useSyncExternalStore(subscribe, readHeight, readServerSize)
 
-    return () => {
-      clearTimeout(timeout)
-      window.removeEventListener("resize", handleResize)
-    }
-  }, [delay])
-
-  return size
+  // The same object until a size changes, eg. for a dependency array
+  return useMemo(() => ({ width, height }), [width, height])
 }
 
 export { useViewportSize }
