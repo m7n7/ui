@@ -1,5 +1,5 @@
 import { Heading, Table, useThemeTokens } from "@asd14/ui"
-import { Chip } from "@self/ui/chip/index.tsx"
+import { TokenValue } from "@self/ui/token-value/index.tsx"
 import type { FC } from "react"
 
 import css from "../tables.module.css"
@@ -47,7 +47,7 @@ const PalettePair: FC<PalettePairProps> = ({ left, right }) => {
                 <tr key={name}>
                   <td className={css["name"]}>{name}</td>
                   <td>
-                    <Chip background={`var(${name})`} /> {values[name] ?? ""}
+                    <TokenValue value={values[name] ?? ""} />
                   </td>
                 </tr>
               ))}

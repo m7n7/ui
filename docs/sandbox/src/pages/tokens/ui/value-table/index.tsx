@@ -1,4 +1,5 @@
 import { Table, useThemeTokens } from "@asd14/ui"
+import { TokenValue } from "@self/ui/token-value/index.tsx"
 import type { FC } from "react"
 
 import css from "../tables.module.css"
@@ -33,7 +34,9 @@ const ValueTable: FC<ValueTableProps> = ({ prefixes }) => {
           .map(name => (
             <tr key={name}>
               <td className={css["name"]}>{name}</td>
-              <td>{values[name]}</td>
+              <td>
+                <TokenValue value={values[name] ?? ""} />
+              </td>
             </tr>
           ))}
       </tbody>

@@ -14,6 +14,11 @@
   width: calc(31 * var(--asd14-unit-column));
 }
 
+/* The token, after its 2-column icon and a space */
+.token-with-use {
+  width: calc(34 * var(--asd14-unit-column));
+}
+
 .kind {
   width: calc(9 * var(--asd14-unit-column));
 }

@@ -1,5 +1,5 @@
 import { Table, useTheme, useThemeTokens } from "@asd14/ui"
-import { Chip } from "@self/ui/chip/index.tsx"
+import { TokenValue } from "@self/ui/token-value/index.tsx"
 import type { FC } from "react"
 
 import { findSchemeTokens } from "../../utils/scheme-tokens.ts"
@@ -10,14 +10,6 @@ type SchemeTableProps = {
   /** The tokens to list: the hues, the surfaces, the text, the roles, the on-roles or the syntax roles */
   group: "hues" | "surfaces" | "text" | "roles" | "onRoles" | "syntax"
 }
-
-// A palette token by name, with its chip
-const paletteName = (name: string | undefined) =>
-  name === undefined ? undefined : (
-    <>
-      <Chip background={name.startsWith("--") ? `var(${name})` : name} /> {name}
-    </>
-  )
 
 /**
  * Show what each token of a group points to in the dark and the light scheme
@@ -73,8 +65,12 @@ const SchemeTable: FC<SchemeTableProps> = ({ group }) => {
                 <span className={css["purpose"]}>{purpose}</span>
               )}
             </td>
-            <td className={css["name"]}>{paletteName(dark)}</td>
-            <td className={css["name"]}>{paletteName(light)}</td>
+            <td className={css["name"]}>
+              {dark === undefined ? undefined : <TokenValue value={dark} />}
+            </td>
+            <td className={css["name"]}>
+              {light === undefined ? undefined : <TokenValue value={light} />}
+            </td>
           </tr>
         ))}
       </tbody>
