@@ -136,6 +136,14 @@ docs/sandbox/src/
   through a key of `classNames`. The parent writes its rules for them in
   `asd14.children`
   - The why: `docs/decisions/12.a-component-owns-its-look-and-its-childrens.md`
+- Give a component its parts as props, styled through `classNames`, when it
+  draws itself from them, eg. Box's `title` frames the top line
+  - Export compound parts instead when a parent needs more than a class on a
+    part, or the parts are optional, eg. `SidebarHeader`
+- Take a list as data when the component reads it, eg. Combobox filters and
+  ranks its `items`, Tabs pairs each tab with its panel
+  - Take it as `children` when the component renders them without reading or
+    changing them, eg. `SidebarMenu` wraps its items in a `<ul>`
 - Never read another component's token. Read a level-3 token, or take a prop,
   eg. Tabs' `isInBox`
 - Size every box, gap and position in whole cells, from `--asd14-unit-column`
