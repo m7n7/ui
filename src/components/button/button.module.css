@@ -74,10 +74,14 @@
   }
 
   /* One row, no side padding: the button takes the cells of its label, like a
-   word in text. It draws no edge, which would lie over the label's pixels */
+   word in text. It draws no edge, which would lie over the label's pixels.
+   It aligns to the top of its line, not to the baseline: an icon has no
+   baseline, so its bottom would sit on the text's and make the line taller
+   than a row */
   .base.size-inline {
     height: var(--asd14-unit-row);
     padding: 0;
+    vertical-align: top;
   }
 
   .base.size-inline::before {
