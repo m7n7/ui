@@ -4,9 +4,13 @@ import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import dialogCss from "../../../../../src/components/dialog/dialog.module.css?raw"
 import dialogSource from "../../../../../src/components/dialog/dialog.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { Footer } from "./examples/footer.tsx"
+import footerCode from "./examples/footer.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
-import { ControlledDialog } from "./ui/controlled-dialog/index.tsx"
-import { FooterDialog } from "./ui/footer-dialog/index.tsx"
 
 <ComponentHeader
   title={META.title}
@@ -18,22 +22,8 @@ import { FooterDialog } from "./ui/footer-dialog/index.tsx"
 Pass `isOpen` with `onChange`. Esc, a click outside and Close call
 `onChange(false)`.
 
-<Example
-  aria-label="Controlled"
-  code={`
-const [isOpen, setIsOpen] = useState(false)
-
-<Button variant="secondary" onClick={() => setIsOpen(true)}>
-  Open
-</Button>
-<Dialog title="Delete class" isOpen={isOpen} onChange={setIsOpen}>
-  <p>Delete the class Person and its 3 links?</p>
-  <Button tone="error" onClick={() => setIsOpen(false)}>
-    Delete
-  </Button>
-</Dialog>
-`}>
-  <ControlledDialog />
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
 </Example>
 
 ## Footer
@@ -41,26 +31,20 @@ const [isOpen, setIsOpen] = useState(false)
 Pass `footer` for the buttons under a line, at the end. `hasCloseButton={false}`
 hides Close in the title row.
 
-<Example
-  aria-label="Footer"
-  code={`
-<Dialog
-  title="Rename class"
-  isOpen={isOpen}
-  onChange={setIsOpen}
-  hasCloseButton={false}
-  footer={
-    <>
-      <Button variant="secondary" onClick={() => setIsOpen(false)}>
-        Cancel
-      </Button>
-      <Button onClick={() => setIsOpen(false)}>Rename</Button>
-    </>
-  }>
-  <p>Rename the class Person?</p>
-</Dialog>
-`}>
-  <FooterDialog />
+<Example aria-label="Footer" code={footerCode}>
+  <Footer />
+</Example>
+
+## Labels
+
+`labels` sets the strings Dialog writes on its own, eg. in the language of the
+page.
+
+- `close`, "Close" by default: the button in the title row that closes the window
+- A key left out keeps its English default
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
 </Example>
 
 <ComponentTokens modules={[dialogCss]} />

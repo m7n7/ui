@@ -1,10 +1,15 @@
-import { CodeBlock } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import codeBlockCss from "../../../../../src/components/code-block/code-block.module.css?raw"
 import codeBlockSource from "../../../../../src/components/code-block/code-block.tsx?raw"
+import { Languages } from "./examples/languages.tsx"
+import languagesCode from "./examples/languages.tsx?raw"
+import { Tsx } from "./examples/tsx.tsx"
+import tsxCode from "./examples/tsx.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
 <ComponentHeader
@@ -16,24 +21,8 @@ import { META } from "./meta.ts"
 
 `language` sets the colors and the label, and `title` adds a file name after it.
 
-<Example
-  aria-label="Languages"
-  code={`
-<CodeBlock title="save.tsx">
-  {\`<Button onClick={save}>Save</Button>\`}
-</CodeBlock>
-<CodeBlock language="css" title="save.module.css">
-  {".save {\\n  margin-left: auto;\\n}"}
-</CodeBlock>
-<CodeBlock language="sh">npm install @asd14/ui</CodeBlock>
-`}>
-  <CodeBlock title="save.tsx">
-    {`<Button onClick={save}>Save</Button>`}
-  </CodeBlock>
-  <CodeBlock language="css" title="save.module.css">
-    {".save {\n  margin-left: auto;\n}"}
-  </CodeBlock>
-  <CodeBlock language="sh">npm install @asd14/ui</CodeBlock>
+<Example aria-label="Languages" code={languagesCode}>
+  <Languages />
 </Example>
 
 ## TSX
@@ -41,20 +30,21 @@ import { META } from "./meta.ts"
 Strings are green, tag names orange, attribute names yellow, the signs between
 them dim.
 
-<Example
-  aria-label="TSX"
-  code={`
-<CodeBlock title="icons.tsx">
-  {\`<InfoIcon aria-label="Info" />\`}
-</CodeBlock>
-`}>
-  <CodeBlock title="icons.tsx">
-    {`<div className="flex items-center gap-2 font-mono">
-  <InfoIcon aria-label="Info" />
-  <CheckIcon aria-label="Check" />
-  <AlertIcon aria-label="Alert" />
-</div>`}
-  </CodeBlock>
+<Example aria-label="TSX" code={tsxCode}>
+  <Tsx />
+</Example>
+
+## Labels
+
+`labels` sets the strings CodeBlock writes on its own, eg. in the language of the
+page.
+
+- `copy`, "Copy" by default: names the copy button, for screen readers
+- `copied`, "Copied" by default: names the copy button after a copy
+- A key left out keeps its English default
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
 </Example>
 
 <ComponentTokens modules={[codeBlockCss]} />

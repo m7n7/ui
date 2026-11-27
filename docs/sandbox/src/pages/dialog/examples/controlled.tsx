@@ -2,14 +2,7 @@ import { Button, Dialog } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
-/**
- * A Dialog the page controls, opened by a Button, with a destructive and a
- * cancel action in the body.
- *
- * @example
- * <ControlledDialog />
- */
-const ControlledDialog: FC = () => {
+const Controlled: FC = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -44,4 +37,4 @@ const ControlledDialog: FC = () => {
   )
 }
 
-export { ControlledDialog }
+export { Controlled }

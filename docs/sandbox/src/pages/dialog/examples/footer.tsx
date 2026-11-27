@@ -2,14 +2,7 @@ import { Button, Dialog } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
-/**
- * A Dialog the page controls, with its buttons in the `footer` and no Close
- * button in the title row.
- *
- * @example
- * <FooterDialog />
- */
-const FooterDialog: FC = () => {
+const Footer: FC = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
@@ -49,4 +42,4 @@ const FooterDialog: FC = () => {
   )
 }
 
-export { FooterDialog }
+export { Footer }

@@ -15,6 +15,8 @@ import { Variants } from "./examples/variants.tsx"
 import variantsCode from "./examples/variants.tsx?raw"
 import { WithARouter } from "./examples/with-a-router.tsx"
 import withARouterCode from "./examples/with-a-router.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
 <ComponentHeader title={META.title} source={linkSource} />
@@ -82,6 +84,18 @@ A link to an `http://` or `https://` URL opens in a new tab.
 
 <Example aria-label="With a router" code={withARouterCode}>
   <WithARouter />
+</Example>
+
+## Labels
+
+`labels` sets the strings Link writes on its own, eg. in the language of the
+page.
+
+- `newTab`, "Opens in a new tab" by default: names the icon after a text link that opens a new tab, for screen readers
+- A key left out keeps its English default
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
 </Example>
 
 <ComponentTokens modules={[linkCss]} />

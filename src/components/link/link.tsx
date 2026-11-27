@@ -2,6 +2,8 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import type { FC } from "react"
 
+import { LINK_LABELS } from "./labels.js"
+import type { LinkLabels } from "./labels.js"
 import css from "./link.module.css"
 import { cn } from "../../utils/cn.js"
 import type { ButtonSize } from "../button/button.js"
@@ -27,6 +29,11 @@ type LinkProps = useRender.ComponentProps<"a"> & {
    * @default "accent"
    */
   tone?: Tone
+  /**
+   * The strings Link writes on its own, eg. in the language of the page.
+   * Each one left out keeps its default, from `LINK_LABELS`
+   */
+  labels?: Partial<LinkLabels>
 } & (
     | {
         /** @default "text" */
@@ -67,9 +74,11 @@ const Link: FC<LinkProps> = ({
   variant = "text",
   tone = "accent",
   size = "default",
+  labels,
   children,
   ...props
 }) => {
+  const { newTab } = { ...LINK_LABELS, ...labels }
   const isText = variant === "text"
   const target =
     props.target ??
@@ -93,7 +102,7 @@ const Link: FC<LinkProps> = ({
       isText && isNewTab ? (
         <>
           {children}
-          <LinkExternalIcon aria-label="Opens in a new tab" />
+          <LinkExternalIcon aria-label={newTab} />
         </>
       ) : (
         children

@@ -4,6 +4,8 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import type { FC, ReactNode } from "react"
 
+import { READ_MORE_LABELS } from "./labels.js"
+import type { ReadMoreLabels } from "./labels.js"
 import css from "./read-more.module.css"
 import { cn } from "../../utils/cn.js"
 import { Button } from "../button/button.js"
@@ -35,17 +37,10 @@ type ReadMoreProps = {
   /** ReadMore calls it with the new state when the user expands or collapses */
   onChange?: (isExpanded: boolean) => void
   /**
-   * The toggle's label while the content is cut
-   *
-   * @default "See more"
+   * The strings ReadMore writes on its own, eg. in the language of the page.
+   * Each one left out keeps its default, from `READ_MORE_LABELS`
    */
-  moreLabel?: string
-  /**
-   * The toggle's label while the content shows in full
-   *
-   * @default "See less"
-   */
-  lessLabel?: string
+  labels?: Partial<ReadMoreLabels>
   className?: string
 }
 
@@ -66,10 +61,10 @@ const ReadMore: FC<ReadMoreProps> = ({
   isExpanded,
   defaultIsExpanded = false,
   onChange,
-  moreLabel = "See more",
-  lessLabel = "See less",
+  labels,
   className,
 }) => {
+  const { more, less } = { ...READ_MORE_LABELS, ...labels }
   const content = useRef<HTMLDivElement>(null)
   const [isOwnExpanded, setIsOwnExpanded] = useState(defaultIsExpanded)
   const [isLonger, setIsLonger] = useState(false)
@@ -121,7 +116,7 @@ const ReadMore: FC<ReadMoreProps> = ({
           size="inline"
           aria-expanded={isShownInFull}
           onClick={toggle}>
-          {isShownInFull ? lessLabel : moreLabel}
+          {isShownInFull ? less : more}
         </Button>
       ) : undefined}
     </div>

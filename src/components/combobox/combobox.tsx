@@ -5,6 +5,8 @@ import { useMemo, useState } from "react"
 import type { FC, FocusEvent, KeyboardEvent, ReactNode, Ref } from "react"
 
 import css from "./combobox.module.css"
+import { COMBOBOX_LABELS } from "./labels.js"
+import type { ComboboxLabels } from "./labels.js"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
 import { cn } from "../../utils/cn.js"
 import { TriangleDownIcon } from "../icon/triangle-down-icon.js"
@@ -62,6 +64,11 @@ type ComboboxProps = {
    */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
   "hasPopupBorder"?: boolean
+  /**
+   * The strings Combobox writes on its own, eg. in the language of the page.
+   * Each one left out keeps its default, from `COMBOBOX_LABELS`
+   */
+  "labels"?: Partial<ComboboxLabels>
   /** The input, eg. to focus it */
   "ref"?: Ref<HTMLInputElement>
 }
@@ -246,8 +253,10 @@ const Combobox: FC<ComboboxProps> = props => {
     placeholder,
     onChange,
     hasPopupBorder = true,
+    labels,
     ref,
   } = props
+  const { trigger, empty } = { ...COMBOBOX_LABELS, ...labels }
   // A `value` key, even `undefined`, holds the state: Base UI picks none for
   // `null`, and keeps its own state for `undefined`
   const isControlled = "value" in props
@@ -326,7 +335,7 @@ const Combobox: FC<ComboboxProps> = props => {
         />
         {/* Base UI keeps the arrow out of the tab order: the keys open the
             list from the input */}
-        <BaseCombobox.Trigger className={css["trigger"]} aria-label="Open list">
+        <BaseCombobox.Trigger className={css["trigger"]} aria-label={trigger}>
           <TriangleDownIcon />
         </BaseCombobox.Trigger>
       </div>
@@ -338,7 +347,7 @@ const Combobox: FC<ComboboxProps> = props => {
               !hasPopupBorder && css["popup-borderless"]
             )}>
             <BaseCombobox.Empty className={css["empty"]}>
-              No match
+              {empty}
             </BaseCombobox.Empty>
             <BaseCombobox.List className={css["list"]}>
               {(group: EntryGroup) => (
@@ -387,4 +396,4 @@ const Combobox: FC<ComboboxProps> = props => {
 Combobox.displayName = "ASD14Combobox"
 
 export { Combobox }
-export type { ComboboxProps, ComboboxGroup, ComboboxItem }
+export type { ComboboxGroup, ComboboxItem, ComboboxProps }

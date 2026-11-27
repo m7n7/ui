@@ -18,6 +18,8 @@ import { Uncontrolled } from "./examples/uncontrolled.tsx"
 import uncontrolledCode from "./examples/uncontrolled.tsx?raw"
 import { WithoutTheBorder } from "./examples/without-the-border.tsx"
 import withoutTheBorderCode from "./examples/without-the-border.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
 <ComponentHeader title={META.title} source={comboboxSource} />
@@ -81,6 +83,19 @@ where the list opens next to lines of its own, eg. a table.
 
 <Example aria-label="Without the border" code={withoutTheBorderCode}>
   <WithoutTheBorder />
+</Example>
+
+## Labels
+
+`labels` sets the strings Combobox writes on its own, eg. in the language of the
+page.
+
+- `trigger`, "Open list" by default: names the arrow that opens the list, for screen readers
+- `empty`, "No match" by default: shows in the list while no item matches the text
+- A key left out keeps its English default
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
 </Example>
 
 <ComponentTokens modules={[comboboxCss]} />

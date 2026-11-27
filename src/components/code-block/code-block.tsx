@@ -8,6 +8,8 @@ import * as shellLanguage from "sugar-high/lang/shell"
 import * as typescriptLanguage from "sugar-high/lang/typescript"
 
 import css from "./code-block.module.css"
+import { CODE_BLOCK_LABELS } from "./labels.js"
+import type { CodeBlockLabels } from "./labels.js"
 import { useCopyToClipboard } from "../../hooks/copy-to-clipboard/hook.js"
 import { cn } from "../../utils/cn.js"
 import { Box } from "../box/box.js"
@@ -42,6 +44,11 @@ type CodeBlockProps = {
   language?: CodeLanguage
   /** File name in the title row, after the language, eg. "button.tsx" */
   title?: string
+  /**
+   * The strings CodeBlock writes on its own, eg. in the language of the page.
+   * Each one left out keeps its default, from `CODE_BLOCK_LABELS`
+   */
+  labels?: Partial<CodeBlockLabels>
 }
 
 /**
@@ -66,7 +73,9 @@ const CodeBlock: FC<CodeBlockProps> = ({
   className,
   language = "tsx",
   title,
+  labels,
 }) => {
+  const { copy: copyLabel, copied } = { ...CODE_BLOCK_LABELS, ...labels }
   const [isCopied, copy] = useCopyToClipboard()
   const { lines } = parse(children, PARSE_OPTIONS_BY_LANGUAGE[language])
 
@@ -101,9 +110,9 @@ const CodeBlock: FC<CodeBlockProps> = ({
             void copy(children)
           }}>
           {isCopied ? (
-            <CheckIcon aria-label="Copied" />
+            <CheckIcon aria-label={copied} />
           ) : (
-            <CopyIcon aria-label="Copy" />
+            <CopyIcon aria-label={copyLabel} />
           )}
         </button>
       </div>

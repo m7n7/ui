@@ -2,6 +2,8 @@ import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import type { FC, ReactNode } from "react"
 
 import css from "./dialog.module.css"
+import { DIALOG_LABELS } from "./labels.js"
+import type { DialogLabels } from "./labels.js"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
 import { cn } from "../../utils/cn.js"
 import { Box } from "../box/box.js"
@@ -25,6 +27,11 @@ type DialogProps = {
   isOpen: boolean
   /** Dialog calls it with `false` on Esc, a click outside or Close, and with `true` when a trigger opens it */
   onChange: (isOpen: boolean) => void
+  /**
+   * The strings Dialog writes on its own, eg. in the language of the page.
+   * Each one left out keeps its default, from `DIALOG_LABELS`
+   */
+  labels?: Partial<DialogLabels>
 }
 
 /**
@@ -52,7 +59,9 @@ const Dialog: FC<DialogProps> = ({
   hasCloseButton = true,
   isOpen,
   onChange,
+  labels,
 }) => {
+  const { close } = { ...DIALOG_LABELS, ...labels }
   // Portal into the nearest `PortalContainerProvider`, so the window inherits
   // the tokens around it
   const { container } = usePortalContainer()
@@ -77,7 +86,7 @@ const Dialog: FC<DialogProps> = ({
             toolbar={
               hasCloseButton ? (
                 <BaseDialog.Close render={<Button variant="ghost" size="sm" />}>
-                  Close
+                  {close}
                 </BaseDialog.Close>
               ) : undefined
             }

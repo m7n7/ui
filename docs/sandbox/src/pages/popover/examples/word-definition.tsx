@@ -1,6 +1,7 @@
 import {
   Box,
   Button,
+  Link,
   Popover,
   ReadMore,
   Spinner,
@@ -63,9 +64,7 @@ const WikipediaSummary: FC<{ title: string }> = ({ title }) => {
       isScrollable={true}
       footer={
         typeof summary === "object" ? (
-          <a href={summary.url} target="_blank" rel="noreferrer">
-            Wikipedia
-          </a>
+          <Link href={summary.url}>Wikipedia</Link>
         ) : undefined
       }>
       {summary === "loading" ? (

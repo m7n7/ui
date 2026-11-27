@@ -12,6 +12,8 @@ import { MaxLines } from "./examples/max-lines.tsx"
 import maxLinesCode from "./examples/max-lines.tsx?raw"
 import { OnceExpanded } from "./examples/once-expanded.tsx"
 import onceExpandedCode from "./examples/once-expanded.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
 <ComponentHeader title={META.title} source={readMoreSource} />
@@ -50,6 +52,19 @@ follows it.
 
 <Example aria-label="Controlled" code={controlledCode}>
   <Controlled />
+</Example>
+
+## Labels
+
+`labels` sets the strings ReadMore writes on its own, eg. in the language of the
+page.
+
+- `more`, "See more" by default: the toggle while the content is cut
+- `less`, "See less" by default: the toggle while the content shows in full
+- A key left out keeps its English default
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
 </Example>
 
 <ComponentTokens modules={[readMoreCss]} />

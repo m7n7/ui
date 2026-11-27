@@ -1,10 +1,13 @@
-import { Field, PasswordInput } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import passwordInputCss from "../../../../../src/components/password-input/password-input.module.css?raw"
 import passwordInputSource from "../../../../../src/components/password-input/password-input.tsx?raw"
+import { States } from "./examples/states.tsx"
+import statesCode from "./examples/states.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
 <ComponentHeader
@@ -16,47 +19,20 @@ import { META } from "./meta.ts"
 
 A click on the eye shows the password, a second click hides it.
 
-<Example
-  aria-label="States"
-  code={`
-<Field label="Password">
-  <PasswordInput autoComplete="new-password" placeholder="secret" />
-</Field>
-<Field label="Invalid" error="Type at least 6 characters">
-  <PasswordInput autoComplete="off" defaultValue="grv" />
-</Field>
-<Field label="Disabled">
-  <PasswordInput autoComplete="off" defaultValue="gruvbox" disabled={true} />
-</Field>
-`}>
-  <div className="stack-2 max-width-sm">
-    <Field label="Password">
-      <PasswordInput autoComplete="new-password" placeholder="secret" />
-    </Field>
-    <Field label="Filled" description="At least 6 characters">
-      <PasswordInput autoComplete="off" defaultValue="gruvbox" />
-    </Field>
-    <Field label="Invalid" error="Type at least 6 characters">
-      <PasswordInput autoComplete="off" defaultValue="grv" />
-    </Field>
-    <Field label="Disabled">
-      <PasswordInput autoComplete="off" defaultValue="gruvbox" disabled={true} />
-    </Field>
-  </div>
+<Example aria-label="States" code={statesCode}>
+  <States />
 </Example>
 
-## Another language
+## Labels
 
-`toggleLabel` names the eye for screen readers, eg. in the language of the page.
+`labels` sets the strings PasswordInput writes on its own, eg. in the language of the
+page.
 
-<Example
-  aria-label="Another language"
-  code={`
-<PasswordInput aria-label="Wachtwoord" toggleLabel="Toon wachtwoord" />
-`}>
-  <div className="max-width-sm">
-    <PasswordInput aria-label="Wachtwoord" toggleLabel="Toon wachtwoord" />
-  </div>
+- `toggle`, "Show password" by default: names the eye for screen readers. It stays the same in both states: `aria-pressed` tells whether the password shows
+- A key left out keeps its English default
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
 </Example>
 
 <ComponentTokens modules={[passwordInputCss]} />
