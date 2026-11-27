@@ -95,4 +95,13 @@
   .body {
     display: flow-root;
   }
+
+  /* The Box's padding is the space around the content, see Box's body */
+  .body > :where(:first-child) {
+    --asd14-space-before: 0;
+  }
+
+  .body > :where(:last-child) {
+    --asd14-space-after: 0;
+  }
 }

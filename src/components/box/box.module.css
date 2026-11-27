@@ -149,16 +149,36 @@
       calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
   }
 
-  /* The body takes the height the root has left, and scrolls the rest. The
-   title row and the footer stay. A scroll on both axes clips what draws past
-   the body's edge, eg. a child's shadow, so only a Box that asks scrolls */
+  /* The body takes the height the root has left, and its scroll element the
+   height the body's padding leaves. The title row and the footer stay. A
+   scroll element clips at its padding's edge, so it has none: the body's
+   padding, with the frame's line in it, stays outside the scroll. A scroll
+   on both axes clips what draws past its edge, eg. a child's shadow, so only
+   a Box that asks scrolls */
   .is-scrollable {
     min-height: 0;
   }
 
   .is-scrollable > .body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .scroll {
     min-height: 0;
     overflow-y: auto;
+  }
+
+  /* The padding is the space around the content, so its first and last
+   blocks drop theirs. Without it, a paragraph's row of space stays inside
+   the frame, and adds up in a nested Box */
+  :is(.body, .scroll) > :where(:first-child) {
+    --asd14-space-before: 0;
+  }
+
+  :is(.body, .scroll) > :where(:last-child) {
+    --asd14-space-after: 0;
   }
 
   .header + .body {
@@ -306,6 +326,15 @@
     > .header
     + .body {
     padding-top: var(--asd14-unit-row);
+  }
+
+  /* Without a frame, eg. in a Box with one, no line takes the last row: one
+   row of padding under the content, as above it */
+  :is(.variant-legend, .variant-legend-center, .variant-legend-reverse):not(
+      .has-border
+    )
+    > .body {
+    padding-bottom: var(--asd14-unit-row);
   }
 
   /*

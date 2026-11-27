@@ -219,7 +219,13 @@ const Box: FC<BoxProps> = ({
       <div
         className={cn(css["body"], isTab && frameClassName, classNames?.body)}>
         <IsInFrameContext value={isInFrame || hasFrame}>
-          {children}
+          {/* The body's padding holds the frame, so an element inside it
+              scrolls: the content and the scrollbar stay inside the line */}
+          {isScrollable ? (
+            <div className={css["scroll"]}>{children}</div>
+          ) : (
+            children
+          )}
         </IsInFrameContext>
       </div>
       {Boolean(footer) && (
