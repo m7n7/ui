@@ -159,6 +159,8 @@ docs/sandbox/src/
   `onChange`, or `defaultIsX`
 - Add a component with its sandbox page, in the shape of the Button page: one
   prop per section, each example a file in `examples/` loaded with `?raw`
+- On a page, show an icon in parentheses after its name, eg.
+  `` `LinkExternalIcon` (<LinkExternalIcon />) ``. A JSDoc keeps the bare name
 - Leave the background of a container to its content, eg. the Tabs panel sets
   none
 - An element styled only by utilities takes them in `className`. An element with
