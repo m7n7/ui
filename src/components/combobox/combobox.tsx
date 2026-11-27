@@ -6,9 +6,9 @@ import type { FC, FocusEvent, KeyboardEvent, ReactNode, Ref } from "react"
 
 import css from "./combobox.module.css"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
-import { useViewportColumnInset } from "../../hooks/viewport-column-inset/hook.js"
 import { cn } from "../../utils/cn.js"
 import { TriangleDownIcon } from "../icon/triangle-down-icon.js"
+import { usePopupPosition } from "../popover/use-popup-position.js"
 
 type ComboboxItem = {
   /** The value `onChange` gets when the user picks the item */
@@ -191,18 +191,11 @@ type ListPositionerProps = {
  * mounts only while the list is open, so a closed Combobox listens to no
  * resize.
  */
-const ListPositioner: FC<ListPositionerProps> = ({ container, children }) => {
-  const inset = useViewportColumnInset({ element: container })
-
-  return (
-    <BaseCombobox.Positioner
-      align="start"
-      sideOffset={0}
-      collisionPadding={inset}>
-      {children}
-    </BaseCombobox.Positioner>
-  )
-}
+const ListPositioner: FC<ListPositionerProps> = ({ container, children }) => (
+  <BaseCombobox.Positioner {...usePopupPosition(container)}>
+    {children}
+  </BaseCombobox.Positioner>
+)
 
 /**
  * Input on a fill, 2 rows high, that opens a list of grouped items under it.

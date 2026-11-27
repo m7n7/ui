@@ -1,0 +1,26 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* The content, then the toggle in the next row */
+  .base {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* `maxLines` sets the line clamp on the element. A line is a row, so the
+   cut content is whole rows, and its last line ends in an ellipsis */
+  .is-cut {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .content > :where(*) {
+    /* As gap-N: the content's own blocks keep no space before or after the
+     cut, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
+  }
+}

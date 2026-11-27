@@ -20,9 +20,11 @@ import LabelPage from "@self/pages/label/index.mdx"
 import NotFoundPage from "@self/pages/not-found/index.mdx"
 import { META as NOT_FOUND_META } from "@self/pages/not-found/meta.ts"
 import PasswordInputPage from "@self/pages/password-input/index.mdx"
+import PopoverPage from "@self/pages/popover/index.mdx"
 import { PowerlinePage } from "@self/pages/powerline/index.tsx"
 import ProsePage from "@self/pages/prose/index.mdx"
 import RadioPage from "@self/pages/radio/index.mdx"
+import ReadMorePage from "@self/pages/read-more/index.mdx"
 import ResponsivenessPage from "@self/pages/responsiveness/index.mdx"
 import SegmentedControlPage from "@self/pages/segmented-control/index.mdx"
 import SidebarPage from "@self/pages/sidebar/index.mdx"
@@ -139,6 +141,10 @@ const router = createBrowserRouter(
           element={<PasswordInputPage components={MDX_COMPONENTS} />}
         />
         <Route
+          path={PAGE_METAS.popover.path}
+          element={<PopoverPage components={MDX_COMPONENTS} />}
+        />
+        <Route
           path={PAGE_METAS.radio.path}
           element={<RadioPage components={MDX_COMPONENTS} />}
         />
@@ -167,6 +173,10 @@ const router = createBrowserRouter(
           element={<IsoStackPage components={MDX_COMPONENTS} />}
         />
         <Route path={PAGE_METAS.powerline.path} element={<PowerlinePage />} />
+        <Route
+          path={PAGE_METAS.readMore.path}
+          element={<ReadMorePage components={MDX_COMPONENTS} />}
+        />
         <Route
           path={PAGE_METAS.spinner.path}
           element={<SpinnerPage components={MDX_COMPONENTS} />}

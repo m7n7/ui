@@ -16,9 +16,11 @@ import { META as INPUT_META } from "@self/pages/input/meta.ts"
 import { META as ISO_STACK_META } from "@self/pages/iso-stack/meta.ts"
 import { META as LABEL_META } from "@self/pages/label/meta.ts"
 import { META as PASSWORD_INPUT_META } from "@self/pages/password-input/meta.ts"
+import { META as POPOVER_META } from "@self/pages/popover/meta.ts"
 import { META as POWERLINE_META } from "@self/pages/powerline/meta.ts"
 import { META as PROSE_META } from "@self/pages/prose/meta.ts"
 import { META as RADIO_META } from "@self/pages/radio/meta.ts"
+import { META as READ_MORE_META } from "@self/pages/read-more/meta.ts"
 import { META as RESPONSIVENESS_META } from "@self/pages/responsiveness/meta.ts"
 import { META as SEGMENTED_CONTROL_META } from "@self/pages/segmented-control/meta.ts"
 import { META as SIDEBAR_META } from "@self/pages/sidebar/meta.ts"
@@ -61,7 +63,9 @@ const PAGE_METAS = {
   input: INPUT_META,
   label: LABEL_META,
   passwordInput: PASSWORD_INPUT_META,
+  popover: POPOVER_META,
   radio: RADIO_META,
+  readMore: READ_MORE_META,
   textarea: TEXTAREA_META,
   segmentedControl: SEGMENTED_CONTROL_META,
   callout: CALLOUT_META,

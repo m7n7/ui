@@ -1,0 +1,24 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* No look of its own: the content brings it, eg. a Box with a shadow. The
+   popup only caps the size: at most 40 columns wide, and never wider or
+   taller than the space Base UI measures beside the trigger, in whole cells.
+   A column, so a Box inside shrinks to the height, and a scrollable Box
+   scrolls its body */
+  .popup {
+    display: flex;
+    flex-direction: column;
+    max-width: min(
+      calc(40 * var(--asd14-unit-column)),
+      round(down, var(--available-width), var(--asd14-unit-column))
+    );
+    max-height: round(down, var(--available-height), var(--asd14-unit-row));
+  }
+
+  /* A click moves the focus into the popup. The trigger shows it is open */
+  .popup:focus-visible {
+    outline: none;
+  }
+}

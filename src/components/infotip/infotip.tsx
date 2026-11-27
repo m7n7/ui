@@ -1,10 +1,9 @@
-import { Popover } from "@base-ui/react/popover"
 import type { FC, ReactNode, Ref } from "react"
 
 import css from "./infotip.module.css"
-import { usePortalContainer } from "../../hooks/portal/hook.js"
-import { useViewportColumnInset } from "../../hooks/viewport-column-inset/hook.js"
 import { cn } from "../../utils/cn.js"
+import { Box } from "../box/box.js"
+import { Popover } from "../popover/popover.js"
 
 type InfotipProps = {
   /** The note in the popup, eg. a sentence with inline code */
@@ -15,28 +14,6 @@ type InfotipProps = {
   "className"?: string
   /** The `i` button, eg. to focus it */
   "ref"?: Ref<HTMLButtonElement>
-}
-
-type NotePositionerProps = {
-  /** The portal container, whose `--asd14-unit-column` sets the column */
-  container: HTMLElement | null | undefined
-  children: ReactNode
-}
-
-/**
- * Place the note under the button, its left edge on the button's, so it stays
- * on the grid. Near an edge of the viewport, Base UI shifts it onto a column.
- * It mounts only while the note is open, so a closed Infotip listens to no
- * resize.
- */
-const NotePositioner: FC<NotePositionerProps> = ({ container, children }) => {
-  const inset = useViewportColumnInset({ element: container })
-
-  return (
-    <Popover.Positioner align="start" sideOffset={0} collisionPadding={inset}>
-      {children}
-    </Popover.Positioner>
-  )
 }
 
 /**
@@ -57,28 +34,24 @@ const Infotip: FC<InfotipProps> = ({
   "aria-label": ariaLabel,
   className,
   ref,
-}) => {
-  const { container } = usePortalContainer()
-
-  return (
-    <Popover.Root>
-      <Popover.Trigger
-        openOnHover={true}
+}) => (
+  <Popover
+    aria-label={ariaLabel}
+    shouldOpenOnHover={true}
+    trigger={
+      <button
         ref={ref}
+        type="button"
         className={cn(css["trigger"], className)}
         aria-label={ariaLabel}>
         i
-      </Popover.Trigger>
-      <Popover.Portal container={container}>
-        <NotePositioner container={container}>
-          <Popover.Popup className={css["popup"]} aria-label={ariaLabel}>
-            {children}
-          </Popover.Popup>
-        </NotePositioner>
-      </Popover.Portal>
-    </Popover.Root>
-  )
-}
+      </button>
+    }>
+    <Box titleVariant="legend" hasShadow={true} isScrollable={true}>
+      {children}
+    </Box>
+  </Popover>
+)
 
 Infotip.displayName = "ASD14Infotip"
 
