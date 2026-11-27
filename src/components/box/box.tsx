@@ -38,9 +38,28 @@ const FRAMED_VARIANTS: ReadonlySet<BoxTitleVariant> = new Set([
  */
 const IsInFrameContext = createContext(false)
 
+/**
+ * Classes for Box's inner parts, so the component that renders the Box can
+ * style them. Its rules go in the `asd14.children` layer, see decisions/12
+ */
+type BoxClassNames = {
+  /** The top row, with the title and the toolbar */
+  header?: string
+  /** The title, in the top row */
+  title?: string
+  /** The toolbar, at the end of the top row */
+  toolbar?: string
+  /** The content, under the top row */
+  body?: string
+  /** The bottom row, with the footer items */
+  footer?: string
+}
+
 type BoxProps = {
   children: ReactNode
   className?: string
+  /** Classes for the inner parts, eg. `{ title: css["box-title"] }` */
+  classNames?: BoxClassNames
   /**
    * Names the box, eg. "Variants", or a Tag and a file name. Screen readers
    * read it as the box's name
@@ -144,6 +163,7 @@ type BoxProps = {
 const Box: FC<BoxProps> = ({
   children,
   className,
+  classNames,
   title,
   titleVariant = "bar",
   toolbar,
@@ -183,22 +203,27 @@ const Box: FC<BoxProps> = ({
       role={hasTitle ? role : undefined}
       aria-labelledby={hasTitle ? titleId : undefined}>
       {(hasTitle || hasToolbar) && (
-        <div className={css["header"]}>
+        <div className={cn(css["header"], classNames?.header)}>
           {hasTitle && (
-            <div className={css["title"]} id={titleId}>
+            <div className={cn(css["title"], classNames?.title)} id={titleId}>
               {title}
             </div>
           )}
-          {hasToolbar && <div className={css["toolbar"]}>{toolbar}</div>}
+          {hasToolbar && (
+            <div className={cn(css["toolbar"], classNames?.toolbar)}>
+              {toolbar}
+            </div>
+          )}
         </div>
       )}
-      <div className={cn(css["body"], isTab && frameClassName)}>
+      <div
+        className={cn(css["body"], isTab && frameClassName, classNames?.body)}>
         <IsInFrameContext value={isInFrame || hasFrame}>
           {children}
         </IsInFrameContext>
       </div>
       {Boolean(footer) && (
-        <div className={css["footer"]}>
+        <div className={cn(css["footer"], classNames?.footer)}>
           {/* Children.map passes a `false`, `null` or `undefined` child as
               `null`, and skips what the callback maps to `undefined` */}
           {Children.map(footerItems, item =>
@@ -215,4 +240,4 @@ const Box: FC<BoxProps> = ({
 Box.displayName = "ASD14Box"
 
 export { Box }
-export type { BoxProps, BoxTitleVariant }
+export type { BoxClassNames, BoxProps, BoxTitleVariant }

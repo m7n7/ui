@@ -32,6 +32,8 @@ import { Tone } from "./examples/tone.tsx"
 import toneCode from "./examples/tone.tsx?raw"
 import { Nested } from "./examples/nested.tsx"
 import nestedCode from "./examples/nested.tsx?raw"
+import { ClassNames } from "./examples/class-names.tsx"
+import classNamesCode from "./examples/class-names.tsx?raw"
 import { META } from "./meta.ts"
 
 <ComponentHeader title={META.title} source={boxSource} />
@@ -159,6 +161,19 @@ it shows by its fill.
 
 <Example aria-label="Nested" code={nestedCode}>
   <Nested />
+</Example>
+
+## Class names
+
+`classNames` adds a class to each inner part: `header`, `title`, `toolbar`,
+`body` and `footer`.
+
+- A component that renders a Box writes its rules for these parts in the
+  `asd14.children` layer, so they win over Box's own
+- A utility wins over both, eg. `p-0`
+
+<Example aria-label="Class names" code={classNamesCode}>
+  <ClassNames />
 </Example>
 
 <ComponentTokens modules={[boxCss]} />
