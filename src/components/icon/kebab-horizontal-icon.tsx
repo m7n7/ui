@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <KebabHorizontalIcon label="More" />
+ * <KebabHorizontalIcon aria-label="More" />
  */
 const KebabHorizontalIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

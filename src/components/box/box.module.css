@@ -21,9 +21,13 @@
      inline code and the top of an IsoStack slab. CodeBlock's fill holds no
      inline code */
     --asd14-bg-inset: var(--asd14-bg-tertiary);
-    /* Callout sets `--asd14-box-line-color` for a frame of its own color. It
-     colors the frame, the rule, the tab and the legend-reverse block */
-    --asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-primary));
+    /* `tone` sets `data-asd14-tone`, which does not inherit, so the root
+     maps it into these tokens for its parts. The line colors the frame, the
+     rule, the tab and the legend-reverse block. The tone fills a reverse
+     title, and the on-tone writes on it */
+    --asd14-box-line: var(--asd14-tone, var(--asd14-line-primary));
+    --asd14-box-tone: var(--asd14-tone, var(--asd14-fg-secondary));
+    --asd14-box-on-tone: var(--asd14-on-tone, var(--asd14-box-fill));
     --asd14-box-frame-margin: 0;
     /* The corners of the border, for a child on them, eg. Disclosure's row. A
      Box without a border has square corners */
@@ -135,9 +139,8 @@
   /* === BODY === */
 
   /* One cell of padding. The border takes its pixels from it. Under the title
-   row, the row took it. A Box inside takes the default line color again */
+   row, the row took it */
   .body {
-    --asd14-box-line-color: initial;
     padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
       calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
   }
@@ -169,12 +172,12 @@
     padding-left: 0;
   }
 
-  /* The fill takes the color a parent sets for the box's lines, eg. Callout's
-   severity, else the secondary text color */
+  /* The fill takes the box's tone, eg. Callout's severity, else the secondary
+   text color */
   .variant-reverse > .header > .title {
     padding: 0 var(--asd14-unit-column);
-    color: var(--asd14-box-fill);
-    background-color: var(--asd14-box-line-color, var(--asd14-fg-secondary));
+    color: var(--asd14-box-on-tone);
+    background-color: var(--asd14-box-tone);
   }
 
   /* The rule sits in the next row, on the pixel of Cell Lines' `─`, as `hr` draws
@@ -362,7 +365,7 @@
     position: relative;
     align-self: stretch;
     padding: 0 calc(2 * var(--asd14-unit-column));
-    color: var(--asd14-box-fill);
+    color: var(--asd14-box-on-tone);
     background-color: var(--asd14-box-line);
   }
 

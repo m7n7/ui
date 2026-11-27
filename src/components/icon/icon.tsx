@@ -5,10 +5,10 @@ import { cn } from "../../utils/cn.js"
 
 type IconProps = {
   /** The `<path>` elements, drawn on a 16×16 grid */
-  children: ReactNode
+  "children": ReactNode
   /** Names the icon for screen readers. Without it, screen readers skip the icon */
-  label?: string
-  className?: string
+  "aria-label"?: string
+  "className"?: string
 }
 
 /** The props of an Octicon component, `InfoIcon` and the like */
@@ -22,15 +22,19 @@ type OcticonProps = Omit<IconProps, "children">
  * 19.42.0, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <Icon label="Saved"><path d="M2 8h12" /></Icon>
+ * <Icon aria-label="Saved"><path d="M2 8h12" /></Icon>
  */
-const Icon: FC<IconProps> = ({ children, label, className }) => (
+const Icon: FC<IconProps> = ({
+  children,
+  "aria-label": ariaLabel,
+  className,
+}) => (
   <svg
     className={cn(css["base"], className)}
     viewBox="0 0 16 16"
-    {...(label === undefined
+    {...(ariaLabel === undefined
       ? { "aria-hidden": true }
-      : { "role": "img", "aria-label": label })}>
+      : { "role": "img", "aria-label": ariaLabel })}>
     {children}
   </svg>
 )

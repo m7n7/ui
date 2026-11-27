@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <GearIcon label="Settings" />
+ * <GearIcon aria-label="Settings" />
  */
 const GearIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

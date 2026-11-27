@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <SquareIcon label="Not checked" />
+ * <SquareIcon aria-label="Not checked" />
  */
 const SquareIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

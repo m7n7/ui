@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <TriangleRightIcon label="Expand" />
+ * <TriangleRightIcon aria-label="Expand" />
  */
 const TriangleRightIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

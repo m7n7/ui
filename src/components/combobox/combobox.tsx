@@ -2,7 +2,7 @@ import { fuzzyMatch } from "@asd14/m"
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox"
 import type { BaseUIEvent } from "@base-ui/react/types"
 import { useMemo, useState } from "react"
-import type { FC, FocusEvent, KeyboardEvent, ReactNode } from "react"
+import type { FC, FocusEvent, KeyboardEvent, ReactNode, Ref } from "react"
 
 import css from "./combobox.module.css"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
@@ -56,6 +56,8 @@ type ComboboxProps = {
    */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
   "hasPopupBorder"?: boolean
+  /** The input, eg. to focus it */
+  "ref"?: Ref<HTMLInputElement>
 }
 
 /** An item as Base UI gets it: with its group, and the indexes of the letters the query matched */
@@ -246,6 +248,7 @@ const Combobox: FC<ComboboxProps> = props => {
     placeholder,
     onChange,
     hasPopupBorder = true,
+    ref,
   } = props
   // A `value` key, even `undefined`, holds the state: Base UI picks none for
   // `null`, and keeps its own state for `undefined`
@@ -315,6 +318,7 @@ const Combobox: FC<ComboboxProps> = props => {
       }}>
       <div className={cn(css["base"], className)}>
         <BaseCombobox.Input
+          ref={ref}
           className={css["input"]}
           id={id}
           aria-label={ariaLabel}

@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <SearchIcon label="Search" />
+ * <SearchIcon aria-label="Search" />
  */
 const SearchIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

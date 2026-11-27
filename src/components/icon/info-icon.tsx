@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <InfoIcon label="Info" />
+ * <InfoIcon aria-label="Info" />
  */
 const InfoIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

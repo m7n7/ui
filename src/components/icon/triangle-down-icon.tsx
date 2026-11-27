@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <TriangleDownIcon label="Sort descending" />
+ * <TriangleDownIcon aria-label="Sort descending" />
  */
 const TriangleDownIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

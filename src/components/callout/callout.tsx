@@ -8,15 +8,21 @@ import { InfoIcon } from "../icon/info-icon.js"
 import { LightBulbIcon } from "../icon/light-bulb-icon.js"
 import { ReportIcon } from "../icon/report-icon.js"
 import { StopIcon } from "../icon/stop-icon.js"
+import type { Tone } from "../types.js"
 
 type CalloutVariant = "note" | "tip" | "important" | "warning" | "caution"
 
-const VARIANTS: Record<CalloutVariant, { icon: ReactNode; label: string }> = {
-  note: { icon: <InfoIcon />, label: "Note" },
-  tip: { icon: <LightBulbIcon />, label: "Tip" },
-  important: { icon: <ReportIcon />, label: "Important" },
-  warning: { icon: <AlertIcon />, label: "Warning" },
-  caution: { icon: <StopIcon />, label: "Caution" },
+// Each variant's icon, default title and tone. The names follow GitHub's
+// alerts, eg. `> [!CAUTION]`, which takes the error tone
+const VARIANTS: Record<
+  CalloutVariant,
+  { icon: ReactNode; label: string; tone: Tone }
+> = {
+  note: { icon: <InfoIcon />, label: "Note", tone: "info" },
+  tip: { icon: <LightBulbIcon />, label: "Tip", tone: "success" },
+  important: { icon: <ReportIcon />, label: "Important", tone: "important" },
+  warning: { icon: <AlertIcon />, label: "Warning", tone: "warning" },
+  caution: { icon: <StopIcon />, label: "Caution", tone: "error" },
 }
 
 type CalloutProps = {
@@ -54,7 +60,8 @@ const Callout: FC<CalloutProps> = ({
   className,
 }) => (
   <Box
-    className={cn(css["base"], css[`variant-${variant}`], className)}
+    className={cn(css["base"], className)}
+    tone={VARIANTS[variant].tone}
     role="note"
     title={
       <span className={css["badge"]}>

@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <LinkExternalIcon label="Opens in a new tab" />
+ * <LinkExternalIcon aria-label="Opens in a new tab" />
  */
 const LinkExternalIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <MarkGithubIcon label="GitHub" />
+ * <MarkGithubIcon aria-label="GitHub" />
  */
 const MarkGithubIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

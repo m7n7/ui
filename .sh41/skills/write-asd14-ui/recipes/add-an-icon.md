@@ -32,7 +32,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <CopyIcon label="Copy" />
+ * <CopyIcon aria-label="Copy" />
  */
 const CopyIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

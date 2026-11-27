@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <DashIcon label="Remove" />
+ * <DashIcon aria-label="Remove" />
  */
 const DashIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

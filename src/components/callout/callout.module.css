@@ -13,7 +13,6 @@
   .base {
     margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
       var(--asd14-space-after, calc(2 * var(--asd14-unit-row)));
-    --asd14-box-line-color: var(--asd14-callout-accent);
     color: var(--asd14-fg-secondary);
   }
 
@@ -22,7 +21,6 @@
     display: flex;
     align-items: center;
     gap: var(--asd14-unit-row) var(--asd14-unit-column);
-    color: var(--asd14-callout-on-accent);
   }
 
   .badge > :where(*) {
@@ -33,32 +31,5 @@
 
   .default-title {
     text-transform: uppercase;
-  }
-
-  /* === VARIANTS === */
-
-  .variant-note {
-    --asd14-callout-accent: var(--asd14-color-info);
-    --asd14-callout-on-accent: var(--asd14-color-on-info);
-  }
-
-  .variant-tip {
-    --asd14-callout-accent: var(--asd14-color-success);
-    --asd14-callout-on-accent: var(--asd14-color-on-success);
-  }
-
-  .variant-important {
-    --asd14-callout-accent: var(--asd14-color-important);
-    --asd14-callout-on-accent: var(--asd14-color-on-important);
-  }
-
-  .variant-warning {
-    --asd14-callout-accent: var(--asd14-color-warning);
-    --asd14-callout-on-accent: var(--asd14-color-on-warning);
-  }
-
-  .variant-caution {
-    --asd14-callout-accent: var(--asd14-color-error);
-    --asd14-callout-on-accent: var(--asd14-color-on-error);
   }
 }

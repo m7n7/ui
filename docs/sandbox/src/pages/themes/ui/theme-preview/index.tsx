@@ -26,7 +26,7 @@ const ThemePreview: FC<ThemePreviewProps> = ({ scheme }) => (
         </div>
         <p className="m-0">
           A <a href="#themes">link</a>, and a note{" "}
-          <Infotip label="About the note">
+          <Infotip aria-label="About the note">
             The note takes the scheme of its preview.
           </Infotip>
         </p>

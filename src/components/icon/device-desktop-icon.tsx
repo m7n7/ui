@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <DeviceDesktopIcon label="System" />
+ * <DeviceDesktopIcon aria-label="System" />
  */
 const DeviceDesktopIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

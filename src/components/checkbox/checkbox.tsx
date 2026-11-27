@@ -4,7 +4,7 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox"
 import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group"
 import { Fieldset } from "@base-ui/react/fieldset"
-import type { FC, ReactNode } from "react"
+import type { FC, ReactNode, Ref } from "react"
 
 import css from "./checkbox.module.css"
 import { cn } from "../../utils/cn.js"
@@ -28,12 +28,22 @@ type CheckboxProps = {
    * the group holds the state, so leave out `isChecked` and `onChange`
    */
   value?: string
+  /** Identifies the value when a form submits it */
+  name?: string
+  /**
+   * Whether the form needs the box checked before it submits
+   *
+   * @default false
+   */
+  required?: boolean
   /**
    * Whether the user cannot check or uncheck the box
    *
    * @default false
    */
   disabled?: boolean
+  /** The box, eg. to focus it */
+  ref?: Ref<HTMLSpanElement>
 }
 
 /**
@@ -56,15 +66,21 @@ const Checkbox: FC<CheckboxProps> = ({
   defaultIsChecked,
   onChange,
   value,
+  name,
+  required,
   disabled,
+  ref,
 }) => (
   <label className={cn(css["base"], className)}>
     <BaseCheckbox.Root
+      ref={ref}
       className={css["box"]}
       checked={isChecked}
       defaultChecked={defaultIsChecked}
       onCheckedChange={onChange}
       value={value}
+      name={name}
+      required={required}
       disabled={disabled}>
       {/* Base UI renders the indicator only when the box is checked */}
       <BaseCheckbox.Indicator className={css["indicator"]} />

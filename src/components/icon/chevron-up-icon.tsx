@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <ChevronUpIcon label="Show less" />
+ * <ChevronUpIcon aria-label="Show less" />
  */
 const ChevronUpIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

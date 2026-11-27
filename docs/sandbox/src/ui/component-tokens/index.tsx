@@ -172,9 +172,9 @@ const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
                         <tr key={token}>
                           <td>
                             {kind === "Overrides" ? (
-                              <PencilIcon label="Overrides" />
+                              <PencilIcon aria-label="Overrides" />
                             ) : (
-                              <EyeIcon label="Reads" />
+                              <EyeIcon aria-label="Reads" />
                             )}{" "}
                             {token}
                           </td>

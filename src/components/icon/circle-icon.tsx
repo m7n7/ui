@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <CircleIcon label="Not selected" />
+ * <CircleIcon aria-label="Not selected" />
  */
 const CircleIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

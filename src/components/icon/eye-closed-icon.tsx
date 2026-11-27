@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <EyeClosedIcon label="Hide" />
+ * <EyeClosedIcon aria-label="Hide" />
  */
 const EyeClosedIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

@@ -85,7 +85,7 @@ Tailwind, no CSS-in-JS and no blur.
 - Stack the Fields of a form one row apart, their labels above or beside them:\
   `<FieldGroup orientation="{{vertical|horizontal}}">{{<Field … />}}</FieldGroup>`
 - Draw an icon, with its name for screen readers:\
-  `<CopyIcon label="{{Copy}}" />`
+  `<CopyIcon aria-label="{{Copy}}" />`
 - Draw a box glyph, from `@asd14/ui/glyphs`:\
   `glyphs.lines.cornerTopLeft`
 - Lay out an element with the global utilities:\
@@ -191,7 +191,7 @@ The kit has four levels of tokens. An app reads two of them:
   - Pass a `label` when no text sits next to the icon. Without one, screen
     readers skip it
 - Draw an icon the kit lacks with `Icon`, from 16x16 paths:\
-  `<Icon label="Saved"><path d="M2 8h12" /></Icon>`
+  `<Icon aria-label="Saved"><path d="M2 8h12" /></Icon>`
 
 ### Borders
 

@@ -13,6 +13,7 @@ import type { FC, ReactNode } from "react"
 
 import css from "./box.module.css"
 import { cn } from "../../utils/cn.js"
+import type { Tone } from "../types.js"
 
 type BoxTitleVariant =
   | "bar"
@@ -105,6 +106,11 @@ type BoxProps = {
    */
   hasShadow?: boolean
   /**
+   * The role color of the frame and of a `reverse` or `legend-reverse` title,
+   * eg. `"error"`. Without it, they take the line color
+   */
+  tone?: Tone
+  /**
    * The role of a box with a title, eg. `note` for a Callout beside the text
    * it is about
    *
@@ -137,6 +143,7 @@ const Box: FC<BoxProps> = ({
   footer,
   hasBorder = true,
   hasShadow = false,
+  tone,
   role = "group",
 }) => {
   const titleId = useId()
@@ -163,6 +170,7 @@ const Box: FC<BoxProps> = ({
         !isTab && frameClassName,
         className
       )}
+      data-asd14-tone={tone}
       role={hasTitle ? role : undefined}
       aria-labelledby={hasTitle ? titleId : undefined}>
       {(hasTitle || hasToolbar) && (

@@ -100,7 +100,11 @@ const CodeBlock: FC<CodeBlockProps> = ({
           onClick={() => {
             void copy(children)
           }}>
-          {isCopied ? <CheckIcon label="Copied" /> : <CopyIcon label="Copy" />}
+          {isCopied ? (
+            <CheckIcon aria-label="Copied" />
+          ) : (
+            <CopyIcon aria-label="Copy" />
+          )}
         </button>
       </div>
     </Box>

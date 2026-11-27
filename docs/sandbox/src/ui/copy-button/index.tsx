@@ -25,7 +25,11 @@ const CopyButton: FC<CopyButtonProps> = ({ text }) => {
       onClick={() => {
         void copy(text)
       }}>
-      {isCopied ? <CheckIcon label="Copied" /> : <CopyIcon label="Copy" />}
+      {isCopied ? (
+        <CheckIcon aria-label="Copied" />
+      ) : (
+        <CopyIcon aria-label="Copy" />
+      )}
     </Button>
   )
 }

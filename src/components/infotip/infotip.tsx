@@ -1,5 +1,5 @@
 import { Popover } from "@base-ui/react/popover"
-import type { FC, ReactNode } from "react"
+import type { FC, ReactNode, Ref } from "react"
 
 import css from "./infotip.module.css"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
@@ -8,11 +8,13 @@ import { cn } from "../../utils/cn.js"
 
 type InfotipProps = {
   /** The note in the popup, eg. a sentence with inline code */
-  children: ReactNode
+  "children": ReactNode
   /** Names the button and the popup for screen readers, eg. "About xl" */
-  label: string
+  "aria-label": string
   /** Classes of the button */
-  className?: string
+  "className"?: string
+  /** The `i` button, eg. to focus it */
+  "ref"?: Ref<HTMLButtonElement>
 }
 
 type NotePositionerProps = {
@@ -46,24 +48,30 @@ const NotePositioner: FC<NotePositionerProps> = ({ container, children }) => {
  * note is content the reader needs.
  *
  * @example
- * <Infotip label="About xl">
+ * <Infotip aria-label="About xl">
  *   <code>xl</code> has <code>-up</code> only, because no breakpoint follows it.
  * </Infotip>
  */
-const Infotip: FC<InfotipProps> = ({ children, label, className }) => {
+const Infotip: FC<InfotipProps> = ({
+  children,
+  "aria-label": ariaLabel,
+  className,
+  ref,
+}) => {
   const { container } = usePortalContainer()
 
   return (
     <Popover.Root>
       <Popover.Trigger
         openOnHover={true}
+        ref={ref}
         className={cn(css["trigger"], className)}
-        aria-label={label}>
+        aria-label={ariaLabel}>
         i
       </Popover.Trigger>
       <Popover.Portal container={container}>
         <NotePositioner container={container}>
-          <Popover.Popup className={css["popup"]} aria-label={label}>
+          <Popover.Popup className={css["popup"]} aria-label={ariaLabel}>
             {children}
           </Popover.Popup>
         </NotePositioner>

@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <ArrowDownIcon label="Move down" />
+ * <ArrowDownIcon aria-label="Move down" />
  */
 const ArrowDownIcon: FC<OcticonProps> = props => (
   <Icon {...props}>

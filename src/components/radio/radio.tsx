@@ -4,7 +4,7 @@
 import { Fieldset } from "@base-ui/react/fieldset"
 import { Radio as BaseRadio } from "@base-ui/react/radio"
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group"
-import type { FC, ReactNode } from "react"
+import type { FC, ReactNode, Ref } from "react"
 
 import css from "./radio.module.css"
 import { cn } from "../../utils/cn.js"
@@ -21,6 +21,8 @@ type RadioProps = {
    * @default false
    */
   disabled?: boolean
+  /** The option's mark, eg. to focus it */
+  ref?: Ref<HTMLSpanElement>
 }
 
 /**
@@ -30,9 +32,19 @@ type RadioProps = {
  * @example
  * <Radio value="one">One</Radio>
  */
-const Radio: FC<RadioProps> = ({ children, className, value, disabled }) => (
+const Radio: FC<RadioProps> = ({
+  children,
+  className,
+  value,
+  disabled,
+  ref,
+}) => (
   <label className={cn(css["base"], className)}>
-    <BaseRadio.Root className={css["mark"]} value={value} disabled={disabled}>
+    <BaseRadio.Root
+      ref={ref}
+      className={css["mark"]}
+      value={value}
+      disabled={disabled}>
       {/* Base UI renders the indicator only when the option is picked */}
       <BaseRadio.Indicator className={css["indicator"]} />
     </BaseRadio.Root>

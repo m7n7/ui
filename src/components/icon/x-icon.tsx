@@ -9,7 +9,7 @@ import type { OcticonProps } from "./icon.js"
  * Path from @primer/octicons, MIT, see ./OCTICONS-LICENSE.txt
  *
  * @example
- * <XIcon label="Close" />
+ * <XIcon aria-label="Close" />
  */
 const XIcon: FC<OcticonProps> = props => (
   <Icon {...props}>
