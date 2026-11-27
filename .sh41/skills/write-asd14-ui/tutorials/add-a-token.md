@@ -25,7 +25,7 @@ one component reads. It is not a palette color: a theme sets those.
 - Add a font as WOFF2, with its license, in `src/design-system/2_tokens/fonts/`.
   Point its `@font-face` in `fonts.css` at the WOFF2 file only
   - List it in `CODE_FONTS` or `PROSE_FONTS`, in
-    `src/components/theme/utils/fonts.ts`, or the theme rejects it
+    `src/features/theme/utils/fonts.ts`, or the theme rejects it
   - Give it an attribute block in `fonts.css`, eg.
     `[data-asd14-code-font="fira-code"]`
 

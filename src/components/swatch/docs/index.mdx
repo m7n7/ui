@@ -1,0 +1,18 @@
+import swatchCss from "../swatch.module.css?raw"
+import swatchSource from "../swatch.tsx?raw"
+import { Colors } from "./examples/colors.tsx"
+import colorsCode from "./examples/colors.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={swatchSource} />
+
+## Colors
+
+`color` takes any CSS color: a token, so the swatch follows the theme, or a
+fixed value.
+
+<Example aria-label="Colors" code={colorsCode}>
+  <Colors />
+</Example>
+
+<ComponentTokens modules={[swatchCss]} />

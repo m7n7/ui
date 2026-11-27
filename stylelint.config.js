@@ -23,7 +23,7 @@ export default {
       // a kit element then comes only from the caller, and wins, see
       // docs/decisions/10. `shadow` and `pxb-*` draw through `::after` and
       // `clip-path`, which no module sets
-      files: ["src/components/**/*.module.css"],
+      files: ["src/components/**/*.module.css", "src/features/**/*.module.css"],
       rules: {
         "declaration-property-value-allowed-list": {
           ...VALUE_ALLOWED_LIST,

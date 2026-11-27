@@ -61,6 +61,37 @@ export default [
     },
   },
   {
+    // A feature composes components and hooks, never the other way. This
+    // block replaces the one above for these files, so it repeats its paths
+    files: ["src/components/**/*.{ts,tsx}", "src/hooks/**/*.{ts,tsx}"],
+    ignores: ["src/**/docs/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            ...reactConfig.rules["no-restricted-imports"][1].paths,
+            {
+              name: "@asd14/ui",
+              message: "Import the module by its path inside the kit",
+            },
+          ],
+          patterns: [
+            {
+              group: ["@asd14/ui/*"],
+              message: "Import the module by its path inside the kit",
+            },
+            {
+              group: ["**/features/**"],
+              message:
+                "A component or a hook never imports a feature. The feature composes it",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: [...TEST_FILES, ...DEV_FILES],
     ...reactConfig,
     ...devConfig,

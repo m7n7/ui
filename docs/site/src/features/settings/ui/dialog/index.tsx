@@ -1,18 +1,18 @@
 import {
   Button,
+  ColorSchemeSwitch,
   Combobox,
   Dialog,
   Label,
   Radio,
   RadioGroup,
   Tabs,
+  ThemeRadioGroup,
   isCodeFont,
   isProseFont,
   useTheme,
 } from "@asd14/ui"
 import type { AvailableFont } from "@asd14/ui"
-import { ColorSchemeSwitch } from "@self/ui/color-scheme-switch/index.tsx"
-import { ThemeRadioGroup } from "@self/ui/theme-radio-group/index.tsx"
 import type { FC } from "react"
 
 import css from "./index.module.css"

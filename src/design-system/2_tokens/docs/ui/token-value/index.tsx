@@ -1,6 +1,5 @@
-import { useTheme } from "@asd14/ui"
+import { Swatch, useTheme } from "@asd14/ui"
 import { usePortalContainer } from "@asd14/ui/hooks"
-import { Chip } from "@self/ui/chip/index.tsx"
 import type { FC } from "react"
 
 type TokenValueProps = {
@@ -113,8 +112,7 @@ const TokenValue: FC<TokenValueProps> = ({ value }) => {
   if (isColor(resolved)) {
     return (
       <>
-        <Chip background={token === undefined ? value : `var(${token})`} />{" "}
-        {value}
+        <Swatch color={token === undefined ? value : `var(${token})`} /> {value}
       </>
     )
   }

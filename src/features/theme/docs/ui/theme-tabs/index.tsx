@@ -1,12 +1,11 @@
-import { Tabs, useTheme } from "@asd14/ui"
+import { ColorSchemeSwitch, Tabs, useTheme } from "@asd14/ui"
 import type { THEMES } from "@asd14/ui"
-import { ColorSchemeSwitch } from "@self/ui/color-scheme-switch/index.tsx"
 import type { FC } from "react"
 
-import flexokiCss from "../../../flexoki.css?raw"
-import gruvboxMaterialCss from "../../../gruvbox-material.css?raw"
-import gruvboxCss from "../../../gruvbox.css?raw"
-import melangeCss from "../../../melange.css?raw"
+import flexokiCss from "../../../../../design-system/2_tokens/themes/flexoki.css?raw"
+import gruvboxMaterialCss from "../../../../../design-system/2_tokens/themes/gruvbox-material.css?raw"
+import gruvboxCss from "../../../../../design-system/2_tokens/themes/gruvbox.css?raw"
+import melangeCss from "../../../../../design-system/2_tokens/themes/melange.css?raw"
 import { ThemeSection } from "../theme-section/index.tsx"
 
 type KitThemeName = (typeof THEMES)[number]["name"]

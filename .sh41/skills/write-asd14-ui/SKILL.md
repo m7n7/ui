@@ -96,12 +96,13 @@ src/
 │   │   └── semantic.css   # the semantic tokens
 │   ├── 3_html-elements/   # asd14.html-elements: the plain elements, eg. h1, a, input
 │   └── 6_utilities/       # asd14.utilities: index.css, then one sublayer per file
-├── index.ts               # the root export: components/
+├── index.ts               # the root export: components/ and features/
 ├── components/
 │   ├── index.ts           # exports each component
 │   ├── <name>/            # one component: <name>.tsx, <name>.module.css
-│   ├── icon/              # one Octicon per file, next to OCTICONS-LICENSE.txt
-│   └── theme/             # ThemeProvider, ThemeScope, useTheme, useThemeTokens
+│   └── icon/              # Icon, and its icons in ui/<source>/, each with its license
+├── features/
+│   └── theme/             # ThemeProvider, ThemeScope, hooks/, ui/, docs/
 ├── hooks/                 # eg. useLocalState, useCSSVariables, PortalContainerProvider
 └── glyphs/                # the glyph sets, eg. GLYPHS.lines
 docs/site/src/
@@ -136,6 +137,9 @@ docs/site/src/
   through a key of `classNames`. The parent writes its rules for them in
   `asd14.children`
   - The why: `docs/decisions/12.a-component-owns-its-look-and-its-childrens.md`
+- Group what serves one concern into a feature, in `src/features/<name>/`: its
+  state, provider, hooks, UI and docs, eg. `features/theme/`. A feature composes
+  components. A component never imports a feature
 - Give a component its parts as props, styled through `classNames`, when it
   draws itself from them, eg. Box's `title` frames the top line
   - Export compound parts instead when a parent needs more than a class on a

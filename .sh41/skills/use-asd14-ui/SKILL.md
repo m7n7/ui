@@ -276,10 +276,11 @@ Paths are relative to the package root: the `@asd14/ui` source repo, or
 
 **`dist/`**:
 
-- `index.d.ts`: the root export, `components/index.d.ts`
-- `components/index.d.ts`: one line per component, the icons and the theme
+- `index.d.ts`: the root export, `components/index.d.ts` and
+  `features/theme/index.d.ts`
+- `components/index.d.ts`: one line per component, and the icons
 - `components/icon/index.d.ts`: `Icon`, and one line per icon
-- `components/theme/index.d.ts`: `ThemeProvider`, `ThemeScope`, `useTheme`,
+- `features/theme/index.d.ts`: `ThemeProvider`, `ThemeScope`, `useTheme`,
   `useThemeTokens` and the names of the themes and the fonts
 - `components/<folder>/<name>.d.ts`: the props, the defaults and an example of
   each component, eg. `components/box/box.d.ts`

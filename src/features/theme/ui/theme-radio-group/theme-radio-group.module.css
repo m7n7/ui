@@ -1,0 +1,19 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* An option: its swatches, then its name. The swatches come first, so they
+     line up whatever the length of the names */
+  .option {
+    display: inline-flex;
+    gap: var(--asd14-unit-column);
+  }
+
+  /* The swatches carry `data-asd14-color-scheme`, which paints a background,
+     a font and a color in the html-elements layer. The swatches need none */
+  .swatches {
+    display: inline-flex;
+    background: none;
+    color: inherit;
+  }
+}

@@ -1,0 +1,72 @@
+import { CodeBlock } from "@asd14/ui"
+
+import { ColorSchemeSwitchExample } from "./examples/color-scheme-switch.tsx"
+import colorSchemeSwitchCode from "./examples/color-scheme-switch.tsx?raw"
+import { ThemeRadioGroupExample } from "./examples/theme-radio-group.tsx"
+import themeRadioGroupCode from "./examples/theme-radio-group.tsx?raw"
+import { META } from "./meta.ts"
+import { ThemeTabs } from "./ui/theme-tabs/index.tsx"
+import colorSchemeSwitchLabels from "../ui/color-scheme-switch/labels.ts?raw"
+import themeRadioGroupLabels from "../ui/theme-radio-group/labels.ts?raw"
+
+<PageHeader title={META.title}>Each theme fills the same 28 palette colors, level 2, and sets a token of level 3 only where its design needs it. A tab switches the theme of the whole docs site, through `useTheme`.</PageHeader>
+
+<ThemeTabs />
+
+## In code
+
+`useTheme` lists `availableThemes`, the themes the `ThemeProvider` offers. The tabs read the theme in use and set it. The toolbar holds a `ColorSchemeSwitch`.
+
+```tsx title="theme-tabs.tsx"
+import { Tabs, useTheme } from "@asd14/ui"
+
+const ThemeTabs = () => {
+  const [{ theme, availableThemes }, { setTheme }] = useTheme()
+
+  return (
+    <Tabs
+      aria-label="Theme"
+      value={theme}
+      onChange={setTheme}
+      tabs={availableThemes.map(({ name, label }) => ({
+        value: name,
+        label,
+        content: <p>{label} is in use.</p>,
+      }))}
+    />
+  )
+}
+```
+
+## ColorSchemeSwitch
+
+A switch between the dark, the system and the light color scheme. It reads and
+sets the scheme of the nearest `ThemeProvider` or `ThemeScope`.
+
+<Example aria-label="ColorSchemeSwitch" code={colorSchemeSwitchCode}>
+  <ColorSchemeSwitchExample />
+</Example>
+
+`labels` sets the strings ColorSchemeSwitch renders. Useful for i18n and screen
+readers.
+
+<CodeBlock language="ts" title="labels.ts">
+  {colorSchemeSwitchLabels.trim()}
+</CodeBlock>
+
+## ThemeRadioGroup
+
+A radio group of the themes the `ThemeProvider` offers. Each option shows the
+theme's role colors, then its name. The colors take the option's theme in the
+current scheme.
+
+<Example aria-label="ThemeRadioGroup" code={themeRadioGroupCode}>
+  <ThemeRadioGroupExample />
+</Example>
+
+`labels` sets the strings ThemeRadioGroup renders. Useful for i18n and screen
+readers.
+
+<CodeBlock language="ts" title="labels.ts">
+  {themeRadioGroupLabels.trim()}
+</CodeBlock>

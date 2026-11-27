@@ -1,7 +1,7 @@
 import { useContext } from "react"
 
-import { ThemeContext } from "./context.js"
-import type { ThemeContextValue } from "./context.js"
+import { ThemeContext } from "../../context.js"
+import type { ThemeContextValue } from "../../context.js"
 
 /**
  * Read and set the theme, the color scheme and the fonts, in the shape of

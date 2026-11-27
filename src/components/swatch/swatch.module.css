@@ -1,0 +1,13 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* 2 columns by 1 row, on the top of its line as an inline button, so a
+     line of swatches and text keeps one row */
+  .base {
+    display: inline-block;
+    width: calc(2 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    vertical-align: top;
+  }
+}

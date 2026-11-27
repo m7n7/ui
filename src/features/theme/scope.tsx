@@ -3,7 +3,7 @@ import type { FC, ReactNode } from "react"
 
 import { ThemeContext } from "./context.js"
 import type { ThemeContextValue } from "./context.js"
-import { useTheme } from "./hook.js"
+import { useTheme } from "./hooks/theme/hook.js"
 import type { ThemeName } from "./utils/themes.js"
 import { PortalContainerProvider } from "../../hooks/portal/provider.js"
 
