@@ -22,6 +22,7 @@ import { META as RADIO_META } from "@self/pages/radio/meta.ts"
 import { META as RESPONSIVENESS_META } from "@self/pages/responsiveness/meta.ts"
 import { META as SEGMENTED_CONTROL_META } from "@self/pages/segmented-control/meta.ts"
 import { META as SIDEBAR_META } from "@self/pages/sidebar/meta.ts"
+import { META as SPINNER_META } from "@self/pages/spinner/meta.ts"
 import { META as TABLE_META } from "@self/pages/table/meta.ts"
 import { META as TABS_META } from "@self/pages/tabs/meta.ts"
 import { META as TAG_META } from "@self/pages/tag/meta.ts"
@@ -68,6 +69,7 @@ const PAGE_METAS = {
   heading: HEADING_META,
   isoStack: ISO_STACK_META,
   powerline: POWERLINE_META,
+  spinner: SPINNER_META,
   table: TABLE_META,
   tag: TAG_META,
   tree: TREE_META,

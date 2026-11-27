@@ -106,6 +106,13 @@ type BoxProps = {
    */
   hasShadow?: boolean
   /**
+   * Whether the body scrolls when the box gets less height than its content,
+   * eg. in a Popover. The title row and the footer stay
+   *
+   * @default false
+   */
+  isScrollable?: boolean
+  /**
    * The role color of the frame and of a `reverse` or `legend-reverse` title,
    * eg. `"error"`. Without it, they take the line color
    */
@@ -143,6 +150,7 @@ const Box: FC<BoxProps> = ({
   footer,
   hasBorder = true,
   hasShadow = false,
+  isScrollable = false,
   tone,
   role = "group",
 }) => {
@@ -167,6 +175,7 @@ const Box: FC<BoxProps> = ({
         css["base"],
         css[`variant-${titleVariant}`],
         hasFrame && css["has-border"],
+        isScrollable && css["is-scrollable"],
         !isTab && frameClassName,
         className
       )}

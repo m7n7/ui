@@ -24,6 +24,8 @@ import { Footer } from "./examples/footer.tsx"
 import footerCode from "./examples/footer.tsx?raw"
 import { Border } from "./examples/border.tsx"
 import borderCode from "./examples/border.tsx?raw"
+import { Scrollable } from "./examples/scrollable.tsx"
+import scrollableCode from "./examples/scrollable.tsx?raw"
 import { Shadow } from "./examples/shadow.tsx"
 import shadowCode from "./examples/shadow.tsx?raw"
 import { Tone } from "./examples/tone.tsx"
@@ -130,6 +132,15 @@ the box.
 
 <Example aria-label="Shadow" code={shadowCode}>
   <Shadow />
+</Example>
+
+## Is scrollable
+
+`isScrollable` scrolls the body when the parent gives the box less height than
+its content, eg. a Popover. The title row and the footer stay.
+
+<Example aria-label="Is scrollable" code={scrollableCode}>
+  <Scrollable />
 </Example>
 
 ## Tone

@@ -13,7 +13,11 @@
  * body alone
  */
 
+  /* A column: the title row, the body, the footer. In a parent that caps its
+   height, eg. a Popover, the root shrinks, and a scrollable body scrolls */
   .base {
+    display: flex;
+    flex-direction: column;
     width: round(down, 100%, var(--asd14-unit-column));
     /* CodeBlock sets `--asd14-box-bg` for a fill of its own */
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
@@ -143,6 +147,18 @@
   .body {
     padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
       calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
+  }
+
+  /* The body takes the height the root has left, and scrolls the rest. The
+   title row and the footer stay. A scroll on both axes clips what draws past
+   the body's edge, eg. a child's shadow, so only a Box that asks scrolls */
+  .is-scrollable {
+    min-height: 0;
+  }
+
+  .is-scrollable > .body {
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .header + .body {

@@ -26,6 +26,7 @@ import RadioPage from "@self/pages/radio/index.mdx"
 import ResponsivenessPage from "@self/pages/responsiveness/index.mdx"
 import SegmentedControlPage from "@self/pages/segmented-control/index.mdx"
 import SidebarPage from "@self/pages/sidebar/index.mdx"
+import SpinnerPage from "@self/pages/spinner/index.mdx"
 import TablePage from "@self/pages/table/index.mdx"
 import { TabsPage } from "@self/pages/tabs/index.tsx"
 import TagPage from "@self/pages/tag/index.mdx"
@@ -166,6 +167,10 @@ const router = createBrowserRouter(
           element={<IsoStackPage components={MDX_COMPONENTS} />}
         />
         <Route path={PAGE_METAS.powerline.path} element={<PowerlinePage />} />
+        <Route
+          path={PAGE_METAS.spinner.path}
+          element={<SpinnerPage components={MDX_COMPONENTS} />}
+        />
         <Route
           path={PAGE_METAS.table.path}
           element={<TablePage components={MDX_COMPONENTS} />}

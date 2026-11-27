@@ -40,6 +40,7 @@ import {
   TriangleLeftIcon,
   TriangleRightIcon,
   TriangleUpIcon,
+  WikipediaIcon,
   XIcon,
 } from "@asd14/ui"
 import type { FC } from "react"
@@ -99,6 +100,26 @@ const OCTICONS = [
  * @example
  * <Octicons />
  */
+// The brand icons of the kit, from simple-icons
+const BRAND_ICONS = [["WikipediaIcon", WikipediaIcon]] as const
+
+/**
+ * The brand icons of the kit, with the name to import, as `Octicons` lists
+ * its own.
+ *
+ * @example
+ * <BrandIcons />
+ */
+const BrandIcons: FC = () => (
+  <ul className={css["grid"]}>
+    {BRAND_ICONS.map(([name, Icon]) => (
+      <li key={name} className={css["cell"]}>
+        <Icon /> {name}
+      </li>
+    ))}
+  </ul>
+)
+
 const Octicons: FC = () => (
   <ul className={css["grid"]}>
     {OCTICONS.map(([name, Icon]) => (
@@ -109,4 +130,4 @@ const Octicons: FC = () => (
   </ul>
 )
 
-export { Octicons }
+export { BrandIcons, Octicons }
