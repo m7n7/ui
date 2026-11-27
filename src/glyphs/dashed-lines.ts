@@ -1,9 +1,9 @@
 /**
  * Dashed lines for subtle borders
  */
-const dashedLines = {
+const DASHED_LINES = {
   horizontal: "┈",
   vertical: "┊",
 } as const
 
-export { dashedLines }
+export { DASHED_LINES }

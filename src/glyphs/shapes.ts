@@ -1,7 +1,7 @@
 /**
  * Shapes and containers
  */
-const shapes = {
+const SHAPES = {
   circle: "○",
   squareFilled: "■",
   diamond: "◆",
@@ -18,4 +18,4 @@ const shapes = {
   blockDark: "▓",
 } as const
 
-export { shapes }
+export { SHAPES }

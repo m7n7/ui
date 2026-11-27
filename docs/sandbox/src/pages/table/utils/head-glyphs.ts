@@ -1,27 +1,27 @@
-import { glyphs } from "@asd14/ui/glyphs"
+import { GLYPHS } from "@asd14/ui/glyphs"
 
 /**
  * The head of a table drawn in box glyphs: 2 columns, 8 and 6 cells wide, down
  * to the line between the head and the body.
  */
 const HEAD_GLYPHS = [
-  glyphs.lines.cornerTopLeft +
-    glyphs.lines.horizontal.repeat(8) +
-    glyphs.lines.teeDown +
-    glyphs.lines.horizontal.repeat(6) +
-    glyphs.lines.cornerTopRight,
+  GLYPHS.lines.cornerTopLeft +
+    GLYPHS.lines.horizontal.repeat(8) +
+    GLYPHS.lines.teeDown +
+    GLYPHS.lines.horizontal.repeat(6) +
+    GLYPHS.lines.cornerTopRight,
   [
-    glyphs.lines.vertical,
+    GLYPHS.lines.vertical,
     "token ",
-    glyphs.lines.vertical,
+    GLYPHS.lines.vertical,
     "size",
-    glyphs.lines.vertical,
+    GLYPHS.lines.vertical,
   ].join(" "),
-  glyphs.lines.teeRight +
-    glyphs.lines.horizontal.repeat(8) +
-    glyphs.lines.cross +
-    glyphs.lines.horizontal.repeat(6) +
-    glyphs.lines.teeLeft,
+  GLYPHS.lines.teeRight +
+    GLYPHS.lines.horizontal.repeat(8) +
+    GLYPHS.lines.cross +
+    GLYPHS.lines.horizontal.repeat(6) +
+    GLYPHS.lines.teeLeft,
 ].join("\n")
 
 export { HEAD_GLYPHS }

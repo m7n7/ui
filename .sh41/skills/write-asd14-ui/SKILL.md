@@ -103,7 +103,7 @@ src/
 │   ├── icon/              # one Octicon per file, next to OCTICONS-LICENSE.txt
 │   └── theme/             # ThemeProvider, ThemeScope, useTheme, useThemeTokens
 ├── hooks/                 # eg. useLocalState, useCSSVariables, PortalContainerProvider
-└── glyphs/                # the glyph sets, eg. glyphs.lines
+└── glyphs/                # the glyph sets, eg. GLYPHS.lines
 docs/sandbox/src/
 ├── index.router.tsx       # each page's route
 ├── utils/pages.ts         # PAGE_METAS: each page's META, by its route id
@@ -163,6 +163,8 @@ docs/sandbox/src/
 - Name a boolean prop by what it describes, without the component's noun: `is…`
   for the component's own state, eg. `isOpen`, `has…` for a part it draws, eg.
   Box's `hasBorder` or GridBox's `hasGrid`
+- Name a module-level constant in caps, eg. `THEMES`, `LINK_LABELS` or `GLYPHS`.
+  The keys inside it stay camelCase, eg. `GLYPHS.lines.cornerTopLeft`
 - Offer both modes: `value` with `onChange`, or `defaultValue`, and `isX` with
   `onChange`, or `defaultIsX`
 - Add a component with its sandbox page, in the shape of the Button page: one

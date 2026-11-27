@@ -4,18 +4,18 @@
  * draws the rest.
  */
 
-import { dashedLines } from "./dashed-lines.js"
-import { doubleLines } from "./double-lines.js"
-import { lines } from "./lines.js"
-import { navigation } from "./navigation.js"
-import { shapes } from "./shapes.js"
+import { DASHED_LINES } from "./dashed-lines.js"
+import { DOUBLE_LINES } from "./double-lines.js"
+import { LINES } from "./lines.js"
+import { NAVIGATION } from "./navigation.js"
+import { SHAPES } from "./shapes.js"
 
-const glyphs = {
-  navigation,
-  shapes,
-  lines,
-  doubleLines,
-  dashedLines,
+const GLYPHS = {
+  navigation: NAVIGATION,
+  shapes: SHAPES,
+  lines: LINES,
+  doubleLines: DOUBLE_LINES,
+  dashedLines: DASHED_LINES,
 } as const
 
-export { glyphs }
+export { GLYPHS }

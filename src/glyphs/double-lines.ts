@@ -1,7 +1,7 @@
 /**
  * Double lines for emphasis
  */
-const doubleLines = {
+const DOUBLE_LINES = {
   horizontal: "═",
   vertical: "║",
   cross: "╬",
@@ -19,4 +19,4 @@ const doubleLines = {
   teeLeft: "╣",
 } as const
 
-export { doubleLines }
+export { DOUBLE_LINES }

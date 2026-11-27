@@ -1,7 +1,7 @@
 /**
  * Single lines for borders and dividers
  */
-const lines = {
+const LINES = {
   horizontal: "─",
   vertical: "│",
   cross: "┼",
@@ -19,4 +19,4 @@ const lines = {
   teeLeft: "┤",
 } as const
 
-export { lines }
+export { LINES }

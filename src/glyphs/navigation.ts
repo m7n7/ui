@@ -1,7 +1,7 @@
 /**
  * Navigation and directional icons
  */
-const navigation = {
+const NAVIGATION = {
   arrowUp: "↑",
   arrowDown: "↓",
   arrowLeft: "←",
@@ -18,4 +18,4 @@ const navigation = {
   chevronRight: ">",
 } as const
 
-export { navigation }
+export { NAVIGATION }

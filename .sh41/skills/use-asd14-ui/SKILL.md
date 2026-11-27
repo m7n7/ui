@@ -87,7 +87,7 @@ Tailwind, no CSS-in-JS and no blur.
 - Draw an icon, with its name for screen readers:\
   `<CopyIcon aria-label="{{Copy}}" />`
 - Draw a box glyph, from `@asd14/ui/glyphs`:\
-  `glyphs.lines.cornerTopLeft`
+  `GLYPHS.lines.cornerTopLeft`
 - Lay out an element with the global utilities:\
   `<div className="{{flex gap-1}}">`
 - Set N rows between the children of a block:\
@@ -286,6 +286,6 @@ Paths are relative to the package root: the `@asd14/ui` source repo, or
   `components/icon/gear-icon.d.ts` for `GearIcon`
 - `hooks/<folder>/hook.d.ts`: the result and an example of each hook, eg.
   `hooks/local-state/hook.d.ts`
-- `glyphs/<set>.d.ts`: the glyphs of `glyphs`, by set, eg. `glyphs/lines.d.ts`
+- `glyphs/<set>.d.ts`: the glyphs of `GLYPHS`, by set, eg. `glyphs/lines.d.ts`
 - `styles/index.css`: every token and every utility class, under comments that
   say what they are for

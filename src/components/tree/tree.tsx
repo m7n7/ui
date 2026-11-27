@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react"
 
 import css from "./tree.module.css"
-import { lines } from "../../glyphs/lines.js"
+import { LINES } from "../../glyphs/lines.js"
 import { cn } from "../../utils/cn.js"
 
 type TreeItem = {
@@ -19,9 +19,9 @@ type TreeProps = {
 
 // Each level takes 3 columns, so a child's `├` sits under its parent's first
 // letter
-const BRANCH = `${lines.teeRight}${lines.horizontal} `
-const LAST_BRANCH = `${lines.cornerBottomLeft}${lines.horizontal} `
-const GUIDE = `${lines.vertical}  `
+const BRANCH = `${LINES.teeRight}${LINES.horizontal} `
+const LAST_BRANCH = `${LINES.cornerBottomLeft}${LINES.horizontal} `
+const GUIDE = `${LINES.vertical}  `
 const LAST_GUIDE = "   "
 
 type TreeBranchProps = {
