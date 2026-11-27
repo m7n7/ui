@@ -6,6 +6,8 @@ import comboboxCss from "../../../../../src/components/combobox/combobox.module.
 import comboboxSource from "../../../../../src/components/combobox/combobox.tsx?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
+import { DisabledItem } from "./examples/disabled-item.tsx"
+import disabledItemCode from "./examples/disabled-item.tsx?raw"
 import { FlatList } from "./examples/flat-list.tsx"
 import flatListCode from "./examples/flat-list.tsx?raw"
 import { FuzzyRanking } from "./examples/fuzzy-ranking.tsx"
@@ -62,6 +64,14 @@ One group with no `label` lists its items with no name above them.
 
 <Example aria-label="Flat list" code={flatListCode}>
   <FlatList />
+</Example>
+
+## Disabled item
+
+`disabled` on an item keeps it in the list, dimmed. The user cannot pick it.
+
+<Example aria-label="Disabled item" code={disabledItemCode}>
+  <DisabledItem />
 </Example>
 
 ## Without the border

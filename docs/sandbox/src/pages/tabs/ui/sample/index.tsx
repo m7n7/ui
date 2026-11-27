@@ -5,8 +5,8 @@ import css from "./index.module.css"
 
 type SampleProps = {
   /**
-   * The usage, written by hand as valid TSX the reader can copy. The CodeBlock
-   * shows it without the whitespace around it
+   * The example's file, from a `?raw` import. The CodeBlock shows it without
+   * the whitespace around it
    */
   code: string
   /** The live view */
@@ -18,8 +18,8 @@ type SampleProps = {
  * under it. A Tabs sample sits in no tabs of its own.
  *
  * @example
- * <Sample code={`<Tabs aria-label="Settings" tabs={tabs} />`}>
- *   <Tabs aria-label="Settings" tabs={TABS} />
+ * <Sample code={lineCode}>
+ *   <Line />
  * </Sample>
  */
 const Sample: FC<SampleProps> = ({ code, children }) => (

@@ -1,13 +1,6 @@
 import { glyphs } from "@asd14/ui/glyphs"
 import type { FC } from "react"
 
-/**
- * A text that shows the cells: one glyph per cell, one line per row, and a box
- * drawn with line glyphs.
- *
- * @example
- * <Cells />
- */
 const Cells: FC = () => (
   <pre>
     {[
