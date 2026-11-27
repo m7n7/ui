@@ -1,5 +1,4 @@
 import { META as BOX_META } from "@self/pages/box/meta.ts"
-import { META as BUTTON_META } from "@self/pages/button/meta.ts"
 import { META as CALLOUT_META } from "@self/pages/callout/meta.ts"
 import { META as CHECKBOX_META } from "@self/pages/checkbox/meta.ts"
 import { META as CODE_BLOCK_META } from "@self/pages/code-block/meta.ts"
@@ -35,14 +34,11 @@ import { META as TOKENS_META } from "@self/pages/tokens/meta.ts"
 import { META as TREE_META } from "@self/pages/tree/meta.ts"
 import { META as TYPE_META } from "@self/pages/type/meta.ts"
 
+import { COMPONENT_PAGES } from "./component-pages.ts"
 import type { PageMeta } from "./page-meta.ts"
 
-/**
- * The metadata of every page, by its route id. The root alone knows every
- * page, so it passes them to the features that list pages, eg. the page picker.
- * The page picker lists the pages of a group in this order
- */
-const PAGE_METAS = {
+/** The site's own pages, and the component pages not yet moved to their component */
+const SITE_PAGE_METAS = {
   home: HOME_META,
   grid: GRID_META,
   icons: ICONS_META,
@@ -57,7 +53,6 @@ const PAGE_METAS = {
   tabs: TABS_META,
   gridBox: GRID_BLOCK_META,
   sidebar: SIDEBAR_META,
-  button: BUTTON_META,
   checkbox: CHECKBOX_META,
   combobox: COMBOBOX_META,
   field: FIELD_META,
@@ -80,6 +75,18 @@ const PAGE_METAS = {
   tag: TAG_META,
   tree: TREE_META,
 } satisfies Record<string, PageMeta>
+
+/**
+ * The metadata of every page, by its route id. The root alone knows every
+ * page, so it passes them to the features that list pages, eg. the page picker.
+ * The page picker lists the pages of a group in this order: the site's pages,
+ * then the component pages by title
+ */
+const PAGE_METAS: typeof SITE_PAGE_METAS & Readonly<Record<string, PageMeta>> =
+  {
+    ...SITE_PAGE_METAS,
+    ...Object.fromEntries(COMPONENT_PAGES.map(({ id, meta }) => [id, meta])),
+  }
 
 /** The id of a page, eg. `"box"` */
 type RouteId = keyof typeof PAGE_METAS

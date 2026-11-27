@@ -4,6 +4,7 @@
   "compilerOptions": {
     "tsBuildInfoFile": "../node_modules/.tmp/tsconfig.tests.tsbuildinfo"
   },
+  "exclude": ["../src/**/docs"],
   "include": [
     "../src/**/*.test.ts",
     "../src/**/*.test.tsx",

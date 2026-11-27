@@ -4,6 +4,7 @@
   "references": [
     { "path": "./.tsconfig/code.json" },
     { "path": "./.tsconfig/config.json" },
-    { "path": "./.tsconfig/tests.json" }
+    { "path": "./.tsconfig/tests.json" },
+    { "path": "./.tsconfig/docs.json" }
   ]
 }

@@ -1,7 +1,7 @@
+import { Example } from "@self/features/example/index.tsx"
 import { HomeLayout } from "@self/layouts/home/index.tsx"
 import { PageLayout } from "@self/layouts/page/index.tsx"
 import BoxPage from "@self/pages/box/index.mdx"
-import ButtonPage from "@self/pages/button/index.mdx"
 import CalloutPage from "@self/pages/callout/index.mdx"
 import CheckboxPage from "@self/pages/checkbox/index.mdx"
 import CodeBlockPage from "@self/pages/code-block/index.mdx"
@@ -38,7 +38,10 @@ import ThemesPage from "@self/pages/themes/index.mdx"
 import TokensPage from "@self/pages/tokens/index.mdx"
 import TreePage from "@self/pages/tree/index.mdx"
 import TypePage from "@self/pages/type/index.mdx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 import { MDX_COMPONENTS } from "@self/ui/mdx-components/index.ts"
+import { COMPONENT_PAGES } from "@self/utils/component-pages.ts"
 import { PAGE_METAS } from "@self/utils/pages.ts"
 import type { FC } from "react"
 import {
@@ -49,6 +52,17 @@ import {
 } from "react-router"
 
 import { ErrorBoundary, Layout } from "./index.layout.tsx"
+
+/*
+ * A component's page, in `src/components/<name>/docs/`, never imports the docs
+ * site: the site passes it the parts it renders
+ */
+const COMPONENT_PAGE_COMPONENTS = {
+  ...MDX_COMPONENTS,
+  ComponentHeader,
+  ComponentTokens,
+  Example,
+}
 
 // A data router, so the root layout can restore the scroll and catch errors
 const router = createBrowserRouter(
@@ -112,10 +126,6 @@ const router = createBrowserRouter(
         <Route
           path={PAGE_METAS.sidebar.path}
           element={<SidebarPage components={MDX_COMPONENTS} />}
-        />
-        <Route
-          path={PAGE_METAS.button.path}
-          element={<ButtonPage components={MDX_COMPONENTS} />}
         />
         <Route
           path={PAGE_METAS.checkbox.path}
@@ -199,6 +209,13 @@ const router = createBrowserRouter(
           element={<TreePage components={MDX_COMPONENTS} />}
         />
 
+        {COMPONENT_PAGES.map(({ id, meta, Content }) => (
+          <Route
+            key={id}
+            path={meta.path}
+            element={<Content components={COMPONENT_PAGE_COMPONENTS} />}
+          />
+        ))}
         {/* Every other path */}
         <Route
           path={NOT_FOUND_META.path}

@@ -35,6 +35,32 @@ export default [
     },
   },
   {
+    // The kit never imports itself. Only a component's docs import it by
+    // name, as a reader does
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/docs/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            ...reactConfig.rules["no-restricted-imports"][1].paths,
+            {
+              name: "@asd14/ui",
+              message: "Import the module by its path inside the kit",
+            },
+          ],
+          patterns: [
+            {
+              group: ["@asd14/ui/*"],
+              message: "Import the module by its path inside the kit",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: [...TEST_FILES, ...DEV_FILES],
     ...reactConfig,
     ...devConfig,
