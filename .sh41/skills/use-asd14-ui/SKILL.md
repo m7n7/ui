@@ -181,7 +181,7 @@ The kit has four levels of tokens. An app reads two of them:
   - A proportional prose font, eg. Inter, takes prose off the column grid. Its
     lines still align to the rows
 - A border typed in glyphs, eg. `┌─┐`, meets the kit's CSS lines
-  - Cell Lines lacks a few glyphs, eg. `╭`. The code font draws those, and their
+  - Cell Lines lacks a few glyphs, eg. `┄`. The code font draws those, and their
     lines do not meet the kit's CSS lines
 
 ### Icons

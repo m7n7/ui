@@ -184,13 +184,13 @@ export * from "./button/button.js"
 
 ### 6. Shape and shadow
 
-- Round a border by 2px, `--asd14-radius-sm`, and its background with it. The
+- Round a border by 3px, `--asd14-radius-sm`, and its background with it. The
   `shadow` utility takes the element's corners
   - An element without a border stays square, eg. `Button`
   - A surface line, which only some themes draw, rounds with
     `--asd14-surface-radius`. The theme that draws the line sets it
   - A child on a rounded corner rounds that corner too, eg. a title row or a
-    tab. It reads `--asd14-box-radius` from its `Box`, which is 0 without a
+    tab. It reads `--asd14-frame-radius`, which its `Box` sets, 0 without a
     border
   - Lines inside stay straight, eg. a table's inner lines or the Tabs row
   - Where one line runs on into another, the corner between them stays square,
