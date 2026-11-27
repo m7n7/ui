@@ -1,9 +1,24 @@
 import { Checkbox, CodeBlock, GridBox, Tabs } from "@asd14/ui"
+import type { CodeLanguage } from "@asd14/ui"
 import { useSettings } from "@self/features/settings/index.ts"
 import { useState } from "react"
 import type { FC, ReactNode } from "react"
 
 import css from "./index.module.css"
+
+/** A file of an example, shown in a tab of its own */
+type ExampleFile = {
+  /** The file's name, eg. `note.module.css`, in its CodeBlock's title row */
+  name: string
+  /** The file's text, eg. from a `?raw` import */
+  code: string
+  /**
+   * The language of the file, for its colors. It names the tab, eg. `CSS`
+   *
+   * @default "tsx"
+   */
+  language?: CodeLanguage
+}
 
 type ExampleProps = {
   /** The name of the tabs for screen readers, eg. the heading above them */
@@ -11,9 +26,11 @@ type ExampleProps = {
   /**
    * The usage the example teaches, written by hand as valid TSX the reader can
    * copy, eg. `<CheckIcon />`. Include the state it needs, eg. a `useState`.
-   * The CodeBlock shows it without the whitespace around it
+   * The CodeBlock shows it without the whitespace around it. Pass a list of
+   * files for an example of several, eg. a component and its CSS module: each
+   * file takes a tab, named by its language, and its CodeBlock names the file
    */
-  "code": string
+  "code": string | readonly ExampleFile[]
   /**
    * The live view. It may be computed, eg. a loop over every icon, while
    * `code` shows 2 or 3 literal usages
@@ -83,15 +100,27 @@ const Example: FC<ExampleProps> = ({
             </GridBox>
           ),
         },
-        {
-          value: "code",
-          label: "Code",
-          content: <CodeBlock>{code.trim()}</CodeBlock>,
-        },
+        ...(typeof code === "string"
+          ? [
+              {
+                value: "code",
+                label: "Code",
+                content: <CodeBlock>{code.trim()}</CodeBlock>,
+              },
+            ]
+          : code.map(file => ({
+              value: file.name,
+              label: (file.language ?? "tsx").toUpperCase(),
+              content: (
+                <CodeBlock language={file.language} title={file.name}>
+                  {file.code.trim()}
+                </CodeBlock>
+              ),
+            }))),
       ]}
     />
   )
 }
 
 export { Example }
-export type { ExampleProps }
+export type { ExampleFile, ExampleProps }

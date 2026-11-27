@@ -1,0 +1,62 @@
+/* The figure's cells */
+.base {
+  position: relative;
+  width: calc(var(--anatomy-width) * var(--asd14-unit-column));
+  height: calc(var(--anatomy-height) * var(--asd14-unit-row));
+  margin: 0 0;
+}
+
+/* A Box's place and size, in cells */
+.place {
+  position: absolute;
+  top: calc(var(--anatomy-y) * var(--asd14-unit-row));
+  left: calc(var(--anatomy-x) * var(--asd14-unit-column));
+  width: calc(var(--anatomy-width) * var(--asd14-unit-column));
+  height: calc(var(--anatomy-height) * var(--asd14-unit-row));
+}
+
+.box,
+.frame {
+  height: 100%;
+}
+
+/* The figure's rules sit outside the kit's layers, so they win over Box's
+   own. The Box has no fill, so the frames show through it */
+.box {
+  --asd14-box-bg: transparent;
+}
+
+/* Its title, toolbar and footer item hide the line behind them with the
+   Box's fill, so the header and the footer rows give them the page's */
+.box-header,
+.box-footer {
+  --asd14-box-fill: var(--asd14-bg-primary);
+}
+
+/* The body starts its text 4 rows under the line under the title, inside
+   the body's frame */
+.box-body {
+  padding-top: calc(4 * var(--asd14-unit-row));
+}
+
+/* The frames step back: no fill, and a dotted line at half the tone */
+.frame {
+  --asd14-box-bg: transparent;
+  --asd14-box-line: color-mix(
+    in srgb,
+    var(--asd14-color-info) 50%,
+    transparent
+  );
+}
+
+.frame::before {
+  border-style: dotted;
+}
+
+/* The key keeps the page's fill, so the line stops at it. It is a note, not
+   a title, so it is not bold */
+.key {
+  font-weight: var(--asd14-font-weight-regular);
+  color: var(--asd14-color-info);
+  background-color: var(--asd14-bg-primary);
+}

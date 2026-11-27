@@ -1,0 +1,9 @@
+/* The kit's layers, in order, as each of its modules starts */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+/* Note's rules for its Box's parts */
+@layer asd14.children {
+  .title {
+    color: var(--asd14-color-error);
+  }
+}

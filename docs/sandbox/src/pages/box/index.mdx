@@ -32,9 +32,13 @@ import { Tone } from "./examples/tone.tsx"
 import toneCode from "./examples/tone.tsx?raw"
 import { Nested } from "./examples/nested.tsx"
 import nestedCode from "./examples/nested.tsx?raw"
-import { ClassNames } from "./examples/class-names.tsx"
-import classNamesCode from "./examples/class-names.tsx?raw"
+import { FromAComponent } from "./examples/from-a-component.tsx"
+import fromAComponentCss from "./examples/from-a-component.module.css?raw"
+import fromAComponentCode from "./examples/from-a-component.tsx?raw"
+import { FromAUtility } from "./examples/from-a-utility.tsx"
+import fromAUtilityCode from "./examples/from-a-utility.tsx?raw"
 import { META } from "./meta.ts"
+import { Anatomy } from "./ui/anatomy/index.tsx"
 
 <ComponentHeader title={META.title} source={boxSource} />
 
@@ -165,15 +169,39 @@ it shows by its fill.
 
 ## Class names
 
-`classNames` adds a class to each inner part: `header`, `title`, `toolbar`,
-`body` and `footer`.
+<div className="flex flex-wrap items-start gap-2">
+  <div className="flex-1">
+    `classNames` adds a class to each inner part:
+  </div>
+  <Anatomy />
+</div>
 
-- A component that renders a Box writes its rules for these parts in the
-  `asd14.children` layer, so they win over Box's own
-- A utility wins over both, eg. `p-0`
+### From a component
 
-<Example aria-label="Class names" code={classNamesCode}>
-  <ClassNames />
+A component that renders a Box overrides its parts' styles in the
+`asd14.children` layer. That layer comes after `asd14.components`, so its
+rules win over Box's own.
+
+<Example
+  aria-label="From a component"
+  code={[
+    { name: "from-a-component.tsx", code: fromAComponentCode },
+    {
+      name: "from-a-component.module.css",
+      code: fromAComponentCss,
+      language: "css",
+    },
+  ]}>
+  <FromAComponent />
+</Example>
+
+### From a utility
+
+The `asd14.utilities` layer comes last, so a utility wins over both, eg.
+`p-0`.
+
+<Example aria-label="From a utility" code={fromAUtilityCode}>
+  <FromAUtility />
 </Example>
 
 <ComponentTokens modules={[boxCss]} />
