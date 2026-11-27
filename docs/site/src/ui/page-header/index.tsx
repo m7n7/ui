@@ -16,7 +16,7 @@ type PageHeaderProps = {
  *
  * @example
  * <PageHeader title={META.title}>
- *   <InlineCode text={CALLOUT_SUMMARY} />
+ *   {toCodeSpans(CALLOUT_SUMMARY)}
  * </PageHeader>
  */
 const PageHeader: FC<PageHeaderProps> = ({ title, children }) => (

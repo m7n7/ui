@@ -1,5 +1,4 @@
 import { Box, CodeBlock } from "@asd14/ui"
-import { InlineCode } from "@self/ui/inline-code/index.tsx"
 
 import { META } from "./meta.ts"
 import { ContrastMatrix } from "./ui/contrast-matrix/index.tsx"
@@ -9,6 +8,7 @@ import { RoleTextTable } from "./ui/role-text-table/index.tsx"
 import { SchemeTable } from "./ui/scheme-table/index.tsx"
 import { ValueTable } from "./ui/value-table/index.tsx"
 import { TOKEN_COMMENTS } from "./utils/token-comments.ts"
+import { toCodeSpans } from "../../../utils/code-spans.tsx"
 import {
   DARK_HUES,
   DARKS,
@@ -67,7 +67,7 @@ to fit 80 columns.
 
 ### On roles
 
-<p><InlineCode text={TOKEN_COMMENTS["--asd14-color-on-accent"] ?? ""} /></p>
+<p>{toCodeSpans(TOKEN_COMMENTS["--asd14-color-on-accent"] ?? "")}</p>
 
 <SchemeTable group="onRoles" />
 

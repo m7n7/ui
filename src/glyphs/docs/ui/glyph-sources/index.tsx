@@ -1,12 +1,11 @@
 import { Checkbox, CheckIcon, Radio, RadioGroup, Table } from "@asd14/ui"
-import { InlineCode } from "@self/ui/inline-code/index.tsx"
 import type { FC, ReactNode } from "react"
 
 type GlyphSource = {
   what: string
   glyphs: ReactNode
-  font: string
-  why: string
+  font: ReactNode
+  why: ReactNode
 }
 
 // Each drawing glyph of the kit, the font that draws it, and the measure
@@ -22,7 +21,12 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
     what: "Box drawing",
     glyphs: "─ │ ┌ ┼ ═ ║ ╔ ╬ ┈",
     font: "Cell Lines",
-    why: "1px on the CSS lines. The text fonts smear `│` over 2 pixels and draw it up to 4px past the row",
+    why: (
+      <>
+        1px on the CSS lines. The text fonts smear <code>│</code> over 2 pixels
+        and draw it up to 4px past the row
+      </>
+    ),
   },
   {
     what: "Block elements",
@@ -46,13 +50,22 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
     what: "Dots, chevrons, minus",
     glyphs: "· … › ❯ −",
     font: "The text font",
-    why: "Gohu's sit off center, and it lacks `❯`",
+    why: (
+      <>
+        Gohu&apos;s sit off center, and it lacks <code>❯</code>
+      </>
+    ),
   },
   {
     what: "Checkbox mark",
     glyphs: <Checkbox defaultIsChecked={true}>Checked</Checkbox>,
     font: "The text font, without Cell Lines",
-    why: "JetBrains Mono and Fira Code draw `[` `■` `]` heavier than Gohu, centered on the row",
+    why: (
+      <>
+        JetBrains Mono and Fira Code draw <code>[</code> <code>■</code>{" "}
+        <code>]</code> heavier than Gohu, centered on the row
+      </>
+    ),
   },
   {
     what: "Radio mark",
@@ -62,7 +75,12 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
       </RadioGroup>
     ),
     font: "The text font, without Cell Lines",
-    why: "JetBrains Mono and Fira Code draw `(` `•` `)` heavier than Gohu, centered on the row",
+    why: (
+      <>
+        JetBrains Mono and Fira Code draw <code>(</code> <code>•</code>{" "}
+        <code>)</code> heavier than Gohu, centered on the row
+      </>
+    ),
   },
   {
     what: "Icon components",
@@ -99,12 +117,8 @@ const GlyphSourcesTable: FC = () => (
         <tr key={what}>
           <td>{what}</td>
           <td>{glyphs}</td>
-          <td>
-            <InlineCode text={font} />
-          </td>
-          <td>
-            <InlineCode text={why} />
-          </td>
+          <td>{font}</td>
+          <td>{why}</td>
         </tr>
       ))}
     </tbody>

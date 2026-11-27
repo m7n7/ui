@@ -1,10 +1,10 @@
 import { Link } from "@asd14/ui"
-import { InlineCode } from "@self/ui/inline-code/index.tsx"
 import { PageHeader } from "@self/ui/page-header/index.tsx"
 import { PAGE_METAS } from "@self/utils/pages.ts"
 import { findCommentSees, findCommentSummary } from "@self/utils/source.ts"
 import type { FC } from "react"
 import { Link as RouterLink } from "react-router"
+import { toCodeSpans } from "../../../../../src/utils/code-spans.tsx"
 
 type ComponentHeaderProps = {
   /**
@@ -37,7 +37,7 @@ const ComponentHeader: FC<ComponentHeaderProps> = ({ title, source }) => {
   return (
     <>
       <PageHeader title={title}>
-        <InlineCode text={findCommentSummary(source, title)} />
+        {toCodeSpans(findCommentSummary(source, title))}
       </PageHeader>
       {sees.length === 0 ? undefined : (
         <>
@@ -53,7 +53,7 @@ const ComponentHeader: FC<ComponentHeaderProps> = ({ title, source }) => {
                   ) : (
                     <Link render={<RouterLink to={path} />}>{name}</Link>
                   )}
-                  , <InlineCode text={reason} />
+                  , {toCodeSpans(reason)}
                 </li>
               )
             })}
