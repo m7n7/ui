@@ -14,14 +14,9 @@ import { Sizes } from "./examples/sizes.tsx"
 import sizesCode from "./examples/sizes.tsx?raw"
 import { Disabled } from "./examples/disabled.tsx"
 import disabledCode from "./examples/disabled.tsx?raw"
-import { AsALink } from "./examples/as-a-link.tsx"
-import asALinkCode from "./examples/as-a-link.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={buttonSource}
-/>
+<ComponentHeader title={META.title} source={buttonSource} />
 
 ## Variants
 
@@ -60,10 +55,9 @@ import { META } from "./meta.ts"
 
 `size` sets the height in rows.
 
-- Label is centered in that height
-- `inline` is one row high and as wide as its label, for a button inside a line
-of text
-  - Only `ghost` and `link` accept it. A raised button's shadow would
+- `inline` is one row high and as wide as its label
+  - For a button inside a line of text
+  - Only `ghost` and `link` accept it as a raised button's shadow would
   cover the next word and the line below
 
 <Example aria-label="Sizes" code={sizesCode}>
@@ -72,18 +66,14 @@ of text
 
 ## Disabled
 
-`disabled` dims the label. A raised button turns gray and keeps its shadow.
+`disabled` dims the label and keeps the focus.
+
+- A raised button turns gray and keeps its shadow
+- The button keeps the focus, with `aria-disabled`, so the keyboard stays where
+it was (not jumping to the page) while an action runs
 
 <Example aria-label="Disabled" code={disabledCode}>
   <Disabled />
-</Example>
-
-## As a link
-
-Pass `render` to draw another element, eg. a link, in the look of a button.
-
-<Example aria-label="As a link" code={asALinkCode}>
-  <AsALink />
 </Example>
 
 <ComponentTokens modules={[buttonCss]} />

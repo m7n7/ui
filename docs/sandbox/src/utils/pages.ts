@@ -15,6 +15,7 @@ import { META as ICONS_META } from "@self/pages/icons/meta.ts"
 import { META as INPUT_META } from "@self/pages/input/meta.ts"
 import { META as ISO_STACK_META } from "@self/pages/iso-stack/meta.ts"
 import { META as LABEL_META } from "@self/pages/label/meta.ts"
+import { META as LINK_META } from "@self/pages/link/meta.ts"
 import { META as PASSWORD_INPUT_META } from "@self/pages/password-input/meta.ts"
 import { META as POPOVER_META } from "@self/pages/popover/meta.ts"
 import { META as POWERLINE_META } from "@self/pages/powerline/meta.ts"
@@ -63,6 +64,7 @@ const PAGE_METAS = {
   input: INPUT_META,
   label: LABEL_META,
   passwordInput: PASSWORD_INPUT_META,
+  link: LINK_META,
   popover: POPOVER_META,
   radio: RADIO_META,
   readMore: READ_MORE_META,

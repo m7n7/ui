@@ -40,8 +40,10 @@
     }
   }
 
-  /* Dim the text only: an `opacity` would fade the shadow too */
-  .base:disabled {
+  /* Dim the text only: an `opacity` would fade the shadow too. A disabled
+   button keeps the focus, so Base UI marks it with `data-disabled` and
+   `aria-disabled`, not `disabled` */
+  .base[data-disabled] {
     pointer-events: none;
     color: var(--asd14-fg-muted);
   }
@@ -137,11 +139,11 @@
   }
 
   /* A raised button turns gray, so its muted label stays readable */
-  .raised:disabled {
+  .raised[data-disabled] {
     background-color: var(--asd14-bg-tertiary);
   }
 
-  .raised:disabled::before {
+  .raised[data-disabled]::before {
     border-color: var(--asd14-bg-tertiary);
   }
 

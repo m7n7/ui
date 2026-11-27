@@ -1,6 +1,5 @@
-import { mergeProps } from "@base-ui/react/merge-props"
-import { useRender } from "@base-ui/react/use-render"
-import type { FC } from "react"
+import { Button as BaseButton } from "@base-ui/react/button"
+import type { ComponentProps, FC } from "react"
 
 import css from "./button.module.css"
 import { cn } from "../../utils/cn.js"
@@ -20,7 +19,8 @@ type ButtonVariant = "solid" | "secondary" | "input" | "ghost" | "link"
 
 type ButtonSize = "default" | "sm" | "lg" | "icon" | "inline"
 
-type ButtonProps = useRender.ComponentProps<"button"> & {
+type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
+  className?: string
   /**
    * The role color of the button. `solid` fills with it, and `link` colors
    * its text with it. The other variants ignore it
@@ -52,38 +52,30 @@ type ButtonProps = useRender.ComponentProps<"button"> & {
  * @example
  * <Button tone="error" size="sm">Delete</Button>
  * <Button variant="ghost" size="inline">Copy</Button>
- * <Button render={<a href="/link" />}>Link styled as Button</Button>
+ *
+ * @see {@link Link} to go to a page, in a button's look
  */
 const Button: FC<ButtonProps> = ({
-  ref,
-  render,
   className,
   variant = "solid",
   tone = "accent",
   size = "default",
+  type = "button",
   ...props
-}) => {
-  // A variable, not a literal: the type of a button's props has no data
-  // attributes, and TypeScript checks a literal for unknown keys
-  const ownProps = {
-    "className": cn(
+}) => (
+  <BaseButton
+    {...props}
+    type={type}
+    focusableWhenDisabled={true}
+    className={cn(
       css["base"],
       css[`variant-${variant}`],
       css[`size-${size}`],
       className
-    ),
-    // A rendered element, eg. a link, takes no button type
-    "type": render ? undefined : ("button" as const),
-    "data-asd14-tone": tone,
-  }
-
-  return useRender({
-    defaultTagName: "button",
-    render,
-    ref,
-    props: mergeProps<"button">(ownProps, props),
-  })
-}
+    )}
+    data-asd14-tone={tone}
+  />
+)
 
 Button.displayName = "ASD14Button"
 

@@ -1,14 +1,12 @@
+import { Link } from "@asd14/ui"
 import type { ComponentPropsWithoutRef, FC } from "react"
-import { Link } from "react-router"
-
-/** A URL with its own origin, eg. `https://base-ui.com` */
-const ABSOLUTE_URL = /^https?:\/\//
+import { Link as RouterLink } from "react-router"
 
 /**
- * Render a Markdown link to a path of the sandbox, eg. `[Grid](/grid)`, as
- * the router's Link, so the page opens without a reload. A link to a URL, eg.
- * `[Base UI](https://base-ui.com)`, opens in a new tab, and the kit's global
- * styles mark it. Any other link, eg. to `#tables`, stays an `a`.
+ * Render a Markdown link as the kit's Link. A link to a path of the sandbox,
+ * eg. `[Grid](/grid)`, goes through the router's Link, so the page opens
+ * without a reload. Link opens a link to a URL, eg.
+ * `[Base UI](https://base-ui.com)`, in a new tab.
  *
  * @example
  * [Grid](/grid)
@@ -17,24 +15,15 @@ const MarkdownLink: FC<ComponentPropsWithoutRef<"a">> = ({
   href = "",
   children,
   ...props
-}) => {
-  if (href.startsWith("/")) {
-    return (
-      <Link to={href} {...props}>
-        {children}
-      </Link>
-    )
-  }
-
-  return ABSOLUTE_URL.test(href) ? (
-    <a href={href} target="_blank" rel="noreferrer" {...props}>
+}) =>
+  href.startsWith("/") ? (
+    <Link render={<RouterLink to={href} />} {...props}>
       {children}
-    </a>
+    </Link>
   ) : (
-    <a href={href} {...props}>
+    <Link href={href} {...props}>
       {children}
-    </a>
+    </Link>
   )
-}
 
 export { MarkdownLink }

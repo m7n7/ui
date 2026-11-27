@@ -1,0 +1,61 @@
+/* Fixes the order of the kit's layers, if this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* A bare `a`, as in elements.css, in the tone's color: underlined, with the
+     colors reversed on hover. `data-asd14-tone` sets the tone */
+  .variant-text {
+    color: var(--asd14-tone);
+    text-decoration-line: underline;
+  }
+
+  .variant-text:hover {
+    color: var(--asd14-on-tone);
+    background-color: var(--asd14-tone);
+  }
+
+  /* The looks of a button, from Button's module */
+  .variant-solid {
+    composes: base variant-solid from "../button/button.module.css";
+  }
+
+  .variant-secondary {
+    composes: base variant-secondary from "../button/button.module.css";
+  }
+
+  .variant-input {
+    composes: base variant-input from "../button/button.module.css";
+  }
+
+  .variant-ghost {
+    composes: base variant-ghost from "../button/button.module.css";
+  }
+
+  /* The browser underlines a link. A button's look has no underline */
+  .variant-solid,
+  .variant-secondary,
+  .variant-input,
+  .variant-ghost {
+    text-decoration-line: none;
+  }
+
+  .size-default {
+    composes: size-default from "../button/button.module.css";
+  }
+
+  .size-sm {
+    composes: size-sm from "../button/button.module.css";
+  }
+
+  .size-lg {
+    composes: size-lg from "../button/button.module.css";
+  }
+
+  .size-icon {
+    composes: size-icon from "../button/button.module.css";
+  }
+
+  .size-inline {
+    composes: size-inline from "../button/button.module.css";
+  }
+}

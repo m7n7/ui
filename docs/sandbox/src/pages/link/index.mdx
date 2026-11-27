@@ -1,0 +1,87 @@
+import { LinkExternalIcon } from "@asd14/ui"
+import { Example } from "@self/features/example/index.tsx"
+import { ComponentHeader } from "@self/ui/component-header/index.tsx"
+import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
+
+import linkCss from "../../../../../src/components/link/link.module.css?raw"
+import linkSource from "../../../../../src/components/link/link.tsx?raw"
+import { NewTab } from "./examples/new-tab.tsx"
+import newTabCode from "./examples/new-tab.tsx?raw"
+import { Sizes } from "./examples/sizes.tsx"
+import sizesCode from "./examples/sizes.tsx?raw"
+import { Tones } from "./examples/tones.tsx"
+import tonesCode from "./examples/tones.tsx?raw"
+import { Variants } from "./examples/variants.tsx"
+import variantsCode from "./examples/variants.tsx?raw"
+import { WithARouter } from "./examples/with-a-router.tsx"
+import withARouterCode from "./examples/with-a-router.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={linkSource} />
+
+## Variants
+
+`variant` sets the look.
+
+- `text`, the default, underlines the text, as a bare `a`
+- `solid`, `secondary`, `input` and `ghost` take [Button](/button)'s looks
+
+<Example aria-label="Variants" code={variantsCode}>
+  <Variants />
+</Example>
+
+## Tones
+
+`tone` sets the role color.
+
+- `text` colors its text with it
+  - On hover, it fills with it
+- `solid` fills with it
+- `secondary`, `input` and `ghost` ignore it
+
+<Example aria-label="Tones" code={tonesCode}>
+  <Tones />
+</Example>
+
+## Sizes
+
+`size` sets the height in rows, as on [Button](/button).
+
+- A `text` link takes no size
+- `inline` is one row high and as wide as its label
+  - For a link inside a line of text
+  - Only `ghost` accepts it, as the shadow of a `solid`, `secondary` or
+    `input` link would cover the next word and the line below
+
+<Example aria-label="Sizes" code={sizesCode}>
+  <Sizes />
+</Example>
+
+## In a new tab
+
+A link to an `http://` or `https://` URL opens in a new tab.
+
+- Link adds `rel="noreferrer"`
+  - The other site cannot reach this tab, nor see which page sent the user
+  - A `rel` from the caller replaces it
+- Pass `target="_self"` to stay in this tab
+- A `text` link that opens a new tab ends with `LinkExternalIcon`
+  (<LinkExternalIcon />)
+  - Screen readers read "Opens in a new tab" as part of the link's name
+
+<Example aria-label="In a new tab" code={newTabCode}>
+  <NewTab />
+</Example>
+
+## With a router
+
+`render` takes a router's link, so the app navigates without a reload.
+
+- Link keeps its look
+- Link adds no `target` or `rel`, even for an `https://` URL
+
+<Example aria-label="With a router" code={withARouterCode}>
+  <WithARouter />
+</Example>
+
+<ComponentTokens modules={[linkCss]} />

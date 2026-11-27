@@ -17,6 +17,7 @@ import IconsPage from "@self/pages/icons/index.mdx"
 import InputPage from "@self/pages/input/index.mdx"
 import IsoStackPage from "@self/pages/iso-stack/index.mdx"
 import LabelPage from "@self/pages/label/index.mdx"
+import LinkPage from "@self/pages/link/index.mdx"
 import NotFoundPage from "@self/pages/not-found/index.mdx"
 import { META as NOT_FOUND_META } from "@self/pages/not-found/meta.ts"
 import PasswordInputPage from "@self/pages/password-input/index.mdx"
@@ -139,6 +140,10 @@ const router = createBrowserRouter(
         <Route
           path={PAGE_METAS.passwordInput.path}
           element={<PasswordInputPage components={MDX_COMPONENTS} />}
+        />
+        <Route
+          path={PAGE_METAS.link.path}
+          element={<LinkPage components={MDX_COMPONENTS} />}
         />
         <Route
           path={PAGE_METAS.popover.path}
