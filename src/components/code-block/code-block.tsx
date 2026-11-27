@@ -10,10 +10,9 @@ import * as typescriptLanguage from "sugar-high/lang/typescript"
 import css from "./code-block.module.css"
 import { CODE_BLOCK_LABELS } from "./labels.js"
 import type { CodeBlockLabels } from "./labels.js"
-import { useCopyToClipboard } from "../../hooks/copy-to-clipboard/hook.js"
 import { cn } from "../../utils/cn.js"
 import { Box } from "../box/box.js"
-import { CheckIcon, CopyIcon } from "../icon/index.js"
+import { CopyButton } from "../copy-button/copy-button.js"
 import { PowerlineSegment } from "../powerline/powerline-segment.js"
 import { Powerline } from "../powerline/powerline.js"
 
@@ -57,10 +56,8 @@ type CodeBlockProps = {
  * then the `title` in the accent color. Each token type takes a syntax role,
  * which a theme can change, eg. `--asd14-syntax-keyword`.
  *
- * The copy button sits at the top right of the code, as a copy icon in the
- * accent color, named "Copy". On hover and focus, its colors flip: the
- * accent fills it. A copy turns it into a green check, named "Copied", for 2
- * seconds. The code scrolls left of the button, never under it.
+ * A CopyButton sits at the top right of the code. The code scrolls left of
+ * the button, never under it.
  *
  * @example
  * <CodeBlock language="tsx" title="save.tsx">
@@ -75,7 +72,6 @@ const CodeBlock: FC<CodeBlockProps> = ({
   labels,
 }) => {
   const { copy: copyLabel, copied } = { ...CODE_BLOCK_LABELS, ...labels }
-  const [isCopied, copy] = useCopyToClipboard()
   const { lines } = parse(children, PARSE_OPTIONS_BY_LANGUAGE[language])
 
   return (
@@ -102,18 +98,11 @@ const CodeBlock: FC<CodeBlockProps> = ({
             ))}
           </code>
         </pre>
-        <button
-          className={cn(css["copy"], isCopied && css["is-copied"])}
-          type="button"
-          onClick={() => {
-            void copy(children)
-          }}>
-          {isCopied ? (
-            <CheckIcon aria-label={copied} />
-          ) : (
-            <CopyIcon aria-label={copyLabel} />
-          )}
-        </button>
+        <CopyButton
+          className={css["copy"]}
+          text={children}
+          labels={{ copy: copyLabel, copied }}
+        />
       </div>
     </Box>
   )

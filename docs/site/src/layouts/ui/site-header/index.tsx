@@ -1,7 +1,6 @@
-import { MarkGithubIcon } from "@asd14/ui"
+import { CopyButton, MarkGithubIcon } from "@asd14/ui"
 import { PagePicker } from "@self/features/page-picker/index.ts"
 import { ViewControls } from "@self/features/settings/index.ts"
-import { CopyButton } from "@self/ui/copy-button/index.tsx"
 import { SiteTitle } from "@self/ui/site-title/index.tsx"
 import { TitleBlock, TitleBlockRow } from "@self/ui/title-block/index.tsx"
 import { PACKAGE } from "@self/utils/package.ts"
@@ -70,7 +69,7 @@ const SiteHeader: FC<SiteHeaderProps> = ({
         <TitleBlockRow label="Install">
           <span className={css["install"]}>
             <code>{INSTALL_COMMAND}</code>
-            <CopyButton text={INSTALL_COMMAND} />
+            <CopyButton text={INSTALL_COMMAND} size="inline" />
           </span>
         </TitleBlockRow>
       )}

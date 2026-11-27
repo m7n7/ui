@@ -1,0 +1,28 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+/*
+ * CopyButton styles its Button, so the rules sit in the children's layer, see
+ * docs/decisions/12. On focus, the accent fill shows where the focus is, so
+ * `outline: 0` turns off the focus ring
+ */
+@layer asd14.children {
+  .base {
+    color: var(--asd14-tone);
+    background-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .base {
+      transition: var(--asd14-transition-fast);
+      transition-property: color, background-color;
+    }
+  }
+
+  .base:hover,
+  .base:focus-visible {
+    outline: 0;
+    color: var(--asd14-on-tone);
+    background-color: var(--asd14-tone);
+  }
+}

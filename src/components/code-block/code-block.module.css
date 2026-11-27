@@ -27,52 +27,6 @@
     color: var(--asd14-fg-primary);
   }
 
-  /* === COPY BUTTON === */
-
-  /*
- * 4 columns by 2 rows, as Button's `icon` size, the icon in the middle. Its
- * top row is the body's top padding, its right column the body's right
- * padding. At rest, the icon takes the color. On hover and focus, the colors
- * flip: the fill takes the color, the icon its on-color. The fill is the
- * focus mark, so the button draws no ring
- */
-  .copy {
-    --asd14-copy-color: var(--asd14-color-accent);
-    --asd14-copy-on-color: var(--asd14-color-on-accent);
-    position: absolute;
-    top: calc(-1 * var(--asd14-unit-row));
-    right: calc(-1 * var(--asd14-unit-column));
-    display: grid;
-    place-items: center;
-    width: calc(4 * var(--asd14-unit-column));
-    height: calc(2 * var(--asd14-unit-row));
-    padding: 0;
-    border: 0;
-    color: var(--asd14-copy-color);
-    background-color: transparent;
-    cursor: pointer;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .copy {
-      transition: var(--asd14-transition-fast);
-      transition-property: color, background-color;
-    }
-  }
-
-  .copy:hover,
-  .copy:focus-visible {
-    outline: 0;
-    color: var(--asd14-copy-on-color);
-    background-color: var(--asd14-copy-color);
-  }
-
-  /* The check shows for 2 seconds after a copy */
-  .is-copied {
-    --asd14-copy-color: var(--asd14-color-success);
-    --asd14-copy-on-color: var(--asd14-color-on-success);
-  }
-
   /* === TOKENS, one class per token type of sugar-high ===
 
    Each type takes its syntax role, see semantic.css. sugar-high gives every
@@ -105,5 +59,18 @@
 
   .comment {
     color: var(--asd14-syntax-comment);
+  }
+}
+
+/*
+ * The CopyButton takes the top right corner: its top row is the body's top
+ * padding, its right column the body's right padding. CodeBlock places its
+ * child, so the rule sits in the children's layer, see docs/decisions/12
+ */
+@layer asd14.children {
+  .copy {
+    position: absolute;
+    top: calc(-1 * var(--asd14-unit-row));
+    right: calc(-1 * var(--asd14-unit-column));
   }
 }
