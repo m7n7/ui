@@ -35,11 +35,11 @@
     --asd14-box-frame-margin: 0;
     /* The corners of the border, for a child on them, eg. Disclosure's row. A
      Box without a border has square corners */
-    --asd14-box-radius: var(--asd14-radius-none);
+    --asd14-frame-radius: var(--asd14-radius-none);
   }
 
   .has-border {
-    --asd14-box-radius: var(--asd14-radius-sm);
+    --asd14-frame-radius: var(--asd14-radius-sm);
   }
 
   /* A Box inside a Box takes the other fill, so it shows without a frame of
@@ -86,7 +86,7 @@
   .has-border > .frame,
   .has-border.frame::before,
   .has-border > .frame::before {
-    border-radius: var(--asd14-box-radius);
+    border-radius: var(--asd14-frame-radius);
   }
 
   /* === TITLE ROW === */
@@ -392,8 +392,8 @@
    body's, so the body's top-left corner stays square */
   .variant-tab.has-border > .header > .title,
   .variant-tab.has-border > .header > .title::before {
-    border-top-left-radius: var(--asd14-box-radius);
-    border-top-right-radius: var(--asd14-box-radius);
+    border-top-left-radius: var(--asd14-frame-radius);
+    border-top-right-radius: var(--asd14-frame-radius);
   }
 
   .variant-tab.has-border > .frame,

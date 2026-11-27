@@ -49,13 +49,13 @@
     height: var(--asd14-unit-row);
     /* The row sits on the top corners of its Box's border, and the ring follows
      them. A Box without a border has square ones */
-    border-top-left-radius: var(--asd14-box-radius);
-    border-top-right-radius: var(--asd14-box-radius);
+    border-top-left-radius: var(--asd14-frame-radius);
+    border-top-right-radius: var(--asd14-frame-radius);
   }
 
   /* Closed, the row is the whole box */
   .summary:not([data-panel-open])::after {
-    border-radius: var(--asd14-box-radius);
+    border-radius: var(--asd14-frame-radius);
   }
 
   /* `/ ""` keeps the marker out of the name screen readers read */

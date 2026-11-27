@@ -93,9 +93,10 @@
   --asd14-border-width-thin: 1px;
   --asd14-border-width-thick: 2px;
 
-  /* Border radius */
+  /* Border radius. 3px turns a 1px line as Cell Lines' `╭` does: one pixel
+     in, one diagonal, one pixel out */
   --asd14-radius-none: 0;
-  --asd14-radius-sm: 2px;
+  --asd14-radius-sm: 3px;
 
   /* === TRANSITIONS === */
 

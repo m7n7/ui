@@ -131,6 +131,10 @@
      inline code. A component with a fill of its own sets it for the elements
      inside it, eg. Box */
   --asd14-bg-inset: var(--asd14-bg-secondary);
+  /* The corners of the frame around an element, for a part that sits on
+     them, eg. Disclosure's row on its Box's line. A component with a frame
+     sets it for the elements inside it, eg. Box. Square outside a frame */
+  --asd14-frame-radius: var(--asd14-radius-none);
 
   /* The syntax roles of code, eg. in a CodeBlock. The defaults follow Gruvbox
      Material, as Neovim 0.12 draws TSX with its regex syntax,

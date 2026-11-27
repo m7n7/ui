@@ -1,6 +1,6 @@
 const VALUE_ALLOWED_LIST = {
   "border-radius": [
-    "/^var\\(--asd14-(radius-(none|sm)|surface-radius|box-radius)\\)$/",
+    "/^var\\(--asd14-(radius-(none|sm)|surface-radius|frame-radius)\\)$/",
   ],
   "font-size": ["/^var\\(--asd14-font-size-(mono|mono-double|code)\\)$/"],
   "line-height": [
