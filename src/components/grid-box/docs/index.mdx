@@ -1,0 +1,37 @@
+import gridBoxCss from "../grid-box.module.css?raw"
+import gridBoxSource from "../grid-box.tsx?raw"
+import { WithATitle } from "./examples/with-a-title.tsx"
+import withATitleCode from "./examples/with-a-title.tsx?raw"
+import { GridOnAtFirst } from "./examples/grid-on-at-first.tsx"
+import gridOnAtFirstCode from "./examples/grid-on-at-first.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={gridBoxSource}
+/>
+
+{/* The example draws its own GridBox, with its own Grid, so this one starts off */}
+
+## With a title
+
+`title` names the block in its title row. Check Grid to draw the cells over the text.
+
+<Example
+  aria-label="With a title"
+  code={withATitleCode}>
+  <WithATitle />
+</Example>
+
+## Grid on at first
+
+`defaultHasGrid` checks Grid at first, so each control shows its rows.
+
+<Example
+  aria-label="Grid on at first"
+  defaultHasGrid={true}
+  code={gridOnAtFirstCode}>
+  <GridOnAtFirst />
+</Example>
+
+<ComponentTokens modules={[gridBoxCss]} />

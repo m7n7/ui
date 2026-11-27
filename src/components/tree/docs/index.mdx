@@ -1,0 +1,30 @@
+import treeCss from "../tree.module.css?raw"
+import treeSource from "../tree.tsx?raw"
+import { Classes } from "./examples/classes.tsx"
+import classesCode from "./examples/classes.tsx?raw"
+import { Files } from "./examples/files.tsx"
+import filesCode from "./examples/files.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={treeSource}
+/>
+
+## Classes
+
+`├─ ` and `└─ ` sit before each child, and `│  ` per level above it.
+
+<Example aria-label="Classes" code={classesCode}>
+  <Classes />
+</Example>
+
+## Files
+
+Two top items, and labels that are not plain text.
+
+<Example aria-label="Files" code={filesCode}>
+  <Files />
+</Example>
+
+<ComponentTokens modules={[treeCss]} />

@@ -1,0 +1,100 @@
+import fieldGroupCss from "../field-group.module.css?raw"
+import fieldCss from "../field.module.css?raw"
+import fieldSource from "../field.tsx?raw"
+import { States } from "./examples/states.tsx"
+import statesCode from "./examples/states.tsx?raw"
+import { CheckedAsTheUserTypes } from "./examples/checked-as-the-user-types.tsx"
+import checkedAsTheUserTypesCode from "./examples/checked-as-the-user-types.tsx?raw"
+import { WithACombobox } from "./examples/with-a-combobox.tsx"
+import withAComboboxCode from "./examples/with-a-combobox.tsx?raw"
+import { VerticalGroup } from "./examples/vertical-group.tsx"
+import verticalGroupCode from "./examples/vertical-group.tsx?raw"
+import { HorizontalGroup } from "./examples/horizontal-group.tsx"
+import horizontalGroupCode from "./examples/horizontal-group.tsx?raw"
+import { ErrorInPlaceOfTheDescription } from "./examples/error-in-place-of-the-description.tsx"
+import errorInPlaceOfTheDescriptionCode from "./examples/error-in-place-of-the-description.tsx?raw"
+import { NarrowGroup } from "./examples/narrow-group.tsx"
+import narrowGroupCode from "./examples/narrow-group.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={fieldSource}
+/>
+
+## States
+
+The name sits on the row above the control, the description or the error on the
+row under it.
+
+<Example
+  aria-label="States"
+  code={statesCode}>
+  <States />
+</Example>
+
+## Checked as the user types
+
+Pass `error` while the value is wrong. The control turns red, and screen readers
+read the error after its name.
+
+<Example
+  aria-label="Checked as the user types"
+  code={checkedAsTheUserTypesCode}>
+  <CheckedAsTheUserTypes />
+</Example>
+
+## With a Combobox
+
+A `Field` names any Base UI control of the kit, eg. a `Combobox`.
+
+<Example
+  aria-label="With a Combobox"
+  code={withAComboboxCode}>
+  <WithACombobox />
+</Example>
+
+## Vertical group
+
+A `FieldGroup` puts its Fields one row apart. Each name sits above its control.
+
+<Example
+  aria-label="Vertical group"
+  code={verticalGroupCode}>
+  <VerticalGroup />
+</Example>
+
+## Horizontal group
+
+With `orientation` set to `horizontal`, it puts each name left of its control,
+in one column as wide as the longest name. A row that is not a Field sits under
+the controls.
+
+<Example
+  aria-label="Horizontal group"
+  code={horizontalGroupCode}>
+  <HorizontalGroup />
+</Example>
+
+## Error in place of the description
+
+The error takes the description's row, so the Field keeps its height. Write the
+error to say how to fix the value.
+
+<Example
+  aria-label="Error in place of the description"
+  code={errorInPlaceOfTheDescriptionCode}>
+  <ErrorInPlaceOfTheDescription />
+</Example>
+
+## Narrow group
+
+Under 48 columns, a horizontal group puts each name above its control again.
+
+<Example
+  aria-label="Narrow group"
+  code={narrowGroupCode}>
+  <NarrowGroup />
+</Example>
+
+<ComponentTokens modules={[fieldCss, fieldGroupCss]} />

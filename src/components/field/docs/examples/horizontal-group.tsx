@@ -1,0 +1,23 @@
+import { Button, Checkbox, Field, FieldGroup, Input } from "@asd14/ui"
+import type { FC } from "react"
+
+const HorizontalGroup: FC = () => (
+  <FieldGroup className="max-width-md" orientation="horizontal">
+    <Field label="Name">
+      <Input placeholder="Person" />
+    </Field>
+    <Field label="Class" description="A noun, in the singular">
+      <Input defaultValue="Organization" />
+    </Field>
+    <Field label="Parent class">
+      <Input defaultValue="Agent" />
+    </Field>
+    <Checkbox>Abstract</Checkbox>
+    <div className="flex flex-wrap items-center gap-1">
+      <Button type="submit">Save</Button>
+      <Button variant="secondary">Cancel</Button>
+    </div>
+  </FieldGroup>
+)
+
+export { HorizontalGroup }

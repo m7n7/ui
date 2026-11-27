@@ -34,6 +34,14 @@ export default {
         },
       },
     },
+    {
+      // A component's docs are app code, as the docs site is: their modules
+      // may compose any utility
+      files: ["src/**/docs/**/*.module.css"],
+      rules: {
+        "declaration-property-value-allowed-list": VALUE_ALLOWED_LIST,
+      },
+    },
   ],
   rules: {
     "color-no-hex": true,

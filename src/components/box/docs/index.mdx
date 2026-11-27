@@ -1,0 +1,204 @@
+
+import boxCss from "../box.module.css?raw"
+import boxSource from "../box.tsx?raw"
+import { TitleBar } from "./examples/title-bar.tsx"
+import titleBarCode from "./examples/title-bar.tsx?raw"
+import { TitleLegend } from "./examples/title-legend.tsx"
+import titleLegendCode from "./examples/title-legend.tsx?raw"
+import { TitleLegendCenter } from "./examples/title-legend-center.tsx"
+import titleLegendCenterCode from "./examples/title-legend-center.tsx?raw"
+import { TitleLegendReverse } from "./examples/title-legend-reverse.tsx"
+import titleLegendReverseCode from "./examples/title-legend-reverse.tsx?raw"
+import { TitleTab } from "./examples/title-tab.tsx"
+import titleTabCode from "./examples/title-tab.tsx?raw"
+import { TitleReverse } from "./examples/title-reverse.tsx"
+import titleReverseCode from "./examples/title-reverse.tsx?raw"
+import { TitleRule } from "./examples/title-rule.tsx"
+import titleRuleCode from "./examples/title-rule.tsx?raw"
+import { Toolbar } from "./examples/toolbar.tsx"
+import toolbarCode from "./examples/toolbar.tsx?raw"
+import { Footer } from "./examples/footer.tsx"
+import footerCode from "./examples/footer.tsx?raw"
+import { Border } from "./examples/border.tsx"
+import borderCode from "./examples/border.tsx?raw"
+import { Scrollable } from "./examples/scrollable.tsx"
+import scrollableCode from "./examples/scrollable.tsx?raw"
+import { Shadow } from "./examples/shadow.tsx"
+import shadowCode from "./examples/shadow.tsx?raw"
+import { Tone } from "./examples/tone.tsx"
+import toneCode from "./examples/tone.tsx?raw"
+import { Nested } from "./examples/nested.tsx"
+import nestedCode from "./examples/nested.tsx?raw"
+import { FromAComponent } from "./examples/from-a-component.tsx"
+import fromAComponentCss from "./examples/from-a-component.module.css?raw"
+import fromAComponentCode from "./examples/from-a-component.tsx?raw"
+import { FromAUtility } from "./examples/from-a-utility.tsx"
+import fromAUtilityCode from "./examples/from-a-utility.tsx?raw"
+import { META } from "./meta.ts"
+import { Anatomy } from "./ui/anatomy/index.tsx"
+
+<ComponentHeader title={META.title} source={boxSource} />
+
+## Title variants
+
+`titleVariant` sets how the title row shows the title. `legend`,
+`legend-center`, `legend-reverse` and `tab` draw a border through the middle of
+the outer cells, on the pixels of Cell Lines' box glyphs. `bar`, `reverse` and
+`rule` draw none, and the fill marks the box.
+
+### bar
+
+The title row gets its own fill.
+
+<Example aria-label="bar" code={titleBarCode}>
+  <TitleBar />
+</Example>
+
+### legend
+
+The title sits in the top line, between brackets.
+
+<Example aria-label="legend" code={titleLegendCode}>
+  <TitleLegend />
+</Example>
+
+### legend-center
+
+The title sits in the middle of the top line.
+
+<Example aria-label="legend-center" code={titleLegendCenterCode}>
+  <TitleLegendCenter />
+</Example>
+
+### legend-reverse
+
+The title sits in the top line, in a block of the border's color.
+
+<Example aria-label="legend-reverse" code={titleLegendReverseCode}>
+  <TitleLegendReverse />
+</Example>
+
+### tab
+
+The title sits in a tab above the box.
+
+<Example aria-label="tab" code={titleTabCode}>
+  <TitleTab />
+</Example>
+
+### reverse
+
+The title sits alone, its text and fill colors swapped.
+
+<Example aria-label="reverse" code={titleReverseCode}>
+  <TitleReverse />
+</Example>
+
+### rule
+
+A rule sits under the title row.
+
+<Example aria-label="rule" code={titleRuleCode}>
+  <TitleRule />
+</Example>
+
+## Toolbar
+
+`toolbar` places actions on the right of the title row, one row high.
+
+<Example aria-label="Toolbar" code={toolbarCode}>
+  <Toolbar />
+</Example>
+
+## Footer
+
+`footer` places items at the end of the bottom line. With a border, each item
+sits between `┤` and `├`, in the line's row. Without one, the items sit in the
+last row.
+
+<Example aria-label="Footer" code={footerCode}>
+  <Footer />
+</Example>
+
+## Border
+
+`hasBorder={false}` drops the border of a framed title variant. The fill marks
+the box.
+
+<Example aria-label="Border" code={borderCode}>
+  <Border />
+</Example>
+
+## Shadow
+
+`hasShadow` casts the shadow, one column right and half a row down.
+
+<Example aria-label="Shadow" code={shadowCode}>
+  <Shadow />
+</Example>
+
+## Is scrollable
+
+`isScrollable` scrolls the body when the parent gives the box less height than
+its content, eg. a Popover. The title row and the footer stay.
+
+<Example aria-label="Is scrollable" code={scrollableCode}>
+  <Scrollable />
+</Example>
+
+## Tone
+
+`tone` sets the role color of the border and of a `reverse` or `legend-reverse`
+title.
+
+<Example aria-label="Tone" code={toneCode}>
+  <Tone />
+</Example>
+
+## Nested
+
+A Box inside a framed Box draws no border of its own. The fills alternate, so
+it shows by its fill.
+
+<Example aria-label="Nested" code={nestedCode}>
+  <Nested />
+</Example>
+
+## Class names
+
+<div className="flex flex-wrap items-start gap-2">
+  <div className="flex-1">
+    `classNames` adds a class to each inner part:
+  </div>
+  <Anatomy />
+</div>
+
+### From a component
+
+A component that renders a Box can override its parts' styles using the
+`asd14.children` layer. That layer comes after `asd14.components`, so its
+rules win over Box's own.
+
+<Example
+  aria-label="From a component"
+  code={[
+    { name: "from-a-component.tsx", code: fromAComponentCode },
+    {
+      name: "from-a-component.module.css",
+      code: fromAComponentCss,
+      language: "css",
+    },
+  ]}>
+  <FromAComponent />
+</Example>
+
+### From a utility
+
+The `asd14.utilities` layer comes last, so a utility wins over both, eg.
+`p-0`.
+
+<Example aria-label="From a utility" code={fromAUtilityCode}>
+  <FromAUtility />
+</Example>
+
+<ComponentTokens modules={[boxCss]} />

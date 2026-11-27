@@ -1,0 +1,57 @@
+import powerlineCss from "../powerline.module.css?raw"
+import powerlineSource from "../powerline.tsx?raw"
+import { Direction } from "./examples/direction.tsx"
+import directionCode from "./examples/direction.tsx?raw"
+import { InACodeBlock } from "./examples/in-a-code-block.tsx"
+import inACodeBlockCode from "./examples/in-a-code-block.tsx?raw"
+import { Tones } from "./examples/tones.tsx"
+import tonesCode from "./examples/tones.tsx?raw"
+import { Trail } from "./examples/trail.tsx"
+import trailCode from "./examples/trail.tsx?raw"
+import { WithAnIcon } from "./examples/with-an-icon.tsx"
+import withAnIconCode from "./examples/with-an-icon.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={powerlineSource} />
+
+## Tones
+
+Without a `tone`, a segment is in reverse video, as a Tag. A tone fills it with a role color of the theme.
+
+<Example aria-label="Tones" code={tonesCode}>
+  <Tones />
+</Example>
+
+## Trail
+
+`hasTrail` fades the row in with `░▒▓`, in the fill of the first segment.
+
+<Example aria-label="Trail" code={trailCode}>
+  <Trail />
+</Example>
+
+## Direction
+
+`direction="left"` turns the triangles to the left, as a terminal's right prompt draws them. The trail moves to the right end.
+
+<Example aria-label="Direction" code={directionCode}>
+  <Direction />
+</Example>
+
+## With an icon
+
+A segment may start with an icon, one column before its text.
+
+<Example aria-label="With an icon" code={withAnIconCode}>
+  <WithAnIcon />
+</Example>
+
+## In a CodeBlock
+
+The title row of a CodeBlock is a Powerline: the language, then the `title` in the accent color.
+
+<Example aria-label="In a CodeBlock" code={inACodeBlockCode}>
+  <InACodeBlock />
+</Example>
+
+<ComponentTokens modules={[powerlineCss]} />

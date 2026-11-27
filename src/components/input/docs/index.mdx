@@ -1,0 +1,48 @@
+import inputCss from "../input.module.css?raw"
+import inputSource from "../input.tsx?raw"
+import { States } from "./examples/states.tsx"
+import statesCode from "./examples/states.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { PlainInput } from "./examples/plain-input.tsx"
+import plainInputCode from "./examples/plain-input.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={inputSource}
+/>
+
+## States
+
+Each `Label` sits one row above its input, with no row between.
+
+<Example
+  aria-label="States"
+  code={statesCode}>
+  <States />
+</Example>
+
+## Controlled
+
+Each glyph takes one column, so the count of glyphs is the width.
+
+<Example
+  aria-label="Controlled"
+  code={controlledCode}>
+  <Controlled />
+</Example>
+
+{/* The label around the input names it */}
+
+## Plain input
+
+The plain elements take the look of `Label` and `Input` from the global styles.
+
+<Example
+  aria-label="Plain input"
+  code={plainInputCode}>
+  <PlainInput />
+</Example>
+
+<ComponentTokens modules={[inputCss]} />

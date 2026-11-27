@@ -1,0 +1,41 @@
+import tagCss from "../tag.module.css?raw"
+import tagSource from "../tag.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
+import { Shapes } from "./examples/shapes.tsx"
+import shapesCode from "./examples/shapes.tsx?raw"
+import { Tones } from "./examples/tones.tsx"
+import tonesCode from "./examples/tones.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={tagSource}
+/>
+
+## Labels
+
+Reverse video: the text takes the page's color, and the background the text's.
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
+</Example>
+
+## Shapes
+
+Each end draws its shape inside the column of padding, so the size stays whole
+cells.
+
+<Example aria-label="Shapes" code={shapesCode}>
+  <Shapes />
+</Example>
+
+## Tones
+
+The fill is the role color, the text its on-color.
+
+<Example aria-label="Tones" code={tonesCode}>
+  <Tones />
+</Example>
+
+<ComponentTokens modules={[tagCss]} />

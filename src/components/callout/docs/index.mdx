@@ -1,0 +1,42 @@
+
+import calloutCss from "../callout.module.css?raw"
+import calloutSource from "../callout.tsx?raw"
+import { Variants } from "./examples/variants.tsx"
+import variantsCode from "./examples/variants.tsx?raw"
+import { CustomTitle } from "./examples/custom-title.tsx"
+import customTitleCode from "./examples/custom-title.tsx?raw"
+import { Space } from "./examples/space.tsx"
+import spaceCode from "./examples/space.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={calloutSource} />
+
+## Variants
+
+`variant` sets the icon, the default title and the tone. The tone fills the
+badge: `note` takes info, `tip` success, `important` important, `warning`
+warning and `caution` error, as GitHub names its alerts.
+
+<Example aria-label="Variants" code={variantsCode}>
+  <Variants />
+</Example>
+
+## Custom title
+
+`title` replaces the default title of the variant.
+
+<Example aria-label="Custom title" code={customTitleCode}>
+  <CustomTitle />
+</Example>
+
+## Space
+
+A Callout has 2 rows before and after it, to set the note apart from the text
+around it. As the first or the last child of its container, it has no space on
+that side. A parent's `stack-*` or a caller's `mt-*` or `mb-*` changes it.
+
+<Example aria-label="Space" code={spaceCode}>
+  <Space />
+</Example>
+
+<ComponentTokens modules={[calloutCss]} />

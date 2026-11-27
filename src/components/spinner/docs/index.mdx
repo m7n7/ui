@@ -1,0 +1,71 @@
+
+import spinnerCss from "../spinner.module.css?raw"
+import spinnerSource from "../spinner.tsx?raw"
+import { Default } from "./examples/default.tsx"
+import defaultCode from "./examples/default.tsx?raw"
+import { InAButton } from "./examples/in-a-button.tsx"
+import inAButtonCode from "./examples/in-a-button.tsx?raw"
+import { WithALabel } from "./examples/with-a-label.tsx"
+import withALabelCode from "./examples/with-a-label.tsx?raw"
+import { Variants } from "./examples/variants.tsx"
+import variantsCode from "./examples/variants.tsx?raw"
+import { Sizes } from "./examples/sizes.tsx"
+import sizesCode from "./examples/sizes.tsx?raw"
+import { Tones } from "./examples/tones.tsx"
+import tonesCode from "./examples/tones.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={spinnerSource} />
+
+## Default
+
+One cell, a gap running around 8 dots. Screen readers announce "Loading".
+
+<Example aria-label="Default" code={defaultCode}>
+  <Default />
+</Example>
+
+## Variants
+
+`variant` sets the frames, which come from cli-spinners. Cell Lines draws each
+glyph but the bar's, on the cell's pixels, so the mark turns in place in every
+text font. The text font draws `bouncing-bar`.
+
+<Example aria-label="Variants" code={variantsCode}>
+  <Variants />
+</Example>
+
+## Tone
+
+`tone` colors the glyphs. Without it, they take the tertiary text color.
+
+<Example aria-label="Tone" code={tonesCode}>
+  <Tones />
+</Example>
+
+## Size
+
+`size="lg"` doubles each glyph, to 2 columns by 2 rows.
+
+<Example aria-label="Size" code={sizesCode}>
+  <Sizes />
+</Example>
+
+## With a label
+
+`aria-label` names the wait for screen readers. The word beside it names it for
+everyone else.
+
+<Example aria-label="With a label" code={withALabelCode}>
+  <WithALabel />
+</Example>
+
+## In a button
+
+The button shows the spinner while it saves, and takes no second click.
+
+<Example aria-label="In a button" code={inAButtonCode}>
+  <InAButton />
+</Example>
+
+<ComponentTokens modules={[spinnerCss]} />

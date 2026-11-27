@@ -1,0 +1,30 @@
+import textareaSource from "../textarea.tsx?raw"
+import { Rows } from "./examples/rows.tsx"
+import rowsCode from "./examples/rows.tsx?raw"
+import { PlainTextarea } from "./examples/plain-textarea.tsx"
+import plainTextareaCode from "./examples/plain-textarea.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={textareaSource}
+/>
+
+## Rows
+
+`rows` sets the lines, and the box is one row taller.
+
+<Example aria-label="Rows" code={rowsCode}>
+  <Rows />
+</Example>
+
+## Plain textarea
+
+The plain elements take the look of `Label` and `Textarea` from the global
+styles.
+
+<Example aria-label="Plain textarea" code={plainTextareaCode}>
+  <PlainTextarea />
+</Example>
+
+<ComponentTokens modules={[]} />

@@ -1,0 +1,45 @@
+import tableCss from "../table.module.css?raw"
+import tableSource from "../table.tsx?raw"
+import { Rows } from "./examples/rows.tsx"
+import rowsCode from "./examples/rows.tsx?raw"
+import { Spans } from "./examples/spans.tsx"
+import spansCode from "./examples/spans.tsx?raw"
+import { MeetsTheBoxGlyphs } from "./examples/meets-the-box-glyphs.tsx"
+import meetsTheBoxGlyphsCode from "./examples/meets-the-box-glyphs.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={tableSource}
+/>
+
+## Rows
+
+Each cell is whole cells: the text, one blank column on each side, and one
+column for the line.
+
+<Example aria-label="Rows" code={rowsCode}>
+  <Rows />
+</Example>
+
+## Spans
+
+`rowSpan` and `colSpan` join cells, and the lines go around them.
+
+<Example aria-label="Spans" code={spansCode}>
+  <Spans />
+</Example>
+
+{/* The head is in glyphs: 2 columns, 8 and 6 cells wide. The body is in
+    CSS, and moves up one row onto the last row of the glyphs */}
+
+## Meets the box glyphs
+
+The body of the table, in CSS, draws its top line over the `├────────┼──────┤`
+of the glyphs.
+
+<Example aria-label="Meets the box glyphs" code={meetsTheBoxGlyphsCode}>
+  <MeetsTheBoxGlyphs />
+</Example>
+
+<ComponentTokens modules={[tableCss]} />

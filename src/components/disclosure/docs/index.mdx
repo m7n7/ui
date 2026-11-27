@@ -1,0 +1,46 @@
+import disclosureCss from "../disclosure.module.css?raw"
+import disclosureSource from "../disclosure.tsx?raw"
+import { ClosedAndOpen } from "./examples/closed-and-open.tsx"
+import closedAndOpenCode from "./examples/closed-and-open.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { PlainDetails } from "./examples/plain-details.tsx"
+import plainDetailsCode from "./examples/plain-details.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader
+  title={META.title}
+  source={disclosureSource}
+/>
+
+## Closed and open
+
+The summary starts with `▶` while closed and `▼` while open.
+
+<Example
+  aria-label="Closed and open"
+  code={closedAndOpenCode}>
+  <ClosedAndOpen />
+</Example>
+
+## Controlled
+
+Pass `isOpen` with `onChange`, and the text below follows the body.
+
+<Example
+  aria-label="Controlled"
+  code={controlledCode}>
+  <Controlled />
+</Example>
+
+## Plain details
+
+The plain elements take the look of `Disclosure` from the global styles.
+
+<Example
+  aria-label="Plain details"
+  code={plainDetailsCode}>
+  <PlainDetails />
+</Example>
+
+<ComponentTokens modules={[disclosureCss]} />

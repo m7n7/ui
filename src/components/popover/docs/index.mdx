@@ -1,0 +1,43 @@
+
+import popoverCss from "../popover.module.css?raw"
+import popoverSource from "../popover.tsx?raw"
+import { InfotipExample } from "./examples/infotip.tsx"
+import infotipCode from "./examples/infotip.tsx?raw"
+import { OnClick } from "./examples/on-click.tsx"
+import onClickCode from "./examples/on-click.tsx?raw"
+import { WordDefinition } from "./examples/word-definition.tsx"
+import wordDefinitionCode from "./examples/word-definition.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={popoverSource} />
+
+## On hover
+
+`shouldOpenOnHover` opens the popover 300ms after the pointer reaches the
+trigger. The popover has no look of its own: here a Box brings the frame, the
+title, the footer and the shadow. The content mounts on the first open, so it
+fetches the definition from Wikipedia then. `isScrollable` lets the Box scroll
+its body when the expanded text is taller than the space under the word.
+
+<Example aria-label="On hover" code={wordDefinitionCode}>
+  <WordDefinition />
+</Example>
+
+## On click
+
+Without `shouldOpenOnHover`, a click, a tap or Enter opens it. Escape, or a
+press outside, closes it.
+
+<Example aria-label="On click" code={onClickCode}>
+  <OnClick />
+</Example>
+
+## Infotip
+
+`Infotip` is a Popover with an `i` as its trigger, open on hover.
+
+<Example aria-label="Infotip" code={infotipCode}>
+  <InfotipExample />
+</Example>
+
+<ComponentTokens modules={[popoverCss]} />

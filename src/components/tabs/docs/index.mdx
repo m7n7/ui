@@ -1,0 +1,81 @@
+import tabsCss from "../tabs.module.css?raw"
+import tabsSource from "../tabs.tsx?raw"
+import { Bar } from "./examples/bar.tsx"
+import barCode from "./examples/bar.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { DisabledTab } from "./examples/disabled-tab.tsx"
+import disabledTabCode from "./examples/disabled-tab.tsx?raw"
+import { IconLabels } from "./examples/icon-labels.tsx"
+import iconLabelsCode from "./examples/icon-labels.tsx?raw"
+import { Line } from "./examples/line.tsx"
+import lineCode from "./examples/line.tsx?raw"
+import { Toolbar } from "./examples/toolbar.tsx"
+import toolbarCode from "./examples/toolbar.tsx?raw"
+import { Uncontrolled } from "./examples/uncontrolled.tsx"
+import uncontrolledCode from "./examples/uncontrolled.tsx?raw"
+import { META } from "./meta.ts"
+
+<ComponentHeader title={META.title} source={tabsSource} />
+
+## Variants
+
+`variant` sets how the tab row stands apart from the panel.
+
+### line
+
+A line under the row, and a dimmer fill under the selected tab, down to the line. The default.
+
+<Example aria-label="line" code={lineCode}>
+  <Line />
+</Example>
+
+### bar
+
+The row gets its own fill, as Box's `bar` title does.
+
+<Example aria-label="bar" code={barCode}>
+  <Bar />
+</Example>
+
+## Uncontrolled
+
+`defaultValue` selects a tab at first, and Tabs keeps its own state. Without it, the first tab opens.
+
+<Example aria-label="Uncontrolled" code={uncontrolledCode}>
+  <Uncontrolled />
+</Example>
+
+## Controlled
+
+`value` with `onChange` keeps the selected tab in the parent. The line below follows it.
+
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
+</Example>
+
+## Icon labels
+
+A tab's `label` takes any content, eg. an icon and its text.
+
+<Example aria-label="Icon labels" code={iconLabelsCode}>
+  <IconLabels />
+</Example>
+
+## Disabled tab
+
+`disabled` on a tab dims it, and the user cannot select it.
+
+<Example aria-label="Disabled tab" code={disabledTabCode}>
+  <DisabledTab />
+</Example>
+
+## Toolbar
+
+`toolbar` shows at the end of the tab row.
+
+<Example aria-label="Toolbar" code={toolbarCode}>
+  <Toolbar />
+</Example>
+
+<ComponentTokens modules={[tabsCss]} />
