@@ -80,6 +80,14 @@
       var(--asd14-space-after, var(--asd14-unit-row));
   }
 
+  /* A subsection stays with its section: 1 row before, as a paragraph */
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-block-start: var(--asd14-space-before, var(--asd14-unit-row));
+  }
+
   /* One size above the base, 2 columns by 2 rows per glyph, so the levels
      below h1 step down by case, rule and color. `<Heading>` draws the same
      levels */
