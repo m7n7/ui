@@ -2,18 +2,11 @@ import { Radio, RadioGroup } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
-/**
- * A RadioGroup the page controls, and a line under it that names the picked
- * option.
- *
- * @example
- * <RadioGroupDemo />
- */
-const RadioGroupDemo: FC = () => {
+const Group: FC = () => {
   const [cardinality, setCardinality] = useState<string | undefined>("one")
 
   return (
-    <div className="stack-1 font-mono">
+    <div className="stack-1">
       <RadioGroup
         label="Cardinality"
         value={cardinality}
@@ -29,4 +22,4 @@ const RadioGroupDemo: FC = () => {
   )
 }
 
-export { RadioGroupDemo }
+export { Group }

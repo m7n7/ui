@@ -1,282 +1,153 @@
-import { Box } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import boxCss from "../../../../../src/components/box/box.module.css?raw"
 import boxSource from "../../../../../src/components/box/box.tsx?raw"
+import { TitleBar } from "./examples/title-bar.tsx"
+import titleBarCode from "./examples/title-bar.tsx?raw"
+import { TitleLegend } from "./examples/title-legend.tsx"
+import titleLegendCode from "./examples/title-legend.tsx?raw"
+import { TitleLegendCenter } from "./examples/title-legend-center.tsx"
+import titleLegendCenterCode from "./examples/title-legend-center.tsx?raw"
+import { TitleLegendReverse } from "./examples/title-legend-reverse.tsx"
+import titleLegendReverseCode from "./examples/title-legend-reverse.tsx?raw"
+import { TitleTab } from "./examples/title-tab.tsx"
+import titleTabCode from "./examples/title-tab.tsx?raw"
+import { TitleReverse } from "./examples/title-reverse.tsx"
+import titleReverseCode from "./examples/title-reverse.tsx?raw"
+import { TitleRule } from "./examples/title-rule.tsx"
+import titleRuleCode from "./examples/title-rule.tsx?raw"
+import { Toolbar } from "./examples/toolbar.tsx"
+import toolbarCode from "./examples/toolbar.tsx?raw"
+import { Footer } from "./examples/footer.tsx"
+import footerCode from "./examples/footer.tsx?raw"
+import { Border } from "./examples/border.tsx"
+import borderCode from "./examples/border.tsx?raw"
+import { Shadow } from "./examples/shadow.tsx"
+import shadowCode from "./examples/shadow.tsx?raw"
+import { Tone } from "./examples/tone.tsx"
+import toneCode from "./examples/tone.tsx?raw"
+import { Nested } from "./examples/nested.tsx"
+import nestedCode from "./examples/nested.tsx?raw"
 import { META } from "./meta.ts"
-import { BoxGrid } from "./ui/box-grid/index.tsx"
 
-<ComponentHeader
-  title={META.title}
-  source={boxSource}
-/>
+<ComponentHeader title={META.title} source={boxSource} />
 
-## bar
+## Title variants
 
-The title row gets its own background.
+`titleVariant` sets how the title row shows the title. `legend`,
+`legend-center`, `legend-reverse` and `tab` draw a border through the middle of
+the outer cells, on the pixels of Cell Lines' box glyphs. `bar`, `reverse` and
+`rule` draw none, and the fill marks the box.
 
-<Example
-  aria-label="bar"
-  code={`
-<Box
-  title="Fill"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="Fill, shadow" hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid
-    items={[
-      { title: "Fill" },
-      { title: "Fill, shadow", hasShadow: true },
-    ]}
-  />
+### bar
+
+The title row gets its own fill.
+
+<Example aria-label="bar" code={titleBarCode}>
+  <TitleBar />
 </Example>
 
-## legend
+### legend
 
 The title sits in the top line, between brackets.
 
-<Example
-  aria-label="legend"
-  code={`
-<Box
-  title="Border"
-  titleVariant="legend"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="No border, shadow" titleVariant="legend" hasBorder={false} hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid titleVariant="legend"
-    items={[
-      { title: "Border" },
-      { title: "Border, shadow", hasShadow: true },
-      { title: "No border", hasBorder: false },
-      { title: "No border, shadow", hasBorder: false, hasShadow: true },
-    ]}
-  />
+<Example aria-label="legend" code={titleLegendCode}>
+  <TitleLegend />
 </Example>
 
-## legend-center
+### legend-center
 
 The title sits in the middle of the top line.
 
-<Example
-  aria-label="legend-center"
-  code={`
-<Box
-  title="Border"
-  titleVariant="legend-center"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="No border, shadow" titleVariant="legend-center" hasBorder={false} hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid titleVariant="legend-center"
-    items={[
-      { title: "Border" },
-      { title: "Border, shadow", hasShadow: true },
-      { title: "No border", hasBorder: false },
-      { title: "No border, shadow", hasBorder: false, hasShadow: true },
-    ]}
-  />
+<Example aria-label="legend-center" code={titleLegendCenterCode}>
+  <TitleLegendCenter />
 </Example>
 
-## legend-reverse
+### legend-reverse
 
-The title sits in the top line, in a block of the frame's color.
+The title sits in the top line, in a block of the border's color.
 
-<Example
-  aria-label="legend-reverse"
-  code={`
-<Box
-  title="Border"
-  titleVariant="legend-reverse"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="No border, shadow" titleVariant="legend-reverse" hasBorder={false} hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid titleVariant="legend-reverse"
-    items={[
-      { title: "Border" },
-      { title: "Border, shadow", hasShadow: true },
-      { title: "No border", hasBorder: false },
-      { title: "No border, shadow", hasBorder: false, hasShadow: true },
-    ]}
-  />
+<Example aria-label="legend-reverse" code={titleLegendReverseCode}>
+  <TitleLegendReverse />
 </Example>
 
-## tab
+### tab
 
 The title sits in a tab above the box.
 
-<Example
-  aria-label="tab"
-  code={`
-<Box
-  title="Border"
-  titleVariant="tab"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="No border, shadow" titleVariant="tab" hasBorder={false} hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid titleVariant="tab"
-    items={[
-      { title: "Border" },
-      { title: "Border, shadow", hasShadow: true },
-      { title: "No border", hasBorder: false },
-      { title: "No border, shadow", hasBorder: false, hasShadow: true },
-    ]}
-  />
+<Example aria-label="tab" code={titleTabCode}>
+  <TitleTab />
 </Example>
 
-## reverse
+### reverse
 
-The title sits alone, with its text and background colors swapped.
+The title sits alone, its text and fill colors swapped.
 
-<Example
-  aria-label="reverse"
-  code={`
-<Box
-  title="Fill" titleVariant="reverse"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="Fill, shadow" titleVariant="reverse" hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid titleVariant="reverse"
-    items={[
-      { title: "Fill" },
-      { title: "Fill, shadow", hasShadow: true },
-    ]}
-  />
+<Example aria-label="reverse" code={titleReverseCode}>
+  <TitleReverse />
 </Example>
 
-## rule
+### rule
 
 A rule sits under the title row.
 
-<Example
-  aria-label="rule"
-  code={`
-<Box
-  title="Fill" titleVariant="rule"
-  toolbar={
-    <Button variant="ghost" size="inline">
-      Copy
-    </Button>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-<Box title="Fill, shadow" titleVariant="rule" hasShadow={true}>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid titleVariant="rule"
-    items={[
-      { title: "Fill" },
-      { title: "Fill, shadow", hasShadow: true },
-    ]}
-  />
+<Example aria-label="rule" code={titleRuleCode}>
+  <TitleRule />
 </Example>
 
-## footer
+## Toolbar
 
-Each item sits in the bottom line, between ┤ and ├. Without a frame, the items sit in the last row.
+`toolbar` places actions on the right of the title row, one row high.
 
-<Example
-  aria-label="footer"
-  code={`
-<Box
-  title="Border"
-  titleVariant="legend"
-  footer={
-    <>
-      <a href="#reset">Reset</a>
-      <a href="#register">Register</a>
-    </>
-  }>
-  <div className="font-mono">const x = 1</div>
-</Box>
-`}>
-  <BoxGrid
-    slot="footer"
-    items={[
-      { title: "Border", titleVariant: "legend" },
-      { title: "Border, tab", titleVariant: "tab", hasShadow: true },
-      { title: "No border", titleVariant: "legend", hasBorder: false },
-      { title: "Fill" },
-    ]}
-  />
+<Example aria-label="Toolbar" code={toolbarCode}>
+  <Toolbar />
 </Example>
 
-## nested
+## Footer
 
-A Box inside a framed Box draws no frame of its own, and shows by its fill.
+`footer` places items at the end of the bottom line. With a border, each item
+sits between `┤` and `├`, in the line's row. Without one, the items sit in the
+last row.
 
-<Example
-  aria-label="nested"
-  code={`
-<Box title="Outer" titleVariant="legend">
-  <Box title="Inner legend" titleVariant="legend">
-    <div className="font-mono">const x = 1</div>
-  </Box>
-  <Box title="Inner bar">
-    <div className="font-mono">const y = 2</div>
-  </Box>
-</Box>
-`}>
-  <Box title="Outer" titleVariant="legend">
-    <div className="grid grid-cols-2 gap-2">
-      <Box title="Inner legend" titleVariant="legend">
-        <div className="font-mono">const x = 1</div>
-      </Box>
-      <Box title="Inner bar">
-        <div className="font-mono">const y = 2</div>
-      </Box>
-    </div>
-  </Box>
+<Example aria-label="Footer" code={footerCode}>
+  <Footer />
+</Example>
+
+## Border
+
+`hasBorder={false}` drops the border of a framed title variant. The fill marks
+the box.
+
+<Example aria-label="Border" code={borderCode}>
+  <Border />
+</Example>
+
+## Shadow
+
+`hasShadow` casts the shadow, one column right and half a row down.
+
+<Example aria-label="Shadow" code={shadowCode}>
+  <Shadow />
+</Example>
+
+## Tone
+
+`tone` sets the role color of the border and of a `reverse` or `legend-reverse`
+title.
+
+<Example aria-label="Tone" code={toneCode}>
+  <Tone />
+</Example>
+
+## Nested
+
+A Box inside a framed Box draws no border of its own. The fills alternate, so
+it shows by its fill.
+
+<Example aria-label="Nested" code={nestedCode}>
+  <Nested />
 </Example>
 
 <ComponentTokens modules={[boxCss]} />

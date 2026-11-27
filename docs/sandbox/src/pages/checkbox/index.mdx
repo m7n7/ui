@@ -1,91 +1,66 @@
-import { Checkbox, CheckboxGroup } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
 
 import checkboxCss from "../../../../../src/components/checkbox/checkbox.module.css?raw"
 import checkboxSource from "../../../../../src/components/checkbox/checkbox.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { Group } from "./examples/group.tsx"
+import groupCode from "./examples/group.tsx?raw"
+import { InAForm } from "./examples/in-a-form.tsx"
+import inAFormCode from "./examples/in-a-form.tsx?raw"
+import { States } from "./examples/states.tsx"
+import statesCode from "./examples/states.tsx?raw"
+import { UncontrolledGroup } from "./examples/uncontrolled-group.tsx"
+import uncontrolledGroupCode from "./examples/uncontrolled-group.tsx?raw"
 import { META } from "./meta.ts"
-import { CheckboxGroupDemo } from "./ui/checkbox-group-demo/index.tsx"
-import { ControlledCheckbox } from "./ui/controlled-checkbox/index.tsx"
 
-<ComponentHeader
-  title={META.title}
-  source={checkboxSource}
-/>
+<ComponentHeader title={META.title} source={checkboxSource} />
 
 ## States
 
-Checked, the mark shows `[■]`.
+The mark shows `[ ]`, and checked, `[■]`. `defaultIsChecked` checks the box at
+first, and the checkbox keeps its own state. `disabled` dims the mark and the
+label.
 
-<Example
-  aria-label="States"
-  code={`
-<Checkbox>Unchecked</Checkbox>
-<Checkbox defaultIsChecked={true}>Checked</Checkbox>
-<Checkbox disabled={true}>Disabled</Checkbox>
-`}>
-  <div className="flex flex-col items-start stack-1">
-    <Checkbox>Unchecked</Checkbox>
-    <Checkbox defaultIsChecked={true}>Checked</Checkbox>
-    <Checkbox disabled={true}>Disabled</Checkbox>
-    <Checkbox defaultIsChecked={true} disabled={true}>Disabled and checked</Checkbox>
-  </div>
+<Example aria-label="States" code={statesCode}>
+  <States />
 </Example>
 
 ## Controlled
 
-Pass `isChecked` with `onChange`, and the text below follows the box.
+`isChecked` with `onChange` keeps the state in the parent. The line below follows
+the box.
 
-<Example
-  aria-label="Controlled"
-  code={`
-const [isGridShown, setIsGridShown] = useState(false)
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
+</Example>
 
-<Checkbox isChecked={isGridShown} onChange={setIsGridShown}>
-  Grid
-</Checkbox>
-`}>
-  <ControlledCheckbox />
+## In a form
+
+`name` and `value` set what the form submits while the box is checked.
+`required` stops the form until the user checks the box.
+
+<Example aria-label="In a form" code={inAFormCode}>
+  <InAForm />
 </Example>
 
 ## Group
 
-A group holds the values of its checked options. Pass `value` with
-`onChange`, and the text below follows the boxes.
+`CheckboxGroup` holds the values of its checked options. `value` with `onChange`
+keeps them in the parent.
 
-<Example
-  aria-label="Group"
-  code={`
-const [layers, setLayers] = useState(["grid"])
-
-<CheckboxGroup label="Show" value={layers} onChange={setLayers}>
-  <Checkbox value="grid">Grid</Checkbox>
-  <Checkbox value="baseline">Baseline</Checkbox>
-  <Checkbox value="rulers" disabled={true}>
-    Rulers
-  </Checkbox>
-</CheckboxGroup>
-`}>
-  <CheckboxGroupDemo />
+<Example aria-label="Group" code={groupCode}>
+  <Group />
 </Example>
 
 ## Uncontrolled group
 
-Pass `defaultValue`, and the group keeps its own state.
+`defaultValue` checks the options at first, and the group keeps its own state.
 
-<Example
-  aria-label="Uncontrolled group"
-  code={`
-<CheckboxGroup label="Show" defaultValue={["grid"]}>
-  <Checkbox value="grid">Grid</Checkbox>
-  <Checkbox value="baseline">Baseline</Checkbox>
-</CheckboxGroup>
-`}>
-  <CheckboxGroup label="Show" defaultValue={["grid"]}>
-    <Checkbox value="grid">Grid</Checkbox>
-    <Checkbox value="baseline">Baseline</Checkbox>
-  </CheckboxGroup>
+<Example aria-label="Uncontrolled group" code={uncontrolledGroupCode}>
+  <UncontrolledGroup />
 </Example>
 
 <ComponentTokens modules={[checkboxCss]} />

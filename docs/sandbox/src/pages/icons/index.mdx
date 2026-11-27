@@ -1,118 +1,72 @@
-import { AlertIcon, Button, Callout, CheckIcon, InfoIcon } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import { PageHeader } from "@self/ui/page-header/index.tsx"
 
+import { UsingAGlyph } from "./examples/using-a-glyph.tsx"
+import usingAGlyphCode from "./examples/using-a-glyph.tsx?raw"
+import { NamingAnIcon } from "./examples/naming-an-icon.tsx"
+import namingAnIconCode from "./examples/naming-an-icon.tsx?raw"
+import { InAButton } from "./examples/in-a-button.tsx"
+import inAButtonCode from "./examples/in-a-button.tsx?raw"
 import { META } from "./meta.ts"
 import { GlyphSets } from "./ui/glyph-sets/index.tsx"
 import { GlyphSourcesTable } from "./ui/glyph-sources/index.tsx"
 import { LineGlyphs } from "./ui/line-glyphs/index.tsx"
 import { Octicons } from "./ui/octicons/index.tsx"
 
-<PageHeader title={META.title}>The kit draws with glyphs of two fonts and with SVG. The text font, JetBrains Mono, Fira Code or Gohu, draws the text. Cell Lines draws the lines, the blocks and the shapes. The Checkbox and Radio marks take the text font alone, which draws them heavier and centered. Cell Lines traces the bitmaps of Gohu, so a 1px line lands on 1 pixel: the text fonts smear it over 2 pixels and draw past the row. Each `*Icon` component, eg. `CheckIcon`, draws one Octicon as an inline SVG on the 16px grid, 2 columns by 1 row, in the color of its text. `Icon` draws any 16×16 path.</PageHeader>
+<PageHeader title={META.title}>The kit draws text and lines with the glyphs of two fonts, the text font and Cell Lines, and draws icons as SVG. Each glyph and icon takes whole cells.</PageHeader>
 
 ## Where the glyphs come from
 
-Each drawing glyph, the font that draws it, and why. The pixels are of the 8×16 cell.
+Each drawing glyph, the font that draws it, and why. The pixels are of the 8×16
+cell. Cell Lines traces the bitmaps of Gohu, so a 1px line lands on 1 pixel:
+the text fonts smear it over 2 pixels and draw past the row.
 
-<Example
-  aria-label="Where the glyphs come from"
-  code={`
-<p>┌─┬┐ ▀▄█ ▲▶ ◆○</p>
-<Checkbox defaultIsChecked={true}>Checked</Checkbox>
-<CheckIcon />
-`}>
-  <GlyphSourcesTable />
-</Example>
+<GlyphSourcesTable />
 
 ## Line glyphs
 
-The single, double and mixed lines join across rows and columns, and the shadow `▒` fills its cells. Cell Lines draws them in each text font.
+The single, double and mixed lines join across rows and columns, and the shadow
+`▒` fills its cells. Cell Lines draws them in each text font.
 
 <LineGlyphs />
 
 ## Glyph sets
 
-The glyphs of `@asd14/ui/glyphs`, by set. Each takes one cell, so the keys of a set line up.
+The glyphs of `@asd14/ui/glyphs`, by set. Each takes one cell, so the keys of a
+set line up.
 
-<Example
-  aria-label="Glyph sets"
-  code={`
-import { glyphs } from "@asd14/ui/glyphs"
+<GlyphSets />
 
-<span aria-hidden="true">{glyphs.navigation.triangleRight}</span>
-<span aria-hidden="true">{glyphs.lines.cornerTopLeft}</span>
-<span aria-hidden="true">{glyphs.shapes.diamond}</span>
-`}>
-  <GlyphSets />
+### Using a glyph
+
+A glyph is a string. `aria-hidden` keeps a decorative one out of what screen
+readers read.
+
+<Example aria-label="Using a glyph" code={usingAGlyphCode}>
+  <UsingAGlyph />
 </Example>
 
 ## Octicons
 
-Every Octicon component, with the name to import.
+Each `*Icon` component, eg. `CheckIcon`, draws one Octicon as an inline SVG on
+the 16px grid, 2 columns by 1 row, in the color of its text. `Icon` draws any
+16×16 path.
 
-<Example
-  aria-label="Octicons"
-  code={`
-import { CheckIcon, CopyIcon, SearchIcon } from "@asd14/ui"
+<Octicons />
 
-<CheckIcon /> CheckIcon
-<CopyIcon /> CopyIcon
-<SearchIcon /> SearchIcon
-`}>
-  <Octicons />
+### Naming an icon
+
+`aria-label` names an icon for screen readers, eg. an icon that carries meaning
+in a sentence. Without it, screen readers skip the icon.
+
+<Example aria-label="Naming an icon" code={namingAnIconCode}>
+  <NamingAnIcon />
 </Example>
 
-## With a label
+### In a button
 
-The three icons alone.
+The button's text names the action, so its icon takes no name.
 
-<Example
-  aria-label="With a label"
-  code={`
-<InfoIcon label="Info" />
-<CheckIcon label="Check" />
-<AlertIcon label="Alert" />
-`}>
-  <div className="flex items-center gap-2 font-mono">
-    <InfoIcon label="Info" />
-    <CheckIcon label="Check" />
-    <AlertIcon label="Alert" />
-  </div>
-</Example>
-
-## In a button
-
-<Example
-  aria-label="In a button"
-  code={`
-<Button>
-  <CheckIcon /> Save
-</Button>
-`}>
-  <Button><CheckIcon /> Save</Button>
-</Example>
-
-## In text
-
-<Example
-  aria-label="In text"
-  code={`
-<p>
-  The build passed <CheckIcon label="passed" /> with one warning{" "}
-  <AlertIcon label="warning" /> in the log.
-</p>
-`}>
-  <p className="font-mono">The build passed <CheckIcon label="passed" /> with one warning <AlertIcon label="warning" /> in the log.</p>
-</Example>
-
-## In a callout
-
-<Example
-  aria-label="In a callout"
-  code={`
-<Callout variant="warning" title="Disk almost full">
-  The callout draws the icon of its variant.
-</Callout>
-`}>
-  <Callout variant="warning" title="Disk almost full">The callout draws the icon of its variant.</Callout>
+<Example aria-label="In a button" code={inAButtonCode}>
+  <InAButton />
 </Example>
