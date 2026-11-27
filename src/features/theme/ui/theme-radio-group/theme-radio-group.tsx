@@ -5,7 +5,7 @@ import type { ThemeRadioGroupLabels } from "./labels.js"
 import css from "./theme-radio-group.module.css"
 import { Radio, RadioGroup } from "../../../../components/radio/radio.js"
 import { Swatch } from "../../../../components/swatch/swatch.js"
-import { useTheme } from "../../hooks/theme/hook.js"
+import { useTheme } from "../../hooks/theme.js"
 
 /** The roles an option shows, in its own theme */
 const ROLE_TOKENS = [

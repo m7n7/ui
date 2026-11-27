@@ -1,4 +1,4 @@
-import { useViewportSize } from "../../hooks/viewport-size/hook.js"
+import { useViewportSize } from "../../hooks/viewport-size.js"
 
 type PopupPosition = {
   align: "start"

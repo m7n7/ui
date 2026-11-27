@@ -286,8 +286,9 @@ Paths are relative to the package root: the `@asd14/ui` source repo, or
   each component, eg. `components/box/box.d.ts`
 - `components/icon/ui/octicons/<name>-icon.d.ts`: one file per icon, eg.
   `components/icon/ui/octicons/gear-icon.d.ts` for `GearIcon`
-- `hooks/<folder>/hook.d.ts`: the result and an example of each hook, eg.
-  `hooks/local-state/hook.d.ts`
+- `hooks/<name>.d.ts` or `hooks/<name>/<name>.d.ts`: the result and an example
+  of each hook, eg. `hooks/viewport-size.d.ts` or
+  `hooks/local-state/local-state.d.ts`
 - `glyphs/<set>.d.ts`: the glyphs of `GLYPHS`, by set, eg. `glyphs/lines.d.ts`
 - `styles/index.css`: every token and every utility class, under comments that
   say what they are for

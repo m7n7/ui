@@ -3,7 +3,7 @@ import type { FC, ReactElement, ReactNode } from "react"
 
 import css from "./popover.module.css"
 import { usePopupPosition } from "./use-popup-position.js"
-import { usePortalContainer } from "../../hooks/portal/hook.js"
+import { usePortalContainer } from "../../hooks/portal/portal.js"
 import { cn } from "../../utils/cn.js"
 import { Button } from "../button/button.js"
 

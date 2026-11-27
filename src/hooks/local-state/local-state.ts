@@ -7,7 +7,7 @@ import {
 } from "../../utils/local-storage.js"
 import { parseJson } from "../../utils/parse-json.js"
 import type { ParseJsonProps } from "../../utils/parse-json.js"
-import { useDeepMemo } from "../deep-memo/hook.js"
+import { useDeepMemo } from "../deep-memo/deep-memo.js"
 
 /**
  * The server has no localStorage. Return `undefined`, so the hook returns

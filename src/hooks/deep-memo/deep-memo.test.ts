@@ -2,7 +2,7 @@ import { strictEqual } from "node:assert"
 import { afterEach, describe, test } from "node:test"
 import { cleanup, renderHook } from "@testing-library/react"
 
-import { useDeepMemo } from "./hook.js"
+import { useDeepMemo } from "./deep-memo.js"
 
 // One dep, an array, new on each render. The tests check the hook's memo, not
 // the deep comparison, which the tests of `isDeepEqual` in @asd14/m cover

@@ -25,7 +25,7 @@ import {
 import type { CodeFont, ProseFont } from "./utils/fonts.js"
 import { THEME_KEY, THEMES, toThemeProps } from "./utils/themes.js"
 import type { AvailableTheme, ThemeName } from "./utils/themes.js"
-import { useLocalState } from "../../hooks/local-state/hook.js"
+import { useLocalState } from "../../hooks/local-state/local-state.js"
 
 type ThemeProviderProps = {
   children: ReactNode

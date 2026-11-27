@@ -2,9 +2,9 @@ import { deepStrictEqual, strictEqual } from "node:assert"
 import { afterEach, describe, mock, test } from "node:test"
 import { cleanup, renderHook } from "@testing-library/react"
 
-import { useDomEventsListener } from "./hook.js"
+import { useDomEventsListener } from "./dom-events-listener.js"
 
-void describe("hooks/dom-events-listener/hook :: useDomEventsListener :: valid", () => {
+void describe("hooks/dom-events-listener/dom-events-listener :: useDomEventsListener :: valid", () => {
   // node:test does not define a global afterEach, so Testing Library cannot
   // clean up after each test on its own
   afterEach(cleanup)

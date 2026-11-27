@@ -2,7 +2,7 @@ import { deepStrictEqual, strictEqual } from "node:assert"
 import { afterEach, beforeEach, describe, test } from "node:test"
 import { act, cleanup, renderHook } from "@testing-library/react"
 
-import { useLocalState } from "./hook.js"
+import { useLocalState } from "./local-state.js"
 
 const KEY = "settings"
 

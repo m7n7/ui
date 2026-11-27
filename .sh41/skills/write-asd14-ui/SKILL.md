@@ -137,6 +137,11 @@ docs/site/src/
   through a key of `classNames`. The parent writes its rules for them in
   `asd14.children`
   - The why: `docs/decisions/12.a-component-owns-its-look-and-its-childrens.md`
+- Give a module a folder only when another file goes with it, eg. a test or its
+  docs: `hooks/deep-memo/deep-memo.ts`, but `hooks/viewport-size.ts`
+- Name a module's main file after its folder, eg. `button/button.tsx`, so each
+  file name is unique in a tab or a search. An `index.ts` is only a barrel, eg.
+  `icon/index.ts`
 - Group what serves one concern into a feature, in `src/features/<name>/`: its
   state, provider, hooks, UI and docs, eg. `features/theme/`. A feature composes
   components. A component never imports a feature

@@ -9,7 +9,7 @@ import {
 } from "../../../../components/icon/index.js"
 import { SegmentedControl } from "../../../../components/segmented-control/segmented-control.js"
 import type { SegmentedControlProps } from "../../../../components/segmented-control/segmented-control.js"
-import { useTheme } from "../../hooks/theme/hook.js"
+import { useTheme } from "../../hooks/theme.js"
 
 type ColorSchemeSwitchProps = {
   /** @default "default" */

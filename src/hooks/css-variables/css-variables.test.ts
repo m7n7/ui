@@ -2,7 +2,7 @@ import { deepStrictEqual } from "node:assert"
 import { afterEach, beforeEach, describe, test } from "node:test"
 import { cleanup, renderHook } from "@testing-library/react"
 
-import { useCSSVariables } from "./hook.js"
+import { useCSSVariables } from "./css-variables.js"
 
 // jsdom computes a custom property set on the element only, not one from a
 // sheet. The sheet names the properties, the element sets their values
