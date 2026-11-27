@@ -1,0 +1,41 @@
+
+import { NamingAnIcon } from "./examples/naming-an-icon.tsx"
+import namingAnIconCode from "./examples/naming-an-icon.tsx?raw"
+import { InAButton } from "./examples/in-a-button.tsx"
+import inAButtonCode from "./examples/in-a-button.tsx?raw"
+import { META } from "./meta.ts"
+import { BrandIcons, Octicons } from "./ui/octicons/index.tsx"
+
+<PageHeader title={META.title}>The kit draws icons as SVG. Each icon takes whole cells.</PageHeader>
+
+## Octicons
+
+Each `*Icon` component, eg. `CheckIcon`, draws one Octicon as an inline SVG on
+the 16px grid, 2 columns by 1 row, in the color of its text. `Icon` draws any
+16×16 path.
+
+<Octicons />
+
+## Brand icons
+
+The logos of brands, from Simple Icons (CC0), on the same grid. Each logo is a
+trademark of its owner.
+
+<BrandIcons />
+
+## Naming an icon
+
+`aria-label` names an icon for screen readers, eg. an icon that carries meaning
+in a sentence. Without it, screen readers skip the icon.
+
+<Example aria-label="Naming an icon" code={namingAnIconCode}>
+  <NamingAnIcon />
+</Example>
+
+## In a button
+
+The button's text names the action, so its icon takes no name.
+
+<Example aria-label="In a button" code={inAButtonCode}>
+  <InAButton />
+</Example>

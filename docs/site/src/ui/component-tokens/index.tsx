@@ -6,12 +6,12 @@ import {
   Tabs,
   useThemeTokens,
 } from "@asd14/ui"
-import { TokenValue } from "@self/ui/token-value/index.tsx"
 import type { FC } from "react"
 
 import css from "./index.module.css"
 import { parseTokens } from "./utils/parse-tokens.ts"
 import type { TokenRow } from "./utils/parse-tokens.ts"
+import { TokenValue } from "../../../../../src/design-system/2_tokens/docs/ui/token-value/index.tsx"
 import fontsCss from "../../../../../src/design-system/2_tokens/fonts.css?raw"
 import semanticCss from "../../../../../src/design-system/2_tokens/semantic.css?raw"
 import systemCss from "../../../../../src/design-system/2_tokens/system.css?raw"

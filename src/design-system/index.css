@@ -21,12 +21,12 @@
  * - 6_utilities/: asd14.utilities, one sublayer per file. Last, so a utility
  *   wins over a component, see docs/decisions/10
  *
- * media.css stays out of the layers: it holds only `@custom-media` rules
+ * media/media.css stays out of the layers: it holds only `@custom-media` rules
  */
 
 @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
-@import "./media.css";
+@import "./media/media.css";
 @import "./1_reset/reset.css" layer(asd14.reset);
 @import "./2_tokens/system.css" layer(asd14.tokens);
 @import "./2_tokens/semantic.css" layer(asd14.tokens);

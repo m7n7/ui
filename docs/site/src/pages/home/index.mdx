@@ -1,6 +1,5 @@
 import { Box, Disclosure, Table, Tree } from "@asd14/ui"
 import { formatDocumentTitle } from "@self/utils/page-meta.ts"
-import { PAGE_METAS } from "@self/utils/pages.ts"
 import { Link } from "react-router"
 
 import { META } from "./meta.ts"
@@ -43,7 +42,7 @@ Wickström.
 
 This is a paragraph. Each line of text takes one row. The kit loads no italic
 face, so _emphasis_ takes an underline. **Strong** text is bold. `code` keeps
-the text font, on a fill. A <Link to={PAGE_METAS.prose.path}>link</Link> takes
+the text font, on a fill. A <Link to="/html-elements">link</Link> takes
 the accent color and an underline. On hover, its colors swap.
 
 A rule takes one row of glyphs:
@@ -320,7 +319,7 @@ one row, or at 26.667px on two rows: JetBrains Mono, Fira Code or Gohu. Cell
 Lines, built from Gohu, draws the line, block and shape glyphs, on
 the pixels of the CSS lines.
 
-[/type](/type)
+[/fonts](/fonts)
 
 ### One palette per theme, in a light and a dark scheme
 

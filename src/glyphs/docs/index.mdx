@@ -1,0 +1,40 @@
+
+import { UsingAGlyph } from "./examples/using-a-glyph.tsx"
+import usingAGlyphCode from "./examples/using-a-glyph.tsx?raw"
+import { META } from "./meta.ts"
+import { GlyphSets } from "./ui/glyph-sets/index.tsx"
+import { GlyphSourcesTable } from "./ui/glyph-sources/index.tsx"
+import { LineGlyphs } from "./ui/line-glyphs/index.tsx"
+
+<PageHeader title={META.title}>The kit draws text and lines with the glyphs of two fonts, the text font and Cell Lines. Each glyph takes one cell.</PageHeader>
+
+## Where the glyphs come from
+
+Each drawing glyph, the font that draws it, and why. The pixels are of the 8×16
+cell. Cell Lines traces the bitmaps of Gohu, so a 1px line lands on 1 pixel:
+the text fonts smear it over 2 pixels and draw past the row.
+
+<GlyphSourcesTable />
+
+## Line glyphs
+
+The single, double and mixed lines join across rows and columns, and the shadow
+`▒` fills its cells. Cell Lines draws them in each text font.
+
+<LineGlyphs />
+
+## Glyph sets
+
+The glyphs of `@asd14/ui/glyphs`, by set. Each takes one cell, so the keys of a
+set line up.
+
+<GlyphSets />
+
+### Using a glyph
+
+A glyph is a string. `aria-hidden` keeps a decorative one out of what screen
+readers read.
+
+<Example aria-label="Using a glyph" code={usingAGlyphCode}>
+  <UsingAGlyph />
+</Example>

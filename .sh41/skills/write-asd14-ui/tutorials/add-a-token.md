@@ -103,7 +103,7 @@ one component reads. It is not a palette color: a theme sets those.
   module
 
 ```tsx
-// docs/site/src/pages/tokens/index.tsx
+// src/design-system/2_tokens/docs/utils/token-names.ts
 const ROLES = [
   "accent",
   "success",

@@ -9,10 +9,10 @@ The why: `docs/decisions/02.hold-theme-in-root.md` and
 ## Files
 
 ```text
-src/design-system/2_tokens/themes/<name>.css           # the theme
-src/design-system/index.css                            # imports it
-src/components/theme/utils/themes.ts                   # THEMES lists it, with its label
-docs/site/src/pages/themes/ui/theme-tabs/index.tsx  # THEME_SOURCES shows its file
+src/design-system/2_tokens/themes/<name>.css                    # the theme
+src/design-system/index.css                                     # imports it
+src/components/theme/utils/themes.ts                            # THEMES lists it, with its label
+src/design-system/2_tokens/themes/docs/ui/theme-tabs/index.tsx  # THEME_SOURCES shows its file
 ```
 
 ## Literate style example
@@ -125,7 +125,7 @@ const THEMES = [
 ```
 
 ```tsx
-// docs/site/src/pages/themes/ui/theme-tabs/index.tsx
+// src/design-system/2_tokens/themes/docs/ui/theme-tabs/index.tsx
 import gruvboxCss from "../../../../../../../src/design-system/2_tokens/themes/gruvbox.css?raw"
 
 const THEME_SOURCES: Record<KitThemeName, string> = {

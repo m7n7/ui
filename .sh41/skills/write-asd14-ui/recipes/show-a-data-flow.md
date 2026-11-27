@@ -18,14 +18,14 @@ with literal props.
 ## Example: OntologiesExample
 
 ```text
-docs/site/src/pages/iso-stack/examples/ontologies/
+src/components/iso-stack/docs/examples/ontologies/
 ├── index.tsx               # OntologiesExample
 ├── data.ts                 # ONTOLOGIES, as the builder's API returns them
 └── utils/to-iso-stack.tsx  # toIsoStack: the ontologies to the props of IsoStack
 ```
 
 ```tsx
-// docs/site/src/pages/iso-stack/examples/ontologies/index.tsx
+// src/components/iso-stack/docs/examples/ontologies/index.tsx
 import { IsoStack } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import type { FC } from "react"

@@ -87,7 +87,7 @@ One hue down the levels, in the dark scheme of Gruvbox:
 src/
 ├── design-system/        # one folder per cascade layer, numbered in its order
 │   ├── index.css          # the layer order, then each folder into its layer
-│   ├── media.css          # the breakpoints, outside the layers
+│   ├── media/media.css    # the breakpoints, outside the layers
 │   ├── 1_reset/           # asd14.reset
 │   ├── 2_tokens/          # asd14.tokens
 │   │   ├── system.css     # the system tokens
