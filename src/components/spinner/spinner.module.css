@@ -2,18 +2,33 @@
 @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
-  /* One cell. Cell Lines draws every frame on the cell's pixels, in every
-     text font, so the mark turns in place. `/ ""` keeps the glyph out of the
-     name screen readers read: the element's label names it */
+  /* Whole cells: one per glyph of a frame, eg. 6 for `[=== ]`, times the
+     size. The glyphs scale by whole numbers, so their pixels stay on the
+     cell's. `/ ""` keeps the glyphs out of the name screen readers read: the
+     element's label names it */
   .base {
+    --asd14-spinner-cells: 1;
+    --asd14-spinner-scale: 1;
+
     display: inline-block;
-    width: var(--asd14-unit-column);
-    height: var(--asd14-unit-row);
+    width: calc(
+      var(--asd14-spinner-cells) * var(--asd14-spinner-scale) *
+        var(--asd14-unit-column)
+    );
+    height: calc(var(--asd14-spinner-scale) * var(--asd14-unit-row));
     font-family: var(--asd14-font-mono);
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
     vertical-align: top;
-    color: var(--asd14-fg-tertiary);
+    /* `tone` sets `data-asd14-tone`, which sets `--asd14-tone` */
+    color: var(--asd14-tone, var(--asd14-fg-tertiary));
+  }
+
+  .size-lg {
+    --asd14-spinner-scale: 2;
+
+    font-size: var(--asd14-font-size-mono-double);
+    line-height: calc(2 * var(--asd14-unit-row));
   }
 
   /* The frames and the speeds of cli-spinners, by sindresorhus, MIT. Each
@@ -48,6 +63,38 @@
     75.0%,
     100% {
       content: "▗" / "";
+    }
+  }
+
+  .variant-box-bounce-2::before {
+    content: "▌" / "";
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .variant-box-bounce-2::before {
+      animation: box-bounce-2 400ms infinite;
+    }
+  }
+
+  @keyframes box-bounce-2 {
+    0.0%,
+    24.99% {
+      content: "▌" / "";
+    }
+
+    25.0%,
+    49.99% {
+      content: "▀" / "";
+    }
+
+    50.0%,
+    74.99% {
+      content: "▐" / "";
+    }
+
+    75.0%,
+    100% {
+      content: "▄" / "";
     }
   }
 
@@ -165,35 +212,148 @@
     }
   }
 
-  .variant-box-bounce-2::before {
-    content: "▌" / "";
+  .variant-dots-2::before {
+    content: "⣾" / "";
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .variant-box-bounce-2::before {
-      animation: box-bounce-2 400ms infinite;
+    .variant-dots-2::before {
+      animation: dots-2 640ms infinite;
     }
   }
 
-  @keyframes box-bounce-2 {
+  @keyframes dots-2 {
     0.0%,
+    12.49% {
+      content: "⣾" / "";
+    }
+
+    12.5%,
     24.99% {
-      content: "▌" / "";
+      content: "⣽" / "";
     }
 
     25.0%,
+    37.49% {
+      content: "⣻" / "";
+    }
+
+    37.5%,
     49.99% {
-      content: "▀" / "";
+      content: "⢿" / "";
     }
 
     50.0%,
+    62.49% {
+      content: "⡿" / "";
+    }
+
+    62.5%,
     74.99% {
-      content: "▐" / "";
+      content: "⣟" / "";
     }
 
     75.0%,
+    87.49% {
+      content: "⣯" / "";
+    }
+
+    87.5%,
     100% {
-      content: "▄" / "";
+      content: "⣷" / "";
+    }
+  }
+
+  .variant-bouncing-bar::before {
+    content: "[    ]" / "";
+  }
+
+  .variant-bouncing-bar {
+    --asd14-spinner-cells: 6;
+
+    white-space: pre;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .variant-bouncing-bar::before {
+      animation: bouncing-bar 1200ms infinite;
+    }
+  }
+
+  @keyframes bouncing-bar {
+    0.0%,
+    6.66% {
+      content: "[    ]" / "";
+    }
+
+    6.67%,
+    13.32% {
+      content: "[=   ]" / "";
+    }
+
+    13.33%,
+    19.99% {
+      content: "[==  ]" / "";
+    }
+
+    20.0%,
+    26.66% {
+      content: "[=== ]" / "";
+    }
+
+    26.67%,
+    33.32% {
+      content: "[ ===]" / "";
+    }
+
+    33.33%,
+    39.99% {
+      content: "[  ==]" / "";
+    }
+
+    40.0%,
+    46.66% {
+      content: "[   =]" / "";
+    }
+
+    46.67%,
+    53.32% {
+      content: "[    ]" / "";
+    }
+
+    53.33%,
+    59.99% {
+      content: "[   =]" / "";
+    }
+
+    60.0%,
+    66.66% {
+      content: "[  ==]" / "";
+    }
+
+    66.67%,
+    73.32% {
+      content: "[ ===]" / "";
+    }
+
+    73.33%,
+    79.99% {
+      content: "[====]" / "";
+    }
+
+    80.0%,
+    86.66% {
+      content: "[=== ]" / "";
+    }
+
+    86.67%,
+    93.32% {
+      content: "[==  ]" / "";
+    }
+
+    93.33%,
+    100% {
+      content: "[=   ]" / "";
     }
   }
 }
