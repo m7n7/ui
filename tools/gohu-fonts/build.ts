@@ -2,7 +2,7 @@
  * Build the web fonts of `src/design-system/2_tokens/fonts/` that trace the
  * Gohu bitmap font, one square per lit pixel, on the 8×16px cell:
  *
- * - Cell Lines: the line, block and shape glyphs
+ * - Cell Lines: the line, block, shape and braille glyphs
  * - Gohu, regular and bold: every glyph, a code font
  *
  * Run it with `npm run build:gohu-fonts`.
@@ -37,6 +37,24 @@ const SHAPES = [
   0x20_22, 0x21_90, 0x21_91, 0x21_92, 0x21_93, 0x25_b2, 0x25_b6, 0x25_bc,
   0x25_c0, 0x25_c6, 0x25_ca, 0x25_cb, 0x26_65,
 ]
+// Braille, which Gohu lacks. Bit N of the offset from U+2800 lights dot
+// N + 1: its column and row on a grid of 2 by 4 dots
+const BRAILLE_START = 0x28_00
+// The braille glyphs Spinner's `dots-2` turns through: ⡿ ⢿ ⣟ ⣯ ⣷ ⣻ ⣽ ⣾
+const BRAILLE = [
+  0x28_7f, 0x28_bf, 0x28_df, 0x28_ef, 0x28_f7, 0x28_fb, 0x28_fd, 0x28_fe,
+]
+const BRAILLE_DOTS = [
+  [0, 0],
+  [0, 1],
+  [0, 2],
+  [1, 0],
+  [1, 1],
+  [1, 2],
+  [0, 3],
+  [1, 3],
+] as const
+const FULL_BLOCK = 0x25_88
 const GOHU_URL = "https://github.com/hchargois/gohufont"
 const FONTS_DIR = path.join(
   import.meta.dirname,
@@ -158,17 +176,65 @@ const toOutlineGlyph = (glyph: BdfGlyph, { shift }: { shift: number }): Glyph =>
   })
 
 /**
- * Pick the glyphs of Cell Lines from a BDF font: the box drawing and block
- * glyphs it has, filled to the cell's rows, and every shape.
- *
- * @throws {RangeError} When the font lacks a shape
+ * Check whether a pixel of a cell, as a column or a row, falls in a dot: the
+ * 2 middle pixels of each step of 4, so the dots of the next cell stay 2
+ * pixels apart
  */
-const pickCellLinesGlyphs = (bdf: BdfFont): BdfGlyph[] => [
-  ...bdf.glyphs
-    .filter(glyph => isBoxOrBlock(glyph.codePoint))
-    .map(glyph => toLineFilledGlyph(glyph)),
-  ...SHAPES.map(codePoint => getBdfGlyph(bdf, codePoint)),
-]
+const isInDot = (pixel: number): boolean => pixel % 4 === 1 || pixel % 4 === 2
+
+/**
+ * Draw a braille glyph on `box`, the cell's 8 columns and 16 rows: dots of 2
+ * by 2 pixels, 4 pixels apart.
+ *
+ * @example
+ * toBrailleGlyph(0x28_01, { box }) // => "⠁", the top left dot
+ */
+const toBrailleGlyph = (
+  codePoint: number,
+  { box }: { box: BdfGlyph["box"] }
+): BdfGlyph => {
+  const offset = codePoint - BRAILLE_START
+  const litDots = BRAILLE_DOTS.filter(
+    (_, bit) => Math.floor(offset / 2 ** bit) % 2 === 1
+  )
+
+  return {
+    codePoint,
+    advance: box.width,
+    box,
+    rows: Array.from({ length: box.height }, (_, y) =>
+      Array.from(
+        { length: box.width },
+        (_, x) =>
+          isInDot(x) &&
+          isInDot(y) &&
+          litDots.some(
+            ([column, row]) =>
+              column === Math.floor(x / 4) && row === Math.floor(y / 4)
+          )
+      )
+    ),
+  }
+}
+
+/**
+ * Pick the glyphs of Cell Lines from a BDF font: the box drawing and block
+ * glyphs it has, filled to the cell's rows, every shape, and the braille
+ * glyphs of Spinner, drawn on the cell of `█`.
+ *
+ * @throws {RangeError} When the font lacks a shape, or `█`
+ */
+const pickCellLinesGlyphs = (bdf: BdfFont): BdfGlyph[] => {
+  const cell = toLineFilledGlyph(getBdfGlyph(bdf, FULL_BLOCK)).box
+
+  return [
+    ...bdf.glyphs
+      .filter(glyph => isBoxOrBlock(glyph.codePoint))
+      .map(glyph => toLineFilledGlyph(glyph)),
+    ...SHAPES.map(codePoint => getBdfGlyph(bdf, codePoint)),
+    ...BRAILLE.map(codePoint => toBrailleGlyph(codePoint, { box: cell })),
+  ]
+}
 
 /**
  * Pick every glyph of a BDF font, with the box drawing and block glyphs filled

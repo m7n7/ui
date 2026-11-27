@@ -106,10 +106,12 @@
   src: url("./fonts/CellLines-Regular.woff2") format("woff2");
   /* Box drawing and block elements, then the shapes and arrows Gohu draws
      in full pixels, where the text fonts smear them: • ← ↑ → ↓ ▲ ▶ ▼ ◀,
-     with their tips on the CSS lines, ◆ ◊ ○ and ♥ */
+     with their tips on the CSS lines, ◆ ◊ ○ and ♥, then the braille of
+     Spinner's dots-2, which no text font of the kit draws */
   unicode-range:
     U+2022, U+2190-2193, U+2500-259F, U+25B2, U+25B6, U+25BC, U+25C0, U+25C6,
-    U+25CA, U+25CB, U+2665;
+    U+25CA, U+25CB, U+2665, U+287F, U+28BF, U+28DF, U+28EF, U+28F7, U+28FB,
+    U+28FD, U+28FE;
   font-display: block;
 }
 
