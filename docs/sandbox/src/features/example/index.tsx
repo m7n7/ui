@@ -1,10 +1,38 @@
-import { Checkbox, CodeBlock, GridBox, Tabs } from "@asd14/ui"
+import {
+  Checkbox,
+  CodeBlock,
+  FileCodeIcon,
+  GridBox,
+  PaintbrushIcon,
+  Tabs,
+  TerminalIcon,
+} from "@asd14/ui"
 import type { CodeLanguage } from "@asd14/ui"
 import { useSettings } from "@self/features/settings/index.ts"
 import { useState } from "react"
 import type { FC, ReactNode } from "react"
 
 import css from "./index.module.css"
+
+/**
+ * Name a code tab by its language, after an icon: a paintbrush for CSS, a
+ * terminal for a shell command, a source file for every other language.
+ *
+ * @example
+ * <TabLabel language="css" /> // => the paintbrush, then "CSS"
+ */
+const TabLabel: FC<{ language: CodeLanguage }> = ({ language }) => (
+  <>
+    {language === "css" ? (
+      <PaintbrushIcon />
+    ) : language === "sh" ? (
+      <TerminalIcon />
+    ) : (
+      <FileCodeIcon />
+    )}{" "}
+    {language.toUpperCase()}
+  </>
+)
 
 /** A file of an example, shown in a tab of its own */
 type ExampleFile = {
@@ -26,7 +54,8 @@ type ExampleProps = {
   /**
    * The usage the example teaches, written by hand as valid TSX the reader can
    * copy, eg. `<CheckIcon />`. Include the state it needs, eg. a `useState`.
-   * The CodeBlock shows it without the whitespace around it. Pass a list of
+   * The CodeBlock shows it without the whitespace around it, in a tab named
+   * TSX. Pass a list of
    * files for an example of several, eg. a component and its CSS module: each
    * file takes a tab, named by its language, and its CodeBlock names the file
    */
@@ -49,7 +78,7 @@ type ExampleProps = {
  * One example in two Tabs, on a bar. The "View" tab shows the children in a
  * GridBox, in the grid style of the settings, with a "Grid" checkbox in the
  * toolbar.
- * The "Code" tab shows `code`. The page writes the heading and the text
+ * The "TSX" tab shows `code`. The page writes the heading and the text
  * above it.
  *
  * @example
@@ -104,13 +133,13 @@ const Example: FC<ExampleProps> = ({
           ? [
               {
                 value: "code",
-                label: "Code",
+                label: <TabLabel language="tsx" />,
                 content: <CodeBlock>{code.trim()}</CodeBlock>,
               },
             ]
           : code.map(file => ({
               value: file.name,
-              label: (file.language ?? "tsx").toUpperCase(),
+              label: <TabLabel language={file.language ?? "tsx"} />,
               content: (
                 <CodeBlock language={file.language} title={file.name}>
                   {file.code.trim()}
