@@ -7,7 +7,7 @@ import type { LinkLabels } from "./labels.js"
 import css from "./link.module.css"
 import { cn } from "../../utils/cn.js"
 import type { ButtonSize } from "../button/button.js"
-import { LinkExternalIcon } from "../icon/link-external-icon.js"
+import { LinkExternalIcon } from "../icon/index.js"
 import type { Tone } from "../types.js"
 
 /**

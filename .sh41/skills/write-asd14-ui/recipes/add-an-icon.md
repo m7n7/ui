@@ -8,23 +8,24 @@ Lines and the code or prose font draw those.
 1. Find the 16px Octicon, eg. `copy`
 2. Copy its paths from `@primer/octicons`, installed in a scratch folder. Add no
    icon package to the kit
-3. Create `src/components/icon/<name>-icon.tsx`, where `Icon` draws the paths
-4. Export it from `src/components/index.ts`
+3. Create `src/components/icon/ui/octicons/<name>-icon.tsx`, where `Icon` draws
+   the paths. A brand logo from Simple Icons goes in `ui/simple-icons/` instead
+4. Export it from `src/components/icon/index.ts`
 5. Add it to `OCTICONS`, the list of the Icons page, in
    `src/components/icon/docs/ui/octicons/index.tsx`
 
-- Keep `OCTICONS-LICENSE.txt` next to the icons
+- Keep each source's license next to its icons, eg. `OCTICONS-LICENSE.txt`
 - The why of one file per icon:
   `docs/decisions/09.draw-icons-as-svg-components.md`
 
 ## Example: CopyIcon
 
 ```tsx
-// src/components/icon/copy-icon.tsx
+// src/components/icon/ui/octicons/copy-icon.tsx
 import type { FC } from "react"
 
-import { Icon } from "./icon.js"
-import type { OcticonProps } from "./icon.js"
+import { Icon } from "../icon.js"
+import type { OcticonProps } from "../icon.js"
 
 /**
  * Draw the Octicon `copy` as an inline SVG.
@@ -47,6 +48,6 @@ export { CopyIcon }
 ```
 
 ```ts
-// src/components/index.ts
-export * from "./icon/copy-icon.js"
+// src/components/icon/index.ts
+export * from "./ui/octicons/copy-icon.js"
 ```

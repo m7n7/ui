@@ -6,8 +6,7 @@ import { PASSWORD_INPUT_LABELS } from "./labels.js"
 import type { PasswordInputLabels } from "./labels.js"
 import css from "./password-input.module.css"
 import { cn } from "../../utils/cn.js"
-import { EyeClosedIcon } from "../icon/eye-closed-icon.js"
-import { EyeIcon } from "../icon/eye-icon.js"
+import { EyeClosedIcon, EyeIcon } from "../icon/index.js"
 import type { InputProps } from "../input/input.js"
 
 /**

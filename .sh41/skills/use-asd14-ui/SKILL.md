@@ -277,13 +277,14 @@ Paths are relative to the package root: the `@asd14/ui` source repo, or
 **`dist/`**:
 
 - `index.d.ts`: the root export, `components/index.d.ts`
-- `components/index.d.ts`: one line per component and icon, and the theme
+- `components/index.d.ts`: one line per component, the icons and the theme
+- `components/icon/index.d.ts`: `Icon`, and one line per icon
 - `components/theme/index.d.ts`: `ThemeProvider`, `ThemeScope`, `useTheme`,
   `useThemeTokens` and the names of the themes and the fonts
 - `components/<folder>/<name>.d.ts`: the props, the defaults and an example of
   each component, eg. `components/box/box.d.ts`
-- `components/icon/<name>-icon.d.ts`: one file per icon, eg.
-  `components/icon/gear-icon.d.ts` for `GearIcon`
+- `components/icon/ui/octicons/<name>-icon.d.ts`: one file per icon, eg.
+  `components/icon/ui/octicons/gear-icon.d.ts` for `GearIcon`
 - `hooks/<folder>/hook.d.ts`: the result and an example of each hook, eg.
   `hooks/local-state/hook.d.ts`
 - `glyphs/<set>.d.ts`: the glyphs of `GLYPHS`, by set, eg. `glyphs/lines.d.ts`

@@ -9,7 +9,7 @@ import { COMBOBOX_LABELS } from "./labels.js"
 import type { ComboboxLabels } from "./labels.js"
 import { usePortalContainer } from "../../hooks/portal/hook.js"
 import { cn } from "../../utils/cn.js"
-import { TriangleDownIcon } from "../icon/triangle-down-icon.js"
+import { TriangleDownIcon } from "../icon/index.js"
 import { usePopupPosition } from "../popover/use-popup-position.js"
 
 type ComboboxItem = {

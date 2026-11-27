@@ -3,11 +3,13 @@ import type { FC, ReactNode } from "react"
 import css from "./callout.module.css"
 import { cn } from "../../utils/cn.js"
 import { Box } from "../box/box.js"
-import { AlertIcon } from "../icon/alert-icon.js"
-import { InfoIcon } from "../icon/info-icon.js"
-import { LightBulbIcon } from "../icon/light-bulb-icon.js"
-import { ReportIcon } from "../icon/report-icon.js"
-import { StopIcon } from "../icon/stop-icon.js"
+import {
+  AlertIcon,
+  InfoIcon,
+  LightBulbIcon,
+  ReportIcon,
+  StopIcon,
+} from "../icon/index.js"
 import type { Tone } from "../types.js"
 
 type CalloutVariant = "note" | "tip" | "important" | "warning" | "caution"
