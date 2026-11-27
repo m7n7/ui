@@ -21,14 +21,14 @@ radii, font sizes, line heights and transitions from the tokens only; an
 opacity of 0 or 1; no space-between; no unit in a padding, a margin or a gap
 -->
 
-A part of @asd14/ui, the kit: a token, a theme, a component or a sandbox page.
-Each part sits on a grid of cells, each one column 8px wide and one row 16px
-tall, and looks the same in every theme. Each theme has a dark and a light color
+A part of @asd14/ui, the kit: a token, a theme, a component or a docs page. Each
+part sits on a grid of cells, each one column 8px wide and one row 16px tall,
+and looks the same in every theme. Each theme has a dark and a light color
 scheme. It is not a screen of an app that uses the kit.
 
 ## Input
 
-1. The part to add or change, and the screen of the sandbox or of an app that
+1. The part to add or change, and the screen of the docs site or of an app that
    needs it
    - Without it, stop and ask the User
 
@@ -104,7 +104,7 @@ src/
 │   └── theme/             # ThemeProvider, ThemeScope, useTheme, useThemeTokens
 ├── hooks/                 # eg. useLocalState, useCSSVariables, PortalContainerProvider
 └── glyphs/                # the glyph sets, eg. GLYPHS.lines
-docs/sandbox/src/
+docs/site/src/
 ├── index.router.tsx       # each page's route
 ├── utils/pages.ts         # PAGE_METAS: each page's META, by its route id
 ├── pages/<name>/          # one page per component or foundation, and its meta.ts
@@ -115,9 +115,9 @@ docs/sandbox/src/
 
 ## Conventions
 
-- When the sandbox or an app needs a component another could reuse, build it in
-  the kit first, as a primitive without their nouns. Then import it, eg.
-  `GridBox`, which the sandbox examples use
+- When the docs site or an app needs a component another could reuse, build it
+  in the kit first, as a primitive without their nouns. Then import it, eg.
+  `GridBox`, which the docs examples use
 - The kit's prefix is `asd14`: `--asd14-*` tokens, `data-asd14-*` attributes and
   `ASD14<Name>` display names, eg. `ASD14Tag`
   - It keeps the kit's names apart from the app's, eg. in React DevTools
@@ -167,8 +167,8 @@ docs/sandbox/src/
   The keys inside it stay camelCase, eg. `GLYPHS.lines.cornerTopLeft`
 - Offer both modes: `value` with `onChange`, or `defaultValue`, and `isX` with
   `onChange`, or `defaultIsX`
-- Add a component with its sandbox page, in the shape of the Button page: one
-  prop per section, each example a file in `examples/` loaded with `?raw`
+- Add a component with its docs page, in the shape of the Button page: one prop
+  per section, each example a file in `examples/` loaded with `?raw`
 - On a page, show an icon in parentheses after its name, eg.
   `` `LinkExternalIcon` (<LinkExternalIcon />) ``. A JSDoc keeps the bare name
 - Leave the background of a container to its content, eg. the Tabs panel sets
@@ -183,12 +183,12 @@ docs/sandbox/src/
 
 Open the one for the part you add or change.
 
-| Tutorial                                                 | The part                                  |
-| :------------------------------------------------------- | :---------------------------------------- |
-| [add-a-token.md](tutorials/add-a-token.md)               | a token of level 1, 3 or 4                |
-| [add-a-theme.md](tutorials/add-a-theme.md)               | a theme: its 28 colors and its overrides  |
-| [add-a-component.md](tutorials/add-a-component.md)       | a component: its module, cells and tokens |
-| [add-a-sandbox-page.md](tutorials/add-a-sandbox-page.md) | a page of the docs sandbox                |
+| Tutorial                                           | The part                                  |
+| :------------------------------------------------- | :---------------------------------------- |
+| [add-a-token.md](tutorials/add-a-token.md)         | a token of level 1, 3 or 4                |
+| [add-a-theme.md](tutorials/add-a-theme.md)         | a theme: its 28 colors and its overrides  |
+| [add-a-component.md](tutorials/add-a-component.md) | a component: its module, cells and tokens |
+| [add-a-docs-page.md](tutorials/add-a-docs-page.md) | a page of the docs site                   |
 
 ## Recipes
 
@@ -203,15 +203,15 @@ Open one as well, when the problem matches.
 
 ## Verify
 
-- [ ] Build the kit once, then run the two watches and the sandbox, each in its
-      own shell. The sandbox imports the kit from `dist/`, so an edit in `src/`
-      shows only through the watches
+- [ ] Build the kit once, then run the two watches and the docs site, each in
+      its own shell. The docs site imports the kit from `dist/`, so an edit in
+      `src/` shows only through the watches
 
   ```sh
   npm run build
   npm run watch:js   # the components and their modules
   npm run watch:css  # the design-system CSS
-  npm start          # the sandbox
+  npm start          # the docs site
   ```
 
 - [ ] Open the page of the part in each theme and both schemes, with the Grid

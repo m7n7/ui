@@ -1,8 +1,8 @@
 # Show a data flow
 
-An example of a sandbox page that renders data as an app gets it: the shape an
-API returns, and the transform to the props of the component. It is not an
-example with literal props.
+An example of a docs page that renders data as an app gets it: the shape an API
+returns, and the transform to the props of the component. It is not an example
+with literal props.
 
 ## Steps
 
@@ -18,14 +18,14 @@ example with literal props.
 ## Example: OntologiesExample
 
 ```text
-docs/sandbox/src/pages/iso-stack/examples/ontologies/
+docs/site/src/pages/iso-stack/examples/ontologies/
 ├── index.tsx               # OntologiesExample
 ├── data.ts                 # ONTOLOGIES, as the builder's API returns them
 └── utils/to-iso-stack.tsx  # toIsoStack: the ontologies to the props of IsoStack
 ```
 
 ```tsx
-// docs/sandbox/src/pages/iso-stack/examples/ontologies/index.tsx
+// docs/site/src/pages/iso-stack/examples/ontologies/index.tsx
 import { IsoStack } from "@asd14/ui"
 import { Example } from "@self/features/example/index.tsx"
 import type { FC } from "react"

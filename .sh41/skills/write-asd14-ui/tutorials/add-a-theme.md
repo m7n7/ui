@@ -12,7 +12,7 @@ The why: `docs/decisions/02.hold-theme-in-root.md` and
 src/design-system/2_tokens/themes/<name>.css           # the theme
 src/design-system/index.css                            # imports it
 src/components/theme/utils/themes.ts                   # THEMES lists it, with its label
-docs/sandbox/src/pages/themes/ui/theme-tabs/index.tsx  # THEME_SOURCES shows its file
+docs/site/src/pages/themes/ui/theme-tabs/index.tsx  # THEME_SOURCES shows its file
 ```
 
 ## Literate style example
@@ -106,7 +106,7 @@ Each section writes the next lines of `gruvbox.css`.
 
 - Import the file into the `asd14.tokens` layer, then list it in `THEMES`, with
   its label
-- Add its file to the sandbox's `THEME_SOURCES`: the typecheck fails until you
+- Add its file to the docs site's `THEME_SOURCES`: the typecheck fails until you
   do
 
 ```css
@@ -125,7 +125,7 @@ const THEMES = [
 ```
 
 ```tsx
-// docs/sandbox/src/pages/themes/ui/theme-tabs/index.tsx
+// docs/site/src/pages/themes/ui/theme-tabs/index.tsx
 import gruvboxCss from "../../../../../../../src/design-system/2_tokens/themes/gruvbox.css?raw"
 
 const THEME_SOURCES: Record<KitThemeName, string> = {

@@ -16,7 +16,7 @@ one component reads. It is not a palette color: a theme sets those.
 ### 2. The token
 
 - Write a comment above the token that says what it is for. The Tokens page of
-  the sandbox shows it
+  the docs site shows it
 
 #### 2.1. Level 1: a size or a font
 
@@ -103,7 +103,7 @@ one component reads. It is not a palette color: a theme sets those.
   module
 
 ```tsx
-// docs/sandbox/src/pages/tokens/index.tsx
+// docs/site/src/pages/tokens/index.tsx
 const ROLES = [
   "accent",
   "success",

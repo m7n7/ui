@@ -5,10 +5,10 @@ import {
   getIgnorePatterns,
 } from "@asd14/eslint-config/react"
 
-const SRC_FILES = ["src/**/*.{ts,tsx}", "docs/sandbox/src/**/*.{ts,tsx}"]
+const SRC_FILES = ["src/**/*.{ts,tsx}", "docs/site/src/**/*.{ts,tsx}"]
 const TEST_FILES = [
   "src/**/*.test.{ts,tsx}",
-  "docs/sandbox/src/**/*.test.{ts,tsx}",
+  "docs/site/src/**/*.test.{ts,tsx}",
 ]
 const DEV_FILES = [
   "eslint.config.js",

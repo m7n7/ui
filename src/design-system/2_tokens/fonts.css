@@ -96,7 +96,7 @@
  *
  * The range leaves out U+0020, so the text font stays the first available
  * font and sets the line. Gohu lacks some glyphs of the range, eg. `┄`, and
- * the text font draws those. The docs sandbox lists each drawing glyph and
+ * the text font draws those. The docs site lists each drawing glyph and
  * its font on the Icons page
  */
 @font-face {
