@@ -3,24 +3,40 @@
 
 @layer asd14.components {
   /**
- * Tri-State Switch Styles
- *
- * A track with three positions and a thumb that slides to the checked one
+ * A track of segments, 4 columns each, and a thumb that slides to the picked
+ * one. The segments flow into columns, so the track takes any count
  */
 
   .base {
     position: relative;
     display: inline-grid;
-    grid-template-columns: repeat(3, calc(4 * var(--asd14-unit-column)));
-    height: calc(2 * var(--asd14-unit-row));
+    grid-auto-flow: column;
+    grid-auto-columns: var(--asd14-segmented-width);
     background-color: var(--asd14-bg-tertiary);
+  }
+
+  /* The heights of Button's sizes, so the control lines up with a button in a
+   row. A segment widens with the large size, as a large button's padding */
+  .size-sm {
+    --asd14-segmented-width: calc(4 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+  }
+
+  .size-default {
+    --asd14-segmented-width: calc(4 * var(--asd14-unit-column));
+    height: calc(2 * var(--asd14-unit-row));
+  }
+
+  .size-lg {
+    --asd14-segmented-width: calc(6 * var(--asd14-unit-column));
+    height: calc(3 * var(--asd14-unit-row));
   }
 
   .thumb {
     position: absolute;
     top: 0;
     left: 0;
-    width: calc(4 * var(--asd14-unit-column));
+    width: var(--asd14-segmented-width);
     height: 100%;
     background-color: var(--asd14-bg-primary);
   }
@@ -28,17 +44,8 @@
   @media (prefers-reduced-motion: no-preference) {
     .thumb {
       transition: var(--asd14-transition-fast);
-      transition-property: transform;
+      transition-property: translate;
     }
-  }
-
-  /* The checked radio moves the thumb. The labels are the 2nd and 3rd of type */
-  .base:has(.option:nth-of-type(2) .input:checked) .thumb {
-    transform: translateX(100%);
-  }
-
-  .base:has(.option:nth-of-type(3) .input:checked) .thumb {
-    transform: translateX(200%);
   }
 
   .option {

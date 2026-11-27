@@ -20,6 +20,7 @@ import { META as POWERLINE_META } from "@self/pages/powerline/meta.ts"
 import { META as PROSE_META } from "@self/pages/prose/meta.ts"
 import { META as RADIO_META } from "@self/pages/radio/meta.ts"
 import { META as RESPONSIVENESS_META } from "@self/pages/responsiveness/meta.ts"
+import { META as SEGMENTED_CONTROL_META } from "@self/pages/segmented-control/meta.ts"
 import { META as SIDEBAR_META } from "@self/pages/sidebar/meta.ts"
 import { META as TABLE_META } from "@self/pages/table/meta.ts"
 import { META as TABS_META } from "@self/pages/tabs/meta.ts"
@@ -28,7 +29,6 @@ import { META as TEXTAREA_META } from "@self/pages/textarea/meta.ts"
 import { META as THEMES_META } from "@self/pages/themes/meta.ts"
 import { META as TOKENS_META } from "@self/pages/tokens/meta.ts"
 import { META as TREE_META } from "@self/pages/tree/meta.ts"
-import { META as TRI_STATE_SWITCH_META } from "@self/pages/tri-state-switch/meta.ts"
 import { META as TYPE_META } from "@self/pages/type/meta.ts"
 
 import type { PageMeta } from "./page-meta.ts"
@@ -62,7 +62,7 @@ const PAGE_METAS = {
   passwordInput: PASSWORD_INPUT_META,
   radio: RADIO_META,
   textarea: TEXTAREA_META,
-  triStateSwitch: TRI_STATE_SWITCH_META,
+  segmentedControl: SEGMENTED_CONTROL_META,
   callout: CALLOUT_META,
   codeBlock: CODE_BLOCK_META,
   heading: HEADING_META,

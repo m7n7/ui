@@ -11,7 +11,7 @@ import { ThemeTabs } from "./ui/theme-tabs/index.tsx"
 
 ## In code
 
-`useTheme` lists `availableThemes`, the themes the `ThemeProvider` offers. The tabs read the theme in use and set it. The toolbar holds the sandbox's scheme switch: a `TriStateSwitch` over the scheme of `useTheme`.
+`useTheme` lists `availableThemes`, the themes the `ThemeProvider` offers. The tabs read the theme in use and set it. The toolbar holds the sandbox's scheme switch: a `SegmentedControl` over the scheme of `useTheme`.
 
 ```tsx title="theme-tabs.tsx"
 import { Tabs, useTheme } from "@asd14/ui"

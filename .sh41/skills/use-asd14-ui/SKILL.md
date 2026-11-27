@@ -62,7 +62,7 @@ Tailwind, no CSS-in-JS and no blur.
 - Let the user pick a theme, a scheme or a font: a picker over
   `availableThemes`, `availableColorSchemes`, `availableCodeFonts` or
   `availableProseFonts` from `useTheme`, eg. `Tabs`, `RadioGroup` or
-  `TriStateSwitch`:\
+  `SegmentedControl`:\
   `tabs={availableThemes.map(({ name, label }) => ({ value: name, label, content }))}`
 - Draw a part in another theme or scheme, eg. a preview:\
   `<ThemeScope theme="{{flexoki}}" colorScheme="{{light}}">{{…}}</ThemeScope>`

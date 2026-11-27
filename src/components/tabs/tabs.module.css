@@ -66,9 +66,14 @@
     white-space: nowrap;
   }
 
-  .tab:not([data-active]):hover {
+  .tab:not([data-active], [data-disabled]):hover {
     background-color: var(--asd14-bg-hover);
     color: var(--asd14-fg-hover);
+  }
+
+  .tab[data-disabled] {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
   }
 
   /* The reverse fill of Box's `reverse` title and the Dialog's title badge.

@@ -7,10 +7,16 @@ import { cn } from "../../utils/cn.js"
 type TabsItem<TValue extends string = string> = {
   /** Key of the tab, unique in the list */
   value: TValue
-  /** Text of the tab */
-  label: string
+  /** The tab's label, eg. text, or an icon and text */
+  label: ReactNode
   /** The panel, shown while the tab is selected */
   content: ReactNode
+  /**
+   * Whether the user cannot select the tab
+   *
+   * @default false
+   */
+  disabled?: boolean
 }
 
 type TabsVariant = "line" | "bar"
@@ -106,7 +112,8 @@ const Tabs = <TValue extends string = string>({
           <BaseTabs.Tab
             key={tab.value}
             className={cn(css["tab"], variant === "line" && "pxb-1-top")}
-            value={tab.value}>
+            value={tab.value}
+            disabled={tab.disabled}>
             {tab.label}
           </BaseTabs.Tab>
         ))}

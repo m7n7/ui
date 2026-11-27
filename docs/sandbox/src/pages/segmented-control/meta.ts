@@ -1,8 +1,8 @@
 import type { PageMeta } from "@self/utils/page-meta.ts"
 
 const META: PageMeta = {
-  title: "TriStateSwitch",
-  path: "/tri-state-switch",
+  title: "SegmentedControl",
+  path: "/segmented-control",
   group: "Components :: Forms",
 }
 

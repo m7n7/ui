@@ -154,6 +154,12 @@
     font-weight: var(--asd14-font-weight-bold);
   }
 
+  /* A disabled item stays in the list, dimmed. The user cannot pick it */
+  .item[data-disabled] {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
+  }
+
   .item-label {
     flex: 1;
   }

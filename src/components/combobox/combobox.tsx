@@ -15,6 +15,12 @@ type ComboboxItem = {
   value: string
   /** Visible name of the item. The query matches it */
   label: string
+  /**
+   * Whether the user cannot pick the item. It stays in the list, dimmed
+   *
+   * @default false
+   */
+  disabled?: boolean
 }
 
 type ComboboxGroup = {
@@ -83,8 +89,7 @@ const toEntryGroups = (groups: readonly ComboboxGroup[]): EntryGroup[] =>
   groups.map(group => ({
     label: group.label ?? "",
     items: group.items.map(item => ({
-      value: item.value,
-      label: item.label,
+      ...item,
       group: group.label ?? "",
       indexes: [],
     })),
@@ -358,7 +363,8 @@ const Combobox: FC<ComboboxProps> = props => {
                       <BaseCombobox.Item
                         key={entry.value}
                         className={css["item"]}
-                        value={entry}>
+                        value={entry}
+                        disabled={entry.disabled}>
                         <span className={css["item-label"]}>
                           {markLetters(entry.label, entry.indexes)}
                         </span>

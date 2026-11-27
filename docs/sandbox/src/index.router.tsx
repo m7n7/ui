@@ -24,6 +24,7 @@ import { PowerlinePage } from "@self/pages/powerline/index.tsx"
 import ProsePage from "@self/pages/prose/index.mdx"
 import RadioPage from "@self/pages/radio/index.mdx"
 import ResponsivenessPage from "@self/pages/responsiveness/index.mdx"
+import SegmentedControlPage from "@self/pages/segmented-control/index.mdx"
 import SidebarPage from "@self/pages/sidebar/index.mdx"
 import TablePage from "@self/pages/table/index.mdx"
 import { TabsPage } from "@self/pages/tabs/index.tsx"
@@ -32,7 +33,6 @@ import TextareaPage from "@self/pages/textarea/index.mdx"
 import ThemesPage from "@self/pages/themes/index.mdx"
 import TokensPage from "@self/pages/tokens/index.mdx"
 import TreePage from "@self/pages/tree/index.mdx"
-import TriStateSwitchPage from "@self/pages/tri-state-switch/index.mdx"
 import TypePage from "@self/pages/type/index.mdx"
 import { MDX_COMPONENTS } from "@self/ui/mdx-components/index.ts"
 import { PAGE_METAS } from "@self/utils/pages.ts"
@@ -146,8 +146,8 @@ const router = createBrowserRouter(
           element={<TextareaPage components={MDX_COMPONENTS} />}
         />
         <Route
-          path={PAGE_METAS.triStateSwitch.path}
-          element={<TriStateSwitchPage components={MDX_COMPONENTS} />}
+          path={PAGE_METAS.segmentedControl.path}
+          element={<SegmentedControlPage components={MDX_COMPONENTS} />}
         />
         <Route
           path={PAGE_METAS.callout.path}
