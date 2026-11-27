@@ -43,8 +43,8 @@ type CodeBlockProps = {
   /** File name in the title row, after the language, eg. "button.tsx" */
   title?: string
   /**
-   * The strings CodeBlock writes on its own, eg. in the language of the page.
-   * Each one left out keeps its default, from `CODE_BLOCK_LABELS`
+   * The strings CodeBlock renders. Useful for i18n and screen readers. A key
+   * left out uses its English default, from `CODE_BLOCK_LABELS`
    */
   labels?: Partial<CodeBlockLabels>
 }

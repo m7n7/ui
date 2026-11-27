@@ -14,8 +14,8 @@ import type { InputProps } from "../input/input.js"
  */
 type PasswordInputProps = Omit<InputProps, "type"> & {
   /**
-   * The strings PasswordInput writes on its own, eg. in the language of the page.
-   * Each one left out keeps its default, from `PASSWORD_INPUT_LABELS`
+   * The strings PasswordInput renders. Useful for i18n and screen readers. A
+   * key left out uses its English default, from `PASSWORD_INPUT_LABELS`
    */
   labels?: Partial<PasswordInputLabels>
 }

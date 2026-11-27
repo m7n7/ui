@@ -1,6 +1,9 @@
-/** The strings Link writes on its own */
+/** The strings Link renders */
 type LinkLabels = {
-  /** Names the icon after a text link that opens a new tab, for screen readers */
+  /**
+   * Names the icon after a text link that opens a new tab, for screen
+   * readers
+   */
   newTab: string
 }
 

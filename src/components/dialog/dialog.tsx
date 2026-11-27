@@ -28,8 +28,8 @@ type DialogProps = {
   /** Dialog calls it with `false` on Esc, a click outside or Close, and with `true` when a trigger opens it */
   onChange: (isOpen: boolean) => void
   /**
-   * The strings Dialog writes on its own, eg. in the language of the page.
-   * Each one left out keeps its default, from `DIALOG_LABELS`
+   * The strings Dialog renders. Useful for i18n and screen readers. A key left
+   * out uses its English default, from `DIALOG_LABELS`
    */
   labels?: Partial<DialogLabels>
 }

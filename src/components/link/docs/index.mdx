@@ -1,7 +1,8 @@
-import { LinkExternalIcon } from "@asd14/ui"
+import { CodeBlock, LinkExternalIcon } from "@asd14/ui"
 
 import linkCss from "../link.module.css?raw"
 import linkSource from "../link.tsx?raw"
+import labelsSource from "../labels.ts?raw"
 import { NewTab } from "./examples/new-tab.tsx"
 import newTabCode from "./examples/new-tab.tsx?raw"
 import { Sizes } from "./examples/sizes.tsx"
@@ -85,14 +86,14 @@ A link to an `http://` or `https://` URL opens in a new tab.
 
 ## Labels
 
-`labels` sets the strings Link writes on its own, eg. in the language of the
-page.
-
-- `newTab`, "Opens in a new tab" by default: names the icon after a text link that opens a new tab, for screen readers
-- A key left out keeps its English default
+`labels` sets the strings Link renders. Useful for i18n and screen readers.
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />
 </Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
 
 <ComponentTokens modules={[linkCss]} />

@@ -1,6 +1,9 @@
+import { CodeBlock } from "@asd14/ui"
+
 
 import codeBlockCss from "../code-block.module.css?raw"
 import codeBlockSource from "../code-block.tsx?raw"
+import labelsSource from "../labels.ts?raw"
 import { Languages } from "./examples/languages.tsx"
 import languagesCode from "./examples/languages.tsx?raw"
 import { Tsx } from "./examples/tsx.tsx"
@@ -33,15 +36,14 @@ them dim.
 
 ## Labels
 
-`labels` sets the strings CodeBlock writes on its own, eg. in the language of the
-page.
-
-- `copy`, "Copy" by default: names the copy button, for screen readers
-- `copied`, "Copied" by default: names the copy button after a copy
-- A key left out keeps its English default
+`labels` sets the strings CodeBlock renders. Useful for i18n and screen readers.
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />
 </Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
 
 <ComponentTokens modules={[codeBlockCss]} />

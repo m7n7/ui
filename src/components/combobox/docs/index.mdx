@@ -1,6 +1,9 @@
+import { CodeBlock } from "@asd14/ui"
+
 
 import comboboxCss from "../combobox.module.css?raw"
 import comboboxSource from "../combobox.tsx?raw"
+import labelsSource from "../labels.ts?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
 import { DisabledItem } from "./examples/disabled-item.tsx"
@@ -84,15 +87,14 @@ where the list opens next to lines of its own, eg. a table.
 
 ## Labels
 
-`labels` sets the strings Combobox writes on its own, eg. in the language of the
-page.
-
-- `trigger`, "Open list" by default: names the arrow that opens the list, for screen readers
-- `empty`, "No match" by default: shows in the list while no item matches the text
-- A key left out keeps its English default
+`labels` sets the strings Combobox renders. Useful for i18n and screen readers.
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />
 </Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
 
 <ComponentTokens modules={[comboboxCss]} />

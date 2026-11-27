@@ -37,8 +37,8 @@ type ReadMoreProps = {
   /** ReadMore calls it with the new state when the user expands or collapses */
   onChange?: (isExpanded: boolean) => void
   /**
-   * The strings ReadMore writes on its own, eg. in the language of the page.
-   * Each one left out keeps its default, from `READ_MORE_LABELS`
+   * The strings ReadMore renders. Useful for i18n. A key left out uses its
+   * English default, from `READ_MORE_LABELS`
    */
   labels?: Partial<ReadMoreLabels>
   className?: string

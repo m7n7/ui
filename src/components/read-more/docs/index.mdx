@@ -1,6 +1,9 @@
+import { CodeBlock } from "@asd14/ui"
+
 
 import readMoreCss from "../read-more.module.css?raw"
 import readMoreSource from "../read-more.tsx?raw"
+import labelsSource from "../labels.ts?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
 import { Default } from "./examples/default.tsx"
@@ -53,15 +56,14 @@ follows it.
 
 ## Labels
 
-`labels` sets the strings ReadMore writes on its own, eg. in the language of the
-page.
-
-- `more`, "See more" by default: the toggle while the content is cut
-- `less`, "See less" by default: the toggle while the content shows in full
-- A key left out keeps its English default
+`labels` sets the strings ReadMore renders. Useful for i18n.
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />
 </Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
 
 <ComponentTokens modules={[readMoreCss]} />

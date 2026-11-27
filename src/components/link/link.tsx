@@ -30,8 +30,8 @@ type LinkProps = useRender.ComponentProps<"a"> & {
    */
   tone?: Tone
   /**
-   * The strings Link writes on its own, eg. in the language of the page.
-   * Each one left out keeps its default, from `LINK_LABELS`
+   * The strings Link renders. Useful for i18n and screen readers. A key left
+   * out uses its English default, from `LINK_LABELS`
    */
   labels?: Partial<LinkLabels>
 } & (

@@ -1,6 +1,9 @@
+import { CodeBlock } from "@asd14/ui"
+
 
 import passwordInputCss from "../password-input.module.css?raw"
 import passwordInputSource from "../password-input.tsx?raw"
+import labelsSource from "../labels.ts?raw"
 import { States } from "./examples/states.tsx"
 import statesCode from "./examples/states.tsx?raw"
 import { Labels } from "./examples/labels.tsx"
@@ -22,14 +25,15 @@ A click on the eye shows the password, a second click hides it.
 
 ## Labels
 
-`labels` sets the strings PasswordInput writes on its own, eg. in the language of the
-page.
-
-- `toggle`, "Show password" by default: names the eye for screen readers. It stays the same in both states: `aria-pressed` tells whether the password shows
-- A key left out keeps its English default
+`labels` sets the strings PasswordInput renders. Useful for i18n and screen
+readers.
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />
 </Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
 
 <ComponentTokens modules={[passwordInputCss]} />

@@ -1,4 +1,4 @@
-/** The strings Dialog writes on its own */
+/** The strings Dialog renders */
 type DialogLabels = {
   /** The button in the title row that closes the window */
   close: string

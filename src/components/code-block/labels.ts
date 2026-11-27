@@ -1,4 +1,4 @@
-/** The strings CodeBlock writes on its own */
+/** The strings CodeBlock renders */
 type CodeBlockLabels = {
   /** Names the copy button, for screen readers */
   copy: string

@@ -65,8 +65,8 @@ type ComboboxProps = {
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
   "hasPopupBorder"?: boolean
   /**
-   * The strings Combobox writes on its own, eg. in the language of the page.
-   * Each one left out keeps its default, from `COMBOBOX_LABELS`
+   * The strings Combobox renders. Useful for i18n and screen readers. A key
+   * left out uses its English default, from `COMBOBOX_LABELS`
    */
   "labels"?: Partial<ComboboxLabels>
   /** The input, eg. to focus it */

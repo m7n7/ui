@@ -1,4 +1,4 @@
-/* Fixes the order of the kit's layers, if this file loads first */
+/* Sets the order of the kit's layers, when this file loads first */
 @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
@@ -63,9 +63,10 @@
 }
 
 /*
- * The CopyButton takes the top right corner: its top row is the body's top
- * padding, its right column the body's right padding. CodeBlock places its
- * child, so the rule sits in the children's layer, see docs/decisions/12
+ * The CopyButton sits in the top right corner, over the body's padding: its
+ * top row covers the top padding, its right column the right padding.
+ * CodeBlock places its child, so the rule sits in the children's layer, see
+ * docs/decisions/12
  */
 @layer asd14.children {
   .copy {

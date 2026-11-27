@@ -1,4 +1,4 @@
-/** The strings Combobox writes on its own */
+/** The strings Combobox renders */
 type ComboboxLabels = {
   /** Names the arrow that opens the list, for screen readers */
   trigger: string

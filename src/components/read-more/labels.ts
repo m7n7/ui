@@ -1,4 +1,4 @@
-/** The strings ReadMore writes on its own */
+/** The strings ReadMore renders */
 type ReadMoreLabels = {
   /** The toggle while the content is cut */
   more: string
