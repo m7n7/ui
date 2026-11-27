@@ -55,6 +55,48 @@ const BRAILLE_DOTS = [
   [1, 3],
 ] as const
 const FULL_BLOCK = 0x25_88
+// The cell's row and column that `─` and `│` draw on, once the line glyphs
+// fill the cell's 16 rows
+const LINE_ROW = 7
+const LINE_COLUMN = 3
+/**
+ * Check whether a pixel of a cell falls on a rounded corner: the line from
+ * the corner to the cell's right or left edge, and the one to its bottom or
+ * top edge, each 2 pixels short of the corner, and the diagonal pixel that
+ * joins them.
+ *
+ * @example
+ * isOnArc(4, 8, { right: true, down: true }) // => true, the joint of `╭`
+ */
+const isOnArc = (
+  x: number,
+  y: number,
+  { right, down }: { right: boolean; down: boolean }
+): boolean => {
+  const across = right ? x - LINE_COLUMN : LINE_COLUMN - x
+  const along = down ? y - LINE_ROW : LINE_ROW - y
+
+  return (
+    (y === LINE_ROW && across >= 2) ||
+    (x === LINE_COLUMN && along >= 2) ||
+    (across === 1 && along === 1)
+  )
+}
+
+// The line glyphs the build draws itself, by the pixels each lights:
+// - `┈` and `┊`: Gohu draws them as dots and dashes, from the "quadruple
+//   dash" of their names. Cell Lines draws both as dots on every odd pixel,
+//   so each meets the line's own pixel, eg. the corner of `┌`
+// - `╭`, `╮`, `╰` and `╯`: Gohu lacks them. Each turns as `┌`, `┐`, `└` and
+//   `┘` do, through a diagonal pixel, see isOnArc
+const DRAWN_LINES = new Map<number, (x: number, y: number) => boolean>([
+  [0x25_08, (x, y) => y === LINE_ROW && x % 2 === 1],
+  [0x25_0a, (x, y) => x === LINE_COLUMN && y % 2 === 1],
+  [0x25_6d, (x, y) => isOnArc(x, y, { right: true, down: true })],
+  [0x25_6e, (x, y) => isOnArc(x, y, { right: false, down: true })],
+  [0x25_6f, (x, y) => isOnArc(x, y, { right: false, down: false })],
+  [0x25_70, (x, y) => isOnArc(x, y, { right: true, down: false })],
+])
 const GOHU_URL = "https://github.com/hchargois/gohufont"
 const FONTS_DIR = path.join(
   import.meta.dirname,
@@ -218,9 +260,32 @@ const toBrailleGlyph = (
 }
 
 /**
+ * Draw a glyph on `box`, the cell's 8 columns and 16 rows, lighting the
+ * pixels `isLit` picks.
+ *
+ * @example
+ * toDrawnGlyph(0x25_08, { box, isLit: (x, y) => y === 7 }) // => a line on row 7
+ */
+const toDrawnGlyph = (
+  codePoint: number,
+  {
+    box,
+    isLit,
+  }: { box: BdfGlyph["box"]; isLit: (x: number, y: number) => boolean }
+): BdfGlyph => ({
+  codePoint,
+  advance: box.width,
+  box,
+  rows: Array.from({ length: box.height }, (_, y) =>
+    Array.from({ length: box.width }, (_, x) => isLit(x, y))
+  ),
+})
+
+/**
  * Pick the glyphs of Cell Lines from a BDF font: the box drawing and block
- * glyphs it has, filled to the cell's rows, every shape, and the braille
- * glyphs of Spinner, drawn on the cell of `█`.
+ * glyphs it has, filled to the cell's rows, the line glyphs of DRAWN_LINES,
+ * every shape, and the braille glyphs of Spinner, all drawn on the cell of
+ * `█`.
  *
  * @throws {RangeError} When the font lacks a shape, or `█`
  */
@@ -229,8 +294,14 @@ const pickCellLinesGlyphs = (bdf: BdfFont): BdfGlyph[] => {
 
   return [
     ...bdf.glyphs
-      .filter(glyph => isBoxOrBlock(glyph.codePoint))
+      .filter(
+        glyph =>
+          isBoxOrBlock(glyph.codePoint) && !DRAWN_LINES.has(glyph.codePoint)
+      )
       .map(glyph => toLineFilledGlyph(glyph)),
+    ...[...DRAWN_LINES].map(([codePoint, isLit]) =>
+      toDrawnGlyph(codePoint, { box: cell, isLit })
+    ),
     ...SHAPES.map(codePoint => getBdfGlyph(bdf, codePoint)),
     ...BRAILLE.map(codePoint => toBrailleGlyph(codePoint, { box: cell })),
   ]
