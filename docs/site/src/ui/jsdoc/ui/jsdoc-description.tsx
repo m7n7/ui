@@ -6,7 +6,7 @@ import { JSDocProse } from "./jsdoc-prose.tsx"
 type JSDocDescriptionProps = {
   /** The text of a source file, from a `?raw` import */
   source: string
-  /** The name of the declaration whose JSDoc to read, eg. `useControlledState` */
+  /** The name of the declaration whose JSDoc to read, eg. `useLocalState` */
   name: string
 }
 
@@ -16,9 +16,9 @@ type JSDocDescriptionProps = {
  * nothing.
  *
  * @example
- * import controlledStateSource from "../controlled-state.ts?raw"
+ * import localStateSource from "../local-state.ts?raw"
  *
- * <JSDocDescription source={controlledStateSource} name="useControlledState" />
+ * <JSDocDescription source={localStateSource} name="useLocalState" />
  *
  * @see {@link JSDocSummary} for the first paragraph
  * @see {@link JSDocProse} for how it shows the paragraphs and lists

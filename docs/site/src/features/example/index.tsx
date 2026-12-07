@@ -66,12 +66,13 @@ type ExampleProps = {
    */
   "children": ReactNode
   /**
-   * Whether the example draws the grid at first
+   * Whether the example draws the grid at first. The "Grid" checkbox in the
+   * toolbar changes it after that
    *
    * @default false
    */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
-  "defaultHasGrid"?: boolean
+  "hasGridAtFirst"?: boolean
   /**
    * Whether the toolbar has a "Layers" checkbox, which outlines the keyboard
    * layers in the view, eg. on a page of the keyboard feature
@@ -108,11 +109,12 @@ const Example: FC<ExampleProps> = ({
   "aria-label": ariaLabel,
   code,
   children,
-  defaultHasGrid = false,
+  hasGridAtFirst = false,
   hasLayersCheckbox = false,
 }) => {
   const [{ gridStyle }] = useSettings()
-  const [hasGrid, setHasGrid] = useState(defaultHasGrid)
+  const [tab, setTab] = useState("view")
+  const [hasGrid, setHasGrid] = useState(hasGridAtFirst)
   const [areLayersShown, setAreLayersShown] = useState(false)
 
   return (
@@ -120,7 +122,8 @@ const Example: FC<ExampleProps> = ({
       className={css["example"]}
       variant="bar"
       aria-label={ariaLabel}
-      defaultValue="view"
+      value={tab}
+      onChange={setTab}
       toolbar={
         <div className={css["controls"]}>
           {hasLayersCheckbox ? (

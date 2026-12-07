@@ -1,5 +1,6 @@
 import { CodeBlock } from "@asd14/ui"
 import { getContract } from "@self/utils/ts-parse.ts"
+import { useState } from "react"
 import type { FC } from "react"
 
 type TSTypeProps = {
@@ -30,14 +31,30 @@ type TSTypeProps = {
  *
  * @see {@link TSTypeList} for the members of an object or a tuple type
  */
-const TSType: FC<TSTypeProps> = ({ source, names, maxLines, label }) => (
-  <>
-    {label === undefined ? undefined : <p>{label}:</p>}
-    <CodeBlock language="ts" hasTitleRow={false} maxLines={maxLines}>
-      {names.map(name => getContract(source, name).text).join("\n\n")}
-    </CodeBlock>
-  </>
-)
+const TSType: FC<TSTypeProps> = ({ source, names, maxLines, label }) => {
+  const [isExpanded, setIsExpanded] = useState(false)
+  const text = names.map(name => getContract(source, name).text).join("\n\n")
+
+  return (
+    <>
+      {label === undefined ? undefined : <p>{label}:</p>}
+      {maxLines === undefined ? (
+        <CodeBlock language="ts" hasTitleRow={false}>
+          {text}
+        </CodeBlock>
+      ) : (
+        <CodeBlock
+          language="ts"
+          hasTitleRow={false}
+          maxLines={maxLines}
+          isExpanded={isExpanded}
+          onChange={setIsExpanded}>
+          {text}
+        </CodeBlock>
+      )}
+    </>
+  )
+}
 
 export { TSType }
 export type { TSTypeProps }

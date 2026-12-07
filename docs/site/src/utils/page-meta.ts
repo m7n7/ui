@@ -11,6 +11,7 @@ const GROUP_LABELS = [
   "Features :: Isometric",
   "Components :: Containers",
   "Components :: Forms",
+  "Components :: Forms :: Inputs",
   "Components :: Content",
   "Hooks",
 ] as const

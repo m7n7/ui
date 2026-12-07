@@ -13,6 +13,7 @@ import {
   useTheme,
 } from "@asd14/ui"
 import type { AvailableFont } from "@asd14/ui"
+import { useState } from "react"
 import type { FC } from "react"
 
 import css from "./index.module.css"
@@ -38,6 +39,7 @@ const GRID_STYLE_GROUPS = [
 const SettingsDialog: FC = () => {
   const [{ isDialogOpen, gridStyle }, { setIsDialogOpen, setGridStyle }] =
     useSettings()
+  const [tab, setTab] = useState<"theme" | "grid">("theme")
   const [
     {
       codeFont,
@@ -167,6 +169,8 @@ const SettingsDialog: FC = () => {
       onChange={setIsDialogOpen}>
       <Tabs
         aria-label="Settings"
+        value={tab}
+        onChange={setTab}
         tabs={[
           { value: "theme", label: "Theme", content: themeFields },
           { value: "grid", label: "Grid", content: gridFields },

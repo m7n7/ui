@@ -12,8 +12,8 @@ import { useState } from "react"
 import type { FC } from "react"
 
 /**
- * A form with one of each control. It holds the pick of the Combobox and of
- * the RadioGroup, which do not take a default.
+ * A form with one of each control. It holds the state of each control
+ * that is no native field: the Combobox, the RadioGroup and the Checkboxes.
  *
  * @example
  * <ExampleForm />
@@ -21,6 +21,9 @@ import type { FC } from "react"
 const ExampleForm: FC = () => {
   const [font, setFont] = useState<string | undefined>("jetbrains-mono")
   const [scheme, setScheme] = useState<string | undefined>("system")
+  const [isShadowCast, setIsShadowCast] = useState(true)
+  const [isGridDrawn, setIsGridDrawn] = useState(false)
+  const [areCornersRound, setAreCornersRound] = useState(false)
 
   return (
     <form
@@ -71,9 +74,18 @@ const ExampleForm: FC = () => {
         </RadioGroup>
       </div>
       <div className="stack-1">
-        <Checkbox defaultIsChecked={true}>Cast the shadow</Checkbox>
-        <Checkbox>Draw the grid</Checkbox>
-        <Checkbox disabled={true}>Round the corners</Checkbox>
+        <Checkbox isChecked={isShadowCast} onChange={setIsShadowCast}>
+          Cast the shadow
+        </Checkbox>
+        <Checkbox isChecked={isGridDrawn} onChange={setIsGridDrawn}>
+          Draw the grid
+        </Checkbox>
+        <Checkbox
+          isChecked={areCornersRound}
+          onChange={setAreCornersRound}
+          disabled={true}>
+          Round the corners
+        </Checkbox>
       </div>
       <div className="flex flex-wrap items-start gap-2">
         <Button type="submit">Save</Button>

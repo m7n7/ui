@@ -64,8 +64,8 @@ const unwrap = (text: string): string => text.replaceAll(/\s*\n\s*/g, " ")
  * `- ` starts a list item, and the lines under it continue it.
  *
  * @example
- * findCommentDescription(findCommentLines(controlledStateSource, "useControlledState"))
- * // => [{ type: "list", items: ["With `isControlled: false`, the component holds the value, …", …] }]
+ * findCommentDescription(findCommentLines(localStateSource, "useLocalState"))
+ * // => [{ type: "paragraph", text: "It works like `useState`, kept in localStorage under `key`. …" }]
  */
 const findCommentDescription = (lines: readonly string[]): ProseBlock[] => {
   const tagIndex = lines.findIndex(text => text.startsWith("@"))

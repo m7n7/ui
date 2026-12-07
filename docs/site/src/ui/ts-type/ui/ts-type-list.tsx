@@ -7,6 +7,7 @@ import {
   findCommentSummary,
 } from "@self/utils/jsdoc-parse.ts"
 import type { ProseBlock } from "@self/utils/jsdoc-parse.ts"
+import { useState } from "react"
 import type { FC, ReactNode } from "react"
 import css from "./ts-type-list.module.css"
 import { followMemberLink } from "../utils/follow-member-link.ts"
@@ -63,12 +64,15 @@ const TypePopover: FC<{ popover: PopoverNode }> = ({
   popover: { name, type, comment },
 }) => {
   const blocks = toProseBlocks(comment)
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
     <Popover
       aria-label={name}
       className={css["popover"]}
       shouldOpenOnHover={true}
+      isOpen={isOpen}
+      onChange={setIsOpen}
       trigger={
         <Button variant="link" size="inline">
           {name}

@@ -1,8 +1,9 @@
-import { Box, Disclosure, Table, Tree } from "@asd14/ui"
+import { Box, Table, Tree } from "@asd14/ui"
 import { formatDocumentTitle } from "@self/utils/page-meta.ts"
 import { Link } from "react-router"
 
 import { META } from "./meta.ts"
+import { BodyDisclosure } from "./ui/body-disclosure/index.tsx"
 import { ExampleForm } from "./ui/example-form/index.tsx"
 import { SignInForm } from "./ui/sign-in-form/index.tsx"
 
@@ -51,9 +52,7 @@ A rule takes one row of glyphs:
 
 A Disclosure hides its body until the user opens it:
 
-<Disclosure title="What the body contains">
-  <p>Any content. The body pads by one cell, as a Box does.</p>
-</Disclosure>
+<BodyDisclosure />
 
 > [!TIP]
 > A Callout stands next to the text it is about.

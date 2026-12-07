@@ -76,6 +76,7 @@ const SignInResult: FC<{ status: SignInStatus }> = ({ status }) => {
 const SignInForm: FC = () => {
   const [errors, setErrors] = useState<SignInErrors>({})
   const [status, setStatus] = useState<SignInStatus>("idle")
+  const [isRemembered, setIsRemembered] = useState(false)
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
   const isPending = status === "pending"
 
@@ -156,7 +157,9 @@ const SignInForm: FC = () => {
               onChange={clearError("password")}
             />
           </Field>
-          <Checkbox>Remember me</Checkbox>
+          <Checkbox isChecked={isRemembered} onChange={setIsRemembered}>
+            Remember me
+          </Checkbox>
           <hr />
           <div className="flex flex-wrap items-center gap-1">
             <Button type="submit" disabled={isPending}>

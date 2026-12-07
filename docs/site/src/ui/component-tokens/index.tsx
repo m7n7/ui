@@ -6,6 +6,7 @@ import {
   Tabs,
   useThemeTokens,
 } from "@asd14/ui"
+import { useState } from "react"
 import type { FC } from "react"
 
 import css from "./index.module.css"
@@ -87,6 +88,7 @@ const groupRows = (rows: readonly TokenRow[]) => {
  */
 const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
   const values = useThemeTokens()
+  const [pickedTab, setPickedTab] = useState<string | undefined>(undefined)
   const rows = parseTokens(modules, DECLARERS)
 
   if (rows.length === 0) {
@@ -196,7 +198,13 @@ const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
         ]
   })
 
-  // The first tab opens: the component's own tokens, else its first file
+  const tabs = [...ownTab, ...fileTabs]
+  // The first tab opens: the component's own tokens, else its first file. A
+  // tab picked on another page opens the first one too
+  const tab = tabs.some(item => item.value === pickedTab)
+    ? pickedTab
+    : tabs[0]?.value
+
   return (
     <>
       <Heading level={2}>Tokens</Heading>
@@ -205,7 +213,12 @@ const ComponentTokens: FC<ComponentTokensProps> = ({ modules }) => {
         file that claims them. <EyeIcon /> reads the token, <PencilIcon />{" "}
         overrides it.
       </p>
-      <Tabs aria-label="Tokens" tabs={[...ownTab, ...fileTabs]} />
+      <Tabs
+        aria-label="Tokens"
+        tabs={tabs}
+        value={tab ?? ""}
+        onChange={setPickedTab}
+      />
     </>
   )
 }

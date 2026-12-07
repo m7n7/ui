@@ -56,7 +56,7 @@ const TSTypeTabs: FC<TSTypeTabsProps> = ({
   const linkedName = types.find(({ name, source }) =>
     toTreeIds(getTypeTree(source, name, { depth })).includes(lineId)
   )?.name
-  const [value, setValue] = useState(linkedName ?? types[0]?.name)
+  const [value, setValue] = useState(linkedName ?? types[0]?.name ?? "")
   const [seenHash, setSeenHash] = useState(hash)
 
   // A link to a line of another tab selects that tab
