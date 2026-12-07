@@ -1,4 +1,4 @@
-import { Field, FieldGroup, SegmentedControl } from "@asd14/ui"
+import { Field, FieldGroup, SegmentedControl } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

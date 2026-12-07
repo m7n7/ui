@@ -1,4 +1,4 @@
-import { Callout } from "@asd14/ui"
+import { Callout } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Space: FC = () => (

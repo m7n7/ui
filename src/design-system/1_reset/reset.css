@@ -5,7 +5,7 @@
  * These rules apply inside the scheme element only, see elements.css
  */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /*
    * A new stacking context keeps the library's z-index values inside the
    * scheme element
@@ -32,7 +32,7 @@
      system.css. A `dialog` keeps the browser's `margin: auto`, which centers
      it */
   *:not(dialog) {
-    margin-block: var(--asd14-space-before, 0) var(--asd14-space-after, 0);
+    margin-block: var(--mtnt-space-before, 0) var(--mtnt-space-after, 0);
     margin-inline: 0;
   }
 

@@ -17,6 +17,6 @@ const SearchIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-SearchIcon.displayName = "ASD14SearchIcon"
+SearchIcon.displayName = "MTNTSearchIcon"
 
 export { SearchIcon }

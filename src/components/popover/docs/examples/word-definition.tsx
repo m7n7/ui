@@ -6,7 +6,7 @@ import {
   ReadMore,
   Spinner,
   WikipediaIcon,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useEffect, useState } from "react"
 import type { FC } from "react"
 

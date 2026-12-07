@@ -397,7 +397,7 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
   )
 }
 
-IsoWorkspace.displayName = "ASD14IsoWorkspace"
+IsoWorkspace.displayName = "MTNTIsoWorkspace"
 
 export { IsoWorkspace }
 export type { IsoWorkspaceProps }

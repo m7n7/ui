@@ -1,19 +1,19 @@
-import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
-import type { IsoBlock, IsoPlane, IsoPlaneSettings } from "@asd14/ui"
+import { IsoWorkspace, toIsoWorkspaceState } from "@mtnt/ui"
+import type { IsoBlock, IsoPlane, IsoPlaneSettings } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
   {
     id: "domain",
-    gridColor: "var(--asd14-dark3)",
-    blockColor: "var(--asd14-dark-aqua)",
+    gridColor: "var(--mtnt-dark3)",
+    blockColor: "var(--mtnt-dark-aqua)",
   },
 ]
 
 // What the settings changed in an earlier session
 const SAVED_COLORS: IsoPlaneSettings[] = [
-  { id: "domain", blockColor: "var(--asd14-dark-red)" },
+  { id: "domain", blockColor: "var(--mtnt-dark-red)" },
 ]
 
 const PlaneColors: FC = () => {

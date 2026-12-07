@@ -7,7 +7,7 @@
  *   ████████    ·██████·
  *   ████████    ████████
  *
- * A step is `--asd14-pxb-unit-size` square, 2px unless a component sets its
+ * A step is `--mtnt-pxb-unit-size` square, 2px unless a component sets its
  * own on its element, eg. the Infotip's 3px. Two classes add up, eg.
  * `pxb-1-top pxb-2-bottom`.
  *
@@ -19,13 +19,13 @@
 
 /* The size of a step. The utilities do not set it, and it does not inherit,
    so a component sets it on the element it cuts, eg. the Infotip's 3px */
-@property --asd14-pxb-unit-size {
+@property --mtnt-pxb-unit-size {
   syntax: "<length>";
   inherits: false;
   initial-value: 2px;
 }
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /* One polygon for every class. A corner without a class takes 0 steps:
      its points fall on the corner. `:where()` keeps the specificity at zero,
      so each class below sets its own corners */
@@ -49,64 +49,62 @@
     .pxb-1-bottom-left,
     .pxb-2-bottom-left
   ) {
-    --asd14-pxb-top-left: 0;
-    --asd14-pxb-top-right: 0;
-    --asd14-pxb-bottom-right: 0;
-    --asd14-pxb-bottom-left: 0;
+    --mtnt-pxb-top-left: 0;
+    --mtnt-pxb-top-right: 0;
+    --mtnt-pxb-bottom-right: 0;
+    --mtnt-pxb-bottom-left: 0;
     /* The first and the second step of each corner, 0 where it cuts fewer */
-    --asd14-pxb-tl1: calc(
-      min(var(--asd14-pxb-top-left), 1) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-tl1: calc(
+      min(var(--mtnt-pxb-top-left), 1) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-tl2: calc(
-      max(var(--asd14-pxb-top-left) - 1, 0) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-tl2: calc(
+      max(var(--mtnt-pxb-top-left) - 1, 0) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-tr1: calc(
-      min(var(--asd14-pxb-top-right), 1) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-tr1: calc(
+      min(var(--mtnt-pxb-top-right), 1) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-tr2: calc(
-      max(var(--asd14-pxb-top-right) - 1, 0) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-tr2: calc(
+      max(var(--mtnt-pxb-top-right) - 1, 0) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-br1: calc(
-      min(var(--asd14-pxb-bottom-right), 1) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-br1: calc(
+      min(var(--mtnt-pxb-bottom-right), 1) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-br2: calc(
-      max(var(--asd14-pxb-bottom-right) - 1, 0) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-br2: calc(
+      max(var(--mtnt-pxb-bottom-right) - 1, 0) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-bl1: calc(
-      min(var(--asd14-pxb-bottom-left), 1) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-bl1: calc(
+      min(var(--mtnt-pxb-bottom-left), 1) * var(--mtnt-pxb-unit-size)
     );
-    --asd14-pxb-bl2: calc(
-      max(var(--asd14-pxb-bottom-left) - 1, 0) * var(--asd14-pxb-unit-size)
+    --mtnt-pxb-bl2: calc(
+      max(var(--mtnt-pxb-bottom-left) - 1, 0) * var(--mtnt-pxb-unit-size)
     );
     clip-path: polygon(
       /* Top left, from the left edge to the top edge */ 0
-        calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)),
-      var(--asd14-pxb-tl1) calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)),
-      var(--asd14-pxb-tl1) var(--asd14-pxb-tl1),
-      calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)) var(--asd14-pxb-tl1),
-      calc(var(--asd14-pxb-tl1) + var(--asd14-pxb-tl2)) 0,
-      /* Top right */ calc(100% - var(--asd14-pxb-tr1) - var(--asd14-pxb-tr2)) 0,
-      calc(100% - var(--asd14-pxb-tr1) - var(--asd14-pxb-tr2))
-        var(--asd14-pxb-tr1),
-      calc(100% - var(--asd14-pxb-tr1)) var(--asd14-pxb-tr1),
-      calc(100% - var(--asd14-pxb-tr1))
-        calc(var(--asd14-pxb-tr1) + var(--asd14-pxb-tr2)),
-      100% calc(var(--asd14-pxb-tr1) + var(--asd14-pxb-tr2)),
+        calc(var(--mtnt-pxb-tl1) + var(--mtnt-pxb-tl2)),
+      var(--mtnt-pxb-tl1) calc(var(--mtnt-pxb-tl1) + var(--mtnt-pxb-tl2)),
+      var(--mtnt-pxb-tl1) var(--mtnt-pxb-tl1),
+      calc(var(--mtnt-pxb-tl1) + var(--mtnt-pxb-tl2)) var(--mtnt-pxb-tl1),
+      calc(var(--mtnt-pxb-tl1) + var(--mtnt-pxb-tl2)) 0,
+      /* Top right */ calc(100% - var(--mtnt-pxb-tr1) - var(--mtnt-pxb-tr2)) 0,
+      calc(100% - var(--mtnt-pxb-tr1) - var(--mtnt-pxb-tr2)) var(--mtnt-pxb-tr1),
+      calc(100% - var(--mtnt-pxb-tr1)) var(--mtnt-pxb-tr1),
+      calc(100% - var(--mtnt-pxb-tr1))
+        calc(var(--mtnt-pxb-tr1) + var(--mtnt-pxb-tr2)),
+      100% calc(var(--mtnt-pxb-tr1) + var(--mtnt-pxb-tr2)),
       /* Bottom right */ 100%
-        calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2)),
-      calc(100% - var(--asd14-pxb-br1))
-        calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2)),
-      calc(100% - var(--asd14-pxb-br1)) calc(100% - var(--asd14-pxb-br1)),
-      calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2))
-        calc(100% - var(--asd14-pxb-br1)),
-      calc(100% - var(--asd14-pxb-br1) - var(--asd14-pxb-br2)) 100%,
-      /* Bottom left */ calc(var(--asd14-pxb-bl1) + var(--asd14-pxb-bl2)) 100%,
-      calc(var(--asd14-pxb-bl1) + var(--asd14-pxb-bl2))
-        calc(100% - var(--asd14-pxb-bl1)),
-      var(--asd14-pxb-bl1) calc(100% - var(--asd14-pxb-bl1)),
-      var(--asd14-pxb-bl1)
-        calc(100% - var(--asd14-pxb-bl1) - var(--asd14-pxb-bl2)),
-      0 calc(100% - var(--asd14-pxb-bl1) - var(--asd14-pxb-bl2))
+        calc(100% - var(--mtnt-pxb-br1) - var(--mtnt-pxb-br2)),
+      calc(100% - var(--mtnt-pxb-br1))
+        calc(100% - var(--mtnt-pxb-br1) - var(--mtnt-pxb-br2)),
+      calc(100% - var(--mtnt-pxb-br1)) calc(100% - var(--mtnt-pxb-br1)),
+      calc(100% - var(--mtnt-pxb-br1) - var(--mtnt-pxb-br2))
+        calc(100% - var(--mtnt-pxb-br1)),
+      calc(100% - var(--mtnt-pxb-br1) - var(--mtnt-pxb-br2)) 100%,
+      /* Bottom left */ calc(var(--mtnt-pxb-bl1) + var(--mtnt-pxb-bl2)) 100%,
+      calc(var(--mtnt-pxb-bl1) + var(--mtnt-pxb-bl2))
+        calc(100% - var(--mtnt-pxb-bl1)),
+      var(--mtnt-pxb-bl1) calc(100% - var(--mtnt-pxb-bl1)),
+      var(--mtnt-pxb-bl1) calc(100% - var(--mtnt-pxb-bl1) - var(--mtnt-pxb-bl2)),
+      0 calc(100% - var(--mtnt-pxb-bl1) - var(--mtnt-pxb-bl2))
     );
   }
 
@@ -135,73 +133,73 @@
 
   /* All four corners */
   .pxb-1 {
-    --asd14-pxb-top-left: 1;
-    --asd14-pxb-top-right: 1;
-    --asd14-pxb-bottom-right: 1;
-    --asd14-pxb-bottom-left: 1;
+    --mtnt-pxb-top-left: 1;
+    --mtnt-pxb-top-right: 1;
+    --mtnt-pxb-bottom-right: 1;
+    --mtnt-pxb-bottom-left: 1;
   }
   .pxb-2 {
-    --asd14-pxb-top-left: 2;
-    --asd14-pxb-top-right: 2;
-    --asd14-pxb-bottom-right: 2;
-    --asd14-pxb-bottom-left: 2;
+    --mtnt-pxb-top-left: 2;
+    --mtnt-pxb-top-right: 2;
+    --mtnt-pxb-bottom-right: 2;
+    --mtnt-pxb-bottom-left: 2;
   }
   /* The two corners of one side */
   .pxb-1-top {
-    --asd14-pxb-top-left: 1;
-    --asd14-pxb-top-right: 1;
+    --mtnt-pxb-top-left: 1;
+    --mtnt-pxb-top-right: 1;
   }
   .pxb-2-top {
-    --asd14-pxb-top-left: 2;
-    --asd14-pxb-top-right: 2;
+    --mtnt-pxb-top-left: 2;
+    --mtnt-pxb-top-right: 2;
   }
   .pxb-1-right {
-    --asd14-pxb-top-right: 1;
-    --asd14-pxb-bottom-right: 1;
+    --mtnt-pxb-top-right: 1;
+    --mtnt-pxb-bottom-right: 1;
   }
   .pxb-2-right {
-    --asd14-pxb-top-right: 2;
-    --asd14-pxb-bottom-right: 2;
+    --mtnt-pxb-top-right: 2;
+    --mtnt-pxb-bottom-right: 2;
   }
   .pxb-1-bottom {
-    --asd14-pxb-bottom-right: 1;
-    --asd14-pxb-bottom-left: 1;
+    --mtnt-pxb-bottom-right: 1;
+    --mtnt-pxb-bottom-left: 1;
   }
   .pxb-2-bottom {
-    --asd14-pxb-bottom-right: 2;
-    --asd14-pxb-bottom-left: 2;
+    --mtnt-pxb-bottom-right: 2;
+    --mtnt-pxb-bottom-left: 2;
   }
   .pxb-1-left {
-    --asd14-pxb-top-left: 1;
-    --asd14-pxb-bottom-left: 1;
+    --mtnt-pxb-top-left: 1;
+    --mtnt-pxb-bottom-left: 1;
   }
   .pxb-2-left {
-    --asd14-pxb-top-left: 2;
-    --asd14-pxb-bottom-left: 2;
+    --mtnt-pxb-top-left: 2;
+    --mtnt-pxb-bottom-left: 2;
   }
   /* One corner */
   .pxb-1-top-left {
-    --asd14-pxb-top-left: 1;
+    --mtnt-pxb-top-left: 1;
   }
   .pxb-2-top-left {
-    --asd14-pxb-top-left: 2;
+    --mtnt-pxb-top-left: 2;
   }
   .pxb-1-top-right {
-    --asd14-pxb-top-right: 1;
+    --mtnt-pxb-top-right: 1;
   }
   .pxb-2-top-right {
-    --asd14-pxb-top-right: 2;
+    --mtnt-pxb-top-right: 2;
   }
   .pxb-1-bottom-right {
-    --asd14-pxb-bottom-right: 1;
+    --mtnt-pxb-bottom-right: 1;
   }
   .pxb-2-bottom-right {
-    --asd14-pxb-bottom-right: 2;
+    --mtnt-pxb-bottom-right: 2;
   }
   .pxb-1-bottom-left {
-    --asd14-pxb-bottom-left: 1;
+    --mtnt-pxb-bottom-left: 1;
   }
   .pxb-2-bottom-left {
-    --asd14-pxb-bottom-left: 2;
+    --mtnt-pxb-bottom-left: 2;
   }
 }

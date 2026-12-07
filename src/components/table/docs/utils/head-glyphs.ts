@@ -1,4 +1,4 @@
-import { GLYPHS } from "@asd14/ui/glyphs"
+import { GLYPHS } from "@mtnt/ui/glyphs"
 
 /**
  * The head of a table drawn in box glyphs: 2 columns, 8 and 6 cells wide, down

@@ -1,7 +1,7 @@
 /* Responsive: `display` from a breakpoint up, eg. `md:flex` */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
-  @media (--asd14-sm-up) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
+  @media (--mtnt-sm-up) {
     .sm\:block {
       display: block;
     }
@@ -16,7 +16,7 @@
     }
   }
 
-  @media (--asd14-md-up) {
+  @media (--mtnt-md-up) {
     .md\:block {
       display: block;
     }
@@ -31,7 +31,7 @@
     }
   }
 
-  @media (--asd14-lg-up) {
+  @media (--mtnt-lg-up) {
     .lg\:block {
       display: block;
     }

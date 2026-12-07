@@ -1,27 +1,27 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* One bold `i` and a column on each side, one row high, in the row of the
    text around it */
   .trigger {
-    --asd14-pxb-unit-size: 3px;
+    --mtnt-pxb-unit-size: 3px;
 
-    font-family: var(--asd14-font-mono);
+    font-family: var(--mtnt-font-mono);
 
-    font-size: var(--asd14-font-size-mono);
+    font-size: var(--mtnt-font-size-mono);
 
-    line-height: var(--asd14-unit-row);
+    line-height: var(--mtnt-unit-row);
 
-    font-weight: var(--asd14-font-weight-bold);
+    font-weight: var(--mtnt-font-weight-bold);
 
     composes: pxb-1 from global;
     display: inline-block;
-    height: var(--asd14-unit-row);
-    padding: 0 var(--asd14-unit-column);
+    height: var(--mtnt-unit-row);
+    padding: 0 var(--mtnt-unit-column);
     vertical-align: top;
-    color: var(--asd14-bg-primary);
-    background-color: var(--asd14-fg-primary);
+    color: var(--mtnt-bg-primary);
+    background-color: var(--mtnt-fg-primary);
     border: 0;
     cursor: pointer;
   }
@@ -30,13 +30,13 @@
    hovered link */
   .trigger:hover,
   .trigger[data-popup-open] {
-    color: var(--asd14-color-on-accent);
-    background-color: var(--asd14-color-accent);
+    color: var(--mtnt-color-on-accent);
+    background-color: var(--mtnt-color-accent);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .trigger {
-      transition: var(--asd14-transition-fast);
+      transition: var(--mtnt-transition-fast);
       transition-property: color, background-color;
     }
   }

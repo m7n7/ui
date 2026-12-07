@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-open`. This module places the
  * window on the grid and dims the page
@@ -11,8 +11,8 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    background-color: var(--asd14-shadow-color);
-    opacity: var(--asd14-shadow-opacity);
+    background-color: var(--mtnt-shadow-color);
+    opacity: var(--mtnt-shadow-opacity);
   }
 
   /*
@@ -23,48 +23,43 @@
  */
   .base {
     position: fixed;
-    top: round(down, 50dvh, var(--asd14-unit-row));
-    left: round(down, 50dvw, var(--asd14-unit-column));
+    top: round(down, 50dvh, var(--mtnt-unit-row));
+    left: round(down, 50dvw, var(--mtnt-unit-column));
     width: min(
-      calc(64 * var(--asd14-unit-column)),
-      round(
-        down,
-        100dvw - 4 * var(--asd14-unit-column),
-        var(--asd14-unit-column)
-      )
+      calc(64 * var(--mtnt-unit-column)),
+      round(down, 100dvw - 4 * var(--mtnt-unit-column), var(--mtnt-unit-column))
     );
-    translate: round(down, -50%, var(--asd14-unit-column))
-      round(down, -50%, var(--asd14-unit-row));
+    translate: round(down, -50%, var(--mtnt-unit-column))
+      round(down, -50%, var(--mtnt-unit-row));
   }
 
   /* The focused window casts the shadow solid, as decision 04 says. Base UI
    draws a `div`, not a modal `<dialog>`, so the `:modal` rule of the `shadow`
    utility misses it */
   .base {
-    --asd14-shadow-opacity: 1;
+    --mtnt-shadow-opacity: 1;
   }
 
   /* The line takes its own row, on pixel 7 of it, as `hr` draws it. The buttons
    sit at the end, 2 columns apart, under it */
   .footer {
     display: grid;
-    margin-top: var(--asd14-unit-row);
+    margin-top: var(--mtnt-unit-row);
   }
 
   .footer::before {
     content: "";
-    height: calc(var(--asd14-unit-row) / 2);
-    margin-bottom: calc(var(--asd14-unit-row) / 2);
-    border-bottom: var(--asd14-border-width-thin) solid
-      var(--asd14-line-primary);
+    height: calc(var(--mtnt-unit-row) / 2);
+    margin-bottom: calc(var(--mtnt-unit-row) / 2);
+    border-bottom: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
     box-sizing: border-box;
   }
 
   /* Base UI draws an `h2`. The title row of Box sets its look */
   .title {
     margin: 0;
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     text-transform: none;
     color: inherit;
   }

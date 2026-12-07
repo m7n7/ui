@@ -3,7 +3,7 @@
 .base {
   position: relative;
   isolation: isolate;
-  background-color: var(--asd14-bg-primary);
+  background-color: var(--mtnt-bg-primary);
 }
 
 /* The Grid checkbox adds the class `grid-lines` or `grid-chessboard`. The grid
@@ -14,17 +14,17 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  mask-size: calc(2 * var(--asd14-unit-column)) calc(2 * var(--asd14-unit-row));
-  mix-blend-mode: var(--asd14-grid-blend-mode);
+  mask-size: calc(2 * var(--mtnt-unit-column)) calc(2 * var(--mtnt-unit-row));
+  mix-blend-mode: var(--mtnt-grid-blend-mode);
   pointer-events: none;
 }
 
 .grid-lines::after {
-  mask-image: var(--asd14-grid-lines);
-  background-color: var(--asd14-grid-line-color);
+  mask-image: var(--mtnt-grid-lines);
+  background-color: var(--mtnt-grid-line-color);
 }
 
 .grid-chessboard::after {
-  mask-image: var(--asd14-grid-chessboard);
-  background-color: var(--asd14-grid-cell-color);
+  mask-image: var(--mtnt-grid-chessboard);
+  background-color: var(--mtnt-grid-cell-color);
 }

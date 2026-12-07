@@ -17,6 +17,6 @@ const CheckIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-CheckIcon.displayName = "ASD14CheckIcon"
+CheckIcon.displayName = "MTNTCheckIcon"
 
 export { CheckIcon }

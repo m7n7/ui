@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-panel-open`. Box draws the
  * fill and the title row. This module styles the summary in the title row
@@ -9,9 +9,9 @@
 
   /* The space is the `details`'s, see forms.css */
   .base {
-    width: round(down, 100%, var(--asd14-unit-column));
-    margin-block: var(--asd14-space-before, 0)
-      var(--asd14-space-after, var(--asd14-unit-row));
+    width: round(down, 100%, var(--mtnt-unit-column));
+    margin-block: var(--mtnt-space-before, 0)
+      var(--mtnt-space-after, var(--mtnt-unit-row));
   }
 
   /* The summary is the text of the title row. Its `::after` spans the row, so a
@@ -19,11 +19,11 @@
   .summary {
     display: flex;
     align-items: center;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-bold);
     cursor: pointer;
     min-width: 0;
     padding: 0;
@@ -35,8 +35,8 @@
 
   .summary > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* The frame of the Box is the positioned ancestor. The row sits where the
@@ -44,25 +44,25 @@
   .summary::after {
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--asd14-border-width-thin))
-      calc(-1 * var(--asd14-border-width-thin)) auto;
-    height: var(--asd14-unit-row);
+    inset: calc(-1 * var(--mtnt-border-width-thin))
+      calc(-1 * var(--mtnt-border-width-thin)) auto;
+    height: var(--mtnt-unit-row);
     /* The row sits on the top corners of its Box's border, and the ring follows
      them. A Box without a border has square ones */
-    border-top-left-radius: var(--asd14-frame-radius);
-    border-top-right-radius: var(--asd14-frame-radius);
+    border-top-left-radius: var(--mtnt-frame-radius);
+    border-top-right-radius: var(--mtnt-frame-radius);
   }
 
   /* Closed, the row is the whole box */
   .summary:not([data-panel-open])::after {
-    border-radius: var(--asd14-frame-radius);
+    border-radius: var(--mtnt-frame-radius);
   }
 
   /* `/ ""` keeps the marker out of the name screen readers read */
   .summary::before {
     content: "▶" / "";
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-fg-tertiary);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-fg-tertiary);
   }
 
   .summary[data-panel-open]::before {
@@ -70,8 +70,8 @@
   }
 
   .summary:hover {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
   }
 
   /* The ring draws around the row, not around the text */
@@ -80,8 +80,8 @@
   }
 
   .summary:focus-visible::after {
-    outline: var(--asd14-focus-ring);
-    outline-offset: var(--asd14-focus-offset);
+    outline: var(--mtnt-focus-ring);
+    outline-offset: var(--mtnt-focus-offset);
   }
 
   .title {
@@ -98,10 +98,10 @@
 
   /* The Box's padding is the space around the content, see Box's body */
   .body > :where(:first-child) {
-    --asd14-space-before: 0;
+    --mtnt-space-before: 0;
   }
 
   .body > :where(:last-child) {
-    --asd14-space-after: 0;
+    --mtnt-space-after: 0;
   }
 }

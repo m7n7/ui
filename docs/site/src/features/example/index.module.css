@@ -3,8 +3,8 @@
 .example {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-block: var(--asd14-space-before, 0)
-    var(--asd14-space-after, var(--asd14-unit-row));
+  margin-block: var(--mtnt-space-before, 0)
+    var(--mtnt-space-after, var(--mtnt-unit-row));
 }
 
 /* Below 640px, a sample wider than the page scrolls in its box. Only there:
@@ -13,7 +13,7 @@
   overflow-x: auto;
 }
 
-@media (--asd14-sm-up) {
+@media (--mtnt-sm-up) {
   .sample {
     overflow-x: visible;
   }
@@ -22,7 +22,7 @@
 /* The checkboxes on one row, 2 columns apart */
 .controls {
   composes: flex items-center from global;
-  gap: 0 calc(2 * var(--asd14-unit-column));
+  gap: 0 calc(2 * var(--mtnt-unit-column));
 }
 
 .layers {

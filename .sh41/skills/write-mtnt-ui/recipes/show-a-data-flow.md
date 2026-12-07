@@ -26,7 +26,7 @@ src/components/iso-stack/docs/examples/ontologies/
 
 ```tsx
 // src/components/iso-stack/docs/examples/ontologies/index.tsx
-import { IsoStack } from "@asd14/ui"
+import { IsoStack } from "@mtnt/ui"
 import { Example } from "@self/features/example/index.tsx"
 import type { FC } from "react"
 

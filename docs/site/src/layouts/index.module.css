@@ -26,7 +26,7 @@
 .content,
 .header {
   width: 100%;
-  max-width: var(--asd14-content-width);
+  max-width: var(--mtnt-content-width);
   margin-inline: auto;
 }
 
@@ -48,14 +48,14 @@
 @container (width >= 880px) {
   .main {
     grid-template-columns:
-      calc(26 * var(--asd14-unit-column))
-      var(--asd14-content-width);
+      calc(26 * var(--mtnt-unit-column))
+      var(--mtnt-content-width);
     justify-content: center;
-    column-gap: calc(2 * var(--asd14-unit-column));
+    column-gap: calc(2 * var(--mtnt-unit-column));
   }
 
   .header {
-    max-width: calc(28 * var(--asd14-unit-column) + var(--asd14-content-width));
+    max-width: calc(28 * var(--mtnt-unit-column) + var(--mtnt-content-width));
   }
 
   .sidebar {
@@ -66,8 +66,8 @@
     /* Two rows less, so the key bar does not cover its last rows */
     max-height: round(
       down,
-      calc(100dvh - 2 * var(--asd14-unit-row)),
-      var(--asd14-unit-row)
+      calc(100dvh - 2 * var(--mtnt-unit-row)),
+      var(--mtnt-unit-row)
     );
   }
 }

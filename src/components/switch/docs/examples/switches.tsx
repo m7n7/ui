@@ -1,4 +1,4 @@
-import { FieldGroup, Switch } from "@asd14/ui"
+import { FieldGroup, Switch } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

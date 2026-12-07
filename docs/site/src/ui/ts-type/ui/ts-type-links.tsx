@@ -1,5 +1,5 @@
 import { distinct } from "@asd14/m"
-import { Link } from "@asd14/ui"
+import { Link } from "@mtnt/ui"
 import { findImportedSource } from "@self/utils/kit-sources.ts"
 import { getContract } from "@self/utils/ts-parse.ts"
 import { Fragment, use } from "react"

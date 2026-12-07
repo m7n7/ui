@@ -1,21 +1,21 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
-  /* The component sets `--asd14-description-list-term-columns` from its
+@layer mtnt.components {
+  /* The component sets `--mtnt-description-list-term-columns` from its
      `termColumns` prop */
   .base {
     display: grid;
     margin: 0;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
   }
 
   .base > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   .term,
@@ -29,9 +29,7 @@
   .layout-inline .item {
     display: grid;
     grid-template-columns:
-      calc(
-        var(--asd14-description-list-term-columns) * var(--asd14-unit-column)
-      )
+      calc(var(--mtnt-description-list-term-columns) * var(--mtnt-unit-column))
       1fr;
   }
 
@@ -44,7 +42,7 @@
   /* The term on its own row in bold, its details under it, a row between
      items */
   .layout-stacked {
-    gap: var(--asd14-unit-row) 0;
+    gap: var(--mtnt-unit-row) 0;
   }
 
   .layout-stacked .term {
@@ -60,6 +58,6 @@
   }
 
   .layout-indented .detail {
-    padding-left: calc(4 * var(--asd14-unit-column));
+    padding-left: calc(4 * var(--mtnt-unit-column));
   }
 }

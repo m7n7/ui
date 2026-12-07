@@ -122,7 +122,7 @@ const ReadMore: FC<ReadMoreProps> = ({
             isCut
               ? hasFade
                 ? {
-                    maxHeight: `calc(${String(maxLines)} * var(--asd14-unit-row))`,
+                    maxHeight: `calc(${String(maxLines)} * var(--mtnt-unit-row))`,
                   }
                 : { WebkitLineClamp: maxLines }
               : undefined
@@ -150,7 +150,7 @@ const ReadMore: FC<ReadMoreProps> = ({
   )
 }
 
-ReadMore.displayName = "ASD14ReadMore"
+ReadMore.displayName = "MTNTReadMore"
 
 export { ReadMore }
 export type { ReadMoreProps }

@@ -90,7 +90,7 @@ const IsoBlock: FC<IsoBlockProps> = ({
   onMiddleClick,
 }) => {
   const style: CssVariableStyle | undefined =
-    color === undefined ? undefined : { "--asd14-iso-block-color": color }
+    color === undefined ? undefined : { "--mtnt-iso-block-color": color }
 
   return (
     <g
@@ -153,8 +153,8 @@ const IsoGrid: FC<IsoGridProps> = ({
   ].toSorted((a, b) => projection.toDepth(a) - projection.toDepth(b))
 
   const colors: CssVariableStyle = {
-    "--asd14-iso-grid-color": plane.gridColor,
-    "--asd14-iso-block-color": plane.blockColor ?? plane.gridColor,
+    "--mtnt-iso-grid-color": plane.gridColor,
+    "--mtnt-iso-block-color": plane.blockColor ?? plane.gridColor,
   }
 
   return (
@@ -230,7 +230,7 @@ const IsoGrid: FC<IsoGridProps> = ({
   )
 }
 
-IsoGrid.displayName = "ASD14IsoGrid"
+IsoGrid.displayName = "MTNTIsoGrid"
 
 export { IsoGrid }
 export type { IsoGridProps, MarkedCell }

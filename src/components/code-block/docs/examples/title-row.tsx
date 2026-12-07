@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 import type { FC } from "react"
 
 const TitleRow: FC = () => (
@@ -12,7 +12,7 @@ const TitleRow: FC = () => (
 }`}
     </CodeBlock>
     <CodeBlock title="install.sh" language="sh" hasTitleRow={false}>
-      npm install @asd14/ui
+      npm install @mtnt/ui
     </CodeBlock>
   </div>
 )

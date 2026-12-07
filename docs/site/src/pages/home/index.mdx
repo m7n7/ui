@@ -1,4 +1,4 @@
-import { Box, Table, Tree } from "@asd14/ui"
+import { Box, Table, Tree } from "@mtnt/ui"
 import { formatDocumentTitle } from "@self/utils/page-meta.ts"
 import { Link } from "react-router"
 
@@ -23,7 +23,7 @@ import { SignInForm } from "./ui/sign-in-form/index.tsx"
 
 ## Introduction
 
-@asd14/ui is a kit of React components in the look of a terminal. Each
+@mtnt/ui is a kit of React components in the look of a terminal. Each
 component sits on a grid of cells. A cell is 8px wide and 16px high: one glyph
 of the text font at 13.333px.
 
@@ -71,9 +71,9 @@ A list marker is one glyph and a space:
 An ordered list joins the counts of its parents:
 
 1. Install the kit
-   1. `npm install @asd14/ui @base-ui/react`
+   1. `npm install @mtnt/ui @base-ui/react`
 2. Import its styles
-   1. `@import "@asd14/ui"`
+   1. `@import "@mtnt/ui"`
 3. Render one ThemeProvider around the app
 
 A nested list starts under the text of its parent:
@@ -117,27 +117,27 @@ A Table draws its lines on the pixels of `│` and `─`. Each cell is whole cel
   </thead>
   <tbody>
     <tr>
-      <td>--asd14-unit-column</td>
+      <td>--mtnt-unit-column</td>
       <td className="text-right">8px</td>
     </tr>
     <tr>
-      <td>--asd14-unit-row</td>
+      <td>--mtnt-unit-row</td>
       <td className="text-right">16px</td>
     </tr>
     <tr>
-      <td>--asd14-font-size-mono</td>
+      <td>--mtnt-font-size-mono</td>
       <td className="text-right">13.333px</td>
     </tr>
     <tr>
-      <td>--asd14-font-size-mono-double</td>
+      <td>--mtnt-font-size-mono-double</td>
       <td className="text-right">26.667px</td>
     </tr>
     <tr>
-      <td>--asd14-border-width-thin</td>
+      <td>--mtnt-border-width-thin</td>
       <td className="text-right">1px</td>
     </tr>
     <tr>
-      <td>--asd14-radius-sm</td>
+      <td>--mtnt-radius-sm</td>
       <td className="text-right">2px</td>
     </tr>
   </tbody>
@@ -151,7 +151,7 @@ A Table draws its lines on the pixels of `│` and `─`. Each cell is whole cel
 ## Forms
 
 Each control is whole cells. A Label sits one row above its control. Sign in as
-`demo@example.com` with the password `asd14`. Any other password shows the
+`demo@example.com` with the password `mtnt`. Any other password shows the
 error.
 
 <SignInForm />
@@ -306,7 +306,7 @@ The docs site contains no image file, so the block glyphs draw one. A figure kee
 ### It looks like a terminal
 
 The kit sits on a grid of cells. One cell is one glyph of the text font at
-13.333px: `--asd14-unit-column` is 8px wide, and `--asd14-unit-row` is 16px high.
+13.333px: `--mtnt-unit-column` is 8px wide, and `--mtnt-unit-row` is 16px high.
 Every space and size is a whole number of cells.
 
 [/grid](/grid)

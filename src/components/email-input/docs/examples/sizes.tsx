@@ -1,4 +1,4 @@
-import { Field, FieldGroup, EmailInput } from "@asd14/ui"
+import { Field, FieldGroup, EmailInput } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Sizes: FC = () => (

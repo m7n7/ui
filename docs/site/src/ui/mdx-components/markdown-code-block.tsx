@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 import { isCodeLanguage } from "@self/utils/code-language.ts"
 import { isValidElement } from "react"
 import type { FC, ReactElement, ReactNode } from "react"
@@ -28,7 +28,7 @@ const isFencedCode = (value: unknown): value is FencedCode =>
  *
  * @example
  * ```css title="media.css"
- * @custom-media --asd14-md-up (width >= 768px);
+ * @custom-media --mtnt-md-up (width >= 768px);
  * ```
  */
 const MarkdownCodeBlock: FC<{ children?: ReactNode }> = ({ children }) => {

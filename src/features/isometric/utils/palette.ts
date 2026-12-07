@@ -7,7 +7,7 @@ import { PALETTE_NAMES, toPaletteToken } from "../../../utils/palette.js"
  *
  * @example
  * PALETTE_OPTIONS[14]
- * // => { color: "var(--asd14-dark-red)", label: "dark-red" }
+ * // => { color: "var(--mtnt-dark-red)", label: "dark-red" }
  */
 const PALETTE_OPTIONS: ColorOption[] = PALETTE_NAMES.map(name => ({
   color: `var(${toPaletteToken(name)})`,

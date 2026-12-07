@@ -1,17 +1,17 @@
-import { Swatch, useTheme } from "@asd14/ui"
-import { usePortalContainer } from "@asd14/ui/hooks"
+import { Swatch, useTheme } from "@mtnt/ui"
+import { usePortalContainer } from "@mtnt/ui/hooks"
 import type { FC } from "react"
 
 type TokenValueProps = {
   /**
    * A CSS value, eg. `#a89984` or `16px`, a token's name, eg.
-   * `--asd14-dark0`, or a reference to one, eg. `var(--asd14-bg-primary)`
+   * `--mtnt-dark0`, or a reference to one, eg. `var(--mtnt-bg-primary)`
    */
   value: string
 }
 
-const TOKEN_NAME = /^--asd14-[\w-]+$/
-const TOKEN_REFERENCE = /^var\(\s*(--asd14-[\w-]+)\s*[,)]/
+const TOKEN_NAME = /^--mtnt-[\w-]+$/
+const TOKEN_REFERENCE = /^var\(\s*(--mtnt-[\w-]+)\s*[,)]/
 
 // Keywords CSS takes as a color, though they do not draw a color of their own
 const COLORLESS_KEYWORDS = new Set([
@@ -28,8 +28,8 @@ const COLORLESS_KEYWORDS = new Set([
  * Find the token a value names or references.
  *
  * @example
- * findToken("var(--asd14-bg-primary)") // => "--asd14-bg-primary"
- * findToken("--asd14-dark0") // => "--asd14-dark0"
+ * findToken("var(--mtnt-bg-primary)") // => "--mtnt-bg-primary"
+ * findToken("--mtnt-dark0") // => "--mtnt-dark0"
  * findToken("16px") // => undefined
  */
 const findToken = (value: string): string | undefined =>
@@ -43,7 +43,7 @@ const findToken = (value: string): string | undefined =>
  * @example
  * isColor("#a89984") // => true
  * isColor("16px") // => false
- * isColor("calc(var(--asd14-unit-row) / 2)") // => false
+ * isColor("calc(var(--mtnt-unit-row) / 2)") // => false
  */
 const isColor = (value: string): boolean =>
   value !== "" &&
@@ -94,7 +94,7 @@ const resolveLength = (
  * theme and the color scheme in use.
  *
  * @example
- * <TokenValue value="var(--asd14-bg-tertiary)" />
+ * <TokenValue value="var(--mtnt-bg-tertiary)" />
  * <TokenValue value="16px" />
  */
 const TokenValue: FC<TokenValueProps> = ({ value }) => {

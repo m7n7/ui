@@ -1,39 +1,39 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   .base {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
+    gap: calc(2 * var(--mtnt-unit-row)) calc(2 * var(--mtnt-unit-column));
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-bold);
     cursor: pointer;
     white-space: nowrap;
     border: none;
-    color: var(--asd14-button-fg);
-    background-color: var(--asd14-button-bg);
+    color: var(--mtnt-button-fg);
+    background-color: var(--mtnt-button-bg);
   }
 
   .base > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .base {
-      transition: var(--asd14-transition-fast);
+      transition: var(--mtnt-transition-fast);
       transition-property: color, background-color, border-color, translate;
     }
 
     /* The shadow moves back at the same pace, so it stays still, and its
        strips narrow with it */
     .base::after {
-      transition: var(--asd14-transition-fast);
+      transition: var(--mtnt-transition-fast);
       /* stylelint-disable-next-line declaration-property-value-allowed-list -- the
          strips must narrow at the pace the shadow moves */
       transition-property: translate, clip-path;
@@ -45,13 +45,13 @@
    `aria-disabled`, not `disabled` */
   .base[data-disabled] {
     pointer-events: none;
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
   }
 
   .base svg {
     pointer-events: none;
-    width: calc(2 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: calc(2 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     flex-shrink: 0;
   }
 
@@ -59,18 +59,18 @@
 
   /* The height sets the rows, the label centers in them */
   .size-md {
-    height: calc(2 * var(--asd14-unit-row));
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    height: calc(2 * var(--mtnt-unit-row));
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   .size-sm {
-    height: var(--asd14-unit-row);
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    height: var(--mtnt-unit-row);
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   .size-lg {
-    height: calc(3 * var(--asd14-unit-row));
-    padding: 0 calc(4 * var(--asd14-unit-column));
+    height: calc(3 * var(--mtnt-unit-row));
+    padding: 0 calc(4 * var(--mtnt-unit-column));
   }
 
   /* One row, no side padding: the button takes the cells of its label, like a
@@ -79,7 +79,7 @@
    baseline, so its bottom would sit on the text's and make the line taller
    than a row */
   .base.size-inline {
-    height: var(--asd14-unit-row);
+    height: var(--mtnt-unit-row);
     padding: 0;
     vertical-align: top;
   }
@@ -89,8 +89,8 @@
   }
 
   .size-icon {
-    height: calc(2 * var(--asd14-unit-row));
-    width: calc(4 * var(--asd14-unit-column));
+    height: calc(2 * var(--mtnt-unit-row));
+    width: calc(4 * var(--mtnt-unit-column));
     padding: 0;
   }
 
@@ -104,15 +104,15 @@
  */
   .raised {
     composes: shadow from global;
-    --asd14-shadow-border-width: 0px;
+    --mtnt-shadow-border-width: 0px;
   }
 
   .raised::before {
     content: "";
     position: absolute;
     inset: 0;
-    border: var(--asd14-border-width-thin) solid
-      var(--asd14-button-line, var(--asd14-button-bg));
+    border: var(--mtnt-border-width-thin) solid
+      var(--mtnt-button-line, var(--mtnt-button-bg));
     pointer-events: none;
   }
 
@@ -120,21 +120,20 @@
    moves half the way onto its shadow instead */
   .raised:hover {
     /* The shadow moves back as far, so it stays where it was */
-    --asd14-shadow-x: calc(var(--asd14-unit-column) / 2);
-    --asd14-shadow-y: calc(var(--asd14-unit-row) / 4);
+    --mtnt-shadow-x: calc(var(--mtnt-unit-column) / 2);
+    --mtnt-shadow-y: calc(var(--mtnt-unit-row) / 4);
 
-    translate: calc(var(--asd14-unit-column) / 2)
-      calc(var(--asd14-unit-row) / 4);
+    translate: calc(var(--mtnt-unit-column) / 2) calc(var(--mtnt-unit-row) / 4);
   }
 
   /* The button lands on its shadow, which flattens under it: its offset and
    its strips go to 0. It stays shown, so on release it moves back with the
    button. The press itself is at once */
   .raised:active {
-    --asd14-shadow-x: 0px;
-    --asd14-shadow-y: 0px;
+    --mtnt-shadow-x: 0px;
+    --mtnt-shadow-y: 0px;
 
-    translate: var(--asd14-unit-column) calc(var(--asd14-unit-row) / 2);
+    translate: var(--mtnt-unit-column) calc(var(--mtnt-unit-row) / 2);
     transition: none;
   }
 
@@ -144,11 +143,11 @@
 
   /* A raised button turns gray, so its muted label stays readable */
   .raised[data-disabled] {
-    background-color: var(--asd14-bg-tertiary);
+    background-color: var(--mtnt-bg-tertiary);
   }
 
   .raised[data-disabled]::before {
-    border-color: var(--asd14-bg-tertiary);
+    border-color: var(--mtnt-bg-tertiary);
   }
 
   /* === STYLE VARIANTS === */
@@ -156,43 +155,43 @@
   /* a `tone-*` class sets the tone, see semantic.css */
   .variant-solid {
     composes: raised;
-    --asd14-button-fg: var(--asd14-on-tone);
-    --asd14-button-bg: var(--asd14-tone);
+    --mtnt-button-fg: var(--mtnt-on-tone);
+    --mtnt-button-bg: var(--mtnt-tone);
   }
 
   .variant-secondary {
     composes: raised;
-    --asd14-button-fg: var(--asd14-fg-primary);
-    --asd14-button-bg: var(--asd14-bg-tertiary);
+    --mtnt-button-fg: var(--mtnt-fg-primary);
+    --mtnt-button-bg: var(--mtnt-bg-tertiary);
   }
 
   /* A field's fill, its line and its corners, as a theme draws them. The label
    shares its cells with the edges, as a field's text does */
   .variant-input {
     composes: raised;
-    --asd14-button-fg: var(--asd14-fg-primary);
-    --asd14-button-bg: var(--asd14-bg-overlay);
-    --asd14-button-line: var(--asd14-line-surface);
+    --mtnt-button-fg: var(--mtnt-fg-primary);
+    --mtnt-button-bg: var(--mtnt-bg-overlay);
+    --mtnt-button-line: var(--mtnt-line-surface);
   }
 
   .variant-input,
   .variant-input::before {
-    border-radius: var(--asd14-surface-radius);
+    border-radius: var(--mtnt-surface-radius);
   }
 
   .variant-ghost {
-    --asd14-button-fg: var(--asd14-fg-primary);
-    --asd14-button-bg: transparent;
+    --mtnt-button-fg: var(--mtnt-fg-primary);
+    --mtnt-button-bg: transparent;
   }
 
   .variant-ghost:hover {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
   }
 
   .variant-link {
-    --asd14-button-fg: var(--asd14-tone);
-    --asd14-button-bg: transparent;
+    --mtnt-button-fg: var(--mtnt-tone);
+    --mtnt-button-bg: transparent;
     text-decoration: none;
   }
 

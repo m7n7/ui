@@ -93,7 +93,7 @@ const Marker: FC<MarkerProps> = ({ point, color, projection }) => {
   const top = projection.toScreen({ ...point, z: MARKER_REACH })
   const bottom = projection.toScreen({ ...point, z: -MARKER_REACH })
   const style: CssVariableStyle = {
-    "--asd14-iso-marker-color": color,
+    "--mtnt-iso-marker-color": color,
   }
 
   return (
@@ -137,7 +137,7 @@ const Marker: FC<MarkerProps> = ({ point, color, projection }) => {
  * <IsoScene
  *   camera={view}
  *   cameraActions={cameraActions}
- *   planes={[{ id: "domain", gridColor: "var(--asd14-dark3)" }]}
+ *   planes={[{ id: "domain", gridColor: "var(--mtnt-dark3)" }]}
  *   blocks={blocks}
  *   mode="edit"
  *   onCellClick={({ planeId, x, y }) =>
@@ -284,7 +284,7 @@ const IsoScene: FC<IsoSceneProps> = ({
   )
 }
 
-IsoScene.displayName = "ASD14IsoScene"
+IsoScene.displayName = "MTNTIsoScene"
 
 export { IsoScene }
 export type { IsoSceneProps }

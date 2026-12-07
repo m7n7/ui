@@ -40,7 +40,7 @@ type ThemeProviderProps = {
   /**
    * The themes the app offers, in order, each with its label. `useTheme` lists
    * them, and a stored theme outside them reads as `defaultTheme`. An app's own
-   * theme needs its CSS, eg. `[data-asd14-theme="mine"] { … }`
+   * theme needs its CSS, eg. `[data-mtnt-theme="mine"] { … }`
    *
    * @default THEMES, every theme of the kit
    */
@@ -74,18 +74,18 @@ type ThemeProviderProps = {
  * tabs.
  *
  * It renders a `ThemeScope`: the element that scopes the kit's styles, with
- * the theme on `data-asd14-theme`, the scheme in use on
- * `data-asd14-color-scheme`, and the fonts on `data-asd14-code-font`,
- * `data-asd14-body-font` and `data-asd14-heading-font`, so the children render
+ * the theme on `data-mtnt-theme`, the scheme in use on
+ * `data-mtnt-color-scheme`, and the fonts on `data-mtnt-code-font`,
+ * `data-mtnt-body-font` and `data-mtnt-heading-font`, so the children render
  * with them in the same commit. Any element inside may set
- * `data-asd14-code-font` too, eg. one code sample in Fira Code. A
+ * `data-mtnt-code-font` too, eg. one code sample in Fira Code. A
  * `PortalContainerProvider` inside it gives popups a container in the scope.
  *
  * Render it once, around the app. When the app fills the page, pass a class
  * with `min-height: 100dvh`, so the background covers it. The kit's utility
  * classes, eg. `flex`, style the elements inside the root, not the root
  * itself, so define that class in the app's CSS. Mark an element inside with
- * `data-asd14-boundary` to stop the kit's styles there.
+ * `data-mtnt-boundary` to stop the kit's styles there.
  *
  * @throws {Error} When `availableThemes` lacks `defaultTheme`, or
  *   `availableCodeFonts` lacks `defaultCodeFont`
@@ -96,7 +96,7 @@ type ThemeProviderProps = {
  *   defaultTheme="mine"
  *   availableThemes={[...THEMES, { name: "mine", label: "Mine" }]}>
  *   <App />
- *   <div data-asd14-boundary id="other-app" />
+ *   <div data-mtnt-boundary id="other-app" />
  * </ThemeProvider>
  */
 const ThemeProvider: FC<ThemeProviderProps> = ({
@@ -206,7 +206,7 @@ const ThemeProvider: FC<ThemeProviderProps> = ({
   )
 }
 
-ThemeProvider.displayName = "ASD14ThemeProvider"
+ThemeProvider.displayName = "MTNTThemeProvider"
 
 export { ThemeProvider }
 export type { ThemeProviderProps }

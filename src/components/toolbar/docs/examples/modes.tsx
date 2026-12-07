@@ -6,7 +6,7 @@ import {
   Toolbar,
   ToolbarButton,
   ToolbarSeparator,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

@@ -121,7 +121,7 @@ const SegmentedControl: SegmentedControlUI = ({
   )
 }
 
-SegmentedControl.displayName = "ASD14SegmentedControl"
+SegmentedControl.displayName = "MTNTSegmentedControl"
 
 export { SegmentedControl }
 export type { SegmentedControlOption, SegmentedControlProps }

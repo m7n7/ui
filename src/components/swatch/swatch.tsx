@@ -7,7 +7,7 @@ import css from "./swatch.module.css"
 import { cn } from "../../utils/cn.js"
 
 type SwatchProps = {
-  /** Any CSS color, eg. `var(--asd14-color-accent)` or `#83a598` */
+  /** Any CSS color, eg. `var(--mtnt-color-accent)` or `#83a598` */
   color: string
   /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
@@ -17,7 +17,7 @@ type SwatchProps = {
  * A sample of a color, 2 columns by 1 row.
  *
  * @example
- * <Swatch color="var(--asd14-color-accent)" />
+ * <Swatch color="var(--mtnt-color-accent)" />
  *
  * @see {@link ColorSelect} to pick a color
  */
@@ -28,7 +28,7 @@ const Swatch: FC<SwatchProps> = ({ color, className }) => (
   />
 )
 
-Swatch.displayName = "ASD14Swatch"
+Swatch.displayName = "MTNTSwatch"
 
 export { Swatch }
 export type { SwatchProps }

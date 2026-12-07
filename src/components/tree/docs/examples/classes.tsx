@@ -1,4 +1,4 @@
-import { Tree } from "@asd14/ui"
+import { Tree } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Classes: FC = () => (

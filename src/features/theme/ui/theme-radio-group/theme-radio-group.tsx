@@ -9,11 +9,11 @@ import { useTheme } from "../../hooks/theme.js"
 
 /** The roles an option shows, in its own theme */
 const ROLE_TOKENS = [
-  "--asd14-color-accent",
-  "--asd14-color-success",
-  "--asd14-color-warning",
-  "--asd14-color-error",
-  "--asd14-color-info",
+  "--mtnt-color-accent",
+  "--mtnt-color-success",
+  "--mtnt-color-warning",
+  "--mtnt-color-error",
+  "--mtnt-color-info",
 ]
 
 type ThemeRadioGroupProps = {
@@ -53,8 +53,8 @@ const ThemeRadioGroup: FC<ThemeRadioGroupProps> = ({ labels, className }) => {
           <span className={css["option"]}>
             <span
               className={css["swatches"]}
-              data-asd14-theme={themeName}
-              data-asd14-color-scheme={isDarkMode ? "dark" : "light"}>
+              data-mtnt-theme={themeName}
+              data-mtnt-color-scheme={isDarkMode ? "dark" : "light"}>
               {ROLE_TOKENS.map(token => (
                 <Swatch key={token} color={`var(${token})`} />
               ))}
@@ -67,7 +67,7 @@ const ThemeRadioGroup: FC<ThemeRadioGroupProps> = ({ labels, className }) => {
   )
 }
 
-ThemeRadioGroup.displayName = "ASD14ThemeRadioGroup"
+ThemeRadioGroup.displayName = "MTNTThemeRadioGroup"
 
 export { ThemeRadioGroup }
 export type { ThemeRadioGroupProps }

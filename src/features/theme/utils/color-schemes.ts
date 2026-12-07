@@ -18,7 +18,7 @@ type ColorScheme = (typeof COLOR_SCHEMES)[number]
 const isColorScheme = (value: unknown): value is ColorScheme =>
   COLOR_SCHEMES.some(scheme => scheme === value)
 
-const COLOR_SCHEME_KEY = "asd14-color-scheme"
+const COLOR_SCHEME_KEY = "mtnt-color-scheme"
 
 /** No stored value, or one no longer allowed, is "system" */
 const COLOR_SCHEME_PROPS: ParseJsonProps<ColorScheme> = {

@@ -67,18 +67,18 @@ const ThemeScope: FC<ThemeScopeProps> = ({
     <ThemeContext value={value}>
       <div
         className={className}
-        data-asd14-theme={scopedTheme}
-        data-asd14-color-scheme={isDarkMode ? "dark" : "light"}
-        data-asd14-code-font={state.codeFont}
-        data-asd14-body-font={state.bodyFont}
-        data-asd14-heading-font={state.headingFont}>
+        data-mtnt-theme={scopedTheme}
+        data-mtnt-color-scheme={isDarkMode ? "dark" : "light"}
+        data-mtnt-code-font={state.codeFont}
+        data-mtnt-body-font={state.bodyFont}
+        data-mtnt-heading-font={state.headingFont}>
         <PortalContainerProvider>{children}</PortalContainerProvider>
       </div>
     </ThemeContext>
   )
 }
 
-ThemeScope.displayName = "ASD14ThemeScope"
+ThemeScope.displayName = "MTNTThemeScope"
 
 export { ThemeScope }
 export type { ThemeScopeProps }

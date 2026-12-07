@@ -1,18 +1,18 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* The text keeps its spaces and breaks, as the two versions have them */
   .base {
     white-space: pre-wrap;
   }
 
   /* Reverse video in the change's tone, as a terminal diff draws it. A
-     `tone-*` class sets --asd14-tone and --asd14-on-tone on each change */
+     `tone-*` class sets --mtnt-tone and --mtnt-on-tone on each change */
   .removed,
   .added {
-    color: var(--asd14-on-tone);
-    background-color: var(--asd14-tone);
+    color: var(--mtnt-on-tone);
+    background-color: var(--mtnt-tone);
   }
 
   .removed {

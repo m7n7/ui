@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-disabled`. This module styles
  * them with the tokens
@@ -11,29 +11,29 @@
      the row stays on the cells */
   .base {
     display: inline-flex;
-    height: var(--asd14-toolbar-height);
-    border-radius: var(--asd14-radius-sm);
-    outline: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
-    outline-offset: calc(0px - var(--asd14-border-width-thin));
-    background-color: var(--asd14-bg-secondary);
+    height: var(--mtnt-toolbar-height);
+    border-radius: var(--mtnt-radius-sm);
+    outline: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
+    outline-offset: calc(0px - var(--mtnt-border-width-thin));
+    background-color: var(--mtnt-bg-secondary);
     overflow: hidden;
   }
 
   /* The heights of Button's sizes, so the toolbar lines up with a button in a
      row. A button widens with the large size, as a large button's padding */
   .size-sm {
-    --asd14-toolbar-height: var(--asd14-unit-row);
-    --asd14-toolbar-button-width: calc(4 * var(--asd14-unit-column));
+    --mtnt-toolbar-height: var(--mtnt-unit-row);
+    --mtnt-toolbar-button-width: calc(4 * var(--mtnt-unit-column));
   }
 
   .size-md {
-    --asd14-toolbar-height: calc(2 * var(--asd14-unit-row));
-    --asd14-toolbar-button-width: calc(4 * var(--asd14-unit-column));
+    --mtnt-toolbar-height: calc(2 * var(--mtnt-unit-row));
+    --mtnt-toolbar-button-width: calc(4 * var(--mtnt-unit-column));
   }
 
   .size-lg {
-    --asd14-toolbar-height: calc(3 * var(--asd14-unit-row));
-    --asd14-toolbar-button-width: calc(6 * var(--asd14-unit-column));
+    --mtnt-toolbar-height: calc(3 * var(--mtnt-unit-row));
+    --mtnt-toolbar-button-width: calc(6 * var(--mtnt-unit-column));
   }
 
   /* The 2 columns of the icon, centered, with a blank column or more on each
@@ -42,47 +42,47 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--asd14-toolbar-button-width);
-    height: var(--asd14-toolbar-height);
+    width: var(--mtnt-toolbar-button-width);
+    height: var(--mtnt-toolbar-height);
     padding: 0;
     border: 0;
-    color: var(--asd14-fg-secondary);
+    color: var(--mtnt-fg-secondary);
     background-color: transparent;
     cursor: pointer;
   }
 
   .button:hover:not([data-disabled]) {
-    color: var(--asd14-fg-primary);
-    background-color: var(--asd14-bg-hover);
+    color: var(--mtnt-fg-primary);
+    background-color: var(--mtnt-bg-hover);
   }
 
   .button:focus-visible {
-    outline: var(--asd14-focus-ring);
-    outline-offset: calc(0px - var(--asd14-border-width-thick));
+    outline: var(--mtnt-focus-ring);
+    outline-offset: calc(0px - var(--mtnt-border-width-thick));
   }
 
   .button[aria-pressed="true"] {
-    color: var(--asd14-color-on-accent);
-    background-color: var(--asd14-color-accent);
+    color: var(--mtnt-color-on-accent);
+    background-color: var(--mtnt-color-accent);
   }
 
   .button[data-disabled] {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
   /* A line down the middle of its column */
   .separator {
     position: relative;
-    width: var(--asd14-unit-column);
-    height: var(--asd14-toolbar-height);
+    width: var(--mtnt-unit-column);
+    height: var(--mtnt-toolbar-height);
   }
 
   .separator::before {
     content: "";
     position: absolute;
     inset-block: 0;
-    left: calc(var(--asd14-unit-column) / 2);
-    border-left: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
+    left: calc(var(--mtnt-unit-column) / 2);
+    border-left: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
   }
 }

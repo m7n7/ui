@@ -1,4 +1,4 @@
-import { useDragGesture, useElementSize, useMergedRef } from "@asd14/ui/hooks"
+import { useDragGesture, useElementSize, useMergedRef } from "@mtnt/ui/hooks"
 import { useState } from "react"
 import type { FC } from "react"
 

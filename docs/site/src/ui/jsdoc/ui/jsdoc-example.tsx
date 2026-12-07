@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 import { findCodeFence } from "@self/utils/code-fence.ts"
 import { isCodeLanguage } from "@self/utils/code-language.ts"
 import { findCommentExamples } from "@self/utils/jsdoc-parse.ts"

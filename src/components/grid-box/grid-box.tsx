@@ -98,7 +98,7 @@ const GridBox: FC<GridBoxProps> = ({
   </Box>
 )
 
-GridBox.displayName = "ASD14GridBox"
+GridBox.displayName = "MTNTGridBox"
 
 export { GridBox }
 export type { GridBoxProps, GridStyle }

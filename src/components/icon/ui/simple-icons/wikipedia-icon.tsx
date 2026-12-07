@@ -22,6 +22,6 @@ const WikipediaIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-WikipediaIcon.displayName = "ASD14WikipediaIcon"
+WikipediaIcon.displayName = "MTNTWikipediaIcon"
 
 export { WikipediaIcon }

@@ -5,7 +5,7 @@ import type { CSSProperties } from "react"
  * render. React's `CSSProperties` does not take a `--*` key without this.
  *
  * @example
- * const style: CssVariableStyle = { "--asd14-iso-grid-color": color }
+ * const style: CssVariableStyle = { "--mtnt-iso-grid-color": color }
  * <g style={style} />
  */
 type CssVariableStyle = CSSProperties & Record<`--${string}`, string | number>

@@ -17,6 +17,6 @@ const TerminalIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-TerminalIcon.displayName = "ASD14TerminalIcon"
+TerminalIcon.displayName = "MTNTTerminalIcon"
 
 export { TerminalIcon }

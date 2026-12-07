@@ -2,7 +2,7 @@
    to the next row */
 .install {
   composes: flex flex-wrap items-center from global;
-  gap: 0 calc(2 * var(--asd14-unit-column));
+  gap: 0 calc(2 * var(--mtnt-unit-column));
 }
 
 /* A peer and its range stay on one row */
@@ -11,12 +11,12 @@
 }
 
 .link {
-  color: var(--asd14-fg-primary);
+  color: var(--mtnt-fg-primary);
   text-decoration: none;
 }
 
 .link:hover {
-  color: var(--asd14-fg-secondary);
+  color: var(--mtnt-fg-secondary);
 }
 
 /* The mark, one column, then the word. The underline sits under the word

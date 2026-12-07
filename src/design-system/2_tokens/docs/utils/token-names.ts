@@ -17,10 +17,10 @@ const ROLES = [
 // The other `bg-*` and `fg-*` fill a part or a state, eg. `bg-inset` and
 // `bg-hover`
 const SURFACES = ["overlay", "primary", "secondary", "tertiary"].map(
-  step => `--asd14-bg-${step}`
+  step => `--mtnt-bg-${step}`
 )
 const TEXTS = ["primary", "secondary", "tertiary", "muted"].map(
-  step => `--asd14-fg-${step}`
+  step => `--mtnt-fg-${step}`
 )
 
 // The 28 colors every theme sets, with the same names. Down the darks, then

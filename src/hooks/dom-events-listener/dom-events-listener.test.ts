@@ -9,10 +9,10 @@ void describe("src/hooks/dom-events-listener/dom-events-listener :: useDomEvents
     const handler = mock.fn<(payload: unknown) => void>()
 
     renderHook(() => {
-      useDomEventsListener({ "asd14-test": handler })
+      useDomEventsListener({ "mtnt-test": handler })
     })
     window.dispatchEvent(
-      new window.CustomEvent("asd14-test", { detail: { id: 1 } })
+      new window.CustomEvent("mtnt-test", { detail: { id: 1 } })
     )
 
     deepStrictEqual(
@@ -24,14 +24,14 @@ void describe("src/hooks/dom-events-listener/dom-events-listener :: useDomEvents
   void test("given [a new handlers object on each render] should [add the listener once]", () => {
     const addEventListener = mock.method(window, "addEventListener")
     const { rerender } = renderHook(() => {
-      useDomEventsListener({ "asd14-test": mock.fn() })
+      useDomEventsListener({ "mtnt-test": mock.fn() })
     })
 
     rerender()
     rerender()
 
     const testListenerCount = addEventListener.mock.calls.filter(
-      call => call.arguments[0] === "asd14-test"
+      call => call.arguments[0] === "mtnt-test"
     ).length
     addEventListener.mock.restore()
 
@@ -43,13 +43,13 @@ void describe("src/hooks/dom-events-listener/dom-events-listener :: useDomEvents
     const secondHandler = mock.fn()
     const { rerender } = renderHook(
       ({ handler }) => {
-        useDomEventsListener({ "asd14-test": handler })
+        useDomEventsListener({ "mtnt-test": handler })
       },
       { initialProps: { handler: firstHandler } }
     )
 
     rerender({ handler: secondHandler })
-    window.dispatchEvent(new window.Event("asd14-test"))
+    window.dispatchEvent(new window.Event("mtnt-test"))
 
     strictEqual(firstHandler.mock.callCount(), 0)
     strictEqual(secondHandler.mock.callCount(), 1)

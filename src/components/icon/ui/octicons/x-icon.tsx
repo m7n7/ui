@@ -17,6 +17,6 @@ const XIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-XIcon.displayName = "ASD14XIcon"
+XIcon.displayName = "MTNTXIcon"
 
 export { XIcon }

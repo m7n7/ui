@@ -17,6 +17,6 @@ const PaintbrushIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-PaintbrushIcon.displayName = "ASD14PaintbrushIcon"
+PaintbrushIcon.displayName = "MTNTPaintbrushIcon"
 
 export { PaintbrushIcon }

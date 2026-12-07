@@ -5,7 +5,7 @@ import {
   Table,
   Tabs,
   useThemeTokens,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -39,13 +39,13 @@ const DECLARERS = Object.fromEntries(
   SOURCES.map(({ file, text }) => [file, text])
 )
 
-// The tokens registered with `inherits: false`, eg. `--asd14-space-before`.
+// The tokens registered with `inherits: false`, eg. `--mtnt-space-before`.
 // Each element sets its own, so a value on the root says nothing
 const PER_ELEMENT_TOKENS = new Set(
   SOURCES.flatMap(({ text }) =>
     [
       ...text.matchAll(
-        /@property\s+(--asd14-[\w-]+)\s*\{[^}]*inherits:\s*false/g
+        /@property\s+(--mtnt-[\w-]+)\s*\{[^}]*inherits:\s*false/g
       ),
     ].flatMap(match => (match[1] === undefined ? [] : [match[1]]))
   )
@@ -57,10 +57,10 @@ const PER_ELEMENT_TOKENS = new Set(
  *
  * @example
  * groupRows([
- *   { token: "--asd14-tag-bg", kind: "Sets", file: undefined, value: "red" },
- *   { token: "--asd14-unit-row", kind: "Reads", file: "system.css", value: "" },
+ *   { token: "--mtnt-tag-bg", kind: "Sets", file: undefined, value: "red" },
+ *   { token: "--mtnt-unit-row", kind: "Reads", file: "system.css", value: "" },
  * ])
- * // => { own: [{ token: "--asd14-tag-bg", … }], byFile: Map { "system.css" => [{ token: "--asd14-unit-row", … }] } }
+ * // => { own: [{ token: "--mtnt-tag-bg", … }], byFile: Map { "system.css" => [{ token: "--mtnt-unit-row", … }] } }
  */
 const groupRows = (rows: readonly TokenRow[]) => {
   const own = rows.filter(row => row.file === undefined)

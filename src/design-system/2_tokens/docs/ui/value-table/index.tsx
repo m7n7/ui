@@ -1,11 +1,11 @@
-import { Table, useThemeTokens } from "@asd14/ui"
+import { Table, useThemeTokens } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "../tables.module.css"
 import { TokenValue } from "../token-value/index.tsx"
 
 type ValueTableProps = {
-  /** The token name prefixes to list, in order, eg. `--asd14-unit-` */
+  /** The token name prefixes to list, in order, eg. `--mtnt-unit-` */
   prefixes: string[]
 }
 
@@ -14,7 +14,7 @@ type ValueTableProps = {
  * theme and the color scheme in use.
  *
  * @example
- * <ValueTable prefixes={["--asd14-unit-", "--asd14-font-"]} />
+ * <ValueTable prefixes={["--mtnt-unit-", "--mtnt-font-"]} />
  */
 const ValueTable: FC<ValueTableProps> = ({ prefixes }) => {
   const values = useThemeTokens()

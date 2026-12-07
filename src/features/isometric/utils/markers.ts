@@ -21,8 +21,8 @@ type MarkerSettings = Pick<
  * color.
  *
  * @example
- * toOriginMarkerColor({}, [{ id: "a", gridColor: "var(--asd14-dark3)" }])
- * // => "var(--asd14-dark3)"
+ * toOriginMarkerColor({}, [{ id: "a", gridColor: "var(--mtnt-dark3)" }])
+ * // => "var(--mtnt-dark3)"
  */
 const toOriginMarkerColor = (
   { originMarkerColor }: Pick<IsoSceneSettings, "originMarkerColor">,

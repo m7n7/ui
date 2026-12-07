@@ -29,7 +29,7 @@ const Label: FC<LabelProps> = ({ children, className, htmlFor }) => (
   </label>
 )
 
-Label.displayName = "ASD14Label"
+Label.displayName = "MTNTLabel"
 
 export { Label }
 export type { LabelProps }

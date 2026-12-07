@@ -17,6 +17,6 @@ const GearIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-GearIcon.displayName = "ASD14GearIcon"
+GearIcon.displayName = "MTNTGearIcon"
 
 export { GearIcon }

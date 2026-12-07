@@ -1,5 +1,5 @@
-import { Button } from "@asd14/ui"
-import { useDragGesture } from "@asd14/ui/hooks"
+import { Button } from "@mtnt/ui"
+import { useDragGesture } from "@mtnt/ui/hooks"
 import { useState } from "react"
 import type { FC } from "react"
 

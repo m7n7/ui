@@ -17,6 +17,6 @@ const CircleIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-CircleIcon.displayName = "ASD14CircleIcon"
+CircleIcon.displayName = "MTNTCircleIcon"
 
 export { CircleIcon }

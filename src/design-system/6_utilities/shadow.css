@@ -1,24 +1,24 @@
 /* Shadow: the Turbo Pascal shadow */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /*
    * A Turbo Pascal shadow: 8px right and 8px down, no blur. That is one
    * column and half a row, the one half-row length in the kit. The shadow
-   * color at `--asd14-shadow-opacity`, so the page shows through it. The
+   * color at `--mtnt-shadow-opacity`, so the page shows through it. The
    * focused window and every unit inside it cast it solid. For now, the
    * focused window is a modal dialog.
    *
    * It draws the right and bottom strips outside the box, so a unit with it
    * scrolls inside a child, never itself. The strips start at the outer edge
-   * of the border: a unit without one sets `--asd14-shadow-border-width: 0px`,
+   * of the border: a unit without one sets `--mtnt-shadow-border-width: 0px`,
    * or the strips start 1px out and leave a gap.
    *
    * It takes its unit's corners, so a rounded unit casts a rounded shadow.
    *
-   * `--asd14-shadow-opacity` sets how much shows through, and `1` casts it
+   * `--mtnt-shadow-opacity` sets how much shows through, and `1` casts it
    * solid. A modal dialog sets it for every unit inside it.
    *
-   * `--asd14-shadow-x` and `--asd14-shadow-y` move the shadow from its place, 1
+   * `--mtnt-shadow-x` and `--mtnt-shadow-y` move the shadow from its place, 1
    * column right and half a row down. A unit that moves sets them to move back
    * as far, so its shadow stays where it was, eg. a hovered Button.
    *
@@ -34,27 +34,27 @@
     content: "";
     position: absolute;
     inset: calc(
-      var(--asd14-shadow-border-width, var(--asd14-border-width-thin)) * -1
+      var(--mtnt-shadow-border-width, var(--mtnt-border-width-thin)) * -1
     );
-    translate: var(--asd14-shadow-x, var(--asd14-unit-column))
-      var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2));
+    translate: var(--mtnt-shadow-x, var(--mtnt-unit-column))
+      var(--mtnt-shadow-y, calc(var(--mtnt-unit-row) / 2));
     border-radius: inherit;
     /* Only the strips outside the unit: as wide as the shadow's offset, so
        the shadow never draws over its unit */
     clip-path: polygon(
-      calc(100% - var(--asd14-shadow-x, var(--asd14-unit-column))) 0,
+      calc(100% - var(--mtnt-shadow-x, var(--mtnt-unit-column))) 0,
       100% 0,
       100% 100%,
       0 100%,
-      0 calc(100% - var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2))),
-      calc(100% - var(--asd14-shadow-x, var(--asd14-unit-column)))
-        calc(100% - var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2)))
+      0 calc(100% - var(--mtnt-shadow-y, calc(var(--mtnt-unit-row) / 2))),
+      calc(100% - var(--mtnt-shadow-x, var(--mtnt-unit-column)))
+        calc(100% - var(--mtnt-shadow-y, calc(var(--mtnt-unit-row) / 2)))
     );
-    background: var(--asd14-shadow-color);
-    opacity: var(--asd14-shadow-opacity);
+    background: var(--mtnt-shadow-color);
+    opacity: var(--mtnt-shadow-opacity);
     pointer-events: none;
   }
   :modal {
-    --asd14-shadow-opacity: 1;
+    --mtnt-shadow-opacity: 1;
   }
 }

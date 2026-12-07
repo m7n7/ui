@@ -1,11 +1,11 @@
-import { Box, Button } from "@asd14/ui"
+import { Box, Button } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Scrollable: FC = () => (
   <div
     className="flex flex-col"
     // eslint-disable-next-line react/forbid-dom-props -- the parent caps the height, as a popup does
-    style={{ maxHeight: "calc(9 * var(--asd14-unit-row))" }}>
+    style={{ maxHeight: "calc(9 * var(--mtnt-unit-row))" }}>
     <Box
       title="Log"
       titleVariant="legend"

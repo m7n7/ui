@@ -1,16 +1,16 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* One row. `isolate` keeps the triangles' `z-index` inside the row, so a
      drawer or a popup over it covers them */
   .base {
     isolation: isolate;
     display: inline-flex;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    height: var(--mtnt-unit-row);
     white-space: nowrap;
   }
 
@@ -18,17 +18,17 @@
   .segment {
     display: inline-flex;
     align-items: center;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
     position: relative;
-    padding: 0 var(--asd14-unit-column);
-    color: var(--asd14-powerline-fg, var(--asd14-bg-primary));
-    background-color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+    padding: 0 var(--mtnt-unit-column);
+    color: var(--mtnt-powerline-fg, var(--mtnt-bg-primary));
+    background-color: var(--mtnt-powerline-bg, var(--mtnt-fg-secondary));
   }
 
   .segment > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /*
@@ -41,19 +41,19 @@
     position: absolute;
     z-index: 1;
     top: 0;
-    width: var(--asd14-unit-column);
-    height: var(--asd14-unit-row);
-    background-color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+    width: var(--mtnt-unit-column);
+    height: var(--mtnt-unit-row);
+    background-color: var(--mtnt-powerline-bg, var(--mtnt-fg-secondary));
   }
 
   /* === RIGHT: each segment ends with its triangle === */
 
   .direction-right {
-    padding-right: var(--asd14-unit-column);
+    padding-right: var(--mtnt-unit-column);
   }
 
   .direction-right > .segment + .segment {
-    padding-left: calc(2 * var(--asd14-unit-column));
+    padding-left: calc(2 * var(--mtnt-unit-column));
   }
 
   .direction-right > .segment::after {
@@ -65,11 +65,11 @@
   /* === LEFT: each segment starts with its triangle === */
 
   .direction-left {
-    padding-left: var(--asd14-unit-column);
+    padding-left: var(--mtnt-unit-column);
   }
 
   .direction-left > .segment:not(:last-child) {
-    padding-right: calc(2 * var(--asd14-unit-column));
+    padding-right: calc(2 * var(--mtnt-unit-column));
   }
 
   .direction-left > .segment::after {
@@ -90,13 +90,13 @@
   .has-trail > .segment::before {
     position: absolute;
     top: 0;
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-powerline-bg, var(--asd14-fg-secondary));
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-powerline-bg, var(--mtnt-fg-secondary));
     -webkit-font-smoothing: none;
   }
 
   .has-trail.direction-right {
-    padding-left: calc(3 * var(--asd14-unit-column));
+    padding-left: calc(3 * var(--mtnt-unit-column));
   }
 
   .has-trail.direction-right > .segment:first-child::before {
@@ -105,7 +105,7 @@
   }
 
   .has-trail.direction-left {
-    padding-right: calc(3 * var(--asd14-unit-column));
+    padding-right: calc(3 * var(--mtnt-unit-column));
   }
 
   .has-trail.direction-left > .segment:last-child::before {
@@ -121,16 +121,16 @@
    * none, since nothing comes before it
    */
   .variant-soft {
-    color: var(--asd14-fg-secondary);
+    color: var(--mtnt-fg-secondary);
     background-color: transparent;
   }
 
   .variant-soft.has-tone {
-    color: var(--asd14-tone);
+    color: var(--mtnt-tone);
   }
 
   .variant-soft::after {
-    background-color: var(--asd14-line-primary);
+    background-color: var(--mtnt-line-primary);
   }
 
   .direction-right > .variant-soft::after {
@@ -154,30 +154,30 @@
      to the text color, as a pressed key does */
   .is-button {
     border: 0;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     cursor: pointer;
   }
 
   .is-button.variant-solid:not(.has-tone):hover {
-    --asd14-powerline-bg: var(--asd14-fg-primary);
+    --mtnt-powerline-bg: var(--mtnt-fg-primary);
   }
 
   .is-button.variant-soft:hover {
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   .is-button:focus-visible {
-    outline: var(--asd14-focus-ring);
-    outline-offset: calc(0px - var(--asd14-border-width-thick));
+    outline: var(--mtnt-focus-ring);
+    outline-offset: calc(0px - var(--mtnt-border-width-thick));
   }
 
   /* === TONES === */
 
   /* A tone fills the segment and its triangle with the role's color */
   .segment.has-tone {
-    --asd14-powerline-bg: var(--asd14-tone);
-    --asd14-powerline-fg: var(--asd14-on-tone);
+    --mtnt-powerline-bg: var(--mtnt-tone);
+    --mtnt-powerline-fg: var(--mtnt-on-tone);
   }
 }

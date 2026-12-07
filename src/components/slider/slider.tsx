@@ -98,7 +98,7 @@ const Slider: FC<SliderProps> = ({
   )
 }
 
-Slider.displayName = "ASD14Slider"
+Slider.displayName = "MTNTSlider"
 
 export { Slider }
 export type { SliderProps }

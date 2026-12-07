@@ -1,39 +1,39 @@
 /**
  * Element styles, shared by every theme
  *
- * `<ThemeProvider>` renders `data-asd14-theme`, eg. "gruvbox", and
- * `data-asd14-color-scheme="dark" | "light"`. Every library style applies only
+ * `<ThemeProvider>` renders `data-mtnt-theme`, eg. "gruvbox", and
+ * `data-mtnt-color-scheme="dark" | "light"`. Every library style applies only
  * inside that element, so the library leaves the rest of the page, and other
  * apps on it, alone.
  *
- * Mark an element with `data-asd14-boundary` to stop the library styles there,
+ * Mark an element with `data-mtnt-boundary` to stop the library styles there,
  * eg. the element another app mounts into:
  *
- * <div data-asd14-theme="gruvbox" data-asd14-color-scheme="dark">  - Gruvbox dark
- *   <div data-asd14-boundary>                                   - No kit styles
+ * <div data-mtnt-theme="gruvbox" data-mtnt-color-scheme="dark">  - Gruvbox dark
+ *   <div data-mtnt-boundary>                                   - No kit styles
  */
 
 /* === GLOBAL STYLES, INSIDE THE SCHEME ELEMENT ONLY === */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /* The UI and the prose share one font, one line per row */
   :scope {
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-family: var(--asd14-font-mono);
-    color: var(--asd14-fg-primary);
-    background-color: var(--asd14-bg-primary);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-family: var(--mtnt-font-mono);
+    color: var(--mtnt-fg-primary);
+    background-color: var(--mtnt-bg-primary);
   }
 
   /* A container's first child has no space before it, and its last child
      none after it, so the container's padding is the only space at its
      edges. A parent's `stack-*` and a caller's `mt-*` or `mb-*` still win */
   :first-child {
-    --asd14-space-before: 0;
+    --mtnt-space-before: 0;
   }
 
   :last-child {
-    --asd14-space-after: 0;
+    --mtnt-space-after: 0;
   }
 
   /* The kit does not load an italic face, so emphasis takes an underline,
@@ -51,13 +51,13 @@
      eg. `Link`, to its own module, and `:where()` keeps the specificity at
      zero, so any class wins. `Link` also marks a link that opens a new tab */
   :where(a[href]:not([class])) {
-    color: var(--asd14-color-accent);
+    color: var(--mtnt-color-accent);
     text-decoration-line: underline;
   }
 
   :where(a[href]:not([class]):hover) {
-    color: var(--asd14-color-on-accent);
-    background-color: var(--asd14-color-accent);
+    color: var(--mtnt-color-on-accent);
+    background-color: var(--mtnt-color-accent);
   }
 
   h1,
@@ -66,18 +66,18 @@
   h4,
   h5,
   h6 {
-    font-family: var(--asd14-font-heading, var(--asd14-font-mono));
+    font-family: var(--mtnt-font-heading, var(--mtnt-font-mono));
     letter-spacing: var(
-      --asd14-font-heading-spacing,
-      var(--asd14-font-mono-spacing)
+      --mtnt-font-heading-spacing,
+      var(--mtnt-font-mono-spacing)
     );
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-bold);
     /* 2 rows set a section apart from the one above, 1 row ties the heading
        to its text */
-    margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
-      var(--asd14-space-after, var(--asd14-unit-row));
+    margin-block: var(--mtnt-space-before, calc(2 * var(--mtnt-unit-row)))
+      var(--mtnt-space-after, var(--mtnt-unit-row));
   }
 
   /* A subsection stays with its section: 1 row before, as a paragraph */
@@ -85,15 +85,15 @@
   h4,
   h5,
   h6 {
-    margin-block-start: var(--asd14-space-before, var(--asd14-unit-row));
+    margin-block-start: var(--mtnt-space-before, var(--mtnt-unit-row));
   }
 
   /* One size above the base, 2 columns by 2 rows per glyph, so the levels
      below h1 step down by case, rule and color. `<Heading>` draws the same
      levels */
   h1 {
-    font-size: var(--asd14-font-size-mono-double);
-    line-height: calc(2 * var(--asd14-unit-row));
+    font-size: var(--mtnt-font-size-mono-double);
+    line-height: calc(2 * var(--mtnt-unit-row));
   }
 
   h2 {
@@ -108,15 +108,15 @@
     content: "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────" /
       "";
     display: block;
-    width: round(down, 100%, var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: round(down, 100%, var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     overflow: hidden;
     /* The long text adds nothing to the width of the parent */
     contain: inline-size;
     white-space: nowrap;
-    font-family: var(--asd14-font-mono);
-    letter-spacing: var(--asd14-font-mono-spacing);
-    font-weight: var(--asd14-font-weight-regular);
+    font-family: var(--mtnt-font-mono);
+    letter-spacing: var(--mtnt-font-mono-spacing);
+    font-weight: var(--mtnt-font-weight-regular);
     /* Cell Lines draws the glyphs: whole pixels, unsmoothed */
     -webkit-font-smoothing: none;
   }
@@ -124,7 +124,7 @@
   h4,
   h5,
   h6 {
-    color: var(--asd14-fg-secondary);
+    color: var(--mtnt-fg-secondary);
   }
 
   /* Code takes the font of the text, one row per line */
@@ -132,22 +132,22 @@
   pre,
   kbd,
   samp {
-    font-family: var(--asd14-font-mono);
-    letter-spacing: var(--asd14-font-mono-spacing);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    letter-spacing: var(--mtnt-font-mono-spacing);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
   }
 
   /* A key stands out from its label: bold, in the accent color */
   kbd {
-    font-weight: var(--asd14-font-weight-bold);
-    color: var(--asd14-color-accent);
+    font-weight: var(--mtnt-font-weight-bold);
+    color: var(--mtnt-color-accent);
   }
 
   /* Inline code sits on the inset fill, so it stands apart from the text
      around it. Code in a `pre` takes the fill of its block */
   :where(code:not(pre code)) {
-    background-color: var(--asd14-bg-inset);
+    background-color: var(--mtnt-bg-inset);
   }
 
   /* A block of prose ends on one empty row, as a paragraph does in a
@@ -158,8 +158,8 @@
   pre,
   table,
   blockquote {
-    margin-block: var(--asd14-space-before, 0)
-      var(--asd14-space-after, var(--asd14-unit-row));
+    margin-block: var(--mtnt-space-before, 0)
+      var(--mtnt-space-after, var(--mtnt-unit-row));
   }
 
   /* The prose takes the body font, the code font when none is chosen. Code
@@ -168,10 +168,10 @@
   li,
   dd,
   blockquote {
-    font-family: var(--asd14-font-body, var(--asd14-font-mono));
+    font-family: var(--mtnt-font-body, var(--mtnt-font-mono));
     letter-spacing: var(
-      --asd14-font-body-spacing,
-      var(--asd14-font-mono-spacing)
+      --mtnt-font-body-spacing,
+      var(--mtnt-font-mono-spacing)
     );
   }
 
@@ -182,14 +182,14 @@
    */
 
   li::marker {
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-fg-tertiary);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-fg-tertiary);
   }
 
   ul {
-    padding-left: calc(2 * var(--asd14-unit-column));
+    padding-left: calc(2 * var(--mtnt-unit-column));
   }
 
   ul > li::marker {
@@ -207,24 +207,24 @@
   /* "1. " is 3 columns, "1.1. " is 5, "1.1.1. " is 7. A count above 9 takes
      one more column and starts one column to the left */
   ol {
-    padding-left: calc(3 * var(--asd14-unit-column));
-    counter-reset: asd14-item;
+    padding-left: calc(3 * var(--mtnt-unit-column));
+    counter-reset: mtnt-item;
   }
 
   ol ol {
-    padding-left: calc(5 * var(--asd14-unit-column));
+    padding-left: calc(5 * var(--mtnt-unit-column));
   }
 
   ol ol ol {
-    padding-left: calc(7 * var(--asd14-unit-column));
+    padding-left: calc(7 * var(--mtnt-unit-column));
   }
 
   ol > li {
-    counter-increment: asd14-item;
+    counter-increment: mtnt-item;
   }
 
   ol > li::marker {
-    content: counters(asd14-item, ".") ". ";
+    content: counters(mtnt-item, ".") ". ";
   }
 
   /*
@@ -236,20 +236,20 @@
    */
   hr {
     display: block;
-    width: round(down, 100%, var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
-    margin-block: var(--asd14-space-before, var(--asd14-unit-row))
-      var(--asd14-space-after, var(--asd14-unit-row));
+    width: round(down, 100%, var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
+    margin-block: var(--mtnt-space-before, var(--mtnt-unit-row))
+      var(--mtnt-space-after, var(--mtnt-unit-row));
     border: 0;
     overflow: hidden;
     /* The long text adds nothing to the width of the parent */
     contain: inline-size;
     white-space: nowrap;
-    font-family: var(--asd14-font-mono);
-    letter-spacing: var(--asd14-font-mono-spacing);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    color: var(--asd14-line-primary);
+    font-family: var(--mtnt-font-mono);
+    letter-spacing: var(--mtnt-font-mono-spacing);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    color: var(--mtnt-line-primary);
     -webkit-font-smoothing: none;
   }
 
@@ -258,30 +258,30 @@
   }
 
   figure {
-    margin-block: var(--asd14-space-before, calc(2 * var(--asd14-unit-row)))
-      var(--asd14-space-after, calc(2 * var(--asd14-unit-row)));
-    margin-inline: calc(2 * var(--asd14-unit-column));
+    margin-block: var(--mtnt-space-before, calc(2 * var(--mtnt-unit-row)))
+      var(--mtnt-space-after, calc(2 * var(--mtnt-unit-row)));
+    margin-inline: calc(2 * var(--mtnt-unit-column));
   }
 
   figcaption {
-    font-family: var(--asd14-font-body, var(--asd14-font-mono));
+    font-family: var(--mtnt-font-body, var(--mtnt-font-mono));
     letter-spacing: var(
-      --asd14-font-body-spacing,
-      var(--asd14-font-mono-spacing)
+      --mtnt-font-body-spacing,
+      var(--mtnt-font-mono-spacing)
     );
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    color: var(--asd14-fg-tertiary);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    color: var(--mtnt-fg-tertiary);
   }
 
   :focus-visible {
-    outline: var(--asd14-focus-ring);
-    outline-offset: var(--asd14-focus-offset);
+    outline: var(--mtnt-focus-ring);
+    outline-offset: var(--mtnt-focus-offset);
   }
 
   ::selection {
-    color: var(--asd14-bg-primary);
-    background-color: var(--asd14-fg-primary);
+    color: var(--mtnt-bg-primary);
+    background-color: var(--mtnt-fg-primary);
   }
 
   /*
@@ -294,8 +294,8 @@
    * it takes no space, so the content keeps whole cells there too
    */
   :where(*)::-webkit-scrollbar {
-    width: var(--asd14-unit-column);
-    height: var(--asd14-unit-row);
+    width: var(--mtnt-unit-column);
+    height: var(--mtnt-unit-row);
   }
 
   :where(*)::-webkit-scrollbar-track,
@@ -304,13 +304,13 @@
   }
 
   :where(*)::-webkit-scrollbar-thumb {
-    background-color: var(--asd14-fg-muted);
+    background-color: var(--mtnt-fg-muted);
   }
 
   @supports not selector(::-webkit-scrollbar) {
     :where(*) {
       scrollbar-width: thin;
-      scrollbar-color: var(--asd14-fg-muted) transparent;
+      scrollbar-color: var(--mtnt-fg-muted) transparent;
     }
   }
 }
@@ -320,7 +320,7 @@
  * the app inside starts from the browser defaults. `:where()` keeps the
  * specificity at zero, so the app's own root styles win
  */
-:where([data-asd14-color-scheme] [data-asd14-boundary]) {
+:where([data-mtnt-color-scheme] [data-mtnt-boundary]) {
   color-scheme: normal;
   font-size: initial;
   line-height: normal;

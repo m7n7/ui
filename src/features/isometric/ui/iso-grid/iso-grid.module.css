@@ -1,13 +1,13 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
-  /* The plane sets `--asd14-iso-grid-color` and `--asd14-iso-block-color` on
+@layer mtnt.components {
+  /* The plane sets `--mtnt-iso-grid-color` and `--mtnt-iso-block-color` on
      its group, from its props. A block may set its own, eg. the selection */
 
   .line {
     fill: none;
-    stroke: var(--asd14-iso-grid-color);
+    stroke: var(--mtnt-iso-grid-color);
     stroke-width: 1;
     pointer-events: none;
   }
@@ -32,7 +32,7 @@
 
   .wireframe {
     fill: none;
-    stroke: var(--asd14-iso-block-color);
+    stroke: var(--mtnt-iso-block-color);
     stroke-width: 1;
     pointer-events: none;
   }
@@ -42,8 +42,8 @@
   .block {
     stroke: color-mix(
       in oklab,
-      var(--asd14-iso-block-color) 45%,
-      var(--asd14-bg-primary)
+      var(--mtnt-iso-block-color) 45%,
+      var(--mtnt-bg-primary)
     );
     stroke-width: 1;
     cursor: pointer;
@@ -56,7 +56,7 @@
   /* In edit mode, the block under the pointer is the one a click or `x`
      deletes */
   .is-doomed {
-    --asd14-iso-block-color: var(--asd14-color-error);
+    --mtnt-iso-block-color: var(--mtnt-color-error);
   }
 
   /* A click deletes it, so the cursor says a click acts. As specific as
@@ -66,22 +66,22 @@
   }
 
   .top {
-    fill: var(--asd14-iso-block-color);
+    fill: var(--mtnt-iso-block-color);
   }
 
   .left {
     fill: color-mix(
       in oklab,
-      var(--asd14-iso-block-color) 70%,
-      var(--asd14-bg-primary)
+      var(--mtnt-iso-block-color) 70%,
+      var(--mtnt-bg-primary)
     );
   }
 
   .right {
     fill: color-mix(
       in oklab,
-      var(--asd14-iso-block-color) 45%,
-      var(--asd14-bg-primary)
+      var(--mtnt-iso-block-color) 45%,
+      var(--mtnt-bg-primary)
     );
   }
 }

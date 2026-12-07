@@ -7,7 +7,7 @@ import {
   Radio,
   RadioGroup,
   Textarea,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -34,7 +34,7 @@ const ExampleForm: FC = () => {
       <div className="grid grid-cols-2 gap-2">
         <div className="stack-1">
           <Label htmlFor="home-name">Name</Label>
-          <TextInput id="home-name" placeholder="@asd14/ui" />
+          <TextInput id="home-name" placeholder="@mtnt/ui" />
         </div>
         <div className="stack-1">
           <Label htmlFor="home-version">Version</Label>

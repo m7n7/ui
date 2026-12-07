@@ -1,4 +1,4 @@
-import type { CommandPaletteItem } from "@asd14/ui"
+import type { CommandPaletteItem } from "@mtnt/ui"
 import { GROUP_LABELS, formatPageDescription } from "@self/utils/page-meta.ts"
 import type { PageMeta, PageType } from "@self/utils/page-meta.ts"
 

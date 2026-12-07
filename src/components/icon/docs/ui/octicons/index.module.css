@@ -1,7 +1,7 @@
 /* Cells of 24 columns, wide enough for the longest name and its icon */
 .grid {
   composes: grid font-mono from global;
-  grid-template-columns: repeat(auto-fill, calc(24 * var(--asd14-unit-column)));
+  grid-template-columns: repeat(auto-fill, calc(24 * var(--mtnt-unit-column)));
 }
 
 .cell {

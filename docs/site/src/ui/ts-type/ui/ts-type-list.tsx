@@ -1,6 +1,6 @@
 import { split } from "@asd14/m"
-import { Box, Button, Code, DescriptionList, Link, Popover } from "@asd14/ui"
-import { useLocationHash } from "@asd14/ui/hooks"
+import { Box, Button, Code, DescriptionList, Link, Popover } from "@mtnt/ui"
+import { useLocationHash } from "@mtnt/ui/hooks"
 import { JSDocProse } from "@self/ui/jsdoc/index.ts"
 import {
   findCommentDescription,

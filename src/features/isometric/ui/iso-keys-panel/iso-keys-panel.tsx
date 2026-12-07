@@ -86,7 +86,7 @@ const IsoKeysPanel: FC<IsoKeysPanelProps> = ({
   )
 }
 
-IsoKeysPanel.displayName = "ASD14IsoKeysPanel"
+IsoKeysPanel.displayName = "MTNTIsoKeysPanel"
 
 export { IsoKeysPanel }
 export type { IsoKeysPanelProps }

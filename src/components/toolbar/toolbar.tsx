@@ -53,7 +53,7 @@ const Toolbar: FC<ToolbarProps> = ({
   </BaseToolbar.Root>
 )
 
-Toolbar.displayName = "ASD14Toolbar"
+Toolbar.displayName = "MTNTToolbar"
 
 type ToolbarButtonProps = {
   /** The icon */
@@ -110,14 +110,14 @@ const ToolbarButton: FC<ToolbarButtonProps> = ({
   </Tooltip>
 )
 
-ToolbarButton.displayName = "ASD14ToolbarButton"
+ToolbarButton.displayName = "MTNTToolbarButton"
 
 /** A line between two groups of a `Toolbar`, 1 column wide */
 const ToolbarSeparator: FC<{ className?: string }> = ({ className }) => (
   <BaseToolbar.Separator className={cn(css["separator"], className)} />
 )
 
-ToolbarSeparator.displayName = "ASD14ToolbarSeparator"
+ToolbarSeparator.displayName = "MTNTToolbarSeparator"
 
 export { Toolbar, ToolbarButton, ToolbarSeparator }
 export type { ToolbarButtonProps, ToolbarProps, ToolbarSize }

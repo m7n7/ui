@@ -1,29 +1,29 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* A section per group, a row between sections */
   .base {
     display: grid;
-    gap: var(--asd14-unit-row) 0;
-    padding-bottom: var(--asd14-unit-row);
+    gap: var(--mtnt-unit-row) 0;
+    padding-bottom: var(--mtnt-unit-row);
   }
 
   .section {
     display: grid;
-    gap: calc(var(--asd14-unit-row) / 2) 0;
+    gap: calc(var(--mtnt-unit-row) / 2) 0;
   }
 
   .section > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* A name, or a switch, in 16 columns, then its control */
   .row {
     display: grid;
-    grid-template-columns: calc(16 * var(--asd14-unit-column)) auto;
+    grid-template-columns: calc(16 * var(--mtnt-unit-column)) auto;
     align-items: center;
     width: 100%;
   }
@@ -33,14 +33,14 @@
      which would clip the field's focus ring */
   .step {
     display: grid;
-    grid-template-columns: 1fr calc(14 * var(--asd14-unit-column));
+    grid-template-columns: 1fr calc(14 * var(--mtnt-unit-column));
     align-items: center;
-    gap: 0 var(--asd14-unit-column);
-    width: calc(100% - var(--asd14-unit-column));
+    gap: 0 var(--mtnt-unit-column);
+    width: calc(100% - var(--mtnt-unit-column));
   }
 }
 
-@layer asd14.children {
+@layer mtnt.children {
   /* The layer adds no box: the drawer portals into the container. With no
      box, it has no outline, and its name would land on the container's, so
      it shows none */

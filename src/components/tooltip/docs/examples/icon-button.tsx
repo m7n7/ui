@@ -1,4 +1,4 @@
-import { Button, HomeIcon, Tooltip } from "@asd14/ui"
+import { Button, HomeIcon, Tooltip } from "@mtnt/ui"
 import type { FC } from "react"
 
 const IconButton: FC = () => (

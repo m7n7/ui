@@ -16,7 +16,7 @@ type TitleBlockProps = {
  * stack under the title.
  *
  * @example
- * <TitleBlock title={<p>@asd14/ui</p>}>
+ * <TitleBlock title={<p>@mtnt/ui</p>}>
  *   <TitleBlockRow label="Version">4.0.0</TitleBlockRow>
  *   <TitleBlockRow label="License">Apache-2.0</TitleBlockRow>
  * </TitleBlock>

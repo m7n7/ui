@@ -45,7 +45,7 @@ type FormProps = Omit<
  * reload already prevented.
  *
  * @example
- * import { Button, Field, FieldGroup, Form, FormActions, TextInput } from "@asd14/ui"
+ * import { Button, Field, FieldGroup, Form, FormActions, TextInput } from "@mtnt/ui"
  *
  * <Form orientation="horizontal" onFormSubmit={handleSubmit}>
  *   <FieldGroup legend="Profile">
@@ -83,7 +83,7 @@ const Form: FC<FormProps> = ({
   )
 }
 
-Form.displayName = "ASD14Form"
+Form.displayName = "MTNTForm"
 
 export { Form }
 export type { FormProps }

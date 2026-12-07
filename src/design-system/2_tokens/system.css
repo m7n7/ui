@@ -2,25 +2,25 @@
  * Level 1, system: the grid, the type, the borders, the radii and the
  * transitions. No theme sets them
  *
- * The tokens apply only inside a `data-asd14-color-scheme` element. The colors
+ * The tokens apply only inside a `data-mtnt-color-scheme` element. The colors
  * live in the levels above: the palette in themes/, the roles in semantic.css
  */
 
 /*
  * The space before and after a block, in the block axis. Every element reads
  * them in its margin, with its own space as the fallback, eg. a `p` reads
- * `var(--asd14-space-before, 0) var(--asd14-space-after, 1 row)`. A parent or
+ * `var(--mtnt-space-before, 0) var(--mtnt-space-after, 1 row)`. A parent or
  * a caller sets them to change the space, eg. `stack-1` or `mt-2`.
  *
  * They do not inherit, so a value reaches only the element it is set on. They
  * have no initial value, so an unset one falls back to the element's own
  */
-@property --asd14-space-before {
+@property --mtnt-space-before {
   syntax: "*";
   inherits: false;
 }
 
-@property --asd14-space-after {
+@property --mtnt-space-after {
   syntax: "*";
   inherits: false;
 }
@@ -30,79 +30,79 @@
  * subtract. It does not inherit, so a nested grid without a gap of its own
  * subtracts 0, not its parent's gap
  */
-@property --asd14-gap-column {
+@property --mtnt-gap-column {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
 
-[data-asd14-color-scheme] {
+[data-mtnt-color-scheme] {
   /* === SPACING === */
 
   /* One cell of the grid: one glyph wide, one line high */
-  --asd14-unit-column: 8px;
-  --asd14-unit-row: 16px;
+  --mtnt-unit-column: 8px;
+  --mtnt-unit-row: 16px;
 
   /* The width of a page's content: 82 columns, so a CodeBlock in it, with a
      column of padding on each side, shows 80 characters a line, Prettier's
      print width */
-  --asd14-content-width: calc(82 * var(--asd14-unit-column));
+  --mtnt-content-width: calc(82 * var(--mtnt-unit-column));
 
   /* A 2x2 SVG tile for `mask-image`, filled at the top-left and bottom-right.
      At a `mask-size` of 2 columns by 2 rows, it draws a chessboard of the
      cells in the element's `background-color`, eg. GridBox's `chessboard`
      grid style */
-  --asd14-grid-chessboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
+  --mtnt-grid-chessboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
 
   /* A 2x2 cell SVG tile for `mask-image`, 16px by 32px, with a 1px line on
      the top and the left edge of each cell. At the same `mask-size` as the
      chessboard, it draws the lines of the cells */
-  --asd14-grid-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 32' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h16v1H0zM0 16h16v1H0zM0 0h1v32H0zM8 0h1v32H8z'/%3E%3C/svg%3E");
+  --mtnt-grid-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 32' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h16v1H0zM0 16h16v1H0zM0 0h1v32H0zM8 0h1v32H8z'/%3E%3C/svg%3E");
 
   /* === TYPOGRAPHY === */
 
-  /* The font of the UI and the code. The `data-asd14-code-font` attribute
+  /* The font of the UI and the code. The `data-mtnt-code-font` attribute
      picks it, see fonts.css. Cell Lines draws the line, block and shape
      glyphs in each */
-  --asd14-font-mono: "Cell Lines", "JetBrains Mono", monospace;
+  --mtnt-font-mono: "Cell Lines", "JetBrains Mono", monospace;
 
   /* The code font alone, without Cell Lines, for the glyphs it draws heavier
      and centered, eg. the checkbox and radio marks */
-  --asd14-font-mono-plain: "JetBrains Mono", monospace;
+  --mtnt-font-mono-plain: "JetBrains Mono", monospace;
 
   /* The letter-spacing that makes 80 glyphs of the code font 640px */
-  --asd14-font-mono-spacing: 0.0031px;
+  --mtnt-font-mono-spacing: 0.0031px;
 
-  /* `--asd14-font-body` and `--asd14-font-heading`, and their `-spacing` tokens,
-     are set only when the `data-asd14-body-font` or `data-asd14-heading-font`
+  /* `--mtnt-font-body` and `--mtnt-font-heading`, and their `-spacing` tokens,
+     are set only when the `data-mtnt-body-font` or `data-mtnt-heading-font`
      attribute picks a font, see fonts.css. A use site reads
-     `var(--asd14-font-body, var(--asd14-font-mono))`, so "same as code" resolves
+     `var(--mtnt-font-body, var(--mtnt-font-mono))`, so "same as code" resolves
      at the element */
 
   /* Each text font fills one column per glyph at 8px / 0.6 = 13.333px, and 2
      columns at 26.667px. fonts.css scales the fonts whose glyph is not 0.6em
      wide */
-  --asd14-font-size-mono: calc(var(--asd14-unit-column) / 0.6);
-  --asd14-font-size-mono-double: calc(2 * var(--asd14-unit-column) / 0.6);
+  --mtnt-font-size-mono: calc(var(--mtnt-unit-column) / 0.6);
+  --mtnt-font-size-mono-double: calc(2 * var(--mtnt-unit-column) / 0.6);
 
   /* Font weights */
-  --asd14-font-weight-regular: 400;
-  --asd14-font-weight-bold: 700;
+  --mtnt-font-weight-regular: 400;
+  --mtnt-font-weight-bold: 700;
 
   /* === BORDERS === */
 
   /* Border widths */
-  --asd14-border-width-thin: 1px;
-  --asd14-border-width-thick: 2px;
+  --mtnt-border-width-thin: 1px;
+  --mtnt-border-width-thick: 2px;
 
   /* Border radius. 3px turns a 1px line as Cell Lines' `╭` does: one pixel
      in, one diagonal, one pixel out */
-  --asd14-radius-none: 0;
-  --asd14-radius-sm: 3px;
+  --mtnt-radius-none: 0;
+  --mtnt-radius-sm: 3px;
 
   /* === TRANSITIONS === */
 
-  --asd14-transition-fast: 150ms ease;
-  --asd14-transition-normal: 250ms ease;
-  --asd14-transition-slow: 350ms ease;
+  --mtnt-transition-fast: 150ms ease;
+  --mtnt-transition-normal: 250ms ease;
+  --mtnt-transition-slow: 350ms ease;
 }

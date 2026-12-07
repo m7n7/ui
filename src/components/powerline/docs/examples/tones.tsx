@@ -1,4 +1,4 @@
-import { Powerline, PowerlineSegment } from "@asd14/ui"
+import { Powerline, PowerlineSegment } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Tones: FC = () => (

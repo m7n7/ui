@@ -128,7 +128,7 @@ const Drawer: FC<DrawerProps> = ({
   )
 }
 
-Drawer.displayName = "ASD14Drawer"
+Drawer.displayName = "MTNTDrawer"
 
 export { Drawer }
 export type { DrawerProps, DrawerSide }

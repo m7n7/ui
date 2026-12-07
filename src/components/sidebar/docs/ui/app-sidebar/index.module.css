@@ -3,7 +3,7 @@
    the footer */
 .layout {
   composes: flex from global;
-  height: calc(16 * var(--asd14-unit-row));
+  height: calc(16 * var(--mtnt-unit-row));
 }
 
 /* Relative, not sticky: the Sidebar's lines draw from its box */

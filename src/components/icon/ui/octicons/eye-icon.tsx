@@ -17,6 +17,6 @@ const EyeIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-EyeIcon.displayName = "ASD14EyeIcon"
+EyeIcon.displayName = "MTNTEyeIcon"
 
 export { EyeIcon }

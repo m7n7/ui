@@ -1,4 +1,4 @@
-import { Box, CodeBlock } from "@asd14/ui"
+import { Box, CodeBlock } from "@mtnt/ui"
 
 import { META } from "./meta.ts"
 import { ContrastMatrix } from "./ui/contrast-matrix/index.tsx"
@@ -47,7 +47,7 @@ import {
 ## Contrast
 
 A cell is a text color, its row, on a surface, its column, drawn in those
-colors and labelled with their contrast. Names leave out the `--asd14-` prefix,
+colors and labelled with their contrast. Names leave out the `--mtnt-` prefix,
 to fit 80 columns.
 
 <ContrastMatrix />
@@ -67,7 +67,7 @@ to fit 80 columns.
 
 ### On roles
 
-<p>{toCodeSpans(TOKEN_COMMENTS["--asd14-color-on-accent"] ?? "")}</p>
+<p>{toCodeSpans(TOKEN_COMMENTS["--mtnt-color-on-accent"] ?? "")}</p>
 
 <SchemeTable group="onRoles" />
 
@@ -75,7 +75,7 @@ to fit 80 columns.
 
 A role is a fill with its on-role text, or a text color on a surface. Each cell
 is drawn in the pair's colors and labelled with their contrast. Names leave out
-the `--asd14-color-` prefix. The matrix splits in two to fit 80 columns. The
+the `--mtnt-color-` prefix. The matrix splits in two to fit 80 columns. The
 thresholds are in the note under Contrast.
 
 ### As a fill
@@ -96,16 +96,16 @@ thresholds are in the note under Contrast.
 
 ## Grid and type
 
-<ValueTable prefixes={["--asd14-unit-", "--asd14-font-"]} />
+<ValueTable prefixes={["--mtnt-unit-", "--mtnt-font-"]} />
 
 ## Lines and shape
 
 <ValueTable
   prefixes={[
-    "--asd14-border-",
-    "--asd14-radius-",
-    "--asd14-shadow-",
-    "--asd14-focus-",
-    "--asd14-transition-",
+    "--mtnt-border-",
+    "--mtnt-radius-",
+    "--mtnt-shadow-",
+    "--mtnt-focus-",
+    "--mtnt-transition-",
   ]}
 />

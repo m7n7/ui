@@ -5,8 +5,8 @@ import {
   Sidebar,
   SidebarContent,
   Tree,
-} from "@asd14/ui"
-import type { TreeItem } from "@asd14/ui"
+} from "@mtnt/ui"
+import type { TreeItem } from "@mtnt/ui"
 import type { PageType } from "@self/utils/page-meta.ts"
 import { useMemo } from "react"
 import type { FC } from "react"

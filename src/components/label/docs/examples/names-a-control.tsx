@@ -1,4 +1,4 @@
-import { TextInput, Label, Textarea } from "@asd14/ui"
+import { TextInput, Label, Textarea } from "@mtnt/ui"
 import type { FC } from "react"
 
 const NamesAControl: FC = () => (

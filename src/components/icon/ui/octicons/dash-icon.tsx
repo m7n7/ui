@@ -17,6 +17,6 @@ const DashIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-DashIcon.displayName = "ASD14DashIcon"
+DashIcon.displayName = "MTNTDashIcon"
 
 export { DashIcon }

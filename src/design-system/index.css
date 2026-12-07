@@ -5,36 +5,36 @@
  * cascade layer, numbered in the order of the statement below. A later layer
  * wins, whatever the specificity. An app's own unlayered CSS beats them all:
  *
- * - 1_reset/: asd14.reset
- * - 2_tokens/: asd14.tokens, the custom properties. Each kind reads only the
+ * - 1_reset/: mtnt.reset
+ * - 2_tokens/: mtnt.tokens, the custom properties. Each kind reads only the
  *   kinds above it, see docs/decisions/06:
  *   - system.css, fonts.css: the system, eg. the grid and the type
  *   - themes/: each theme's palette, and the semantic tokens it overrides
  *   - semantic.css: the semantic tokens, eg. the roles of the colors
  *   - The component tokens live in each component's CSS module
- * - 3_html-elements/: asd14.html-elements, the plain HTML elements
- * - asd14.components: each component's CSS module, in src/components/, so it
+ * - 3_html-elements/: mtnt.html-elements, the plain HTML elements
+ * - mtnt.components: each component's CSS module, in src/components/, so it
  *   has no folder here
- * - asd14.children: a component's rules for its children's parts, in its CSS
+ * - mtnt.children: a component's rules for its children's parts, in its CSS
  *   module, so it has no folder here either. After the components, so a parent
  *   wins over its child, see docs/decisions/12
- * - 6_utilities/: asd14.utilities, one sublayer per file. Last, so a utility
+ * - 6_utilities/: mtnt.utilities, one sublayer per file. Last, so a utility
  *   wins over a component, see docs/decisions/10
  *
  * media/media.css stays out of the layers: it holds only `@custom-media` rules
  */
 
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
 @import "./media/media.css";
-@import "./1_reset/reset.css" layer(asd14.reset);
-@import "./2_tokens/system.css" layer(asd14.tokens);
-@import "./2_tokens/semantic.css" layer(asd14.tokens);
-@import "./2_tokens/themes/gruvbox.css" layer(asd14.tokens);
-@import "./2_tokens/themes/gruvbox-material.css" layer(asd14.tokens);
-@import "./2_tokens/themes/flexoki.css" layer(asd14.tokens);
-@import "./2_tokens/themes/melange.css" layer(asd14.tokens);
-@import "./2_tokens/fonts.css" layer(asd14.tokens);
-@import "./3_html-elements/elements.css" layer(asd14.html-elements);
-@import "./3_html-elements/forms.css" layer(asd14.html-elements);
-@import "./6_utilities/index.css" layer(asd14.utilities);
+@import "./1_reset/reset.css" layer(mtnt.reset);
+@import "./2_tokens/system.css" layer(mtnt.tokens);
+@import "./2_tokens/semantic.css" layer(mtnt.tokens);
+@import "./2_tokens/themes/gruvbox.css" layer(mtnt.tokens);
+@import "./2_tokens/themes/gruvbox-material.css" layer(mtnt.tokens);
+@import "./2_tokens/themes/flexoki.css" layer(mtnt.tokens);
+@import "./2_tokens/themes/melange.css" layer(mtnt.tokens);
+@import "./2_tokens/fonts.css" layer(mtnt.tokens);
+@import "./3_html-elements/elements.css" layer(mtnt.html-elements);
+@import "./3_html-elements/forms.css" layer(mtnt.html-elements);
+@import "./6_utilities/index.css" layer(mtnt.utilities);

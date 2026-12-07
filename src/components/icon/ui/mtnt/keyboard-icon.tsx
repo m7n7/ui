@@ -18,6 +18,6 @@ const KeyboardIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-KeyboardIcon.displayName = "ASD14KeyboardIcon"
+KeyboardIcon.displayName = "MTNTKeyboardIcon"
 
 export { KeyboardIcon }

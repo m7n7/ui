@@ -1,9 +1,9 @@
-import { IsoScene, toIsoCamera, useIsoCamera } from "@asd14/ui"
-import type { IsoPlane } from "@asd14/ui"
+import { IsoScene, toIsoCamera, useIsoCamera } from "@mtnt/ui"
+import type { IsoPlane } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
-const PLANES: IsoPlane[] = [{ id: "domain", gridColor: "var(--asd14-dark3)" }]
+const PLANES: IsoPlane[] = [{ id: "domain", gridColor: "var(--mtnt-dark3)" }]
 
 const Scene: FC = () => {
   const [camera, setCamera] = useState(() => toIsoCamera([]))

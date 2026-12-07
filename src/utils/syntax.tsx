@@ -38,7 +38,7 @@ const parseCode = (code: string, language: CodeLanguage): readonly CodeLine[] =>
 
 /**
  * Render the tokens of a line as spans, each in the color of its syntax role,
- * eg. `--asd14-syntax-keyword`.
+ * eg. `--mtnt-syntax-keyword`.
  *
  * @example
  * <code>{toTokenSpans(parseCode("const a = 1", "ts")[0]?.tokens ?? [])}</code>

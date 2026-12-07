@@ -30,17 +30,17 @@ and a settings drawer. The app owns the planes and the blocks as data.
 | overlay        | a layer over the scene that the pointer passes through, eg. the debug numbers       |
 | zoom step      | the zoom one notch of Shift + wheel adds or takes away, onto a multiple of the step |
 | angle step     | the degrees Shift + drag turns by, and the steps a turn snaps to                    |
-| palette token  | a color of the theme's palette, eg. `--asd14-dark-red`                              |
+| palette token  | a color of the theme's palette, eg. `--mtnt-dark-red`                               |
 | scene          | the drawing of the planes, seen through the camera                                  |
 | workspace      | the scene, with its status line and its settings drawer                             |
 
 ## Contract
 
 ```tsx
-import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
-import type { IsoBlock, IsoPlane } from "@asd14/ui"
+import { IsoWorkspace, toIsoWorkspaceState } from "@mtnt/ui"
+import type { IsoBlock, IsoPlane } from "@mtnt/ui"
 
-const PLANES: IsoPlane[] = [{ id: "domain", gridColor: "var(--asd14-dark3)" }]
+const PLANES: IsoPlane[] = [{ id: "domain", gridColor: "var(--mtnt-dark3)" }]
 const [blocks, setBlocks] = useState<IsoBlock[]>([])
 const [state, setState] = useState(() => toIsoWorkspaceState(blocks))
 
@@ -172,7 +172,7 @@ IsoWorkspace                calls the app's reducer on the app's state, the hove
 - `IsoScene` takes planes and blocks as props, not as children
   - It sorts the drawing by depth, so it needs every block at once
 - A color is any CSS color
-  - The settings list the palette tokens, eg. `var(--asd14-dark-red)`
+  - The settings list the palette tokens, eg. `var(--mtnt-dark-red)`
 - A cell contains at most one block
 - From milestone 2, planes stack: a plane above another draws over it
 - `IsoScene` binds no keys, and needs no `KeyboardProvider`. It draws by `mode`,
@@ -299,21 +299,21 @@ until it closes, so its `settings` layer stays active and `Esc` closes it. Its
 content scrolls. A color setting shows the chosen color, and a click opens a
 popup of the palette.
 
-| Setting         | Takes                              | Default                   |
-| :-------------- | :--------------------------------- | :------------------------ |
-| grid color      | a palette token                    | the plane's `gridColor`   |
-| block color     | the grid color, or a palette token | the plane's `blockColor`  |
-| origin marker   | on or off, and a palette token     | on, the grid color        |
-| camera marker   | on or off, and a palette token     | on, `--asd14-dark-purple` |
-| selection color | a palette token                    | `--asd14-dark-yellow`     |
-| snap to cells   | on or off                          | on                        |
-| zoom step       | 0.1 to 0.5, in increments of 0.1   | 0.2                       |
-| angle step      | 15° to 90°, in increments of 15°   | 15°                       |
+| Setting         | Takes                              | Default                  |
+| :-------------- | :--------------------------------- | :----------------------- |
+| grid color      | a palette token                    | the plane's `gridColor`  |
+| block color     | the grid color, or a palette token | the plane's `blockColor` |
+| origin marker   | on or off, and a palette token     | on, the grid color       |
+| camera marker   | on or off, and a palette token     | on, `--mtnt-dark-purple` |
+| selection color | a palette token                    | `--mtnt-dark-yellow`     |
+| snap to cells   | on or off                          | on                       |
+| zoom step       | 0.1 to 0.5, in increments of 0.1   | 0.2                      |
+| angle step      | 15° to 90°, in increments of 15°   | 15°                      |
 
 - The settings are part of the state, so an app can save them
 - A plane's colors in `planes` are its defaults. The settings change them in
   `state.settings.planes`, one entry per plane, eg.
-  `{ id: "domain", gridColor: "var(--asd14-dark3)", isBlockColorSameAsGrid: true }`,
+  `{ id: "domain", gridColor: "var(--mtnt-dark3)", isBlockColorSameAsGrid: true }`,
   so one `onChange` carries every change and an app saves the colors with the
   rest
 

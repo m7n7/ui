@@ -1,22 +1,22 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /*
  * Cell Lines draws `│` on pixel 3 of its 8px column and `─` on pixel 7 of its 16px
  * row, and fills the row with both. One row per item, so the glyphs of the
  * rows above and below meet
  */
   .base {
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
   }
 
   /* The global styles give a bare `ul` a space after it and a padding. A tree
      is no prose list: its caller places it */
   .base {
-    margin-block: var(--asd14-space-before, 0) var(--asd14-space-after, 0);
+    margin-block: var(--mtnt-space-before, 0) var(--mtnt-space-after, 0);
   }
 
   .base,
@@ -36,6 +36,6 @@
   /* `pre` keeps the blank columns of the levels */
   .lines {
     white-space: pre;
-    color: var(--asd14-line-primary);
+    color: var(--mtnt-line-primary);
   }
 }

@@ -1,4 +1,4 @@
-import { Tag } from "@asd14/ui"
+import { Tag } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Shapes: FC = () => (

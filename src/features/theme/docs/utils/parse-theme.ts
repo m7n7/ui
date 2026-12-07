@@ -4,9 +4,9 @@ import { PALETTE_GRAYS, PALETTE_HUES } from "../../../../utils/palette.ts"
 type ThemeScheme = "both" | "dark" | "light"
 
 type ThemeDeclaration = {
-  /** The token, eg. `--asd14-color-accent` */
+  /** The token, eg. `--mtnt-color-accent` */
   name: string
-  /** The value as written, eg. `var(--asd14-orange)` */
+  /** The value as written, eg. `var(--mtnt-orange)` */
   value: string
   /** The comment above it, which may cover the tokens after it too */
   note: string | undefined
@@ -27,7 +27,7 @@ type ParsedTheme = {
 }
 
 const PALETTE_SLOT = new RegExp(
-  `^--asd14-((?:dark|light)(?:${PALETTE_GRAYS.join("|")})|(?:dark|light)-(?:${PALETTE_HUES.join("|")}))$`
+  `^--mtnt-((?:dark|light)(?:${PALETTE_GRAYS.join("|")})|(?:dark|light)-(?:${PALETTE_HUES.join("|")}))$`
 )
 
 /** The text of a comment, without its markers and its leading `*` */
@@ -54,7 +54,7 @@ const findDeclarations = (body: string): ThemeDeclaration[] => {
   let note: string | undefined
 
   for (const match of body.matchAll(
-    /(\/\*[\s\S]*?\*\/)|(--asd14-[\w-]+)\s*:\s*([^;]+);|\n[ \t]*\n/g
+    /(\/\*[\s\S]*?\*\/)|(--mtnt-[\w-]+)\s*:\s*([^;]+);|\n[ \t]*\n/g
   )) {
     const [, comment, name, value] = match
 
@@ -78,28 +78,28 @@ const findDeclarations = (body: string): ThemeDeclaration[] => {
  * Parse a theme file into its summary, its palette and its other tokens. A
  * block without a color scheme applies to both schemes.
  *
- * @throws {Error} When the file has no `[data-asd14-theme]` block
+ * @throws {Error} When the file has no `[data-mtnt-theme]` block
  *
  * @example
  * parseTheme(
- *   `[data-asd14-theme="paper"] { --asd14-dark0: #000; --asd14-color-accent: red; }`
+ *   `[data-mtnt-theme="paper"] { --mtnt-dark0: #000; --mtnt-color-accent: red; }`
  * )
  * // => {
  * //   summary: [],
  * //   palette: Map { "dark0" => "#000" },
- * //   overrides: [{ scheme: "both", declarations: [{ name: "--asd14-color-accent", value: "red", note: undefined }] }],
+ * //   overrides: [{ scheme: "both", declarations: [{ name: "--mtnt-color-accent", value: "red", note: undefined }] }],
  * // }
  */
 const parseTheme = (css: string): ParsedTheme => {
   const header = /^\s*(\/\*[\s\S]*?\*\/)/.exec(css)?.[1]
   const blocks = [
     ...css.matchAll(
-      /\[data-asd14-theme="[^"]+"\](?:\[data-asd14-color-scheme="(dark|light)"\])?\s*\{([^}]*)\}/g
+      /\[data-mtnt-theme="[^"]+"\](?:\[data-mtnt-color-scheme="(dark|light)"\])?\s*\{([^}]*)\}/g
     ),
   ]
 
   if (blocks.length === 0) {
-    throw new Error("A theme file needs a [data-asd14-theme] block")
+    throw new Error("A theme file needs a [data-mtnt-theme] block")
   }
 
   const palette = new Map<string, string>()

@@ -3,7 +3,7 @@ import { useCSSVariables } from "../../../hooks/css-variables/css-variables.js"
 import { usePortalContainer } from "../../../hooks/portal/portal.js"
 
 /**
- * Read the value of each `--asd14-` token in the nearest `ThemeScope`, again
+ * Read the value of each `--mtnt-` token in the nearest `ThemeScope`, again
  * after a theme or a color scheme change. Inside
  * `<ThemeScope theme="flexoki">`, it reads Flexoki's. A token the theme does not
  * set has no key.
@@ -16,7 +16,7 @@ import { usePortalContainer } from "../../../hooks/portal/portal.js"
  * @example
  * const tokens = useThemeTokens()
  *
- * tokens["--asd14-color-accent"]
+ * tokens["--mtnt-color-accent"]
  * // => "#d65d0e"
  */
 const useThemeTokens = (): Record<string, string> => {
@@ -24,7 +24,7 @@ const useThemeTokens = (): Record<string, string> => {
   const { container } = usePortalContainer()
 
   return useCSSVariables(container, {
-    prefix: "--asd14-",
+    prefix: "--mtnt-",
     deps: [theme, isDarkMode],
   })
 }

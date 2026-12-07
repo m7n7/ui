@@ -1,4 +1,4 @@
-import { Button, GearIcon } from "@asd14/ui"
+import { Button, GearIcon } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Sizes: FC = () => (

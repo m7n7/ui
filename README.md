@@ -1,7 +1,7 @@
-[![Release](https://github.com/asd-xiv/gruvbox-react/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/asd-xiv/gruvbox-react/actions/workflows/release.yml)
-[![npm version](https://img.shields.io/npm/v/@asd14/ui.svg)](https://www.npmjs.com/package/@asd14/ui)
+[![Release](https://github.com/m7n7/ui/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/m7n7/ui/actions/workflows/release.yml)
+[![npm version](https://img.shields.io/npm/v/@mtnt/ui.svg)](https://www.npmjs.com/package/@mtnt/ui)
 
-# @asd14/ui
+# @mtnt/ui
 
 > :computer: Terminal inspired, keyboard first, React UI kit, on a grid of
 > 8×16px cells :sparkles:
@@ -36,7 +36,7 @@
 ## Installation
 
 ```sh
-npm install @asd14/ui
+npm install @mtnt/ui
 ```
 
 ### Peer dependencies
@@ -55,7 +55,7 @@ This package requires and assumes you already installed:
 
 ```css
 /* src/index.css */
-@import "@asd14/ui";
+@import "@mtnt/ui";
 ```
 
 ```tsx
@@ -67,7 +67,7 @@ import {
   SunIcon,
   ThemeProvider,
   useTheme,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 
 const MyComponent = () => {
   const [{ isDarkMode }, { setColorScheme }] = useTheme()
@@ -109,13 +109,12 @@ when unset.
 
 The library styles apply only inside `<ThemeProvider>`. The rest of the page,
 and other apps on it, keep their own styles. Mark an element with
-`data-asd14-boundary` to stop the library styles there, eg. the element another
+`data-mtnt-boundary` to stop the library styles there, eg. the element another
 app mounts into.
 
 ## Changelog
 
-See the [releases section](https://github.com/asd-xiv/gruvbox-react/releases)
-for details.
+See the [releases section](https://github.com/m7n7/ui/releases) for details.
 
 ## License
 

@@ -1,5 +1,5 @@
 /**
- * Utility classes, one sublayer of asd14.utilities per group
+ * Utility classes, one sublayer of mtnt.utilities per group
  *
  * All utilities are global, to avoid CSS modules scoping. They apply inside the
  * scheme element only, see elements.css. A later sublayer wins, so

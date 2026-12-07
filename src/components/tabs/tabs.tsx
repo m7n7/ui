@@ -155,7 +155,7 @@ const Tabs = <TValue extends string = string>({
   )
 }
 
-Tabs.displayName = "ASD14Tabs"
+Tabs.displayName = "MTNTTabs"
 
 export { Tabs }
 export type { TabsItem, TabsProps, TabsSize, TabsVariant }

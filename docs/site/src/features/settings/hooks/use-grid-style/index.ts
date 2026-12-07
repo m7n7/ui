@@ -1,5 +1,5 @@
-import type { GridStyle } from "@asd14/ui"
-import { useLocalState } from "@asd14/ui/hooks"
+import type { GridStyle } from "@mtnt/ui"
+import { useLocalState } from "@mtnt/ui/hooks"
 
 const isGridStyle = (value: unknown): value is GridStyle =>
   value === "lines" || value === "chessboard"
@@ -20,6 +20,6 @@ const GRID_STYLE_PROPS = {
  * <GridBox gridStyle={gridStyle} />
  */
 const useGridStyle = () =>
-  useLocalState<GridStyle>("asd14-sandbox-grid-style", GRID_STYLE_PROPS)
+  useLocalState<GridStyle>("mtnt-sandbox-grid-style", GRID_STYLE_PROPS)
 
 export { isGridStyle, useGridStyle }

@@ -27,12 +27,12 @@ const DEV_FILES = [
 const REACT_PATHS = reactConfig.rules["no-restricted-imports"][1].paths
 
 const NO_SELF_IMPORT = {
-  name: "@asd14/ui",
+  name: "@mtnt/ui",
   message: "Import the module by its path inside the kit",
 }
 
 const NO_SELF_SUBPATH_IMPORT = {
-  group: ["@asd14/ui/*"],
+  group: ["@mtnt/ui/*"],
   message: "Import the module by its path inside the kit",
 }
 

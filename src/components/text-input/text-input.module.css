@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * The look of every text field: TextInput, EmailInput, SearchInput,
  * PasswordInput, NumberInput, Textarea and Combobox compose these classes, so
@@ -22,21 +22,21 @@
    * padding and its adornments, as a large button's padding
    */
   .size-sm {
-    --asd14-text-input-height: var(--asd14-unit-row);
-    --asd14-text-input-padding-x: var(--asd14-unit-column);
-    --asd14-text-input-adornment-width: calc(4 * var(--asd14-unit-column));
+    --mtnt-text-input-height: var(--mtnt-unit-row);
+    --mtnt-text-input-padding-x: var(--mtnt-unit-column);
+    --mtnt-text-input-adornment-width: calc(4 * var(--mtnt-unit-column));
   }
 
   .size-md {
-    --asd14-text-input-height: calc(2 * var(--asd14-unit-row));
-    --asd14-text-input-padding-x: var(--asd14-unit-column);
-    --asd14-text-input-adornment-width: calc(4 * var(--asd14-unit-column));
+    --mtnt-text-input-height: calc(2 * var(--mtnt-unit-row));
+    --mtnt-text-input-padding-x: var(--mtnt-unit-column);
+    --mtnt-text-input-adornment-width: calc(4 * var(--mtnt-unit-column));
   }
 
   .size-lg {
-    --asd14-text-input-height: calc(3 * var(--asd14-unit-row));
-    --asd14-text-input-padding-x: calc(2 * var(--asd14-unit-column));
-    --asd14-text-input-adornment-width: calc(6 * var(--asd14-unit-column));
+    --mtnt-text-input-height: calc(3 * var(--mtnt-unit-row));
+    --mtnt-text-input-padding-x: calc(2 * var(--mtnt-unit-column));
+    --mtnt-text-input-adornment-width: calc(6 * var(--mtnt-unit-column));
   }
 
   /* === THE INPUT === */
@@ -44,9 +44,9 @@
   /* One line of text, centered in the rows of the size: the rows left over
      split above and below it */
   .base {
-    height: var(--asd14-text-input-height);
-    padding: calc((var(--asd14-text-input-height) - var(--asd14-unit-row)) / 2)
-      var(--asd14-text-input-padding-x);
+    height: var(--mtnt-text-input-height);
+    padding: calc((var(--mtnt-text-input-height) - var(--mtnt-unit-row)) / 2)
+      var(--mtnt-text-input-padding-x);
   }
 
   /*
@@ -57,11 +57,11 @@
    * takes typing. The focus ring still shows where the keyboard is
    */
   .base[readonly] {
-    color: var(--asd14-fg-secondary);
+    color: var(--mtnt-fg-secondary);
   }
 
   .base[readonly]:focus {
-    background-color: var(--asd14-bg-overlay);
+    background-color: var(--mtnt-bg-overlay);
   }
 
   /* === ADORNMENTS === */
@@ -71,7 +71,7 @@
      adornments sit on the grid */
   .adorned {
     position: relative;
-    width: round(down, 100%, var(--asd14-unit-column));
+    width: round(down, 100%, var(--mtnt-unit-column));
   }
 
   /* The input fills the wrapper, which rounds the width already */
@@ -82,11 +82,11 @@
 
   /* The text stops at the adornment on the side */
   .has-start {
-    padding-left: var(--asd14-text-input-adornment-width);
+    padding-left: var(--mtnt-text-input-adornment-width);
   }
 
   .has-end {
-    padding-right: var(--asd14-text-input-adornment-width);
+    padding-right: var(--mtnt-text-input-adornment-width);
   }
 
   /* The field's height, and the columns of the size: a blank column or more,
@@ -98,9 +98,9 @@
     justify-content: center;
     position: absolute;
     top: 0;
-    width: var(--asd14-text-input-adornment-width);
+    width: var(--mtnt-text-input-adornment-width);
     height: 100%;
-    color: var(--asd14-fg-tertiary);
+    color: var(--mtnt-fg-tertiary);
   }
 
   /* An icon at the start, eg. the magnifier of `SearchInput`. A click goes
@@ -122,26 +122,26 @@
   }
 
   .adornment-button:hover:not(:disabled) {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
   }
 
   .adornment-button:disabled {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
   .start-button {
     composes: adornment-button;
     left: 0;
-    border-top-left-radius: var(--asd14-surface-radius);
-    border-bottom-left-radius: var(--asd14-surface-radius);
+    border-top-left-radius: var(--mtnt-surface-radius);
+    border-bottom-left-radius: var(--mtnt-surface-radius);
   }
 
   .end-button {
     composes: adornment-button;
     right: 0;
-    border-top-right-radius: var(--asd14-surface-radius);
-    border-bottom-right-radius: var(--asd14-surface-radius);
+    border-top-right-radius: var(--mtnt-surface-radius);
+    border-bottom-right-radius: var(--mtnt-surface-radius);
   }
 }

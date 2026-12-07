@@ -1,4 +1,4 @@
-import { Button, SearchIcon } from "@asd14/ui"
+import { Button, SearchIcon } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "./index.module.css"

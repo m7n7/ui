@@ -1,5 +1,5 @@
-import { Box, Tabs } from "@asd14/ui"
-import { useLocationHash } from "@asd14/ui/hooks"
+import { Box, Tabs } from "@mtnt/ui"
+import { useLocationHash } from "@mtnt/ui/hooks"
 import { JSDocSummary } from "@self/ui/jsdoc/index.ts"
 import { findCommentSummary } from "@self/utils/jsdoc-parse.ts"
 import { findCommentLines } from "@self/utils/ts-parse.ts"

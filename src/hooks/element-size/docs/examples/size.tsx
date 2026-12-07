@@ -1,4 +1,4 @@
-import { useElementSize } from "@asd14/ui/hooks"
+import { useElementSize } from "@mtnt/ui/hooks"
 import type { FC } from "react"
 
 const Size: FC = () => {
@@ -11,8 +11,8 @@ const Size: FC = () => {
         className="border border-dashed border-primary select-none"
         // eslint-disable-next-line react/forbid-dom-props -- a box of whole cells that the user resizes
         style={{
-          width: "calc(24 * var(--asd14-unit-column))",
-          height: "calc(4 * var(--asd14-unit-row))",
+          width: "calc(24 * var(--mtnt-unit-column))",
+          height: "calc(4 * var(--mtnt-unit-row))",
           resize: "both",
           overflow: "hidden",
         }}>

@@ -1,34 +1,34 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* Whole cells: one per glyph of a frame, eg. 6 for `[=== ]`, times the
      size. The glyphs scale by whole numbers, so their pixels stay on the
      cell's. `/ ""` keeps the glyphs out of the name screen readers read: the
      element's label names it */
   .base {
-    --asd14-spinner-cells: 1;
-    --asd14-spinner-scale: 1;
+    --mtnt-spinner-cells: 1;
+    --mtnt-spinner-scale: 1;
 
     display: inline-block;
     width: calc(
-      var(--asd14-spinner-cells) * var(--asd14-spinner-scale) *
-        var(--asd14-unit-column)
+      var(--mtnt-spinner-cells) * var(--mtnt-spinner-scale) *
+        var(--mtnt-unit-column)
     );
-    height: calc(var(--asd14-spinner-scale) * var(--asd14-unit-row));
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    height: calc(var(--mtnt-spinner-scale) * var(--mtnt-unit-row));
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     vertical-align: top;
-    /* `tone` adds a `tone-*` class, which sets `--asd14-tone` */
-    color: var(--asd14-tone, var(--asd14-fg-tertiary));
+    /* `tone` adds a `tone-*` class, which sets `--mtnt-tone` */
+    color: var(--mtnt-tone, var(--mtnt-fg-tertiary));
   }
 
   .size-lg {
-    --asd14-spinner-scale: 2;
+    --mtnt-spinner-scale: 2;
 
-    font-size: var(--asd14-font-size-mono-double);
-    line-height: calc(2 * var(--asd14-unit-row));
+    font-size: var(--mtnt-font-size-mono-double);
+    line-height: calc(2 * var(--mtnt-unit-row));
   }
 
   /* The frames and the speeds of cli-spinners, by sindresorhus, MIT. Each
@@ -269,7 +269,7 @@
   }
 
   .variant-bouncing-bar {
-    --asd14-spinner-cells: 6;
+    --mtnt-spinner-cells: 6;
 
     white-space: pre;
   }

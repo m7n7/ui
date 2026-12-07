@@ -54,7 +54,7 @@ const Radio: FC<RadioProps> = ({
   </label>
 )
 
-Radio.displayName = "ASD14Radio"
+Radio.displayName = "MTNTRadio"
 
 type RadioGroupProps = {
   /** The `Radio` options, one per row */
@@ -126,7 +126,7 @@ const RadioGroup: FC<RadioGroupProps> = ({
   )
 }
 
-RadioGroup.displayName = "ASD14RadioGroup"
+RadioGroup.displayName = "MTNTRadioGroup"
 
 export { Radio, RadioGroup }
 export type { RadioProps, RadioGroupProps }

@@ -1,4 +1,4 @@
-import { FileIcon, GearIcon, Tabs } from "@asd14/ui"
+import { FileIcon, GearIcon, Tabs } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

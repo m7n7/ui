@@ -1,5 +1,5 @@
 type CustomMedia = {
-  /** The name, eg. `--asd14-md-up` */
+  /** The name, eg. `--mtnt-md-up` */
   name: string
   /** The query the name stands for, eg. `(width >= 768px)` */
   query: string
@@ -10,8 +10,8 @@ type CustomMedia = {
  * rule inside a comment does not count.
  *
  * @example
- * findCustomMedia("@custom-media --asd14-md-up (width >= 768px);")
- * // => [{ name: "--asd14-md-up", query: "(width >= 768px)" }]
+ * findCustomMedia("@custom-media --mtnt-md-up (width >= 768px);")
+ * // => [{ name: "--mtnt-md-up", query: "(width >= 768px)" }]
  */
 const findCustomMedia = (css: string): CustomMedia[] =>
   [

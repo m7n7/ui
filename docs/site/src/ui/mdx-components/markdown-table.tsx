@@ -1,4 +1,4 @@
-import { Table } from "@asd14/ui"
+import { Table } from "@mtnt/ui"
 import type { FC, ReactNode } from "react"
 
 /**
@@ -8,7 +8,7 @@ import type { FC, ReactNode } from "react"
  * @example
  * | Name | Query |
  * | :--- | :---- |
- * | `--asd14-md-up` | `(width >= 768px)` |
+ * | `--mtnt-md-up` | `(width >= 768px)` |
  */
 const MarkdownTable: FC<{ children?: ReactNode }> = ({ children }) => (
   <Table>{children}</Table>

@@ -1,4 +1,4 @@
-# Decisions - @asd14/ui
+# Decisions - @mtnt/ui
 
 - [14. Control every committed state](decisions/14.control-every-committed-state.md)
 - [13. One component per input type](decisions/13.one-component-per-input-type.md)

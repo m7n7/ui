@@ -7,7 +7,7 @@ type UseCSSVariablesFn = (
   /** The element to read the values on. Nothing to read while it is `null` */
   element: Element | null | undefined,
   props: {
-    /** The start of the names to read, eg. `--asd14-color-` */
+    /** The start of the names to read, eg. `--mtnt-color-` */
     prefix: string
     /**
      * The values the CSS depends on, eg. the theme. A change of CSS does not
@@ -29,11 +29,11 @@ type UseCSSVariablesFn = (
  * @example
  * const [element, setElement] = useState<HTMLElement | null>(null)
  * const colors = useCSSVariables(element, {
- *   prefix: "--asd14-color-",
+ *   prefix: "--mtnt-color-",
  *   deps: [theme],
  * })
  *
- * <div ref={setElement}>{colors["--asd14-color-accent"]}</div>
+ * <div ref={setElement}>{colors["--mtnt-color-accent"]}</div>
  * // => "#d65d0e"
  */
 const useCSSVariables: UseCSSVariablesFn = (element, { prefix, deps = [] }) => {

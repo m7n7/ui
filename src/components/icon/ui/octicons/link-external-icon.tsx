@@ -17,6 +17,6 @@ const LinkExternalIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-LinkExternalIcon.displayName = "ASD14LinkExternalIcon"
+LinkExternalIcon.displayName = "MTNTLinkExternalIcon"
 
 export { LinkExternalIcon }

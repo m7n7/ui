@@ -34,7 +34,7 @@ type CopyButtonProps = {
  * On hover and focus, its colors flip: the accent fills the button.
  *
  * @example
- * <CopyButton text="npm i @asd14/ui" />
+ * <CopyButton text="npm i @mtnt/ui" />
  *
  * @see {@link Button} for an action other than copying
  * @see {@link CodeBlock} for a block of code that comes with a CopyButton
@@ -67,7 +67,7 @@ const CopyButton: FC<CopyButtonProps> = ({
   )
 }
 
-CopyButton.displayName = "ASD14CopyButton"
+CopyButton.displayName = "MTNTCopyButton"
 
 export { CopyButton }
 export type { CopyButtonProps }

@@ -1,4 +1,4 @@
-import { Disclosure } from "@asd14/ui"
+import { Disclosure } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

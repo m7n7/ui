@@ -43,9 +43,9 @@ const PALETTE_NAMES: readonly PaletteName[] = [
  * Turn a palette name into its token.
  *
  * @example
- * toPaletteToken("dark-red") // => "--asd14-dark-red"
+ * toPaletteToken("dark-red") // => "--mtnt-dark-red"
  */
-const toPaletteToken = (name: string): `--asd14-${string}` => `--asd14-${name}`
+const toPaletteToken = (name: string): `--mtnt-${string}` => `--mtnt-${name}`
 
 export { PALETTE_GRAYS, PALETTE_HUES, PALETTE_NAMES, toPaletteToken }
 export type { PaletteGray, PaletteHue, PaletteName }

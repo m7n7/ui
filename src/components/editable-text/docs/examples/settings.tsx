@@ -1,4 +1,4 @@
-import { Button, EditableText, Field, FieldGroup } from "@asd14/ui"
+import { Button, EditableText, Field, FieldGroup } from "@mtnt/ui"
 import { useCallback, useState } from "react"
 import type { FC } from "react"
 

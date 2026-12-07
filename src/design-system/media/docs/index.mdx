@@ -1,4 +1,4 @@
-import { Infotip, Table } from "@asd14/ui"
+import { Infotip, Table } from "@mtnt/ui"
 
 import mediaCss from "../media.css?raw"
 import { META } from "./meta.ts"
@@ -10,7 +10,7 @@ export const BREAKPOINTS = findCustomMedia(mediaCss)
 
 ## Breakpoints
 
-`@asd14/ui/media.css` names each breakpoint as a custom media query.
+`@mtnt/ui/media.css` names each breakpoint as a custom media query.
 
 - An `-up` name matches from its width up
 - An `-only` name matches from its width to the next breakpoint
@@ -27,7 +27,7 @@ export const BREAKPOINTS = findCustomMedia(mediaCss)
       <tr key={name}>
         <td>
           <code>{name}</code>
-          {name === "--asd14-xl-up" && (
+          {name === "--mtnt-xl-up" && (
             <>
               {" "}
               <Infotip aria-label="About xl">
@@ -79,9 +79,9 @@ of it from 1024px up:
   grid-template-columns: 100%;
 }
 
-@media (--asd14-lg-up) {
+@media (--mtnt-lg-up) {
   .frame {
-    grid-template-columns: minmax(0, 1fr) calc(56 * var(--asd14-unit-column));
+    grid-template-columns: minmax(0, 1fr) calc(56 * var(--mtnt-unit-column));
   }
 }
 ```
@@ -91,7 +91,7 @@ stays:
 
 ```css
 /* From 768px to 1023px only, the aside hides */
-@media (--asd14-md-only) {
+@media (--mtnt-md-only) {
   .aside {
     display: none;
   }
@@ -103,9 +103,9 @@ stays:
 PostCSS replaces each name with its query at build time. It finds the
 definitions only in the file it processes:
 
-- The kit's stylesheet, `@asd14/ui`, contains them. Its utilities need no setup
+- The kit's stylesheet, `@mtnt/ui`, contains them. Its utilities need no setup
   in an app built with VBlocks
-- A CSS module of the app does not. Feed `@asd14/ui/media.css` to each module
+- A CSS module of the app does not. Feed `@mtnt/ui/media.css` to each module
   with `@csstools/postcss-global-data`
 
 ```sh
@@ -117,7 +117,7 @@ import { fileURLToPath } from "node:url"
 import { getPostcssConfig } from "@asd14/vblocks/postcss"
 import postcssGlobalData from "@csstools/postcss-global-data"
 
-const MEDIA = fileURLToPath(import.meta.resolve("@asd14/ui/media.css"))
+const MEDIA = fileURLToPath(import.meta.resolve("@mtnt/ui/media.css"))
 
 export default api => ({
   plugins: [

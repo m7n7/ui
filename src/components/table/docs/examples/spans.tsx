@@ -1,4 +1,4 @@
-import { Table } from "@asd14/ui"
+import { Table } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Spans: FC = () => (

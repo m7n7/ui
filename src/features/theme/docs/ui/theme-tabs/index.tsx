@@ -1,5 +1,5 @@
-import { ColorSchemeSwitch, Tabs, useTheme } from "@asd14/ui"
-import type { THEMES } from "@asd14/ui"
+import { ColorSchemeSwitch, Tabs, useTheme } from "@mtnt/ui"
+import type { THEMES } from "@mtnt/ui"
 import type { FC } from "react"
 
 import flexokiCss from "../../../../../design-system/2_tokens/themes/flexoki.css?raw"

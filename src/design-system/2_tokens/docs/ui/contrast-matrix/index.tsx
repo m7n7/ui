@@ -1,4 +1,4 @@
-import { Table, useThemeTokens } from "@asd14/ui"
+import { Table, useThemeTokens } from "@mtnt/ui"
 import type { FC } from "react"
 
 import { findContrastRatio } from "../../utils/contrast.ts"
@@ -8,7 +8,7 @@ import css from "../tables.module.css"
 
 /**
  * Show each text color, a row, on each surface, a column, drawn in those
- * colors and labelled with their contrast. Names leave out the `--asd14-`
+ * colors and labelled with their contrast. Names leave out the `--mtnt-`
  * prefix.
  *
  * @example
@@ -26,7 +26,7 @@ const ContrastMatrix: FC = () => {
           <th>Text</th>
           {surfaces.map(bg => (
             <th key={bg} className={css["name"]}>
-              {bg.replace("--asd14-", "")}
+              {bg.replace("--mtnt-", "")}
             </th>
           ))}
         </tr>
@@ -34,7 +34,7 @@ const ContrastMatrix: FC = () => {
       <tbody>
         {texts.map(fg => (
           <tr key={fg}>
-            <td className={css["name"]}>{fg.replace("--asd14-", "")}</td>
+            <td className={css["name"]}>{fg.replace("--mtnt-", "")}</td>
             {surfaces.map(bg => (
               <td key={bg}>
                 <ContrastTags

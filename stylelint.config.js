@@ -1,14 +1,14 @@
 const VALUE_ALLOWED_LIST = {
   "border-radius": [
-    "/^var\\(--asd14-(radius-(none|sm)|surface-radius|frame-radius)\\)$/",
+    "/^var\\(--mtnt-(radius-(none|sm)|surface-radius|frame-radius)\\)$/",
   ],
-  "font-size": ["/^var\\(--asd14-font-size-(mono|mono-double|code)\\)$/"],
+  "font-size": ["/^var\\(--mtnt-font-size-(mono|mono-double|code)\\)$/"],
   "line-height": [
-    "/^var\\(--asd14-unit-row\\)$/",
-    "/^calc\\(\\d+ \\* var\\(--asd14-unit-row\\)\\)$/",
+    "/^var\\(--mtnt-unit-row\\)$/",
+    "/^calc\\(\\d+ \\* var\\(--mtnt-unit-row\\)\\)$/",
   ],
-  "opacity": ["0", "1", "var(--asd14-shadow-opacity)"],
-  "transition": ["none", "/^var\\(--asd14-transition-(fast|normal|slow)\\)$/"],
+  "opacity": ["0", "1", "var(--mtnt-shadow-opacity)"],
+  "transition": ["none", "/^var\\(--mtnt-transition-(fast|normal|slow)\\)$/"],
   "transition-property": [
     "/^(color|background-color|border-color|transform|translate)(, (color|background-color|border-color|transform|translate))*$/",
   ],

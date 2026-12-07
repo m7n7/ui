@@ -1,4 +1,4 @@
-import { Field, NumberInput } from "@asd14/ui"
+import { Field, NumberInput } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

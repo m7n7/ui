@@ -1,4 +1,4 @@
-import { Button, Drawer, Switch } from "@asd14/ui"
+import { Button, Drawer, Switch } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

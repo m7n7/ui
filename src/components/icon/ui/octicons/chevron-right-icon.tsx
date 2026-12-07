@@ -17,6 +17,6 @@ const ChevronRightIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-ChevronRightIcon.displayName = "ASD14ChevronRightIcon"
+ChevronRightIcon.displayName = "MTNTChevronRightIcon"
 
 export { ChevronRightIcon }

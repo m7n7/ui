@@ -2,5 +2,5 @@
    wraps to the next row */
 .base {
   composes: flex flex-wrap items-center from global;
-  gap: 0 calc(2 * var(--asd14-unit-column));
+  gap: 0 calc(2 * var(--mtnt-unit-column));
 }

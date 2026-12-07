@@ -59,7 +59,7 @@ const Switch: FC<SwitchProps> = ({
   </label>
 )
 
-Switch.displayName = "ASD14Switch"
+Switch.displayName = "MTNTSwitch"
 
 export { Switch }
 export type { SwitchProps }

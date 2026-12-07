@@ -7,7 +7,7 @@
 
 /* One row between two members of the top list, none after the last */
 .spaced {
-  margin-bottom: var(--asd14-unit-row);
+  margin-bottom: var(--mtnt-unit-row);
 }
 
 .spaced:last-child {
@@ -20,16 +20,16 @@
    from the code blocks on the same fill. Only the member whose own line is the
    target, not the member it nests in */
 .member:has(> dt [data-is-target]) {
-  background-color: var(--asd14-bg-inset);
-  outline: 1px dotted var(--asd14-line-primary);
-  outline-offset: var(--asd14-focus-offset);
+  background-color: var(--mtnt-bg-inset);
+  outline: 1px dotted var(--mtnt-line-primary);
+  outline-offset: var(--mtnt-focus-offset);
 }
 
 /* A type's popover: 56 columns, so a union of a few literals fits on a line
    or two. It still fits the space beside its trigger, as the kit's own 40 do */
 .popover {
   max-width: min(
-    calc(56 * var(--asd14-unit-column)),
-    round(down, var(--available-width), var(--asd14-unit-column))
+    calc(56 * var(--mtnt-unit-column)),
+    round(down, var(--available-width), var(--mtnt-unit-column))
   );
 }

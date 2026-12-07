@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-starting-style`. This module
  * places the panel at the right edge and slides it
@@ -11,8 +11,8 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    background-color: var(--asd14-shadow-color);
-    opacity: var(--asd14-shadow-opacity);
+    background-color: var(--mtnt-shadow-color);
+    opacity: var(--mtnt-shadow-opacity);
   }
 
   /* The panel's box at the edge of the page, or of the `container`, full
@@ -28,10 +28,10 @@
     justify-content: flex-end;
     width: calc(
       min(
-          calc(40 * var(--asd14-unit-column)),
-          round(down, 100% - var(--asd14-unit-column), var(--asd14-unit-column))
+          calc(40 * var(--mtnt-unit-column)),
+          round(down, 100% - var(--mtnt-unit-column), var(--mtnt-unit-column))
         ) +
-        var(--asd14-unit-column)
+        var(--mtnt-unit-column)
     );
     overflow: clip;
   }
@@ -51,14 +51,14 @@
   .base {
     display: flex;
     flex: none;
-    width: calc(100% - var(--asd14-unit-column));
+    width: calc(100% - var(--mtnt-unit-column));
     height: 100%;
-    background-color: var(--asd14-bg-primary);
+    background-color: var(--mtnt-bg-primary);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .base {
-      transition: var(--asd14-transition-normal);
+      transition: var(--mtnt-transition-normal);
       transition-property: translate;
     }
   }
@@ -86,8 +86,8 @@
   /* Base UI draws an `h2`. The title row of Box sets its look */
   .title {
     margin: 0;
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     text-transform: none;
     color: inherit;
   }

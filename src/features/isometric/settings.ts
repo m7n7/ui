@@ -41,8 +41,8 @@ const ISO_SCENE_SETTINGS: IsoSceneSettings = {
   isCameraSnapped: true,
   hasOriginMarker: true,
   hasCameraMarker: true,
-  cameraMarkerColor: "var(--asd14-dark-purple)",
-  selectionColor: "var(--asd14-dark-yellow)",
+  cameraMarkerColor: "var(--mtnt-dark-purple)",
+  selectionColor: "var(--mtnt-dark-yellow)",
 }
 
 export { ISO_SCENE_SETTINGS }

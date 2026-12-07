@@ -17,6 +17,6 @@ const InfoIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-InfoIcon.displayName = "ASD14InfoIcon"
+InfoIcon.displayName = "MTNTInfoIcon"
 
 export { InfoIcon }

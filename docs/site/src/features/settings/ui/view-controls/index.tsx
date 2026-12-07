@@ -1,4 +1,4 @@
-import { Checkbox } from "@asd14/ui"
+import { Checkbox } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "./index.module.css"

@@ -1,4 +1,4 @@
-import { Heading, Table, useThemeTokens } from "@asd14/ui"
+import { Heading, Table, useThemeTokens } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "../tables.module.css"
@@ -7,7 +7,7 @@ import { TokenValue } from "../token-value/index.tsx"
 type PaletteGroup = {
   /** The heading over the table, eg. `Darks` */
   title: string
-  /** The palette tokens, eg. `--asd14-dark0` */
+  /** The palette tokens, eg. `--mtnt-dark0` */
   names: string[]
 }
 
@@ -23,8 +23,8 @@ type PalettePairProps = {
  *
  * @example
  * <PalettePair
- *   left={{ title: "Darks", names: ["--asd14-dark0"] }}
- *   right={{ title: "Lights", names: ["--asd14-light0"] }}
+ *   left={{ title: "Darks", names: ["--mtnt-dark0"] }}
+ *   right={{ title: "Lights", names: ["--mtnt-light0"] }}
  * />
  */
 const PalettePair: FC<PalettePairProps> = ({ left, right }) => {

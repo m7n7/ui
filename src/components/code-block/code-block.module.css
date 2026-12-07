@@ -1,15 +1,15 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* The fill of a Box and of a tab's content, at any depth: the block does
    not alternate fills as a Box in a Box does. The space is the `pre`'s, see
    elements.css */
   .base {
-    margin-block: var(--asd14-space-before, 0)
-      var(--asd14-space-after, var(--asd14-unit-row));
-    --asd14-box-bg: var(--asd14-bg-secondary);
-    --asd14-fade-bg: var(--asd14-bg-secondary);
+    margin-block: var(--mtnt-space-before, 0)
+      var(--mtnt-space-after, var(--mtnt-unit-row));
+    --mtnt-box-bg: var(--mtnt-bg-secondary);
+    --mtnt-fade-bg: var(--mtnt-bg-secondary);
   }
 
   /* The copy button places itself against this box */
@@ -22,7 +22,7 @@
   .code {
     overflow-x: auto;
     margin-block: 0;
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   /* A highlighted line: a fill as wide as the code, or as its longest line
@@ -31,12 +31,9 @@
   .is-highlighted {
     display: inline-block;
     min-width: 100%;
-    min-height: var(--asd14-unit-row);
+    min-height: var(--mtnt-unit-row);
     vertical-align: top;
-    background-color: var(
-      --asd14-code-block-highlight,
-      var(--asd14-bg-tertiary)
-    );
+    background-color: var(--mtnt-code-block-highlight, var(--mtnt-bg-tertiary));
   }
 
   /* Cut at `maxLines` rows, which the element's own `max-height` sets. The
@@ -49,7 +46,7 @@
   /* The number of a line: dim, and left out of a select, so a copy by hand
    takes the code alone */
   .line-number {
-    color: var(--asd14-syntax-comment);
+    color: var(--mtnt-syntax-comment);
     user-select: none;
   }
 }
@@ -61,12 +58,12 @@
  * fill. CodeBlock places its child, so the rule sits in the children's layer,
  * see docs/decisions/12
  */
-@layer asd14.children {
+@layer mtnt.children {
   .copy {
     position: absolute;
-    top: calc(-1 * var(--asd14-unit-row));
-    right: calc(-1 * var(--asd14-unit-column));
-    background-color: var(--asd14-bg-secondary);
+    top: calc(-1 * var(--mtnt-unit-row));
+    right: calc(-1 * var(--mtnt-unit-column));
+    background-color: var(--mtnt-bg-secondary);
   }
 
   /* It shows while the pointer is over the block or the focus is inside it.

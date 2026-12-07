@@ -19,6 +19,6 @@ const ResetIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-ResetIcon.displayName = "ASD14ResetIcon"
+ResetIcon.displayName = "MTNTResetIcon"
 
 export { ResetIcon }

@@ -1,5 +1,5 @@
-import { Button, Code } from "@asd14/ui"
-import { useLocationHash } from "@asd14/ui/hooks"
+import { Button, Code } from "@mtnt/ui"
+import { useLocationHash } from "@mtnt/ui/hooks"
 import type { FC } from "react"
 
 const COLORS = ["red", "blue"] as const

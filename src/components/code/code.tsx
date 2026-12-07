@@ -19,7 +19,7 @@ type CodeProps = {
 /**
  * Inline code with its colors, in the line of the text around it, eg. a type
  * in a sentence. Each token takes the syntax role CodeBlock gives it, eg.
- * `--asd14-syntax-keyword`.
+ * `--mtnt-syntax-keyword`.
  *
  * @example
  * <p>
@@ -39,7 +39,7 @@ const Code: FC<CodeProps> = ({ children, language = "ts", className }) => (
   </code>
 )
 
-Code.displayName = "ASD14Code"
+Code.displayName = "MTNTCode"
 
 export { Code }
 export type { CodeProps }

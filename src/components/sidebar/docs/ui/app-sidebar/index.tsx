@@ -18,7 +18,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useState } from "react"
 import type { FC, ReactNode } from "react"
 

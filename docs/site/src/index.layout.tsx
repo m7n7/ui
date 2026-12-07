@@ -1,4 +1,4 @@
-import { Callout, KeyBar, KeyboardProvider, ThemeProvider } from "@asd14/ui"
+import { Callout, KeyBar, KeyboardProvider, ThemeProvider } from "@mtnt/ui"
 import { NavigationProvider } from "@self/features/navigation/index.ts"
 import {
   SettingsProvider,

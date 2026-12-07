@@ -40,7 +40,7 @@ const Textarea: FC<TextareaProps> = ({
   />
 )
 
-Textarea.displayName = "ASD14Textarea"
+Textarea.displayName = "MTNTTextarea"
 
 export { Textarea }
 export type { TextareaProps }

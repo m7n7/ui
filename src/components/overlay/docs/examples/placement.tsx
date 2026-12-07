@@ -1,5 +1,5 @@
-import { Box, GridBox, Overlay } from "@asd14/ui"
-import type { OverlayPlacement } from "@asd14/ui"
+import { Box, GridBox, Overlay } from "@mtnt/ui"
+import type { OverlayPlacement } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -23,7 +23,7 @@ const Placement: FC = () => {
       <div
         className="relative"
         // eslint-disable-next-line react/forbid-dom-props -- the parent sets the height the overlays cover
-        style={{ height: "calc(13 * var(--asd14-unit-row))" }}>
+        style={{ height: "calc(13 * var(--mtnt-unit-row))" }}>
         {PLACEMENTS.map(placement => (
           <Overlay key={placement} placement={placement}>
             <Box>{placement}</Box>

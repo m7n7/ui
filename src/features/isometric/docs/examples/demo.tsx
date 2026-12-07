@@ -4,13 +4,13 @@ import {
   SegmentedControl,
   reduceIsoWorkspace,
   toIsoWorkspaceState,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import type {
   IsoBlock,
   IsoPlane,
   IsoWorkspaceAction,
   IsoWorkspaceLabels,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useCallback, useState } from "react"
 import type { FC } from "react"
 
@@ -20,8 +20,8 @@ const PLANES: IsoPlane[] = [
   {
     id: "domain",
     name: "Product domain",
-    gridColor: "var(--asd14-dark3)",
-    blockColor: "var(--asd14-dark-blue)",
+    gridColor: "var(--mtnt-dark3)",
+    blockColor: "var(--mtnt-dark-blue)",
   },
 ]
 

@@ -17,6 +17,6 @@ const DotFillIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-DotFillIcon.displayName = "ASD14DotFillIcon"
+DotFillIcon.displayName = "MTNTDotFillIcon"
 
 export { DotFillIcon }

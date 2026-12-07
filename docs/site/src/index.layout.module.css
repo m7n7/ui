@@ -12,7 +12,7 @@
   position: sticky;
   bottom: 0;
   margin-top: auto;
-  background-color: var(--asd14-bg-primary);
+  background-color: var(--mtnt-bg-primary);
 }
 
 /* The top line, in the color of the header's lines. Drawn over the bar, not
@@ -22,7 +22,7 @@
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  border-top: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  border-top: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
 /* The header and the main content in one column, 2 rows apart, in the middle
@@ -39,14 +39,14 @@
     0px,
     round(
       down,
-      calc((100% - 124 * var(--asd14-unit-column)) / 2),
-      var(--asd14-border-width-thin)
+      calc((100% - 124 * var(--mtnt-unit-column)) / 2),
+      var(--mtnt-border-width-thin)
     )
   );
   grid-template-columns: minmax(0, 1fr);
   width: min(
-    round(down, 100%, calc(2 * var(--asd14-unit-column))),
-    calc(124 * var(--asd14-unit-column))
+    round(down, 100%, calc(2 * var(--mtnt-unit-column))),
+    calc(124 * var(--mtnt-unit-column))
   );
-  padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column));
+  padding: var(--mtnt-unit-row) calc(2 * var(--mtnt-unit-column));
 }

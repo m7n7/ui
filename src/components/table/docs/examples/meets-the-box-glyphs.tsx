@@ -1,4 +1,4 @@
-import { Table } from "@asd14/ui"
+import { Table } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "../index.module.css"
@@ -7,7 +7,7 @@ import { HEAD_GLYPHS } from "../utils/head-glyphs.ts"
 const MeetsTheBoxGlyphs: FC = () => (
   <>
     <pre>{HEAD_GLYPHS}</pre>
-    {/* margin-top: calc(-1 * var(--asd14-unit-row)) */}
+    {/* margin-top: calc(-1 * var(--mtnt-unit-row)) */}
     <Table className={css["body"]}>
       <tbody>
         <tr>

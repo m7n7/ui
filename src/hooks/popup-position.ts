@@ -27,7 +27,7 @@ const usePopupPosition = (
   const { width } = useViewportSize()
   const column = container
     ? Number.parseFloat(
-        getComputedStyle(container).getPropertyValue("--asd14-unit-column")
+        getComputedStyle(container).getPropertyValue("--mtnt-unit-column")
       )
     : Number.NaN
 

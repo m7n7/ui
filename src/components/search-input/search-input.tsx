@@ -124,7 +124,7 @@ const SearchInput: FC<SearchInputProps> = ({
   )
 }
 
-SearchInput.displayName = "ASD14SearchInput"
+SearchInput.displayName = "MTNTSearchInput"
 
 export { SearchInput }
 export type { SearchInputProps }

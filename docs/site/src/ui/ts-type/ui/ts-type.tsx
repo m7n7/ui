@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 import { getContract } from "@self/utils/ts-parse.ts"
 import { useState } from "react"
 import type { FC } from "react"

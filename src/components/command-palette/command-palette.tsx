@@ -312,7 +312,7 @@ const CommandPalette: FC<CommandPaletteProps> = ({
   )
 }
 
-CommandPalette.displayName = "ASD14CommandPalette"
+CommandPalette.displayName = "MTNTCommandPalette"
 
 export { CommandPalette }
 export type { CommandPaletteItem, CommandPaletteProps }

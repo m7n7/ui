@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-active`. The tab row is one
  * grid row. The selected tab takes the reverse fill. `line` draws a row with a
@@ -10,25 +10,25 @@
 
   /* `size` sets the height of the tab row and the padding of each tab */
   .size-sm {
-    --asd14-tabs-height: var(--asd14-unit-row);
-    --asd14-tabs-padding: var(--asd14-unit-column);
+    --mtnt-tabs-height: var(--mtnt-unit-row);
+    --mtnt-tabs-padding: var(--mtnt-unit-column);
   }
 
   .size-md {
-    --asd14-tabs-height: calc(2 * var(--asd14-unit-row));
-    --asd14-tabs-padding: calc(2 * var(--asd14-unit-column));
+    --mtnt-tabs-height: calc(2 * var(--mtnt-unit-row));
+    --mtnt-tabs-padding: calc(2 * var(--mtnt-unit-column));
   }
 
   .size-lg {
-    --asd14-tabs-height: calc(3 * var(--asd14-unit-row));
-    --asd14-tabs-padding: calc(4 * var(--asd14-unit-column));
+    --mtnt-tabs-height: calc(3 * var(--mtnt-unit-row));
+    --mtnt-tabs-padding: calc(4 * var(--mtnt-unit-column));
   }
 
   .row {
     display: flex;
     align-items: center;
     position: relative;
-    height: var(--asd14-tabs-height);
+    height: var(--mtnt-tabs-height);
   }
 
   /* The line takes the first pixel of the row under the tab row, so the
@@ -39,7 +39,7 @@
     top: 100%;
     right: 0;
     left: 0;
-    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
+    border-top: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
     pointer-events: none;
   }
 
@@ -48,71 +48,71 @@
     align-items: center;
     position: relative;
     min-width: 0;
-    height: var(--asd14-tabs-height);
+    height: var(--mtnt-tabs-height);
   }
 
   /* The label in the middle of the tab, `size` sets its padding on each side.
    `hasRoundedCorners` cuts its top corners, `pxb-1-top` */
   .tab {
     cursor: pointer;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    width: calc-size(fit-content, round(up, size, var(--asd14-unit-column)));
-    height: var(--asd14-tabs-height);
-    padding: 0 var(--asd14-tabs-padding);
-    color: var(--asd14-fg-secondary);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    width: calc-size(fit-content, round(up, size, var(--mtnt-unit-column)));
+    height: var(--mtnt-tabs-height);
+    padding: 0 var(--mtnt-tabs-padding);
+    color: var(--mtnt-fg-secondary);
     background-color: transparent;
     border: none;
     white-space: nowrap;
   }
 
   .tab:not([data-active], [data-disabled]):hover {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
   }
 
   .tab[data-disabled] {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
   /* The reverse fill of Box's `reverse` title and the Dialog's title badge.
    The text takes the fill around the tabs: the page's, or a Box's */
   .tab[data-active] {
-    color: var(--asd14-bg-primary);
-    font-weight: var(--asd14-font-weight-bold);
-    background-color: var(--asd14-fg-secondary);
+    color: var(--mtnt-bg-primary);
+    font-weight: var(--mtnt-font-weight-bold);
+    background-color: var(--mtnt-fg-secondary);
   }
 
   .is-in-box > .row > .list > .tab[data-active] {
-    color: var(--asd14-bg-secondary);
+    color: var(--mtnt-bg-secondary);
   }
 
   /* The toolbar sits at the end of the row */
   .toolbar {
     display: flex;
     align-items: center;
-    gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+    gap: calc(2 * var(--mtnt-unit-row)) calc(2 * var(--mtnt-unit-column));
     margin-left: auto;
-    padding: 0 var(--asd14-unit-column);
+    padding: 0 var(--mtnt-unit-column);
   }
 
   .toolbar > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* The panel starts under the line's row */
   .variant-line > .panel {
-    margin-top: var(--asd14-unit-row);
+    margin-top: var(--mtnt-unit-row);
   }
 
   /* === BAR === */
 
   /* The fill of Box's `bar` title, across the row */
   .variant-bar > .row {
-    background-color: var(--asd14-bg-tertiary);
+    background-color: var(--mtnt-bg-tertiary);
   }
 }

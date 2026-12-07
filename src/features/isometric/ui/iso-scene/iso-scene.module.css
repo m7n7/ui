@@ -1,19 +1,19 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* Fills its parent's width, 24 rows tall. A `className` sets another size */
   .base {
     display: block;
     width: 100%;
-    height: calc(24 * var(--asd14-unit-row));
+    height: calc(24 * var(--mtnt-unit-row));
     cursor: grab;
     touch-action: none;
     user-select: none;
 
     &:focus-visible {
-      outline: var(--asd14-focus-ring);
-      outline-offset: var(--asd14-focus-offset);
+      outline: var(--mtnt-focus-ring);
+      outline-offset: var(--mtnt-focus-offset);
     }
   }
 
@@ -35,13 +35,13 @@
     shape-rendering: crispEdges;
   }
 
-  /* The marker sets `--asd14-iso-marker-color` from its prop */
+  /* The marker sets `--mtnt-iso-marker-color` from its prop */
   .marker {
     pointer-events: none;
     stroke-width: 1;
 
     & stop {
-      stop-color: var(--asd14-iso-marker-color);
+      stop-color: var(--mtnt-iso-marker-color);
     }
   }
 }

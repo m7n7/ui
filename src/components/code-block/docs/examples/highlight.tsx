@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 import type { FC } from "react"
 
 // One string per line, so the marks stay in this file's own code

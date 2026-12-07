@@ -1,4 +1,4 @@
-import { EmailInput, Field, FieldGroup } from "@asd14/ui"
+import { EmailInput, Field, FieldGroup } from "@mtnt/ui"
 import type { FC } from "react"
 
 const KeyboardAndAutofill: FC = () => (

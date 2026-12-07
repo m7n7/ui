@@ -11,8 +11,8 @@ import {
   isCodeFont,
   isProseFont,
   useTheme,
-} from "@asd14/ui"
-import type { AvailableFont } from "@asd14/ui"
+} from "@mtnt/ui"
+import type { AvailableFont } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -56,12 +56,12 @@ const SettingsDialog: FC = () => {
     name === "inter" ? (
       <span className={css["inter"]}>{label}</span>
     ) : (
-      <span data-asd14-code-font={name}>{label}</span>
+      <span data-mtnt-code-font={name}>{label}</span>
     )
 
   const proseRadios = [
     <Radio key={SAME_AS_CODE} value={SAME_AS_CODE}>
-      <span data-asd14-code-font={codeFont}>Same as code</span>
+      <span data-mtnt-code-font={codeFont}>Same as code</span>
     </Radio>,
     ...availableProseFonts.map(font => (
       <Radio key={font.name} value={font.name}>

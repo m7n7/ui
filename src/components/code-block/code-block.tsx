@@ -97,7 +97,7 @@ type CodeBlockProps = (CodeBlockWhole | CodeBlockCut) & {
  * It is a Box without a visible border, on the fill of a Box and of a tab's
  * content, at any depth. Its title row is a Powerline: the language,
  * then the `title` in the accent color. Each token type takes a syntax role,
- * which a theme can change, eg. `--asd14-syntax-keyword`.
+ * which a theme can change, eg. `--mtnt-syntax-keyword`.
  *
  * A CopyButton sits at the top right of the code, over it, and takes no
  * columns of it. It shows while the pointer is over the block or the focus is
@@ -175,7 +175,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
           style={
             hiddenCount > 0
               ? {
-                  maxHeight: `calc(${String(maxLines)} * var(--asd14-unit-row))`,
+                  maxHeight: `calc(${String(maxLines)} * var(--mtnt-unit-row))`,
                 }
               : undefined
           }>
@@ -224,7 +224,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
   )
 }
 
-CodeBlock.displayName = "ASD14CodeBlock"
+CodeBlock.displayName = "MTNTCodeBlock"
 
 export { CodeBlock }
 export type { CodeBlockProps, CodeLanguage }

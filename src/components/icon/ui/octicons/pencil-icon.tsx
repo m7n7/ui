@@ -17,6 +17,6 @@ const PencilIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-PencilIcon.displayName = "ASD14PencilIcon"
+PencilIcon.displayName = "MTNTPencilIcon"
 
 export { PencilIcon }

@@ -4,8 +4,8 @@
  * set them. A sheet from another origin hides its rules, so its names stay out.
  *
  * @example
- * findCustomPropertyNames("--asd14-unit-")
- * // => ["--asd14-unit-column", "--asd14-unit-row"]
+ * findCustomPropertyNames("--mtnt-unit-")
+ * // => ["--mtnt-unit-column", "--mtnt-unit-row"]
  */
 const findCustomPropertyNames = (prefix: string): string[] => {
   const names = new Set<string>()

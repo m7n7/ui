@@ -17,6 +17,6 @@ const ArrowDownIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-ArrowDownIcon.displayName = "ASD14ArrowDownIcon"
+ArrowDownIcon.displayName = "MTNTArrowDownIcon"
 
 export { ArrowDownIcon }

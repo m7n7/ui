@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /*
  * The frame is the element with the fill, the border and the shadow: the
  * root, or the body under a tab. Its 1px border stays transparent, for the
@@ -18,68 +18,68 @@
   .base {
     display: flex;
     flex-direction: column;
-    width: round(down, 100%, var(--asd14-unit-column));
-    /* CodeBlock sets `--asd14-box-bg` for one fill at any depth */
-    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
+    width: round(down, 100%, var(--mtnt-unit-column));
+    /* CodeBlock sets `--mtnt-box-bg` for one fill at any depth */
+    --mtnt-box-fill: var(--mtnt-box-bg, var(--mtnt-bg-secondary));
     /* The inset fill, other than its Box's, for the elements inside it, eg.
      inline code. CodeBlock's fill does not hold inline code */
-    --asd14-bg-inset: var(--asd14-bg-tertiary);
+    --mtnt-bg-inset: var(--mtnt-bg-tertiary);
     /* `tone` adds a `tone-*` class, which does not inherit, so the root
      maps it into these tokens for its parts. The line colors the frame, the
      rule, the tab and the legend-reverse block. The tone fills a reverse
      title, and the on-tone writes on it */
-    --asd14-box-line: var(--asd14-tone, var(--asd14-line-primary));
-    --asd14-box-tone: var(--asd14-tone, var(--asd14-fg-secondary));
-    --asd14-box-on-tone: var(--asd14-on-tone, var(--asd14-box-fill));
-    --asd14-box-frame-margin: 0;
+    --mtnt-box-line: var(--mtnt-tone, var(--mtnt-line-primary));
+    --mtnt-box-tone: var(--mtnt-tone, var(--mtnt-fg-secondary));
+    --mtnt-box-on-tone: var(--mtnt-on-tone, var(--mtnt-box-fill));
+    --mtnt-box-frame-margin: 0;
     /* The corners of the border, for a child on them, eg. Disclosure's row. A
      Box without a border has square corners */
-    --asd14-frame-radius: var(--asd14-radius-none);
+    --mtnt-frame-radius: var(--mtnt-radius-none);
   }
 
   .has-border {
-    --asd14-frame-radius: var(--asd14-radius-sm);
+    --mtnt-frame-radius: var(--mtnt-radius-sm);
   }
 
   /* A Box inside a Box takes the other fill, so it shows without a frame of
    its own. The fills alternate by depth */
   .base .base {
-    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
-    --asd14-bg-inset: var(--asd14-bg-secondary);
+    --mtnt-box-fill: var(--mtnt-box-bg, var(--mtnt-bg-primary));
+    --mtnt-bg-inset: var(--mtnt-bg-secondary);
   }
 
   .base .base .base {
-    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
-    --asd14-bg-inset: var(--asd14-bg-tertiary);
+    --mtnt-box-fill: var(--mtnt-box-bg, var(--mtnt-bg-secondary));
+    --mtnt-bg-inset: var(--mtnt-bg-tertiary);
   }
 
   .base .base .base .base {
-    --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-primary));
-    --asd14-bg-inset: var(--asd14-bg-secondary);
+    --mtnt-box-fill: var(--mtnt-box-bg, var(--mtnt-bg-primary));
+    --mtnt-bg-inset: var(--mtnt-bg-secondary);
   }
 
   /* A bar title has its own `bg-tertiary` fill */
   .variant-bar > .header {
-    --asd14-bg-inset: var(--asd14-bg-secondary);
+    --mtnt-bg-inset: var(--mtnt-bg-secondary);
   }
 
   .frame {
     /* A Fade inside ends on the box's fill, eg. a ReadMore's */
-    --asd14-fade-bg: var(--asd14-box-fill);
+    --mtnt-fade-bg: var(--mtnt-box-fill);
 
     position: relative;
     /* The shadow needs a 1px border. The fill shows through it */
-    border: var(--asd14-border-width-thin) solid transparent;
-    background-color: var(--asd14-box-fill);
+    border: var(--mtnt-border-width-thin) solid transparent;
+    background-color: var(--mtnt-box-fill);
   }
 
   .has-border.frame::before,
   .has-border > .frame::before {
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--asd14-border-width-thin));
-    margin: var(--asd14-box-frame-margin);
-    border: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+    inset: calc(-1 * var(--mtnt-border-width-thin));
+    margin: var(--mtnt-box-frame-margin);
+    border: var(--mtnt-border-width-thin) solid var(--mtnt-box-line);
     pointer-events: none;
   }
 
@@ -88,7 +88,7 @@
   .has-border > .frame,
   .has-border.frame::before,
   .has-border > .frame::before {
-    border-radius: var(--asd14-frame-radius);
+    border-radius: var(--mtnt-frame-radius);
   }
 
   /* === TITLE ROW === */
@@ -97,49 +97,49 @@
    of cells */
   .header {
     display: flex;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     align-items: center;
-    height: var(--asd14-unit-row);
-    margin: calc(-1 * var(--asd14-border-width-thin))
-      calc(-1 * var(--asd14-border-width-thin)) 0;
-    padding: 0 var(--asd14-unit-column);
-    color: var(--asd14-fg-secondary);
+    height: var(--mtnt-unit-row);
+    margin: calc(-1 * var(--mtnt-border-width-thin))
+      calc(-1 * var(--mtnt-border-width-thin)) 0;
+    padding: 0 var(--mtnt-unit-column);
+    color: var(--mtnt-fg-secondary);
   }
 
   .header > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   .title {
     display: flex;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
-    font-weight: var(--asd14-font-weight-bold);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
+    font-weight: var(--mtnt-font-weight-bold);
     align-items: center;
     white-space: nowrap;
   }
 
   .title > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   .toolbar {
     display: flex;
     align-items: center;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
     margin-left: auto;
   }
 
   .toolbar > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* === BODY === */
@@ -147,8 +147,8 @@
   /* One cell of padding. The border takes its pixels from it. Under the title
    row, the row took it */
   .body {
-    padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
-      calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
+    padding: calc(var(--mtnt-unit-row) - var(--mtnt-border-width-thin))
+      calc(var(--mtnt-unit-column) - var(--mtnt-border-width-thin));
   }
 
   /* The body takes the height the root has left, and its scroll element the
@@ -176,15 +176,15 @@
    blocks drop theirs. Without it, a paragraph's row of space stays inside
    the frame, and adds up in a nested Box */
   :is(.body, .scroll) > :where(:first-child) {
-    --asd14-space-before: 0;
+    --mtnt-space-before: 0;
   }
 
   :is(.body, .scroll) > :where(:last-child) {
-    --asd14-space-after: 0;
+    --mtnt-space-after: 0;
   }
 
   .header + .body {
-    padding-top: var(--asd14-unit-row);
+    padding-top: var(--mtnt-unit-row);
   }
 
   /* An empty body would still draw its padding, eg. under a closed Disclosure.
@@ -195,13 +195,13 @@
   }
 
   .header:has(+ .body:empty) {
-    margin-bottom: calc(-1 * var(--asd14-border-width-thin));
+    margin-bottom: calc(-1 * var(--mtnt-border-width-thin));
   }
 
   /* === BAR, REVERSE AND RULE: no frame, the fill marks the box === */
 
   .variant-bar > .header {
-    background-color: var(--asd14-bg-tertiary);
+    background-color: var(--mtnt-bg-tertiary);
   }
 
   /* The swapped colors start on the first column, so the title starts on the
@@ -213,9 +213,9 @@
   /* The fill takes the box's tone, eg. Callout's severity, else the secondary
    text color */
   .variant-reverse > .header > .title {
-    padding: 0 var(--asd14-unit-column);
-    color: var(--asd14-box-on-tone);
-    background-color: var(--asd14-box-tone);
+    padding: 0 var(--mtnt-unit-column);
+    color: var(--mtnt-box-on-tone);
+    background-color: var(--mtnt-box-tone);
   }
 
   /* The rule sits in the next row, on the pixel of Cell Lines' `─`, as `hr` draws
@@ -227,12 +227,10 @@
   .variant-rule > .header::after {
     content: "";
     position: absolute;
-    top: calc(
-      100% + var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin)
-    );
-    right: var(--asd14-unit-column);
-    left: var(--asd14-unit-column);
-    border-top: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+    top: calc(100% + var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin));
+    right: var(--mtnt-unit-column);
+    left: var(--mtnt-unit-column);
+    border-top: var(--mtnt-border-width-thin) solid var(--mtnt-box-line);
   }
 
   /* === LEGEND, LEGEND-CENTER, LEGEND-REVERSE AND TAB: the frame on the
@@ -247,18 +245,18 @@
   .variant-legend-center,
   .variant-legend-reverse,
   .variant-tab {
-    --asd14-box-frame-margin: calc(
-        var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin)
+    --mtnt-box-frame-margin: calc(
+        var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin)
       )
-      calc(var(--asd14-unit-column) / 2) calc(var(--asd14-unit-row) / 2)
-      calc(var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin));
+      calc(var(--mtnt-unit-column) / 2) calc(var(--mtnt-unit-row) / 2)
+      calc(var(--mtnt-unit-column) / 2 - var(--mtnt-border-width-thin));
   }
 
   /* Two columns: the frame's column, and one of padding */
   .variant-legend > .header,
   .variant-legend-center > .header,
   .variant-legend-reverse > .header {
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   /* The fill behind the title and the toolbar hides the line under them */
@@ -267,7 +265,7 @@
     > :is(.title, .toolbar),
   .variant-legend-reverse > .header > .toolbar {
     position: relative;
-    background-color: var(--asd14-box-fill);
+    background-color: var(--mtnt-box-fill);
   }
 
   /* The brackets are text, as in `┌─[ TSX ]──` */
@@ -281,8 +279,8 @@
     > .header
     > .toolbar::before {
     content: "[" / "";
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-fg-tertiary);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-fg-tertiary);
   }
 
   .variant-legend > .header > .title::after,
@@ -295,8 +293,8 @@
     > .header
     > .toolbar::after {
     content: "]" / "";
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-fg-tertiary);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-fg-tertiary);
   }
 
   /* The title snaps to the column left of the middle */
@@ -306,9 +304,9 @@
 
   .variant-legend-center > .header > .title {
     position: absolute;
-    left: round(down, 50%, var(--asd14-unit-column));
-    translate: round(up, -50%, var(--asd14-unit-column)) 0;
-    padding: 0 var(--asd14-unit-column);
+    left: round(down, 50%, var(--mtnt-unit-column));
+    translate: round(up, -50%, var(--mtnt-unit-column)) 0;
+    padding: 0 var(--mtnt-unit-column);
   }
 
   /* Two cells: the frame's cell, and one of padding. The border takes its
@@ -320,14 +318,14 @@
       .variant-tab
     )
     > .body {
-    padding: calc(2 * var(--asd14-unit-row) - var(--asd14-border-width-thin))
-      calc(2 * var(--asd14-unit-column) - var(--asd14-border-width-thin));
+    padding: calc(2 * var(--mtnt-unit-row) - var(--mtnt-border-width-thin))
+      calc(2 * var(--mtnt-unit-column) - var(--mtnt-border-width-thin));
   }
 
   :is(.variant-legend, .variant-legend-center, .variant-legend-reverse)
     > .header
     + .body {
-    padding-top: var(--asd14-unit-row);
+    padding-top: var(--mtnt-unit-row);
   }
 
   /* Without a frame, eg. in a Box with one, no line takes the last row: one
@@ -336,7 +334,7 @@
       .has-border
     )
     > .body {
-    padding-bottom: var(--asd14-unit-row);
+    padding-bottom: var(--mtnt-unit-row);
   }
 
   /*
@@ -351,26 +349,26 @@
     position: relative;
     z-index: 1;
     align-items: flex-end;
-    height: calc(2 * var(--asd14-unit-row));
+    height: calc(2 * var(--mtnt-unit-row));
     margin: 0;
-    padding: 0 calc(2 * var(--asd14-unit-column)) 0 0;
+    padding: 0 calc(2 * var(--mtnt-unit-column)) 0 0;
   }
 
   /* The tab fills down to the box's top line, and hides it */
   .variant-tab > .header > .title {
     align-self: flex-start;
     align-items: flex-start;
-    height: calc(3 * var(--asd14-unit-row) / 2);
-    padding: var(--asd14-unit-row) calc(2 * var(--asd14-unit-column)) 0;
+    height: calc(3 * var(--mtnt-unit-row) / 2);
+    padding: var(--mtnt-unit-row) calc(2 * var(--mtnt-unit-column)) 0;
   }
 
   .variant-tab.has-border > .header > .title::before {
     content: "";
     position: absolute;
     inset: 0;
-    margin: var(--asd14-box-frame-margin);
+    margin: var(--mtnt-box-frame-margin);
     margin-bottom: 0;
-    border: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+    border: var(--mtnt-border-width-thin) solid var(--mtnt-box-line);
     border-bottom: 0;
     pointer-events: none;
   }
@@ -382,20 +380,20 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    width: calc(var(--asd14-unit-column) / 2);
-    border-top: var(--asd14-border-width-thin) solid var(--asd14-box-line);
+    width: calc(var(--mtnt-unit-column) / 2);
+    border-top: var(--mtnt-border-width-thin) solid var(--mtnt-box-line);
   }
 
   .variant-tab > .header + .body {
-    margin-top: calc(-1 * var(--asd14-unit-row));
+    margin-top: calc(-1 * var(--mtnt-unit-row));
   }
 
   /* The tab's top corners round as the box's do. Its left line runs on into the
    body's, so the body's top-left corner stays square */
   .variant-tab.has-border > .header > .title,
   .variant-tab.has-border > .header > .title::before {
-    border-top-left-radius: var(--asd14-frame-radius);
-    border-top-right-radius: var(--asd14-frame-radius);
+    border-top-left-radius: var(--mtnt-frame-radius);
+    border-top-right-radius: var(--mtnt-frame-radius);
   }
 
   .variant-tab.has-border > .frame,
@@ -411,9 +409,9 @@
   .variant-legend-reverse > .header > .title {
     position: relative;
     align-self: stretch;
-    padding: 0 calc(2 * var(--asd14-unit-column));
-    color: var(--asd14-box-on-tone);
-    background-color: var(--asd14-box-line);
+    padding: 0 calc(2 * var(--mtnt-unit-column));
+    color: var(--mtnt-box-on-tone);
+    background-color: var(--mtnt-box-line);
   }
 
   /* === FOOTER === */
@@ -425,28 +423,28 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    gap: calc(2 * var(--mtnt-unit-row)) calc(2 * var(--mtnt-unit-column));
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     position: absolute;
-    inset: auto calc(-1 * var(--asd14-border-width-thin))
-      calc(-1 * var(--asd14-border-width-thin));
-    height: var(--asd14-unit-row);
-    padding: 0 var(--asd14-unit-column);
-    color: var(--asd14-fg-secondary);
+    inset: auto calc(-1 * var(--mtnt-border-width-thin))
+      calc(-1 * var(--mtnt-border-width-thin));
+    height: var(--mtnt-unit-row);
+    padding: 0 var(--mtnt-unit-column);
+    color: var(--mtnt-fg-secondary);
   }
 
   .footer > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* One line of text, so a child and its text stay in one row */
   .footer-item {
     align-self: stretch;
-    line-height: var(--asd14-unit-row);
+    line-height: var(--mtnt-unit-row);
     white-space: nowrap;
   }
 
@@ -454,7 +452,7 @@
    keeps its row of padding above it */
   :is(.variant-bar, .variant-reverse, .variant-rule) > .body:has(+ .footer) {
     padding-bottom: calc(
-      2 * var(--asd14-unit-row) - var(--asd14-border-width-thin)
+      2 * var(--mtnt-unit-row) - var(--mtnt-border-width-thin)
     );
   }
 
@@ -462,7 +460,7 @@
    title row: the frame's column, and one of line */
   :is(.variant-legend, .variant-legend-center, .variant-legend-reverse)
     > .footer {
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   /* Under a tab, the body is the frame and the root has no border. The footer
@@ -470,8 +468,8 @@
   .variant-tab > .footer {
     position: relative;
     inset: auto;
-    margin-top: calc(-1 * var(--asd14-unit-row));
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    margin-top: calc(-1 * var(--mtnt-unit-row));
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   /*
@@ -481,20 +479,20 @@
  */
   .has-border > .footer > .footer-item {
     position: relative;
-    background-color: var(--asd14-box-fill);
+    background-color: var(--mtnt-box-fill);
   }
 
   .has-border > .footer > .footer-item::before {
     content: "┤" / "";
-    margin-right: var(--asd14-unit-column);
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-box-line);
+    margin-right: var(--mtnt-unit-column);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-box-line);
   }
 
   .has-border > .footer > .footer-item::after {
     content: "├" / "";
-    margin-left: var(--asd14-unit-column);
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-box-line);
+    margin-left: var(--mtnt-unit-column);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-box-line);
   }
 }

@@ -1,6 +1,6 @@
 /* Positioning: the `position` of a box */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   .relative {
     position: relative;
   }

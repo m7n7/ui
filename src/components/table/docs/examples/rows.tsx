@@ -1,4 +1,4 @@
-import { Table } from "@asd14/ui"
+import { Table } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Rows: FC = () => (
@@ -12,12 +12,12 @@ const Rows: FC = () => (
     </thead>
     <tbody>
       <tr>
-        <td>--asd14-unit-column</td>
+        <td>--mtnt-unit-column</td>
         <td className="text-right">8px</td>
         <td>one glyph</td>
       </tr>
       <tr>
-        <td>--asd14-unit-row</td>
+        <td>--mtnt-unit-row</td>
         <td className="text-right">16px</td>
         <td>one line</td>
       </tr>

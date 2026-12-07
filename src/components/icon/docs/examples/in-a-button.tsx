@@ -1,4 +1,4 @@
-import { Button, CheckIcon } from "@asd14/ui"
+import { Button, CheckIcon } from "@mtnt/ui"
 import type { FC } from "react"
 
 const InAButton: FC = () => (

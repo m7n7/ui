@@ -1,4 +1,4 @@
-import { Radio, RadioGroup } from "@asd14/ui"
+import { Radio, RadioGroup } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

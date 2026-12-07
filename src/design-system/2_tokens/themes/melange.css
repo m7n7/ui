@@ -7,89 +7,89 @@
  * other
  */
 
-[data-asd14-theme="melange"] {
+[data-mtnt-theme="melange"] {
   /* Darks: the dark bg, float and sel, the light fg and com, the dark ui.
      The palette has no darker gray than bg, so it repeats, and the overlay
      equals the page */
-  --asd14-dark0-hard: #292522;
-  --asd14-dark0: #292522;
-  --asd14-dark0-soft: #34302c;
-  --asd14-dark1: #403a36;
-  --asd14-dark2: #54433a;
-  --asd14-dark3: #7d6658;
-  --asd14-dark4: #867462;
+  --mtnt-dark0-hard: #292522;
+  --mtnt-dark0: #292522;
+  --mtnt-dark0-soft: #34302c;
+  --mtnt-dark1: #403a36;
+  --mtnt-dark2: #54433a;
+  --mtnt-dark3: #7d6658;
+  --mtnt-dark4: #867462;
 
   /* Lights: the light bg, the dark fg, the light float and sel, the dark
      com, the light ui. float repeats, as the source has no gray between
      fg and float */
-  --asd14-light0-hard: #f1f1f1;
-  --asd14-light0: #ece1d7;
-  --asd14-light0-soft: #e9e1db;
-  --asd14-light1: #e9e1db;
-  --asd14-light2: #d9d3ce;
-  --asd14-light3: #c1a78e;
-  --asd14-light4: #a98a78;
+  --mtnt-light0-hard: #f1f1f1;
+  --mtnt-light0: #ece1d7;
+  --mtnt-light0-soft: #e9e1db;
+  --mtnt-light1: #e9e1db;
+  --mtnt-light2: #d9d3ce;
+  --mtnt-light3: #c1a78e;
+  --mtnt-light4: #a98a78;
 
   /* Light hues, the "b" hues of Melange's dark palette. It has no orange:
      the "c" yellow stands in. Dark bg is 4.8:1 on red, the lowest of the
      fills */
-  --asd14-light-red: #d47766;
-  --asd14-light-green: #85b695;
-  --asd14-light-yellow: #ebc06d;
-  --asd14-light-blue: #a3a9ce;
-  --asd14-light-purple: #cf9bc2;
-  --asd14-light-aqua: #89b3b6;
-  --asd14-light-orange: #e49b5d;
+  --mtnt-light-red: #d47766;
+  --mtnt-light-green: #85b695;
+  --mtnt-light-yellow: #ebc06d;
+  --mtnt-light-blue: #a3a9ce;
+  --mtnt-light-purple: #cf9bc2;
+  --mtnt-light-aqua: #89b3b6;
+  --mtnt-light-orange: #e49b5d;
 
   /* Dark hues, the "b" hues of Melange's light palette: 5.7:1 on bg apart
      from yellow at 4.0:1, as dark bg is 3.4:1 on it. The "c" yellow stands
      in for orange */
-  --asd14-dark-red: #bf0021;
-  --asd14-dark-green: #3a684a;
-  --asd14-dark-yellow: #a06d00;
-  --asd14-dark-blue: #465aa4;
-  --asd14-dark-purple: #904180;
-  --asd14-dark-aqua: #3d6568;
-  --asd14-dark-orange: #bc5c00;
+  --mtnt-dark-red: #bf0021;
+  --mtnt-dark-green: #3a684a;
+  --mtnt-dark-yellow: #a06d00;
+  --mtnt-dark-blue: #465aa4;
+  --mtnt-dark-purple: #904180;
+  --mtnt-dark-aqua: #3d6568;
+  --mtnt-dark-orange: #bc5c00;
 
   /* Info takes cyan, apart from the accent's blue */
-  --asd14-color-info: var(--asd14-aqua);
+  --mtnt-color-info: var(--mtnt-aqua);
 
   /* The roles of melange.nvim: a keyword (`Statement`) the "c" yellow, a
      string the blue, a type the cyan, a function (here a tag) the "b"
      yellow, a preprocessor word (here a property) the green */
-  --asd14-syntax-keyword: var(--asd14-orange);
-  --asd14-syntax-string: var(--asd14-blue);
-  --asd14-syntax-type: var(--asd14-aqua);
-  --asd14-syntax-tag: var(--asd14-yellow);
-  --asd14-syntax-property: var(--asd14-green);
+  --mtnt-syntax-keyword: var(--mtnt-orange);
+  --mtnt-syntax-string: var(--mtnt-blue);
+  --mtnt-syntax-type: var(--mtnt-aqua);
+  --mtnt-syntax-tag: var(--mtnt-yellow);
+  --mtnt-syntax-property: var(--mtnt-green);
 }
 
-[data-asd14-theme="melange"][data-asd14-color-scheme="dark"] {
+[data-mtnt-theme="melange"][data-mtnt-color-scheme="dark"] {
   /* float and sel: dark2 and dark3 hold the light scheme's text */
-  --asd14-bg-secondary: var(--asd14-dark0-soft);
-  --asd14-bg-tertiary: var(--asd14-dark1);
-  --asd14-grid-line-color: var(--asd14-dark1);
+  --mtnt-bg-secondary: var(--mtnt-dark0-soft);
+  --mtnt-bg-tertiary: var(--mtnt-dark1);
+  --mtnt-grid-line-color: var(--mtnt-dark1);
   /* ui, a lighter block than the page, so it shows on bg */
-  --asd14-shadow-color: var(--asd14-dark4);
+  --mtnt-shadow-color: var(--mtnt-dark4);
 
   /* com, for the secondary and the tertiary text and the line. ui is 3.4:1
      on bg, so it only marks muted text */
-  --asd14-fg-secondary: var(--asd14-light3);
-  --asd14-fg-tertiary: var(--asd14-light3);
-  --asd14-line-primary: var(--asd14-light3);
+  --mtnt-fg-secondary: var(--mtnt-light3);
+  --mtnt-fg-tertiary: var(--mtnt-light3);
+  --mtnt-line-primary: var(--mtnt-light3);
 
   /* The "c" cyan, which no slot holds */
-  --asd14-syntax-type: #7b9695;
+  --mtnt-syntax-type: #7b9695;
 }
 
-[data-asd14-theme="melange"][data-asd14-color-scheme="light"] {
+[data-mtnt-theme="melange"][data-mtnt-color-scheme="light"] {
   /* bg: light0 holds the dark scheme's text */
-  --asd14-bg-primary: var(--asd14-light0-hard);
+  --mtnt-bg-primary: var(--mtnt-light0-hard);
 
   /* fg, then com for the secondary and the tertiary text: com is 4.8:1 on
      bg, 3.6:1 on sel. ui is 2.8:1 on bg, so it only marks muted text */
-  --asd14-fg-primary: var(--asd14-dark2);
-  --asd14-fg-secondary: var(--asd14-dark3);
-  --asd14-shadow-color: var(--asd14-dark2);
+  --mtnt-fg-primary: var(--mtnt-dark2);
+  --mtnt-fg-secondary: var(--mtnt-dark3);
+  --mtnt-shadow-color: var(--mtnt-dark2);
 }

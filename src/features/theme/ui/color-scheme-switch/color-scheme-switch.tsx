@@ -61,7 +61,7 @@ const ColorSchemeSwitch: FC<ColorSchemeSwitchProps> = ({
   )
 }
 
-ColorSchemeSwitch.displayName = "ASD14ColorSchemeSwitch"
+ColorSchemeSwitch.displayName = "MTNTColorSchemeSwitch"
 
 export { ColorSchemeSwitch }
 export type { ColorSchemeSwitchProps }

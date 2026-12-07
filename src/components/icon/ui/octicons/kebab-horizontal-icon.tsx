@@ -17,6 +17,6 @@ const KebabHorizontalIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-KebabHorizontalIcon.displayName = "ASD14KebabHorizontalIcon"
+KebabHorizontalIcon.displayName = "MTNTKebabHorizontalIcon"
 
 export { KebabHorizontalIcon }

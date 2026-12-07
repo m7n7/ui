@@ -1,4 +1,4 @@
-import { ColorSchemeSwitch } from "@asd14/ui"
+import { ColorSchemeSwitch } from "@mtnt/ui"
 import type { FC } from "react"
 
 const ColorSchemeSwitchExample: FC = () => <ColorSchemeSwitch />

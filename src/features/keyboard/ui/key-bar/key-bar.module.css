@@ -1,45 +1,45 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* A row, as a terminal's status line: the path in a powerline segment, the
      layer's shortcuts, then base's at the end. It leaves its background to the app. The text sits in the middle
      row. A row too long for the width clips, it does not wrap */
   .base {
     /* The items are list items, which take the body font, eg. Inter. The bar
        keeps the code font, on the columns */
-    --asd14-font-body: var(--asd14-font-mono);
-    --asd14-font-body-spacing: var(--asd14-font-mono-spacing);
+    --mtnt-font-body: var(--mtnt-font-mono);
+    --mtnt-font-body-spacing: var(--mtnt-font-mono-spacing);
 
     display: flex;
-    gap: 0 calc(2 * var(--asd14-unit-column));
+    gap: 0 calc(2 * var(--mtnt-unit-column));
     align-items: center;
     overflow: hidden;
     white-space: nowrap;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
   }
 
   /* The heights and side padding of Button's sizes */
   .size-sm {
-    height: var(--asd14-unit-row);
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    height: var(--mtnt-unit-row);
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   .size-md {
-    height: calc(2 * var(--asd14-unit-row));
-    padding: 0 calc(2 * var(--asd14-unit-column));
+    height: calc(2 * var(--mtnt-unit-row));
+    padding: 0 calc(2 * var(--mtnt-unit-column));
   }
 
   .size-lg {
-    height: calc(3 * var(--asd14-unit-row));
-    padding: 0 calc(4 * var(--asd14-unit-column));
+    height: calc(3 * var(--mtnt-unit-row));
+    padding: 0 calc(4 * var(--mtnt-unit-column));
   }
 
   .list {
     display: flex;
-    gap: 0 var(--asd14-unit-column);
+    gap: 0 var(--mtnt-unit-column);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -54,8 +54,8 @@
   /* A dot and a column part two shortcuts */
   .item + .item::before {
     content: "·";
-    padding-inline-end: var(--asd14-unit-column);
-    color: var(--asd14-fg-tertiary);
+    padding-inline-end: var(--mtnt-unit-column);
+    color: var(--mtnt-fg-tertiary);
   }
 
   .end {

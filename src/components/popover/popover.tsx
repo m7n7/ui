@@ -60,7 +60,7 @@ type PopoverProps = {
 }
 
 type PopupPositionerProps = {
-  /** The portal container, whose `--asd14-unit-column` sets the column */
+  /** The portal container, whose `--mtnt-unit-column` sets the column */
   container: HTMLElement | null | undefined
   children: ReactNode
 }
@@ -148,7 +148,7 @@ const Popover: FC<PopoverProps> = ({
   )
 }
 
-Popover.displayName = "ASD14Popover"
+Popover.displayName = "MTNTPopover"
 
 export { Popover }
 export type { PopoverProps }

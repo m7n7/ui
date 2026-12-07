@@ -1,4 +1,4 @@
-import { Code } from "@asd14/ui"
+import { Code } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Languages: FC = () => (
@@ -8,11 +8,11 @@ const Languages: FC = () => (
       <Code>{"(event: WheelEvent) => boolean"}</Code>, a TypeScript type
     </li>
     <li>
-      <Code language="css">color: var(--asd14-syntax-keyword)</Code>, a CSS
+      <Code language="css">color: var(--mtnt-syntax-keyword)</Code>, a CSS
       declaration
     </li>
     <li>
-      <Code language="sh">npm i @asd14/ui</Code>, a command
+      <Code language="sh">npm i @mtnt/ui</Code>, a command
     </li>
   </ul>
 )

@@ -17,6 +17,6 @@ const LightBulbIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-LightBulbIcon.displayName = "ASD14LightBulbIcon"
+LightBulbIcon.displayName = "MTNTLightBulbIcon"
 
 export { LightBulbIcon }

@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-invalid`. This module styles
  * them with the tokens
@@ -15,7 +15,7 @@
    description and the error sit one under the other on the right */
   .horizontal {
     grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: calc(2 * var(--asd14-unit-column));
+    column-gap: calc(2 * var(--mtnt-unit-column));
   }
 
   /* The name centers in the first rows of the control, as many as its size,
@@ -25,19 +25,19 @@
     grid-column: 1;
     align-self: start;
     align-content: center;
-    height: var(--asd14-field-label-height);
+    height: var(--mtnt-field-label-height);
   }
 
   .size-sm {
-    --asd14-field-label-height: var(--asd14-unit-row);
+    --mtnt-field-label-height: var(--mtnt-unit-row);
   }
 
   .size-md {
-    --asd14-field-label-height: calc(2 * var(--asd14-unit-row));
+    --mtnt-field-label-height: calc(2 * var(--mtnt-unit-row));
   }
 
   .size-lg {
-    --asd14-field-label-height: calc(3 * var(--asd14-unit-row));
+    --mtnt-field-label-height: calc(3 * var(--mtnt-unit-row));
   }
 
   .horizontal > :not(.label) {
@@ -54,7 +54,7 @@
 
   /* The group is one column under 48 columns, see field-group.module.css: the
    name sits above the control again */
-  @container asd14-field-group (width < 384px) {
+  @container mtnt-field-group (width < 384px) {
     .horizontal.in-group > * {
       grid-column: 1;
     }
@@ -63,18 +63,18 @@
   /* Base UI renders a `p`, which the global styles give a margin */
   .description {
     display: block;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    color: var(--asd14-fg-tertiary);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    color: var(--mtnt-fg-tertiary);
   }
 
   /* The edge of an invalid control turns red too, so the two read as one */
   .error {
     display: block;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    color: var(--asd14-color-error);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    color: var(--mtnt-color-error);
   }
 }

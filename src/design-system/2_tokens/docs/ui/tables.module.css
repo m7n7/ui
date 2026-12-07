@@ -7,8 +7,8 @@
    columns each at 80. The widest table needs 35 columns, measured, so the
    pair stacks under 72 */
 .pair {
-  --pair-gap: calc(2 * var(--asd14-unit-column));
-  --pair-min: calc(35 * var(--asd14-unit-column));
+  --pair-gap: calc(2 * var(--mtnt-unit-column));
+  --pair-min: calc(35 * var(--mtnt-unit-column));
 
   composes: mb-1 from global;
 
@@ -17,13 +17,13 @@
     auto-fit,
     minmax(min(100%, max(var(--pair-min), (100% - var(--pair-gap)) / 2)), 1fr)
   );
-  gap: var(--asd14-unit-row) var(--pair-gap);
+  gap: var(--mtnt-unit-row) var(--pair-gap);
 }
 
 /* A palette table fills its half. Only the Token column takes the free
    width: the Value column fits its chip and its value */
 .palette :where(table) {
-  width: calc(100% - var(--asd14-unit-column) / 2);
+  width: calc(100% - var(--mtnt-unit-column) / 2);
 }
 
 .palette :where(th, td):last-child {
@@ -33,6 +33,6 @@
 /* The purpose of a token wraps in 21 columns, the width of the longest name, under it */
 .purpose {
   composes: block text-secondary from global;
-  width: calc(21 * var(--asd14-unit-column));
+  width: calc(21 * var(--mtnt-unit-column));
   white-space: normal;
 }

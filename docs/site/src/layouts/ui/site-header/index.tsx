@@ -1,4 +1,4 @@
-import { CopyButton, MarkGithubIcon } from "@asd14/ui"
+import { CopyButton, MarkGithubIcon } from "@mtnt/ui"
 import { PagesButton } from "@self/features/navigation/index.ts"
 import { ViewControls } from "@self/features/settings/index.ts"
 import { SiteTitle } from "@self/ui/site-title/index.tsx"

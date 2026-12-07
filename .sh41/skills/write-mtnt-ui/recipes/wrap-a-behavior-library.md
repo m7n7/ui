@@ -72,7 +72,7 @@ const Disclosure: FC<DisclosureProps> = ({
   </Collapsible.Root>
 )
 
-Disclosure.displayName = "ASD14Disclosure"
+Disclosure.displayName = "MTNTDisclosure"
 ```
 
 - The summary's mark shows the state Base UI sets on the trigger
@@ -82,8 +82,8 @@ Disclosure.displayName = "ASD14Disclosure"
 /* `/ ""` keeps the mark out of the name screen readers read */
 .summary::before {
   content: "▶" / "";
-  font-weight: var(--asd14-font-weight-regular);
-  color: var(--asd14-fg-tertiary);
+  font-weight: var(--mtnt-font-weight-regular);
+  color: var(--mtnt-fg-tertiary);
 }
 
 .summary[data-panel-open]::before {
@@ -91,7 +91,7 @@ Disclosure.displayName = "ASD14Disclosure"
 }
 
 .summary:hover {
-  background-color: var(--asd14-bg-hover);
-  color: var(--asd14-fg-hover);
+  background-color: var(--mtnt-bg-hover);
+  color: var(--mtnt-fg-hover);
 }
 ```

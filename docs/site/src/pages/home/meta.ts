@@ -5,7 +5,7 @@ const META: PageMeta = {
   path: "/",
   group: "Overview",
   description:
-    "@asd14/ui is a kit of React components in the look of a terminal.",
+    "@mtnt/ui is a kit of React components in the look of a terminal.",
 }
 
 export { META }

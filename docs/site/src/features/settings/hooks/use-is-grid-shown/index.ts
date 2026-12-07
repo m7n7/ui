@@ -1,4 +1,4 @@
-import { useLocalState } from "@asd14/ui/hooks"
+import { useLocalState } from "@mtnt/ui/hooks"
 
 // Outside the hook, so `useLocalState` parses only a new stored value
 const GRID_PROPS = {
@@ -15,6 +15,6 @@ const GRID_PROPS = {
  *
  * <Checkbox isChecked={isGridShown} onChange={setIsGridShown}>Grid</Checkbox>
  */
-const useIsGridShown = () => useLocalState("asd14-sandbox-grid", GRID_PROPS)
+const useIsGridShown = () => useLocalState("mtnt-sandbox-grid", GRID_PROPS)
 
 export { useIsGridShown }

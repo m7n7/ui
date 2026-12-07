@@ -78,7 +78,7 @@ const TextInput: FC<TextInputProps> = ({
   />
 )
 
-TextInput.displayName = "ASD14TextInput"
+TextInput.displayName = "MTNTTextInput"
 
 export { TextInput }
 export type { TextInputProps, TextInputSize }

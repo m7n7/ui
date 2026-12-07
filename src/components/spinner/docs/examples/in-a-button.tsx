@@ -1,4 +1,4 @@
-import { Button, Spinner } from "@asd14/ui"
+import { Button, Spinner } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

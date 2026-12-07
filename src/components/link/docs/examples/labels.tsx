@@ -1,4 +1,4 @@
-import { Link } from "@asd14/ui"
+import { Link } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Labels: FC = () => (

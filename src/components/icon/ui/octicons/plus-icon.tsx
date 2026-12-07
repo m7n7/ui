@@ -17,6 +17,6 @@ const PlusIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-PlusIcon.displayName = "ASD14PlusIcon"
+PlusIcon.displayName = "MTNTPlusIcon"
 
 export { PlusIcon }

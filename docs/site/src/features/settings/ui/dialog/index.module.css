@@ -7,14 +7,14 @@
 .columns > div {
   display: grid;
   grid-template-columns: max-content max-content;
-  column-gap: calc(4 * var(--asd14-unit-column));
+  column-gap: calc(4 * var(--mtnt-unit-column));
   align-items: start;
 }
 
 @container settings-columns (width < 384px) {
   .columns > div {
     grid-template-columns: 1fr;
-    row-gap: var(--asd14-unit-row);
+    row-gap: var(--mtnt-unit-row);
   }
 }
 
@@ -33,7 +33,7 @@
   composes: block font-mono font-bold from global;
 }
 
-/* Inter is proportional, and no `data-asd14-code-font` value sets it */
+/* Inter is proportional, and no `data-mtnt-code-font` value sets it */
 .inter {
   font-family: "Inter", sans-serif;
 }

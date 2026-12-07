@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 
 import { ColorSchemeSwitchExample } from "./examples/color-scheme-switch.tsx"
 import colorSchemeSwitchCode from "./examples/color-scheme-switch.tsx?raw"
@@ -18,7 +18,7 @@ import themeRadioGroupLabels from "../ui/theme-radio-group/labels.ts?raw"
 `useTheme` lists `availableThemes`, the themes the `ThemeProvider` offers. The tabs read the theme in use and set it. The toolbar holds a `ColorSchemeSwitch`.
 
 ```tsx title="theme-tabs.tsx"
-import { Tabs, useTheme } from "@asd14/ui"
+import { Tabs, useTheme } from "@mtnt/ui"
 
 const ThemeTabs = () => {
   const [{ theme, availableThemes }, { setTheme }] = useTheme()

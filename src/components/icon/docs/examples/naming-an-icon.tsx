@@ -1,4 +1,4 @@
-import { AlertIcon, CheckIcon } from "@asd14/ui"
+import { AlertIcon, CheckIcon } from "@mtnt/ui"
 import type { FC } from "react"
 
 const NamingAnIcon: FC = () => (

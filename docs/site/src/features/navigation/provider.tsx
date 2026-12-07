@@ -1,4 +1,4 @@
-import { CommandPalette, useKeyboard } from "@asd14/ui"
+import { CommandPalette, useKeyboard } from "@mtnt/ui"
 import type { PageMeta } from "@self/utils/page-meta.ts"
 import { useMemo, useState } from "react"
 import type { FC, ReactNode } from "react"

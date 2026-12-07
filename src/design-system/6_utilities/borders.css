@@ -1,36 +1,36 @@
 /* Borders: width, radius and style */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /* Border width */
   .border {
-    border-width: var(--asd14-border-width-thin);
+    border-width: var(--mtnt-border-width-thin);
   }
   .border-2 {
-    border-width: var(--asd14-border-width-thick);
+    border-width: var(--mtnt-border-width-thick);
   }
   .border-0 {
     border-width: 0;
   }
 
   .border-t {
-    border-top-width: var(--asd14-border-width-thin);
+    border-top-width: var(--mtnt-border-width-thin);
   }
   .border-r {
-    border-right-width: var(--asd14-border-width-thin);
+    border-right-width: var(--mtnt-border-width-thin);
   }
   .border-b {
-    border-bottom-width: var(--asd14-border-width-thin);
+    border-bottom-width: var(--mtnt-border-width-thin);
   }
   .border-l {
-    border-left-width: var(--asd14-border-width-thin);
+    border-left-width: var(--mtnt-border-width-thin);
   }
 
   /* Border radius */
   .rounded-none {
-    border-radius: var(--asd14-radius-none);
+    border-radius: var(--mtnt-radius-none);
   }
   .rounded-sm {
-    border-radius: var(--asd14-radius-sm);
+    border-radius: var(--mtnt-radius-sm);
   }
 
   /* Border style */
@@ -47,6 +47,6 @@
   /* Outline: a line outside the box, which takes no room, eg. to show an
      element's size in an example */
   .outline-dotted {
-    outline: var(--asd14-border-width-thin) dotted var(--asd14-line-primary);
+    outline: var(--mtnt-border-width-thin) dotted var(--mtnt-line-primary);
   }
 }

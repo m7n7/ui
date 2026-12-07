@@ -1,6 +1,6 @@
 /* Interactions: the cursor and the text selection */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   .cursor-pointer {
     cursor: pointer;
   }

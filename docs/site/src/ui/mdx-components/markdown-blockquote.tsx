@@ -1,5 +1,5 @@
-import { Callout } from "@asd14/ui"
-import type { CalloutVariant } from "@asd14/ui"
+import { Callout } from "@mtnt/ui"
+import type { CalloutVariant } from "@mtnt/ui"
 import { Children, cloneElement, isValidElement } from "react"
 import type { FC, ReactElement, ReactNode } from "react"
 

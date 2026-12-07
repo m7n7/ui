@@ -1,4 +1,4 @@
-import { Field, Slider } from "@asd14/ui"
+import { Field, Slider } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

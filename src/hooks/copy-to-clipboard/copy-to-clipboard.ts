@@ -16,7 +16,7 @@ type UseCopyToClipboardResult = readonly [
  * @example
  * const [isCopied, copy] = useCopyToClipboard()
  *
- * <button type="button" onClick={() => void copy("npm i @asd14/ui")}>
+ * <button type="button" onClick={() => void copy("npm i @mtnt/ui")}>
  *   {isCopied ? "Copied" : "Copy"}
  * </button>
  *

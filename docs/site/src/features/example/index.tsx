@@ -6,8 +6,8 @@ import {
   PaintbrushIcon,
   Tabs,
   TerminalIcon,
-} from "@asd14/ui"
-import type { CodeLanguage } from "@asd14/ui"
+} from "@mtnt/ui"
+import type { CodeLanguage } from "@mtnt/ui"
 import { useSettings } from "@self/features/settings/index.ts"
 import { useState } from "react"
 import type { FC, ReactNode } from "react"
@@ -149,7 +149,7 @@ const Example: FC<ExampleProps> = ({
                   the wrapper out of the layout */}
               <div
                 className={css["layers"]}
-                data-asd14-keyboard-layers-visible={
+                data-mtnt-keyboard-layers-visible={
                   areLayersShown ? "" : undefined
                 }>
                 {children}

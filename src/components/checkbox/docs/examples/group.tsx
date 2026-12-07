@@ -1,4 +1,4 @@
-import { Checkbox, CheckboxGroup } from "@asd14/ui"
+import { Checkbox, CheckboxGroup } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

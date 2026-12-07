@@ -71,7 +71,7 @@ const PasswordInput: FC<PasswordInputProps> = ({
   )
 }
 
-PasswordInput.displayName = "ASD14PasswordInput"
+PasswordInput.displayName = "MTNTPasswordInput"
 
 export { PasswordInput }
 export type { PasswordInputProps }

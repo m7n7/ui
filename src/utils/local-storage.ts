@@ -2,7 +2,7 @@
  * `writeToStorage` fires this event on each write in this tab. The browser
  * fires `storage` only for writes in other tabs
  */
-const UPDATE_EVENT = "asd14-local-storage:update"
+const UPDATE_EVENT = "mtnt-local-storage:update"
 
 /**
  * Read the string stored under `key`, without parsing it. Return `undefined`

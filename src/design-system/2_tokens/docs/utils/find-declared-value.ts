@@ -5,8 +5,8 @@
  * rule wins, as in the cascade.
  *
  * @example
- * findDeclaredValue('[data-asd14-color-scheme="dark"]', "--asd14-red")
- * // => "var(--asd14-light-red)"
+ * findDeclaredValue('[data-mtnt-color-scheme="dark"]', "--mtnt-red")
+ * // => "var(--mtnt-light-red)"
  */
 const findDeclaredValue = (
   selector: string,

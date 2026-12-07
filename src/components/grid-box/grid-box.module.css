@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* The Box draws the grid's backdrop: `isolation` blends the grid with the
    Box's fill and the content, and with nothing outside */
   .base {
@@ -31,23 +31,22 @@
   .canvas-grid::after {
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--asd14-unit-row)) calc(-1 * var(--asd14-unit-column));
+    inset: calc(-1 * var(--mtnt-unit-row)) calc(-1 * var(--mtnt-unit-column));
     z-index: 1;
-    mask-size: calc(2 * var(--asd14-unit-column))
-      calc(2 * var(--asd14-unit-row));
-    mix-blend-mode: var(--asd14-grid-blend-mode);
+    mask-size: calc(2 * var(--mtnt-unit-column)) calc(2 * var(--mtnt-unit-row));
+    mix-blend-mode: var(--mtnt-grid-blend-mode);
     pointer-events: none;
   }
 
   /* A 1px line on the top and the left edge of each cell */
   .style-lines::after {
-    mask-image: var(--asd14-grid-lines);
-    background-color: var(--asd14-grid-line-color);
+    mask-image: var(--mtnt-grid-lines);
+    background-color: var(--mtnt-grid-line-color);
   }
 
   /* Every other cell */
   .style-chessboard::after {
-    mask-image: var(--asd14-grid-chessboard);
-    background-color: var(--asd14-grid-cell-color);
+    mask-image: var(--mtnt-grid-chessboard);
+    background-color: var(--mtnt-grid-cell-color);
   }
 }

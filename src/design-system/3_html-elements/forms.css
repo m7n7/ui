@@ -9,17 +9,17 @@
  * These rules apply inside the scheme element only, see elements.css
  */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /* === LABEL === */
 
   /* The name of a control: one row of bold text */
   :where(label) {
     display: block;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
-    color: var(--asd14-fg-primary);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-bold);
+    color: var(--mtnt-fg-primary);
   }
 
   /* Around a checkbox or a radio, it names an option: the mark, one column,
@@ -27,13 +27,13 @@
   :where(label:has(> input[type="checkbox"], > input[type="radio"])) {
     display: flex;
     align-items: center;
-    gap: 0 var(--asd14-unit-column);
-    font-weight: var(--asd14-font-weight-regular);
+    gap: 0 var(--mtnt-unit-column);
+    font-weight: var(--mtnt-font-weight-regular);
     cursor: pointer;
   }
 
   :where(label:has(> input:disabled)) {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
@@ -41,16 +41,16 @@
 
   /*
    * Every control takes the font of the UI, in the regular weight, also inside
-   * a bold label. asd14.html-elements comes after asd14.reset, so these
+   * a bold label. mtnt.html-elements comes after mtnt.reset, so these
    * rules win over its `font: inherit`, and lose to a component or a utility
    */
   input,
   textarea,
   select {
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-regular);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-regular);
   }
 
   /* === TEXT CONTROLS === */
@@ -79,23 +79,23 @@
     select
   ) {
     display: block;
-    width: round(down, 100%, var(--asd14-unit-column));
-    height: calc(2 * var(--asd14-unit-row));
-    padding: calc(var(--asd14-unit-row) / 2) var(--asd14-unit-column);
-    color: var(--asd14-fg-primary);
-    background-color: var(--asd14-bg-overlay);
+    width: round(down, 100%, var(--mtnt-unit-column));
+    height: calc(2 * var(--mtnt-unit-row));
+    padding: calc(var(--mtnt-unit-row) / 2) var(--mtnt-unit-column);
+    color: var(--mtnt-fg-primary);
+    background-color: var(--mtnt-bg-overlay);
     border: 0;
-    border-radius: var(--asd14-surface-radius);
-    box-shadow: inset 0 0 0 var(--asd14-border-width-thin)
-      var(--asd14-line-surface);
+    border-radius: var(--mtnt-surface-radius);
+    box-shadow: inset 0 0 0 var(--mtnt-border-width-thin)
+      var(--mtnt-line-surface);
   }
 
   :where(input, textarea, select):focus {
-    background-color: var(--asd14-bg-field-focus);
+    background-color: var(--mtnt-bg-field-focus);
   }
 
   :where(input, textarea):is(:focus, :focus-visible) {
-    outline: var(--asd14-field-focus-ring);
+    outline: var(--mtnt-field-focus-ring);
   }
 
   :where(textarea) {
@@ -111,7 +111,7 @@
   }
 
   :where(input, textarea)::placeholder {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     opacity: 1;
   }
 
@@ -121,12 +121,12 @@
   :where(
     :is(input, textarea, select)[aria-invalid="true"]:not(:focus-visible)
   ) {
-    outline: var(--asd14-border-width-thick) solid var(--asd14-color-error);
-    outline-offset: var(--asd14-focus-offset);
+    outline: var(--mtnt-border-width-thick) solid var(--mtnt-color-error);
+    outline-offset: var(--mtnt-focus-offset);
   }
 
   :where(:is(input, textarea, select):disabled) {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
@@ -140,22 +140,22 @@
     appearance: none;
     display: inline-block;
     flex-shrink: 0;
-    width: calc(3 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: calc(3 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     margin: 0;
-    color: var(--asd14-fg-tertiary);
+    color: var(--mtnt-fg-tertiary);
     cursor: pointer;
   }
 
   :where(input[type="checkbox"])::before {
-    font-family: var(--asd14-font-mono-plain);
+    font-family: var(--mtnt-font-mono-plain);
     content: "[ ]" / "";
     white-space: pre;
   }
 
   :where(input[type="checkbox"]:checked)::before {
     content: "[■]" / "";
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   /* === RADIO === */
@@ -167,81 +167,81 @@
     appearance: none;
     display: inline-block;
     flex-shrink: 0;
-    width: calc(3 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: calc(3 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     margin: 0;
-    color: var(--asd14-fg-tertiary);
+    color: var(--mtnt-fg-tertiary);
     cursor: pointer;
   }
 
   :where(input[type="radio"])::before {
-    font-family: var(--asd14-font-mono-plain);
+    font-family: var(--mtnt-font-mono-plain);
     content: "( )" / "";
     white-space: pre;
   }
 
   :where(input[type="radio"]:checked)::before {
     content: "(•)" / "";
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   :where(input:is([type="checkbox"], [type="radio"]):hover:not(:disabled)) {
-    color: var(--asd14-fg-secondary);
+    color: var(--mtnt-fg-secondary);
   }
 
   :where(input:is([type="checkbox"], [type="radio"]):disabled) {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
   :where(input:is([type="checkbox"], [type="radio"]):checked:disabled)::before {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
   }
 
   /* === DETAILS === */
 
   /*
    * A filled box, as `Disclosure` draws it with the `bar` title style. The
-   * summary is the title row, on `--asd14-bg-tertiary`, across the box. Closed,
+   * summary is the title row, on `--mtnt-bg-tertiary`, across the box. Closed,
    * the box is 1 row. Open, the body follows one row below the summary, with
    * one cell of padding. It ends on one empty row, as a paragraph does
    */
   :where(details) {
-    width: round(down, 100%, var(--asd14-unit-column));
-    margin-block: var(--asd14-space-before, 0)
-      var(--asd14-space-after, var(--asd14-unit-row));
-    padding: 0 var(--asd14-unit-column);
-    background-color: var(--asd14-bg-secondary);
+    width: round(down, 100%, var(--mtnt-unit-column));
+    margin-block: var(--mtnt-space-before, 0)
+      var(--mtnt-space-after, var(--mtnt-unit-row));
+    padding: 0 var(--mtnt-unit-column);
+    background-color: var(--mtnt-bg-secondary);
   }
 
   :where(details[open]) {
-    padding-bottom: var(--asd14-unit-row);
+    padding-bottom: var(--mtnt-unit-row);
   }
 
   :where(summary) {
     display: flex;
     align-items: center;
-    gap: 0 var(--asd14-unit-column);
-    height: var(--asd14-unit-row);
-    padding: 0 var(--asd14-unit-column);
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
-    color: var(--asd14-fg-secondary);
-    background-color: var(--asd14-bg-tertiary);
+    gap: 0 var(--mtnt-unit-column);
+    height: var(--mtnt-unit-row);
+    padding: 0 var(--mtnt-unit-column);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-bold);
+    color: var(--mtnt-fg-secondary);
+    background-color: var(--mtnt-bg-tertiary);
     list-style: none;
     cursor: pointer;
   }
 
-  /* The summary spans the padding of the box. asd14.html-elements comes after
-     asd14.reset, so the margin wins over its `margin: 0` */
+  /* The summary spans the padding of the box. mtnt.html-elements comes after
+     mtnt.reset, so the margin wins over its `margin: 0` */
   :where(details) > summary {
-    margin: 0 calc(-1 * var(--asd14-unit-column));
+    margin: 0 calc(-1 * var(--mtnt-unit-column));
   }
 
   :where(details[open]) > summary {
-    margin-bottom: var(--asd14-unit-row);
+    margin-bottom: var(--mtnt-unit-row);
   }
 
   :where(summary)::-webkit-details-marker {
@@ -250,8 +250,8 @@
 
   :where(summary)::before {
     content: "▶" / "";
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-fg-tertiary);
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-fg-tertiary);
   }
 
   :where(details[open] > summary)::before {
@@ -259,7 +259,7 @@
   }
 
   :where(summary:hover) {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
   }
 }

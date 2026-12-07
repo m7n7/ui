@@ -1,4 +1,4 @@
-import { FileDirectoryIcon, Powerline, PowerlineSegment } from "@asd14/ui"
+import { FileDirectoryIcon, Powerline, PowerlineSegment } from "@mtnt/ui"
 import type { FC } from "react"
 
 const WithAnIcon: FC = () => (

@@ -68,7 +68,7 @@ const DescriptionList: FC<DescriptionListProps> = ({
   classNames,
 }) => {
   const style: CssVariableStyle = {
-    "--asd14-description-list-term-columns": termColumns,
+    "--mtnt-description-list-term-columns": termColumns,
   }
 
   return (
@@ -91,7 +91,7 @@ const DescriptionList: FC<DescriptionListProps> = ({
   )
 }
 
-DescriptionList.displayName = "ASD14DescriptionList"
+DescriptionList.displayName = "MTNTDescriptionList"
 
 export { DescriptionList }
 export type {

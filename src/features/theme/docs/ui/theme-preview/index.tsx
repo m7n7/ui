@@ -1,4 +1,4 @@
-import { Box, Button, Callout, Infotip, ThemeScope } from "@asd14/ui"
+import { Box, Button, Callout, Infotip, ThemeScope } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "./index.module.css"

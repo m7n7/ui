@@ -1,14 +1,14 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* The 16px Octicons grid is 16 by 16 px, which is 2 columns by 1 row. Keep
    the box whole cells, so no edge falls between two pixels */
   .base {
     display: inline-block;
     flex-shrink: 0;
-    width: calc(2 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: calc(2 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     vertical-align: top;
     fill: currentcolor;
   }

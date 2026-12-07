@@ -1,14 +1,14 @@
-import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
-import type { IsoBlock, IsoPlane, IsoWorkspaceState } from "@asd14/ui"
-import { useLocalState } from "@asd14/ui/hooks"
+import { IsoWorkspace, toIsoWorkspaceState } from "@mtnt/ui"
+import type { IsoBlock, IsoPlane, IsoWorkspaceState } from "@mtnt/ui"
+import { useLocalState } from "@mtnt/ui/hooks"
 import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
   {
     id: "domain",
-    gridColor: "var(--asd14-dark3)",
-    blockColor: "var(--asd14-dark-aqua)",
+    gridColor: "var(--mtnt-dark3)",
+    blockColor: "var(--mtnt-dark-aqua)",
   },
 ]
 

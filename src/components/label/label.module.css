@@ -1,19 +1,19 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* One row of bold text. The name of `RadioGroup` composes it, and Base UI
    marks it `data-disabled` */
   .base {
     display: block;
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-bold);
-    color: var(--asd14-fg-primary);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-bold);
+    color: var(--mtnt-fg-primary);
   }
 
   .base[data-disabled] {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
   }
 }

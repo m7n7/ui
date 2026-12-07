@@ -1,4 +1,4 @@
-import { Table, useThemeTokens } from "@asd14/ui"
+import { Table, useThemeTokens } from "@mtnt/ui"
 import type { FC } from "react"
 
 import { findContrastRatio } from "../../utils/contrast.ts"
@@ -24,7 +24,7 @@ const RoleTextTable: FC = () => {
           <th>Role</th>
           {surfaces.map(bg => (
             <th key={bg} className={css["name"]}>
-              {bg.replace("--asd14-", "")}
+              {bg.replace("--mtnt-", "")}
             </th>
           ))}
         </tr>
@@ -36,10 +36,10 @@ const RoleTextTable: FC = () => {
             {surfaces.map(bg => (
               <td key={bg}>
                 <ContrastTags
-                  foreground={`var(--asd14-color-${role})`}
+                  foreground={`var(--mtnt-color-${role})`}
                   background={`var(${bg})`}
                   ratio={findContrastRatio(
-                    values[`--asd14-color-${role}`] ?? "",
+                    values[`--mtnt-color-${role}`] ?? "",
                     values[bg] ?? ""
                   )}
                 />

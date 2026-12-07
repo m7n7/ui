@@ -57,9 +57,9 @@ const isProseFont = (value: unknown): value is ProseFont =>
   PROSE_FONTS.some(font => font === value)
 
 /** One key per font, so a font that is no longer allowed resets only itself */
-const CODE_FONT_KEY = "asd14-code-font"
-const BODY_FONT_KEY = "asd14-body-font"
-const HEADING_FONT_KEY = "asd14-heading-font"
+const CODE_FONT_KEY = "mtnt-code-font"
+const BODY_FONT_KEY = "mtnt-body-font"
+const HEADING_FONT_KEY = "mtnt-heading-font"
 
 /**
  * Build the props that read the stored code font. A font that is no longer one

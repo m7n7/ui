@@ -1,14 +1,14 @@
 ---
-name: use-asd14-ui
+name: use-mtnt-ui
 description: |
-  Builds UI with @asd14/ui, a terminal-inspired React UI kit on a grid of 8x16
+  Builds UI with @mtnt/ui, a terminal-inspired React UI kit on a grid of 8x16
   cells. Use when developing a React app, unless the User or the project picks
   another UI kit.
 metadata:
   version: "0.1.0"
 ---
 
-@asd14/ui is a React UI kit, like shadcn/ui, in the look of a terminal: one
+@mtnt/ui is a React UI kit, like shadcn/ui, in the look of a terminal: one
 monospace font, few colors, and every size a whole number of cells. It has no
 Tailwind, no CSS-in-JS and no blur.
 
@@ -35,9 +35,9 @@ Tailwind, no CSS-in-JS and no blur.
 
 - Add the kit and its peer dependency Base UI, a behavior library, to a React 19
   app:\
-  `npm install @asd14/ui @base-ui/react`
+  `npm install @mtnt/ui @base-ui/react`
 - Load the styles once, in the app's global CSS:\
-  `@import "@asd14/ui";`
+  `@import "@mtnt/ui";`
 - Preload the default fonts in the app's HTML. The text waits for its font file,
   so the preload shortens the wait. With VBlocks, the files sit at
   `/fonts/<name>.woff2`:\
@@ -45,16 +45,16 @@ Tailwind, no CSS-in-JS and no blur.
   - The regular and the bold face of the default code font, and
     `CellLines-Regular`
 - Import the components and the icons from the root:\
-  `import { {{Box}}, {{GearIcon}} } from "@asd14/ui"`
+  `import { {{Box}}, {{GearIcon}} } from "@mtnt/ui"`
 - Render the root once, around the app. `defaultTheme` sets the theme until the
   user picks one: `gruvbox`, `gruvbox-material`, `flexoki` or `melange`:\
   `<ThemeProvider defaultTheme="{{gruvbox}}">{{<App />}}</ThemeProvider>`
   - `availableThemes`, `availableCodeFonts` and `availableProseFonts` limit what
     the app offers:
     `<ThemeProvider availableThemes={THEMES.filter(({ name }) => name !== "{{melange}}")}>`
-- Add a theme of the app: its CSS on `[data-asd14-theme="{{mine}}"]`, in the
+- Add a theme of the app: its CSS on `[data-mtnt-theme="{{mine}}"]`, in the
   kit's layer, then its entry next to the kit's:\
-  `@import "{{./themes/mine.css}}" layer(asd14.tokens);`\
+  `@import "{{./themes/mine.css}}" layer(mtnt.tokens);`\
   `<ThemeProvider availableThemes={[...THEMES, { name: "{{mine}}", label: "{{Mine}}" }]}>`
 - Read or set the theme, the scheme or a font in code, in the shape of
   `useState`:\
@@ -66,13 +66,13 @@ Tailwind, no CSS-in-JS and no blur.
   `tabs={availableThemes.map(({ name, label }) => ({ value: name, label, content }))}`
 - Draw a part in another theme or scheme, eg. a preview:\
   `<ThemeScope theme="{{flexoki}}" colorScheme="{{light}}">{{…}}</ThemeScope>`
-- Color an element by a role, its fill in `--asd14-tone` and its text in
-  `--asd14-on-tone`:\
+- Color an element by a role, its fill in `--mtnt-tone` and its text in
+  `--mtnt-on-tone`:\
   `<span className="tone-{{warning}}">`
 - Read the value of each token in the theme in use, eg. to list them:\
   `const tokens = useThemeTokens()`
 - Read the custom properties with a prefix on any element, from
-  `@asd14/ui/hooks`:\
+  `@mtnt/ui/hooks`:\
   `const values = useCSSVariables({{element}}, { prefix: "{{--app-}}", deps: [{{theme}}] })`
 - Draw a row of segments, as a terminal's powerline prompt:\
   `<Powerline><PowerlineSegment tone="{{success}}">{{main}}</PowerlineSegment></Powerline>`
@@ -86,7 +86,7 @@ Tailwind, no CSS-in-JS and no blur.
   `<FieldGroup orientation="{{vertical|horizontal}}">{{<Field … />}}</FieldGroup>`
 - Draw an icon, with its name for screen readers:\
   `<CopyIcon aria-label="{{Copy}}" />`
-- Draw a box glyph, from `@asd14/ui/glyphs`:\
+- Draw a box glyph, from `@mtnt/ui/glyphs`:\
   `GLYPHS.lines.cornerTopLeft`
 - Lay out an element with the global utilities:\
   `<div className="{{flex gap-1}}">`
@@ -99,7 +99,7 @@ Tailwind, no CSS-in-JS and no blur.
 - Restyle a kit component with a utility. It wins over the component's module:\
   `<Box className="{{p-0}}">`
 - Stop the kit's styles at an element, eg. where another app mounts:\
-  `<div data-asd14-boundary />`
+  `<div data-mtnt-boundary />`
 
 ## Conventions
 
@@ -112,13 +112,13 @@ Tailwind, no CSS-in-JS and no blur.
   - When the app fills the page, pass a class with `min-height: 100dvh`, so the
     background covers it
 - Never portal to `<body>`: the portal renders outside `ThemeProvider`, with no
-  tokens. Portal into `usePortalContainer().container`, from `@asd14/ui/hooks`:
+  tokens. Portal into `usePortalContainer().container`, from `@mtnt/ui/hooks`:
   the element `ThemeProvider` renders for popups
 
 ### Grid
 
 - Size every box, gap and position in whole cells. A column is 8px,
-  `--asd14-unit-column`. A row is 16px, `--asd14-unit-row`
+  `--mtnt-unit-column`. A row is 16px, `--mtnt-unit-row`
 - Space with the utilities. Their number counts rows on the vertical axis and
   columns on the horizontal one
   - `p-1` pads 16px above and below, and 8px left and right
@@ -133,45 +133,45 @@ Tailwind, no CSS-in-JS and no blur.
   - `gap-N` is the only space between its children: it removes theirs
 - Change one element's space with `mt-N`, `mb-N`, `my-N` or `m-0`. They win over
   a stack and over the container's edge
-  - In a CSS module, set `--asd14-space-before` or `--asd14-space-after` on the
+  - In a CSS module, set `--mtnt-space-before` or `--mtnt-space-after` on the
     element, not its margin
 - Switch a layout at a breakpoint with the `sm:`, `md:` and `lg:` utilities, eg.
   `hidden md:flex`: 640, 768 and 1024px, each a whole number of columns. Each
   applies from its width up
-  - In a CSS module, use `@media (--asd14-md-up)` from a width up, or
-    `@media (--asd14-md-only)` up to the next breakpoint. `xl`, 1280px, has
-    `-up` only
-  - The names resolve once the app's PostCSS feeds `@asd14/ui/media.css` to
-    every file, eg. with `@csstools/postcss-global-data`
+  - In a CSS module, use `@media (--mtnt-md-up)` from a width up, or
+    `@media (--mtnt-md-only)` up to the next breakpoint. `xl`, 1280px, has `-up`
+    only
+  - The names resolve once the app's PostCSS feeds `@mtnt/ui/media.css` to every
+    file, eg. with `@csstools/postcss-global-data`
 
 ### Tokens
 
 The kit has four levels of tokens. An app reads two of them:
 
-| Level        | Contains                                               | Eg.                                                                              |
-| :----------- | :----------------------------------------------------- | :------------------------------------------------------------------------------- |
-| 1, system    | the grid, the type, the borders, the radii, the motion | `--asd14-unit-row`, `--asd14-font-mono`, `--asd14-radius-sm`                     |
-| 2, palette   | the theme's raw colors, which an app does not read     | `--asd14-light-red`                                                              |
-| 3, semantic  | the surfaces, the text, the scheme's hues, the roles   | `--asd14-bg-secondary`, `--asd14-fg-muted`, `--asd14-red`, `--asd14-color-error` |
-| 4, component | a component's own tokens, which an app does not read   | `--asd14-box-line`                                                               |
+| Level        | Contains                                               | Eg.                                                                          |
+| :----------- | :----------------------------------------------------- | :--------------------------------------------------------------------------- |
+| 1, system    | the grid, the type, the borders, the radii, the motion | `--mtnt-unit-row`, `--mtnt-font-mono`, `--mtnt-radius-sm`                    |
+| 2, palette   | the theme's raw colors, which an app does not read     | `--mtnt-light-red`                                                           |
+| 3, semantic  | the surfaces, the text, the scheme's hues, the roles   | `--mtnt-bg-secondary`, `--mtnt-fg-muted`, `--mtnt-red`, `--mtnt-color-error` |
+| 4, component | a component's own tokens, which an app does not read   | `--mtnt-box-line`                                                            |
 
 ```css
 /* An app's CSS module */
 .panel {
   composes: grid gap-1 p-1 from global;
-  width: calc(40 * var(--asd14-unit-column));
-  color: var(--asd14-fg-primary);
-  background-color: var(--asd14-bg-secondary);
+  width: calc(40 * var(--mtnt-unit-column));
+  color: var(--mtnt-fg-primary);
+  background-color: var(--mtnt-bg-secondary);
 }
 
 .error {
-  color: var(--asd14-color-error);
+  color: var(--mtnt-color-error);
 }
 ```
 
 - Read a role or a hue of level 3, never a color of the palette, level 2
-  - Bad: `color: var(--asd14-light-red)`
-  - Good: `color: var(--asd14-color-error)`
+  - Bad: `color: var(--mtnt-light-red)`
+  - Good: `color: var(--mtnt-color-error)`
 
 ### Type
 
@@ -215,7 +215,7 @@ The kit has four levels of tokens. An app reads two of them:
 
 ### Shape
 
-- An element with a border rounds its corners by 3px, `--asd14-radius-sm`. Its
+- An element with a border rounds its corners by 3px, `--mtnt-radius-sm`. Its
   background and its shadow round with it, eg. a `Box` with a border, a `Table`,
   the `Combobox` list. Lines inside stay straight
 - An element without a border stays square, eg. a `Button`
@@ -223,7 +223,7 @@ The kit has four levels of tokens. An app reads two of them:
   `box-shadow`
   - The shadow draws outside the element, so do not set `overflow` on it. Scroll
     a child instead
-  - On an element without a border, set `--asd14-shadow-border-width: 0px`, or
+  - On an element without a border, set `--mtnt-shadow-border-width: 0px`, or
     the shadow starts 1px out
 
 ### Links
@@ -249,24 +249,24 @@ The kit has four levels of tokens. An app reads two of them:
   - An element styled only by utilities takes them in `className`
   - An element with a declaration of its own gets a module class, which composes
     the utilities it needs
-- Join a module class and a `className` prop with `cn`, from `@asd14/ui`:
+- Join a module class and a `className` prop with `cn`, from `@mtnt/ui`:
   `cn(css["base"], className)`
 - Pass a kit component a `className` for layout only. The kit's CSS module sets
   its look
 - Override the kit with the app's own CSS. The kit's rules sit in cascade
   layers, so an unlayered rule beats them at any specificity
   - An app that layers its own CSS names its layers after the kit's:
-    `@layer asd14, app;`
+    `@layer mtnt, app;`
 - Take every color from a token: no hex, no gradient and no blur. Set an
   `opacity` of 0 or 1 only
 - Animate only the colors, `transform` and `translate`, with
-  `--asd14-transition-fast`, inside
+  `--mtnt-transition-fast`, inside
   `@media (prefers-reduced-motion: no-preference)`
 
 ## Index
 
-Paths are relative to the package root: the `@asd14/ui` source repo, or
-`node_modules/@asd14/ui/` in an app. `docs/` exists only in the repo.
+Paths are relative to the package root: the `@mtnt/ui` source repo, or
+`node_modules/@mtnt/ui/` in an app. `docs/` exists only in the repo.
 
 **`README.md`**, 121 lines:
 

@@ -1,7 +1,7 @@
 ---
-name: write-asd14-ui
+name: write-mtnt-ui
 description: |
-  Writes and reviews the React kit @asd14/ui: its tokens, themes, components,
+  Writes and reviews the React kit @mtnt/ui: its tokens, themes, components,
   hooks and CSS modules, and its docs. Use whenever anything inside the package
   needs changing.
 metadata:
@@ -21,10 +21,10 @@ radii, font sizes, line heights and transitions from the tokens only; an
 opacity of 0 or 1; no space-between; no unit in a padding, a margin or a gap
 -->
 
-A part of @asd14/ui, the kit: a token, a theme, a component, a hook, a feature
-or a docs page. Each part sits on a grid of cells, each one column 8px wide and
-one row 16px tall, and looks the same in every theme. Each theme has a dark and
-a light color scheme. It is not a screen of an app that uses the kit.
+A part of @mtnt/ui, the kit: a token, a theme, a component, a hook, a feature or
+a docs page. Each part sits on a grid of cells, each one column 8px wide and one
+row 16px tall, and looks the same in every theme. Each theme has a dark and a
+light color scheme. It is not a screen of an app that uses the kit.
 
 ## Input
 
@@ -45,7 +45,7 @@ Four levels of tokens, top-down. Each level reads only the levels above it.
    ▼
 3. semantic    src/design-system/2_tokens/semantic.css
    │           the surfaces, the text, the scheme's hues, the roles (what a
-   │           color is for, eg. `--asd14-color-error`), the focus, the fields
+   │           color is for, eg. `--mtnt-color-error`), the focus, the fields
    ▼
 4. component   src/components/<name>/<name>.module.css
                the component's own tokens
@@ -55,19 +55,19 @@ One hue down the levels, in the dark scheme of Gruvbox:
 
 ```css
 /* 2. src/design-system/2_tokens/themes/gruvbox.css */
---asd14-light-red: #fb4934;
+--mtnt-light-red: #fb4934;
 
 /* 3. src/design-system/2_tokens/semantic.css */
---asd14-red: var(--asd14-light-red);
---asd14-syntax-keyword: var(--asd14-red);
+--mtnt-red: var(--mtnt-light-red);
+--mtnt-syntax-keyword: var(--mtnt-red);
 
 /* 4. src/components/box/box.module.css */
---asd14-box-line: var(--asd14-box-line-color, var(--asd14-line-primary));
+--mtnt-box-line: var(--mtnt-box-line-color, var(--mtnt-line-primary));
 ```
 
 - A component reads levels 1 and 3, never 2
   - A level-4 token that a parent sets: leave it unset, and read it with a
-    fallback. Eg. CodeBlock sets `--asd14-box-bg` on the Box it renders
+    fallback. Eg. CodeBlock sets `--mtnt-box-bg` on the Box it renders
 - A theme sets levels 2 and 3 only. A switch of color scheme changes level-3
   values only
   - A theme overrides a level-3 token only where its own design needs it: in its
@@ -80,7 +80,7 @@ One hue down the levels, in the dark scheme of Gruvbox:
 - Put a design-system file in the folder of its cascade layer. The `N_` of a
   folder is the place of its layer in the statement of `index.css`, which the
   browser reads. Reorder both together
-  - `asd14.components`, the fourth, has no folder there: each component's module
+  - `mtnt.components`, the fourth, has no folder there: each component's module
     sits next to its component
 
 ```text
@@ -88,14 +88,14 @@ src/
 ├── design-system/        # one folder per cascade layer, numbered in its order
 │   ├── index.css          # the layer order, then each folder into its layer
 │   ├── media/media.css    # the breakpoints, outside the layers
-│   ├── 1_reset/           # asd14.reset
-│   ├── 2_tokens/          # asd14.tokens
+│   ├── 1_reset/           # mtnt.reset
+│   ├── 2_tokens/          # mtnt.tokens
 │   │   ├── system.css     # the system tokens
 │   │   ├── fonts.css      # system tokens: the fonts, and the attributes that pick them
 │   │   ├── themes/        # the palettes, and each theme's semantic overrides
 │   │   └── semantic.css   # the semantic tokens
-│   ├── 3_html-elements/   # asd14.html-elements: the plain elements, eg. h1, a, input
-│   └── 6_utilities/       # asd14.utilities: index.css, then one sublayer per file
+│   ├── 3_html-elements/   # mtnt.html-elements: the plain elements, eg. h1, a, input
+│   └── 6_utilities/       # mtnt.utilities: index.css, then one sublayer per file
 ├── index.ts               # the root export: components/ and features/
 ├── components/
 │   ├── index.ts           # exports each component
@@ -121,26 +121,25 @@ docs/site/src/
   could reuse, build it in the kit first, as a primitive without their nouns.
   Then import it, eg. `GridBox`, which the docs examples use, or
   `useDragGesture`, which the isometric feature uses
-- The kit's prefix is `asd14`: `--asd14-*` tokens, `data-asd14-*` attributes and
-  `ASD14<Name>` display names, eg. `ASD14Tag`
+- The kit's prefix is `mtnt`: `--mtnt-*` tokens, `data-mtnt-*` attributes and
+  `MTNT<Name>` display names, eg. `MTNTTag`
   - It keeps the kit's names apart from the app's, eg. in React DevTools
 - The kind of mechanism tells the reader the kind of value:
-  - Environment, a value every element below reads: a `data-asd14-<key>`
-    attribute, eg. `data-asd14-theme="flexoki"`
+  - Environment, a value every element below reads: a `data-mtnt-<key>`
+    attribute, eg. `data-mtnt-theme="flexoki"`
   - Every other value: a class, eg. a utility like `tone-error` from the caller,
     or a module class like `is-active` from the component
   - A class or an attribute matches only its own element. A custom property it
     sets reaches the children, unless its `@property` sets `inherits: false`,
-    eg. `--asd14-tone`
+    eg. `--mtnt-tone`
 - Put each rule in its cascade layer, never `!important`. A later layer wins,
-  whatever the specificity: `asd14.reset`, `asd14.tokens`,
-  `asd14.html-elements`, `asd14.components`, `asd14.children`, then
-  `asd14.utilities`
+  whatever the specificity: `mtnt.reset`, `mtnt.tokens`, `mtnt.html-elements`,
+  `mtnt.components`, `mtnt.children`, then `mtnt.utilities`
   - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
 - Style a component's own elements and its children's parts, never a
   grandchild's. A child opens its root through `className`, and an inner part
   through a key of `classNames`. The parent writes its rules for them in
-  `asd14.children`
+  `mtnt.children`
   - The why: `docs/decisions/12.a-component-owns-its-look-and-its-childrens.md`
 - Give a module a folder only when another file goes with it, eg. a test or its
   docs: `hooks/deep-memo/deep-memo.ts`, but `hooks/viewport-size.ts`
@@ -160,8 +159,8 @@ docs/site/src/
     changing them, eg. `SidebarMenu` wraps its items in a `<ul>`
 - Never read another component's token. Read a level-3 token, or take a prop,
   eg. Tabs' `isInBox`
-- Size every box, gap and position in whole cells, from `--asd14-unit-column`
-  and `--asd14-unit-row`
+- Size every box, gap and position in whole cells, from `--mtnt-unit-column` and
+  `--mtnt-unit-row`
   - The why: `docs/decisions/07.align-to-an-8x16-cell-grid.md`
 - Take a component's keys, focus and ARIA from Base UI, the kit's one behavior
   library

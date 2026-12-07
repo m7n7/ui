@@ -1,4 +1,4 @@
-import { DescriptionList } from "@asd14/ui"
+import { DescriptionList } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Inline: FC = () => (

@@ -1,4 +1,4 @@
-import { Heading } from "@asd14/ui"
+import { Heading } from "@mtnt/ui"
 import { formatDocumentTitle } from "@self/utils/page-meta.ts"
 import type { FC, ReactNode } from "react"
 

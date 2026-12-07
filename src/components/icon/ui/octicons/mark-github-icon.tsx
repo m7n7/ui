@@ -17,6 +17,6 @@ const MarkGithubIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-MarkGithubIcon.displayName = "ASD14MarkGithubIcon"
+MarkGithubIcon.displayName = "MTNTMarkGithubIcon"
 
 export { MarkGithubIcon }

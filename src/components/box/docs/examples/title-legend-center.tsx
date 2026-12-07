@@ -1,4 +1,4 @@
-import { Box } from "@asd14/ui"
+import { Box } from "@mtnt/ui"
 import type { FC } from "react"
 
 const TitleLegendCenter: FC = () => (

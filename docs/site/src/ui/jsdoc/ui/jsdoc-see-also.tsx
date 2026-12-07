@@ -1,4 +1,4 @@
-import { Link } from "@asd14/ui"
+import { Link } from "@mtnt/ui"
 import { findCommentSees } from "@self/utils/jsdoc-parse.ts"
 import { PAGE_METAS } from "@self/utils/pages.ts"
 import { findCommentLines } from "@self/utils/ts-parse.ts"

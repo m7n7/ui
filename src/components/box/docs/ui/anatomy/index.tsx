@@ -1,7 +1,7 @@
 /* eslint-disable react/forbid-dom-props --
    Each Box takes its cells as custom properties */
 
-import { Box } from "@asd14/ui"
+import { Box } from "@mtnt/ui"
 import type { CSSProperties, FC } from "react"
 
 import css from "./index.module.css"

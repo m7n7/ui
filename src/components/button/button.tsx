@@ -78,7 +78,7 @@ const Button: FC<ButtonProps> = ({
   />
 )
 
-Button.displayName = "ASD14Button"
+Button.displayName = "MTNTButton"
 
 export { Button }
 export type { ButtonProps, ButtonVariant, ButtonSize }

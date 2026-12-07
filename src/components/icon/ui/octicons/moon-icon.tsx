@@ -17,6 +17,6 @@ const MoonIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-MoonIcon.displayName = "ASD14MoonIcon"
+MoonIcon.displayName = "MTNTMoonIcon"
 
 export { MoonIcon }

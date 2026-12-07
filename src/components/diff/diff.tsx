@@ -21,7 +21,7 @@ type DiffProps = {
  * so the change reaches a reader that ignores color.
  *
  * @example
- * import { Diff } from "@asd14/ui"
+ * import { Diff } from "@mtnt/ui"
  *
  * <Diff before="The kit draws on a grid" after="The kit draws on a cell grid" />
  */
@@ -53,7 +53,7 @@ const Diff: FC<DiffProps> = ({ before, after, className }) => (
   </span>
 )
 
-Diff.displayName = "ASD14Diff"
+Diff.displayName = "MTNTDiff"
 
 export { Diff }
 export type { DiffProps }

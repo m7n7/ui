@@ -1,4 +1,4 @@
-import { Field, SearchInput } from "@asd14/ui"
+import { Field, SearchInput } from "@mtnt/ui"
 import { useCallback, useState } from "react"
 import type { ChangeEvent, FC } from "react"
 

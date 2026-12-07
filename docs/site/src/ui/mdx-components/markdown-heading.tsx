@@ -1,4 +1,4 @@
-import { Heading } from "@asd14/ui"
+import { Heading } from "@mtnt/ui"
 import type { FC, ReactNode } from "react"
 
 import { toSlug, toText } from "./utils/text.ts"

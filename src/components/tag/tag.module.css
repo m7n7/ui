@@ -1,26 +1,26 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* Reverse video: the text takes the page's color, and the background the
-   text's. A parent or a tone sets --asd14-tag-bg and --asd14-tag-fg */
+   text's. A parent or a tone sets --mtnt-tag-bg and --mtnt-tag-fg */
   .base {
-    --asd14-tag-end: var(--asd14-unit-column);
+    --mtnt-tag-end: var(--mtnt-unit-column);
 
     display: inline-block;
 
-    font-family: var(--asd14-font-mono);
+    font-family: var(--mtnt-font-mono);
 
-    font-size: var(--asd14-font-size-mono);
+    font-size: var(--mtnt-font-size-mono);
 
-    line-height: var(--asd14-unit-row);
+    line-height: var(--mtnt-unit-row);
 
-    font-weight: var(--asd14-font-weight-bold);
-    padding: 0 var(--asd14-unit-column);
+    font-weight: var(--mtnt-font-weight-bold);
+    padding: 0 var(--mtnt-unit-column);
     white-space: nowrap;
     text-transform: uppercase;
-    color: var(--asd14-tag-fg, var(--asd14-bg-primary));
-    background-color: var(--asd14-tag-bg, var(--asd14-fg-secondary));
+    color: var(--mtnt-tag-fg, var(--mtnt-bg-primary));
+    background-color: var(--mtnt-tag-bg, var(--mtnt-fg-secondary));
   }
 
   /* Shapes: the clip stays inside the padding at each end, 1 column wide */
@@ -29,16 +29,16 @@
   }
 
   .round {
-    clip-path: inset(0 round calc(var(--asd14-unit-row) / 2));
+    clip-path: inset(0 round calc(var(--mtnt-unit-row) / 2));
   }
 
   .triangle {
     clip-path: polygon(
-      var(--asd14-tag-end) 0,
-      calc(100% - var(--asd14-tag-end)) 0,
+      var(--mtnt-tag-end) 0,
+      calc(100% - var(--mtnt-tag-end)) 0,
       100% 50%,
-      calc(100% - var(--asd14-tag-end)) 100%,
-      var(--asd14-tag-end) 100%,
+      calc(100% - var(--mtnt-tag-end)) 100%,
+      var(--mtnt-tag-end) 100%,
       0 50%
     );
   }
@@ -47,10 +47,10 @@
     clip-path: polygon(
       0 0,
       100% 0,
-      calc(100% - var(--asd14-tag-end)) 50%,
+      calc(100% - var(--mtnt-tag-end)) 50%,
       100% 100%,
       0 100%,
-      var(--asd14-tag-end) 50%
+      var(--mtnt-tag-end) 50%
     );
   }
 
@@ -58,15 +58,15 @@
     clip-path: polygon(
       0 0,
       100% 0,
-      calc(100% - var(--asd14-tag-end)) 100%,
-      var(--asd14-tag-end) 100%
+      calc(100% - var(--mtnt-tag-end)) 100%,
+      var(--mtnt-tag-end) 100%
     );
   }
 
   .slant-bottom {
     clip-path: polygon(
-      var(--asd14-tag-end) 0,
-      calc(100% - var(--asd14-tag-end)) 0,
+      var(--mtnt-tag-end) 0,
+      calc(100% - var(--mtnt-tag-end)) 0,
       100% 100%,
       0 100%
     );
@@ -75,7 +75,7 @@
   /* A tone fills the tag with the role's color, and its text with the color on
    it */
   .base.has-tone {
-    --asd14-tag-fg: var(--asd14-on-tone);
-    --asd14-tag-bg: var(--asd14-tone);
+    --mtnt-tag-fg: var(--mtnt-on-tone);
+    --mtnt-tag-bg: var(--mtnt-tone);
   }
 }

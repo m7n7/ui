@@ -17,6 +17,6 @@ const HomeFillIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-HomeFillIcon.displayName = "ASD14HomeFillIcon"
+HomeFillIcon.displayName = "MTNTHomeFillIcon"
 
 export { HomeFillIcon }

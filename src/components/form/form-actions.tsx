@@ -22,7 +22,7 @@ type FormActionsProps = {
  * in a section of its own, so nobody presses it on the way to Save.
  *
  * @example
- * import { Button, FormActions } from "@asd14/ui"
+ * import { Button, FormActions } from "@mtnt/ui"
  *
  * <FormActions>
  *   <Button type="submit">Save</Button>
@@ -35,7 +35,7 @@ const FormActions: FC<FormActionsProps> = ({ children, className }) => (
   <div className={cn(css["base"], className)}>{children}</div>
 )
 
-FormActions.displayName = "ASD14FormActions"
+FormActions.displayName = "MTNTFormActions"
 
 export { FormActions }
 export type { FormActionsProps }

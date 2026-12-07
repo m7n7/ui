@@ -98,7 +98,7 @@ const IsoDebugPanel: FC<IsoDebugPanelProps> = ({
   </Overlay>
 )
 
-IsoDebugPanel.displayName = "ASD14IsoDebugPanel"
+IsoDebugPanel.displayName = "MTNTIsoDebugPanel"
 
 export { IsoDebugPanel }
 export type { IsoDebugPanelProps }

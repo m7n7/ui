@@ -1,9 +1,9 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.children {
+@layer mtnt.children {
   /* A fixed width, so a number that grows does not move an edge */
   .box {
-    width: calc(32 * var(--asd14-unit-column));
+    width: calc(32 * var(--mtnt-unit-column));
   }
 }

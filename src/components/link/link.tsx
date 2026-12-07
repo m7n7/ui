@@ -117,7 +117,7 @@ const Link: FC<LinkProps> = ({
   })
 }
 
-Link.displayName = "ASD14Link"
+Link.displayName = "MTNTLink"
 
 export { Link }
 export type { LinkProps, LinkVariant }

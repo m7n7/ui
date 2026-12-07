@@ -5,7 +5,7 @@
  *
  * @example
  * findTokenComments(semanticCssSource)
- * // => { "--asd14-color-accent": "The color of the kit's main action and focus" }
+ * // => { "--mtnt-color-accent": "The color of the kit's main action and focus" }
  */
 const findTokenComments = (source: string): Record<string, string> => {
   const comments: Record<string, string> = {}

@@ -17,6 +17,6 @@ const QuestionIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-QuestionIcon.displayName = "ASD14QuestionIcon"
+QuestionIcon.displayName = "MTNTQuestionIcon"
 
 export { QuestionIcon }

@@ -1,4 +1,4 @@
-import { cn } from "@asd14/ui"
+import { cn } from "@mtnt/ui"
 import type { FC, ReactNode } from "react"
 
 import css from "./index.module.css"

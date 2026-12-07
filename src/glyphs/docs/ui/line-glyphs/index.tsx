@@ -1,4 +1,4 @@
-import { GridBox } from "@asd14/ui"
+import { GridBox } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -12,7 +12,7 @@ const TEXT_FONTS = [
 ] as const
 
 type FontBoxProps = {
-  /** The text font, as `data-asd14-code-font` takes it */
+  /** The text font, as `data-mtnt-code-font` takes it */
   font: string
   /** The font's name, in the title row */
   name: string
@@ -26,7 +26,7 @@ const FontBox: FC<FontBoxProps> = ({ font, name, sample }) => {
 
   return (
     <GridBox title={name} hasGrid={hasGrid} onChange={setHasGrid}>
-      <div className={css["rows"]} data-asd14-code-font={font}>
+      <div className={css["rows"]} data-mtnt-code-font={font}>
         {sample}
       </div>
     </GridBox>

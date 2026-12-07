@@ -17,6 +17,6 @@ const DeviceDesktopIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-DeviceDesktopIcon.displayName = "ASD14DeviceDesktopIcon"
+DeviceDesktopIcon.displayName = "MTNTDeviceDesktopIcon"
 
 export { DeviceDesktopIcon }

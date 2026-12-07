@@ -53,7 +53,7 @@ type CalloutProps = {
  * `alert`: screen readers would announce it as soon as the page loads.
  *
  * @example
- * import { Callout } from "@asd14/ui"
+ * import { Callout } from "@mtnt/ui"
  *
  * <Callout variant="warning">The import replaces every row.</Callout>
  */
@@ -83,7 +83,7 @@ const Callout: FC<CalloutProps> = ({
   </Box>
 )
 
-Callout.displayName = "ASD14Callout"
+Callout.displayName = "MTNTCallout"
 
 export { Callout }
 export type { CalloutProps, CalloutVariant }

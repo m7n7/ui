@@ -49,7 +49,7 @@ import {
   TriangleUpIcon,
   WikipediaIcon,
   XIcon,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "./index.module.css"

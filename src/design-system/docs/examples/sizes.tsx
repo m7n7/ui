@@ -1,4 +1,4 @@
-import { Button, GearIcon, SegmentedControl } from "@asd14/ui"
+import { Button, GearIcon, SegmentedControl } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

@@ -1,5 +1,5 @@
-import { Button } from "@asd14/ui"
-import { useCopyToClipboard } from "@asd14/ui/hooks"
+import { Button } from "@mtnt/ui"
+import { useCopyToClipboard } from "@mtnt/ui/hooks"
 import type { FC } from "react"
 
 const Copy: FC = () => {
@@ -10,7 +10,7 @@ const Copy: FC = () => {
       <Button
         tone={isCopied ? "success" : "accent"}
         onClick={() => {
-          void copy("npm i @asd14/ui") // [!code highlight]
+          void copy("npm i @mtnt/ui") // [!code highlight]
         }}>
         {isCopied ? "Copied" : "Copy"}
       </Button>

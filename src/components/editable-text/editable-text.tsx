@@ -57,7 +57,7 @@ type EditableTextProps = {
  * saves only after choosing, so no change overwrites another unseen.
  *
  * @example
- * import { EditableText } from "@asd14/ui"
+ * import { EditableText } from "@mtnt/ui"
  *
  * <EditableText label="Name" value={name} onChange={setName} />
  */
@@ -219,7 +219,7 @@ const EditableText: FC<EditableTextProps> = ({
   )
 }
 
-EditableText.displayName = "ASD14EditableText"
+EditableText.displayName = "MTNTEditableText"
 
 export { EditableText }
 export type { EditableTextDiff, EditableTextProps }

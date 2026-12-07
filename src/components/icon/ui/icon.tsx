@@ -40,7 +40,7 @@ const Icon: FC<IconProps> = ({
   </svg>
 )
 
-Icon.displayName = "ASD14Icon"
+Icon.displayName = "MTNTIcon"
 
 export { Icon }
 export type { IconProps, OcticonProps }

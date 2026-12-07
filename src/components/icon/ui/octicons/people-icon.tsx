@@ -17,6 +17,6 @@ const PeopleIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-PeopleIcon.displayName = "ASD14PeopleIcon"
+PeopleIcon.displayName = "MTNTPeopleIcon"
 
 export { PeopleIcon }

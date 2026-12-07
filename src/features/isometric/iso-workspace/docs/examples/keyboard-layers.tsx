@@ -1,13 +1,13 @@
-import { IsoWorkspace, KeyBar, toIsoWorkspaceState } from "@asd14/ui"
-import type { IsoBlock, IsoPlane } from "@asd14/ui"
+import { IsoWorkspace, KeyBar, toIsoWorkspaceState } from "@mtnt/ui"
+import type { IsoBlock, IsoPlane } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
   {
     id: "domain",
-    gridColor: "var(--asd14-dark3)",
-    blockColor: "var(--asd14-dark-aqua)",
+    gridColor: "var(--mtnt-dark3)",
+    blockColor: "var(--mtnt-dark-aqua)",
   },
 ]
 

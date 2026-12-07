@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * A track of segments, 4 columns each, and a thumb that slides to the picked
  * one. The segments flow into columns, so the track takes any count
@@ -11,66 +11,66 @@
     position: relative;
     display: inline-grid;
     grid-auto-flow: column;
-    grid-auto-columns: var(--asd14-segmented-width);
-    background-color: var(--asd14-bg-tertiary);
+    grid-auto-columns: var(--mtnt-segmented-width);
+    background-color: var(--mtnt-bg-tertiary);
   }
 
   /* The heights of Button's sizes, so the control lines up with a button in a
    row. A segment widens with the large size, as a large button's padding */
   .size-sm {
-    --asd14-segmented-width: calc(4 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    --mtnt-segmented-width: calc(4 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
   }
 
   .size-md {
-    --asd14-segmented-width: calc(4 * var(--asd14-unit-column));
-    height: calc(2 * var(--asd14-unit-row));
+    --mtnt-segmented-width: calc(4 * var(--mtnt-unit-column));
+    height: calc(2 * var(--mtnt-unit-row));
   }
 
   .size-lg {
-    --asd14-segmented-width: calc(6 * var(--asd14-unit-column));
-    height: calc(3 * var(--asd14-unit-row));
+    --mtnt-segmented-width: calc(6 * var(--mtnt-unit-column));
+    height: calc(3 * var(--mtnt-unit-row));
   }
 
   .thumb {
     position: absolute;
     top: 0;
     left: 0;
-    width: var(--asd14-segmented-width);
+    width: var(--mtnt-segmented-width);
     height: 100%;
-    background-color: var(--asd14-bg-primary);
+    background-color: var(--mtnt-bg-primary);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .thumb {
-      transition: var(--asd14-transition-fast);
+      transition: var(--mtnt-transition-fast);
       transition-property: translate;
     }
   }
 
   .option {
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     position: relative;
     display: grid;
     place-items: center;
-    color: var(--asd14-fg-tertiary);
+    color: var(--mtnt-fg-tertiary);
     cursor: pointer;
   }
 
   .option:has(.input:checked) {
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   .option:hover:not(:has(.input:checked)) {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
   }
 
   .option:has(.input:focus-visible) {
-    outline: var(--asd14-focus-ring);
-    outline-offset: var(--asd14-focus-offset);
+    outline: var(--mtnt-focus-ring);
+    outline-offset: var(--mtnt-focus-offset);
   }
 
   /* The radio stays in the page for the keyboard and screen readers */

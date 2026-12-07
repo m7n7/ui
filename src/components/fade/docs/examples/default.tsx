@@ -1,4 +1,4 @@
-import { Button, Fade } from "@asd14/ui"
+import { Button, Fade } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Default: FC = () => (

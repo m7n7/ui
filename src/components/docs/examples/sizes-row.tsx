@@ -1,4 +1,4 @@
-import { TextInput } from "@asd14/ui"
+import { TextInput } from "@mtnt/ui"
 import type { FC } from "react"
 
 const SizesRow: FC = () => (

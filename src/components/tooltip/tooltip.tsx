@@ -84,7 +84,7 @@ const Tooltip: FC<TooltipProps> = ({
   )
 }
 
-Tooltip.displayName = "ASD14Tooltip"
+Tooltip.displayName = "MTNTTooltip"
 
 export { Tooltip }
 export type { TooltipProps }

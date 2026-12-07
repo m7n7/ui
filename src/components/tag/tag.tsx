@@ -18,9 +18,9 @@ type TagProps = {
    */
   shape?: TagShape
   /**
-   * The role color: the fill is `--asd14-color-<tone>`, the text
-   * `--asd14-color-on-<tone>`. Without a tone, the tag reads `--asd14-tag-bg` and
-   * `--asd14-tag-fg`, which a parent can set to any two colors
+   * The role color: the fill is `--mtnt-color-<tone>`, the text
+   * `--mtnt-color-on-<tone>`. Without a tone, the tag reads `--mtnt-tag-bg` and
+   * `--mtnt-tag-fg`, which a parent can set to any two colors
    */
   tone?: Tone
   /** Classes on the root element, eg. a utility like `stack-2` */
@@ -48,7 +48,7 @@ const Tag: FC<TagProps> = ({ children, shape = "square", tone, className }) => (
   </span>
 )
 
-Tag.displayName = "ASD14Tag"
+Tag.displayName = "MTNTTag"
 
 export { Tag }
 export type { TagProps, TagShape }

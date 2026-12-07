@@ -86,7 +86,7 @@ const Spinner: FC<SpinnerProps> = ({
   />
 )
 
-Spinner.displayName = "ASD14Spinner"
+Spinner.displayName = "MTNTSpinner"
 
 export { Spinner }
 export type { SpinnerProps, SpinnerSize, SpinnerVariant }

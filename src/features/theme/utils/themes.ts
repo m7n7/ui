@@ -1,7 +1,7 @@
 import type { ParseJsonProps } from "../../../utils/parse-json.js"
 
 /**
- * The name of a theme: the value of `data-asd14-theme` its CSS matches, eg.
+ * The name of a theme: the value of `data-mtnt-theme` its CSS matches, eg.
  * `"gruvbox"`. An app may add its own, see `THEMES`
  */
 type ThemeName = string
@@ -31,8 +31,8 @@ const THEMES = [
   { name: "melange", label: "Melange" },
 ] as const satisfies readonly AvailableTheme[]
 
-/** The `asd14` prefix keeps the key apart from the app's keys */
-const THEME_KEY = "asd14-theme"
+/** The `mtnt` prefix keeps the key apart from the app's keys */
+const THEME_KEY = "mtnt-theme"
 
 /**
  * Build the props that read the stored theme. A value that is no longer one of

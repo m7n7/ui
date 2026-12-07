@@ -13,8 +13,8 @@ type PackageJson = {
  * Turn the `repository.url` of `package.json` into the URL of its web page.
  *
  * @example
- * toWebUrl("git+https://github.com/asd-xiv/gruvbox-react.git")
- * // => "https://github.com/asd-xiv/gruvbox-react"
+ * toWebUrl("git+https://github.com/m7n7/ui.git")
+ * // => "https://github.com/m7n7/ui"
  */
 const toWebUrl = (repositoryUrl: string) =>
   repositoryUrl.replace(/^git\+/, "").replace(/\.git$/, "")
@@ -26,7 +26,7 @@ const PACKAGE_JSON = JSON.parse(packageSource) as PackageJson
  * once
  */
 const PACKAGE = {
-  /** The name to install, eg. "@asd14/ui" */
+  /** The name to install, eg. "@mtnt/ui" */
   name: PACKAGE_JSON.name,
   description: PACKAGE_JSON.description,
   version: PACKAGE_JSON.version,

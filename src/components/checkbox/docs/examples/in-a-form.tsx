@@ -1,4 +1,4 @@
-import { Button, Checkbox, Form, FormActions } from "@asd14/ui"
+import { Button, Checkbox, Form, FormActions } from "@mtnt/ui"
 import { useCallback, useState } from "react"
 import type { FC } from "react"
 

@@ -11,14 +11,14 @@
  *   module, eg. with @csstools/postcss-global-data
  */
 
-@custom-media --asd14-sm-up (width >= 640px);
-@custom-media --asd14-sm-only (640px <= width < 768px);
+@custom-media --mtnt-sm-up (width >= 640px);
+@custom-media --mtnt-sm-only (640px <= width < 768px);
 
-@custom-media --asd14-md-up (width >= 768px);
-@custom-media --asd14-md-only (768px <= width < 1024px);
+@custom-media --mtnt-md-up (width >= 768px);
+@custom-media --mtnt-md-only (768px <= width < 1024px);
 
-@custom-media --asd14-lg-up (width >= 1024px);
-@custom-media --asd14-lg-only (1024px <= width < 1280px);
+@custom-media --mtnt-lg-up (width >= 1024px);
+@custom-media --mtnt-lg-only (1024px <= width < 1280px);
 
-/* No --asd14-xl-only: --asd14-xl-up has no upper bound */
-@custom-media --asd14-xl-up (width >= 1280px);
+/* No --mtnt-xl-only: --mtnt-xl-up has no upper bound */
+@custom-media --mtnt-xl-up (width >= 1280px);

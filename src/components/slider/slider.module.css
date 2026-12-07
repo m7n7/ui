@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-dragging`, and the place of
  * the thumb. This module styles them with the tokens
@@ -10,13 +10,13 @@
   /* Whole columns wide, so the thumb's ends stay on the cells */
   .base {
     display: block;
-    width: round(down, 100%, var(--asd14-unit-column));
+    width: round(down, 100%, var(--mtnt-unit-column));
   }
 
   .control {
     display: flex;
     align-items: center;
-    height: var(--asd14-unit-row);
+    height: var(--mtnt-unit-row);
     cursor: pointer;
   }
 
@@ -26,7 +26,7 @@
   .track {
     position: relative;
     width: 100%;
-    height: var(--asd14-unit-row);
+    height: var(--mtnt-unit-row);
   }
 
   /* Base UI sets the indicator's box inline: a row tall, from the start to
@@ -36,28 +36,28 @@
     content: "";
     position: absolute;
     inset-inline: 0;
-    top: calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin));
-    height: var(--asd14-border-width-thin);
+    top: calc(var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin));
+    height: var(--mtnt-border-width-thin);
   }
 
   .track::before {
-    background-color: var(--asd14-line-primary);
+    background-color: var(--mtnt-line-primary);
   }
 
   .indicator::before {
-    background-color: var(--asd14-color-accent);
+    background-color: var(--mtnt-color-accent);
   }
 
   /* 1 column by 1 row */
   .thumb {
-    width: var(--asd14-unit-column);
-    height: var(--asd14-unit-row);
-    background-color: var(--asd14-color-accent);
+    width: var(--mtnt-unit-column);
+    height: var(--mtnt-unit-row);
+    background-color: var(--mtnt-color-accent);
   }
 
   .thumb:has(:focus-visible) {
-    outline: var(--asd14-focus-ring);
-    outline-offset: var(--asd14-focus-offset);
+    outline: var(--mtnt-focus-ring);
+    outline-offset: var(--mtnt-focus-offset);
   }
 
   /* === DISABLED === */
@@ -68,6 +68,6 @@
 
   .base[data-disabled] .indicator::before,
   .base[data-disabled] .thumb {
-    background-color: var(--asd14-fg-muted);
+    background-color: var(--mtnt-fg-muted);
   }
 }

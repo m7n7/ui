@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@asd14/ui",
+  "name": "@mtnt/ui",
   "version": "4.0.0",
   "description": "Terminal inspired, keyboard first, React UI kit, on a grid of 8×16px cells",
   "license": "Apache-2.0",
@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asd-xiv/gruvbox-react.git"
+    "url": "git+https://github.com/m7n7/ui.git"
   },
   "files": [
     "dist",

@@ -1,5 +1,5 @@
-import { Box, Button } from "@asd14/ui"
-import { useLocalState } from "@asd14/ui/hooks"
+import { Box, Button } from "@mtnt/ui"
+import { useLocalState } from "@mtnt/ui/hooks"
 import type { FC } from "react"
 
 const isNumber = (value: unknown): value is number => typeof value === "number"

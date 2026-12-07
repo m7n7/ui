@@ -1,11 +1,11 @@
 /* eslint-disable react/forbid-dom-props --
    The tag takes the colors of two tokens, known at render */
 
-import { Tag } from "@asd14/ui"
+import { Tag } from "@mtnt/ui"
 import type { CSSProperties, FC } from "react"
 
 type ContrastTagsProps = {
-  /** A CSS color for the text, eg. `var(--asd14-fg-primary)` */
+  /** A CSS color for the text, eg. `var(--mtnt-fg-primary)` */
   foreground: string
   /** A CSS color for the fill behind the text */
   background: string
@@ -18,7 +18,7 @@ type ContrastTagsProps = {
  * ratio under 4.5 adds a "low" tag, as color alone does not mark it.
  *
  * @example
- * <ContrastTags foreground="var(--asd14-fg-primary)" background="var(--asd14-bg-primary)" ratio={12.3} />
+ * <ContrastTags foreground="var(--mtnt-fg-primary)" background="var(--mtnt-bg-primary)" ratio={12.3} />
  */
 const ContrastTags: FC<ContrastTagsProps> = ({
   foreground,
@@ -29,8 +29,8 @@ const ContrastTags: FC<ContrastTagsProps> = ({
     className="inline-flex items-center gap-1"
     style={
       {
-        "--asd14-tag-fg": foreground,
-        "--asd14-tag-bg": background,
+        "--mtnt-tag-fg": foreground,
+        "--mtnt-tag-bg": background,
       } as CSSProperties
     }>
     <Tag>{ratio === undefined ? "?" : `${ratio.toFixed(1)}:1`}</Tag>

@@ -28,21 +28,21 @@ Sources:
 6. Map each Tailwind class to a utility or a token. The utilities share
    Tailwind's names, not its values: a column is 8px, a row 16px
 
-   | Tailwind                                | @asd14/ui                                                  |
-   | :-------------------------------------- | :--------------------------------------------------------- |
-   | `px-2`, `gap-x-2`: 8px                  | one column: `px-1`, the column gap of `gap-1`              |
-   | `py-4`, `gap-y-4`: 16px                 | one row: `py-1`, the row gap of `gap-1`                    |
-   | `py-2`: 8px                             | half a row: none, or one row                               |
-   | `rounded-md`: 6px                       | `--asd14-radius-sm` on a border, else none                 |
-   | `shadow-*`                              | the `shadow` utility                                       |
-   | `bg-background`                         | `--asd14-bg-primary`                                       |
-   | `bg-popover`, `border`                  | `--asd14-bg-secondary`, `--asd14-line-primary`             |
-   | `bg-accent`, `text-accent-foreground`   | `--asd14-bg-hover`, `--asd14-fg-hover`                     |
-   | `bg-primary`, `text-primary-foreground` | `--asd14-color-accent`, `--asd14-color-on-accent`          |
-   | `text-muted-foreground`                 | `--asd14-fg-tertiary`                                      |
-   | `border-input`                          | no border: the background of a field, `--asd14-bg-overlay` |
-   | `text-destructive`                      | `--asd14-color-error`                                      |
-   | `ring-ring`                             | the focus ring of the element styles                       |
+   | Tailwind                                | @mtnt/ui                                                  |
+   | :-------------------------------------- | :-------------------------------------------------------- |
+   | `px-2`, `gap-x-2`: 8px                  | one column: `px-1`, the column gap of `gap-1`             |
+   | `py-4`, `gap-y-4`: 16px                 | one row: `py-1`, the row gap of `gap-1`                   |
+   | `py-2`: 8px                             | half a row: none, or one row                              |
+   | `rounded-md`: 6px                       | `--mtnt-radius-sm` on a border, else none                 |
+   | `shadow-*`                              | the `shadow` utility                                      |
+   | `bg-background`                         | `--mtnt-bg-primary`                                       |
+   | `bg-popover`, `border`                  | `--mtnt-bg-secondary`, `--mtnt-line-primary`              |
+   | `bg-accent`, `text-accent-foreground`   | `--mtnt-bg-hover`, `--mtnt-fg-hover`                      |
+   | `bg-primary`, `text-primary-foreground` | `--mtnt-color-accent`, `--mtnt-color-on-accent`           |
+   | `text-muted-foreground`                 | `--mtnt-fg-tertiary`                                      |
+   | `border-input`                          | no border: the background of a field, `--mtnt-bg-overlay` |
+   | `text-destructive`                      | `--mtnt-color-error`                                      |
+   | `ring-ring`                             | the focus ring of the element styles                      |
 
 ## Example: Dialog
 
@@ -119,19 +119,19 @@ const Dialog: FC<DialogProps> = ({
 .backdrop {
   position: fixed;
   inset: 0;
-  background-color: var(--asd14-shadow-color);
-  opacity: var(--asd14-shadow-opacity);
+  background-color: var(--mtnt-shadow-color);
+  opacity: var(--mtnt-shadow-opacity);
 }
 
 .base {
   position: fixed;
-  top: round(down, 50dvh, var(--asd14-unit-row));
-  left: round(down, 50dvw, var(--asd14-unit-column));
+  top: round(down, 50dvh, var(--mtnt-unit-row));
+  left: round(down, 50dvw, var(--mtnt-unit-column));
   width: min(
-    calc(64 * var(--asd14-unit-column)),
-    round(down, 100dvw - 4 * var(--asd14-unit-column), var(--asd14-unit-column))
+    calc(64 * var(--mtnt-unit-column)),
+    round(down, 100dvw - 4 * var(--mtnt-unit-column), var(--mtnt-unit-column))
   );
-  translate: round(down, -50%, var(--asd14-unit-column))
-    round(down, -50%, var(--asd14-unit-row));
+  translate: round(down, -50%, var(--mtnt-unit-column))
+    round(down, -50%, var(--mtnt-unit-row));
 }
 ```

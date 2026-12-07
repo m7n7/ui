@@ -25,7 +25,7 @@ Each section writes the next lines of `Button`.
   and each element by its role, eg. `header`
 - `cn` joins the caller's `className` last, after the module's classes
 - Open the module with the kit's layer statement, then put its rules in
-  `asd14.components`, and its rules for a child's parts in `asd14.children`. The
+  `mtnt.components`, and its rules for a child's parts in `mtnt.children`. The
   statement keeps the order when the module loads before the stylesheet
   - The why: `docs/decisions/10.ship-the-css-in-cascade-layers.md`
 - Write the module's declarations, and compose no utility. A utility on the
@@ -37,9 +37,9 @@ Each section writes the next lines of `Button`.
   ```css
   /* src/components/button/button.module.css */
   /* Fixes the order of the kit's layers, if this file loads first */
-  @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+  @layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-  @layer asd14.components {
+  @layer mtnt.components {
     .base {
       …
     }
@@ -90,7 +90,7 @@ const Button: FC<ButtonProps> = ({
 ### 2. The name
 
 ```tsx
-Button.displayName = "ASD14Button"
+Button.displayName = "MTNTButton"
 
 export { Button }
 export type { ButtonProps, ButtonVariant, ButtonSize }
@@ -118,10 +118,10 @@ export * from "./button/button.js"
 - Draw a line inside a cell on the pixel of its Cell Lines glyph: `│` on pixel 3
   of the column, `─` on pixel 7 of the row
   - Eg. the line under the Tabs row:\
-    `top: calc(100% + var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin))`
+    `top: calc(100% + var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin))`
   - The why: `docs/decisions/08.draw-lines-with-cell-lines.md`
 - Center a block on whole columns, so each side keeps whole columns. Eg. Dialog
-  sits at `left: round(down, 50dvw, var(--asd14-unit-column))`
+  sits at `left: round(down, 50dvw, var(--mtnt-unit-column))`
 
 ```css
 /* src/components/button/button.module.css */
@@ -129,11 +129,11 @@ export * from "./button/button.js"
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
-  font-family: var(--asd14-font-mono);
-  font-size: var(--asd14-font-size-mono);
-  line-height: var(--asd14-unit-row);
-  font-weight: var(--asd14-font-weight-bold);
+  gap: calc(2 * var(--mtnt-unit-row)) calc(2 * var(--mtnt-unit-column));
+  font-family: var(--mtnt-font-mono);
+  font-size: var(--mtnt-font-size-mono);
+  line-height: var(--mtnt-unit-row);
+  font-weight: var(--mtnt-font-weight-bold);
   cursor: pointer;
   white-space: nowrap;
   border: none;
@@ -141,8 +141,8 @@ export * from "./button/button.js"
 
 /* The height sets the rows, the label centers in them */
 .size-md {
-  height: calc(2 * var(--asd14-unit-row));
-  padding: 0 calc(2 * var(--asd14-unit-column));
+  height: calc(2 * var(--mtnt-unit-row));
+  padding: 0 calc(2 * var(--mtnt-unit-column));
 }
 ```
 
@@ -154,51 +154,51 @@ export * from "./button/button.js"
 
 ```css
 .base {
-  color: var(--asd14-button-fg);
-  background-color: var(--asd14-button-bg);
+  color: var(--mtnt-button-fg);
+  background-color: var(--mtnt-button-bg);
 }
 
 .variant-default {
   composes: raised;
-  --asd14-button-fg: var(--asd14-color-on-accent);
-  --asd14-button-bg: var(--asd14-color-accent);
+  --mtnt-button-fg: var(--mtnt-color-on-accent);
+  --mtnt-button-bg: var(--mtnt-color-accent);
 }
 ```
 
 ### 5. Hover
 
-- Give a hover the background `--asd14-bg-hover`, and color its text with
-  `--asd14-fg-hover`. A theme may change both
+- Give a hover the background `--mtnt-bg-hover`, and color its text with
+  `--mtnt-fg-hover`. A theme may change both
 
 ```css
 .variant-ghost {
-  --asd14-button-fg: var(--asd14-fg-primary);
-  --asd14-button-bg: transparent;
+  --mtnt-button-fg: var(--mtnt-fg-primary);
+  --mtnt-button-bg: transparent;
 }
 
 .variant-ghost:hover {
-  background-color: var(--asd14-bg-hover);
-  color: var(--asd14-fg-hover);
+  background-color: var(--mtnt-bg-hover);
+  color: var(--mtnt-fg-hover);
 }
 ```
 
 ### 6. Shape and shadow
 
-- Round a border by 3px, `--asd14-radius-sm`, and its background with it. The
+- Round a border by 3px, `--mtnt-radius-sm`, and its background with it. The
   `shadow` utility takes the element's corners
   - An element without a border stays square, eg. `Button`
   - A surface line, which only some themes draw, rounds with
-    `--asd14-surface-radius`. The theme that draws the line sets it
+    `--mtnt-surface-radius`. The theme that draws the line sets it
   - A child on a rounded corner rounds that corner too, eg. a title row or a
-    tab. It reads `--asd14-frame-radius`, which its `Box` sets, 0 without a
+    tab. It reads `--mtnt-frame-radius`, which its `Box` sets, 0 without a
     border
   - Lines inside stay straight, eg. a table's inner lines or the Tabs row
   - Where one line runs on into another, the corner between them stays square,
     eg. a tab's left line into its Box
 - Cast the shadow with `composes: shadow from global`. It starts at the outer
   edge of a 1px border. A component without one, or with its edge as an overlay,
-  sets `--asd14-shadow-border-width: 0px`. A child scrolls, never the component
-  - The utility sets `position: relative` in `asd14.utilities`, which beats a
+  sets `--mtnt-shadow-border-width: 0px`. A child scrolls, never the component
+  - The utility sets `position: relative` in `mtnt.utilities`, which beats a
     module's `position`. To place an element that casts the shadow, eg. a `Box`
     with `hasShadow`, position a wrapper of the component's own around it
   - The why: `docs/decisions/04.cast-turbo-pascal-shadow.md`
@@ -215,14 +215,14 @@ export * from "./button/button.js"
  */
 .raised {
   composes: shadow from global;
-  --asd14-shadow-border-width: 0px;
+  --mtnt-shadow-border-width: 0px;
 }
 
 .raised::before {
   content: "";
   position: absolute;
   inset: 0;
-  border: var(--asd14-border-width-thin) solid var(--asd14-button-bg);
+  border: var(--mtnt-border-width-thin) solid var(--mtnt-button-bg);
   pointer-events: none;
 }
 ```
@@ -234,7 +234,7 @@ export * from "./button/button.js"
 ```css
 @media (prefers-reduced-motion: no-preference) {
   .base {
-    transition: var(--asd14-transition-fast);
+    transition: var(--mtnt-transition-fast);
     transition-property: color, background-color, border-color, translate;
   }
 }
@@ -244,7 +244,7 @@ export * from "./button/button.js"
 
 - [ ] The root's block margin reads the two vars, with the component's own space
       as the fallback, eg.
-      `margin-block: var(--asd14-space-before, 0) var(--asd14-space-after, var(--asd14-unit-row))`
+      `margin-block: var(--mtnt-space-before, 0) var(--mtnt-space-after, var(--mtnt-unit-row))`
   - A component that draws a Markdown block takes that block's space, eg.
     `Table` takes the `table`'s. Any other takes none, from `reset.css`, and
     sets no margin

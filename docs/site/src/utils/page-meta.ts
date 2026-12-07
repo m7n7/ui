@@ -54,7 +54,7 @@ type PageMeta = {
  *
  * @example
  * formatDocumentTitle("Box")
- * // => "Box :: @asd14/ui"
+ * // => "Box :: @mtnt/ui"
  */
 const formatDocumentTitle = (title: string): string =>
   `${title} :: ${PACKAGE.name}`

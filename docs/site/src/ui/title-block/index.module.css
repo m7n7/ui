@@ -12,17 +12,17 @@
   /* Above, the top line takes pixel 7 of the first row. Below, half a row
      ends the last row after the bottom line. Left, the line takes pixel 3 of
      the first column. Right, the right line takes pixel 3 of the last one */
-  padding: calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin))
-    calc(var(--asd14-unit-column) / 2) calc(var(--asd14-unit-row) / 2)
-    calc(var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin));
+  padding: calc(var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin))
+    calc(var(--mtnt-unit-column) / 2) calc(var(--mtnt-unit-row) / 2)
+    calc(var(--mtnt-unit-column) / 2 - var(--mtnt-border-width-thin));
 }
 
 /* Below 1024px, the rows stack under the title */
 .frame {
   display: grid;
   grid-template-columns: 100%;
-  border-right: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
-  border-bottom: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  border-right: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
+  border-bottom: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
 /*
@@ -36,19 +36,19 @@
 .label,
 .value {
   margin: 0;
-  padding: calc(var(--asd14-unit-row) / 2)
-    calc(3 * var(--asd14-unit-column) / 2 - var(--asd14-border-width-thin))
-    calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin))
-    calc(3 * var(--asd14-unit-column) / 2);
-  line-height: var(--asd14-unit-row);
-  border-top: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  padding: calc(var(--mtnt-unit-row) / 2)
+    calc(3 * var(--mtnt-unit-column) / 2 - var(--mtnt-border-width-thin))
+    calc(var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin))
+    calc(3 * var(--mtnt-unit-column) / 2);
+  line-height: var(--mtnt-unit-row);
+  border-top: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
 /* The title's container sizes its content, eg. a name too wide for it */
 .title {
   container-type: inline-size;
   min-width: 0;
-  border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  border-left: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
 /* The labels fit the longest one, the values take the rest. The rows sit at
@@ -60,7 +60,7 @@
   align-content: start;
   min-width: 0;
   margin: 0;
-  border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  border-left: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
 /* The label and the value sit in the columns of the list */
@@ -76,20 +76,20 @@
 }
 
 .label {
-  font-weight: var(--asd14-font-weight-bold);
+  font-weight: var(--mtnt-font-weight-bold);
   white-space: nowrap;
 }
 
 /* A long value wraps onto the next rows */
 .value {
   min-width: 0;
-  border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
+  border-left: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
 /* From 1024px up, the rows sit right of the title, in 56 columns. The title
    takes the rest */
-@media (--asd14-lg-up) {
+@media (--mtnt-lg-up) {
   .frame {
-    grid-template-columns: minmax(0, 1fr) calc(56 * var(--asd14-unit-column));
+    grid-template-columns: minmax(0, 1fr) calc(56 * var(--mtnt-unit-column));
   }
 }

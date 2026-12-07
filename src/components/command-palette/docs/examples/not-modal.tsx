@@ -1,4 +1,4 @@
-import { Button, CommandPalette } from "@asd14/ui"
+import { Button, CommandPalette } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

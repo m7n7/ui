@@ -1,4 +1,4 @@
-import { ReadMore } from "@asd14/ui"
+import { ReadMore } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

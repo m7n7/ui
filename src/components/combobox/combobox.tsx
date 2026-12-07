@@ -154,7 +154,7 @@ const selectText = (event: FocusEvent<HTMLInputElement>) => {
 }
 
 type ListPositionerProps = {
-  /** The portal container, whose `--asd14-unit-column` sets the column */
+  /** The portal container, whose `--mtnt-unit-column` sets the column */
   container: HTMLElement | null | undefined
   children: ReactNode
 }
@@ -363,7 +363,7 @@ const Combobox: FC<ComboboxProps> = props => {
   )
 }
 
-Combobox.displayName = "ASD14Combobox"
+Combobox.displayName = "MTNTCombobox"
 
 export { Combobox }
 export type { ComboboxGroup, ComboboxItem, ComboboxProps }

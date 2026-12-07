@@ -36,7 +36,7 @@ const Picker = ({
   const [value, setValue] = useState(initialValue)
 
   return (
-    <div data-asd14-theme="gruvbox" data-asd14-color-scheme="dark">
+    <div data-mtnt-theme="gruvbox" data-mtnt-color-scheme="dark">
       <Combobox
         aria-label="Page"
         groups={GROUPS}
@@ -166,7 +166,7 @@ void describe("src/components/combobox/combobox :: Combobox :: valid", () => {
 
   void test("given [an id and a Label for it] should [take the Label's text as its name]", () => {
     render(
-      <div data-asd14-theme="gruvbox" data-asd14-color-scheme="dark">
+      <div data-mtnt-theme="gruvbox" data-mtnt-color-scheme="dark">
         <Label htmlFor="text-font">Text font</Label>
         <Combobox
           id="text-font"

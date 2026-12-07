@@ -40,7 +40,7 @@ const Table: FC<TableProps> = ({ children, className }) => (
   </div>
 )
 
-Table.displayName = "ASD14Table"
+Table.displayName = "MTNTTable"
 
 export { Table }
 export type { TableProps }

@@ -1,4 +1,4 @@
-import { Box, Button, GridBox, Overlay } from "@asd14/ui"
+import { Box, Button, GridBox, Overlay } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -11,7 +11,7 @@ const PassThrough: FC = () => {
       <div
         className="relative flex items-center"
         // eslint-disable-next-line react/forbid-dom-props -- the parent sets the height the overlay covers
-        style={{ height: "calc(7 * var(--asd14-unit-row))" }}>
+        style={{ height: "calc(7 * var(--mtnt-unit-row))" }}>
         <Button
           className="flex-1"
           size="lg"

@@ -1,4 +1,4 @@
-import { GLYPHS } from "@asd14/ui/glyphs"
+import { GLYPHS } from "@mtnt/ui/glyphs"
 import type { FC } from "react"
 
 const Cells: FC = () => (

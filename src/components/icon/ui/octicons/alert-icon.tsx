@@ -17,6 +17,6 @@ const AlertIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-AlertIcon.displayName = "ASD14AlertIcon"
+AlertIcon.displayName = "MTNTAlertIcon"
 
 export { AlertIcon }

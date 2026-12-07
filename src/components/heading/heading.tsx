@@ -47,7 +47,7 @@ const Heading: FC<HeadingProps> = ({
   )
 }
 
-Heading.displayName = "ASD14Heading"
+Heading.displayName = "MTNTHeading"
 
 export { Heading }
 export type { HeadingProps, HeadingLevel }

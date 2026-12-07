@@ -17,6 +17,6 @@ const PlugIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-PlugIcon.displayName = "ASD14PlugIcon"
+PlugIcon.displayName = "MTNTPlugIcon"
 
 export { PlugIcon }

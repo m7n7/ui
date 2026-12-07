@@ -1,4 +1,4 @@
-import { Button, Dialog } from "@asd14/ui"
+import { Button, Dialog } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

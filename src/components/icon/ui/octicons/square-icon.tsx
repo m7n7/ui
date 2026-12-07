@@ -17,6 +17,6 @@ const SquareIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-SquareIcon.displayName = "ASD14SquareIcon"
+SquareIcon.displayName = "MTNTSquareIcon"
 
 export { SquareIcon }

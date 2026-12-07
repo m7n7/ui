@@ -5,8 +5,8 @@ import {
   SearchInput,
   TextInput,
   Textarea,
-} from "@asd14/ui"
-import type { TextInputProps } from "@asd14/ui"
+} from "@mtnt/ui"
+import type { TextInputProps } from "@mtnt/ui"
 import { Fragment } from "react"
 import type { FC } from "react"
 

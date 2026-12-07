@@ -1,4 +1,4 @@
-import type { CodeLanguage } from "@asd14/ui"
+import type { CodeLanguage } from "@mtnt/ui"
 
 // A record, not a list, so a language the kit adds fails the typecheck here
 const IS_CODE_LANGUAGE: Record<CodeLanguage, true> = {

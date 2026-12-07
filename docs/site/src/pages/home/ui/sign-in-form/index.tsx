@@ -8,12 +8,12 @@ import {
   FieldGroup,
   MarkGithubIcon,
   PasswordInput,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 import { useEffect, useRef, useState } from "react"
 import type { FC, SubmitEvent } from "react"
 
 /** The account the sign-in form accepts */
-const DEMO_ACCOUNT = { email: "demo@example.com", password: "asd14" }
+const DEMO_ACCOUNT = { email: "demo@example.com", password: "mtnt" }
 
 const PASSWORD_MIN_LENGTH = 6
 

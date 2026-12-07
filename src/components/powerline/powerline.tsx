@@ -56,7 +56,7 @@ const Powerline: FC<PowerlineProps> = ({
   </div>
 )
 
-Powerline.displayName = "ASD14Powerline"
+Powerline.displayName = "MTNTPowerline"
 
 export { Powerline }
 export type { PowerlineDirection, PowerlineProps }

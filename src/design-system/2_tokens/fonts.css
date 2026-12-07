@@ -18,17 +18,17 @@
  * The other files are the official releases, unmodified. Each license sits next to
  * its fonts in fonts/
  *
- * `ThemeProvider` sets `data-asd14-code-font`, `data-asd14-body-font` and
- * `data-asd14-heading-font` on its element. The code font sets
- * `--asd14-font-mono`, which the UI and the code take. The body and the heading
- * font set `--asd14-font-body` and `--asd14-font-heading`, only when chosen: a use
- * site reads `var(--asd14-font-body, var(--asd14-font-mono))`. Any element inside
+ * `ThemeProvider` sets `data-mtnt-code-font`, `data-mtnt-body-font` and
+ * `data-mtnt-heading-font` on its element. The code font sets
+ * `--mtnt-font-mono`, which the UI and the code take. The body and the heading
+ * font set `--mtnt-font-body` and `--mtnt-font-heading`, only when chosen: a use
+ * site reads `var(--mtnt-font-body, var(--mtnt-font-mono))`. Any element inside
  * the root may set an attribute too, eg. one code sample in Fira Code
  */
 
 /*
  * The cell is 8px wide and 16px high. Every text font draws at
- * `--asd14-font-size-mono`, 13.333px, fills one column per glyph, and puts its
+ * `--mtnt-font-size-mono`, 13.333px, fills one column per glyph, and puts its
  * baseline on pixel 13 of the row: 13px of ascent and 3px of descent. Pixel 13
  * centers the capitals and the brackets best across the three fonts.
  *
@@ -167,71 +167,71 @@
    element sets its own `font-family` and `letter-spacing`, since its parent's
    resolves the stack before it. Each font sets its spacing token, which a use
    site reads with the same fallback as the family */
-[data-asd14-color-scheme][data-asd14-code-font="jetbrains-mono"],
-[data-asd14-code-font="jetbrains-mono"] {
-  --asd14-font-mono: "Cell Lines", "JetBrains Mono", monospace;
-  --asd14-font-mono-plain: "JetBrains Mono", monospace;
-  --asd14-font-mono-spacing: 0.0031px;
-  font-family: var(--asd14-font-mono);
-  letter-spacing: var(--asd14-font-mono-spacing);
+[data-mtnt-color-scheme][data-mtnt-code-font="jetbrains-mono"],
+[data-mtnt-code-font="jetbrains-mono"] {
+  --mtnt-font-mono: "Cell Lines", "JetBrains Mono", monospace;
+  --mtnt-font-mono-plain: "JetBrains Mono", monospace;
+  --mtnt-font-mono-spacing: 0.0031px;
+  font-family: var(--mtnt-font-mono);
+  letter-spacing: var(--mtnt-font-mono-spacing);
 }
 
-[data-asd14-color-scheme][data-asd14-code-font="fira-code"],
-[data-asd14-code-font="fira-code"] {
-  --asd14-font-mono: "Cell Lines", "Fira Code", monospace;
-  --asd14-font-mono-plain: "Fira Code", monospace;
-  --asd14-font-mono-spacing: 0;
-  font-family: var(--asd14-font-mono);
-  letter-spacing: var(--asd14-font-mono-spacing);
+[data-mtnt-color-scheme][data-mtnt-code-font="fira-code"],
+[data-mtnt-code-font="fira-code"] {
+  --mtnt-font-mono: "Cell Lines", "Fira Code", monospace;
+  --mtnt-font-mono-plain: "Fira Code", monospace;
+  --mtnt-font-mono-spacing: 0;
+  font-family: var(--mtnt-font-mono);
+  letter-spacing: var(--mtnt-font-mono-spacing);
 }
 
-[data-asd14-color-scheme][data-asd14-code-font="gohu"],
-[data-asd14-code-font="gohu"] {
-  --asd14-font-mono: "Cell Lines", "Gohu", monospace;
-  --asd14-font-mono-plain: "Gohu", monospace;
-  --asd14-font-mono-spacing: 0;
-  font-family: var(--asd14-font-mono);
-  letter-spacing: var(--asd14-font-mono-spacing);
+[data-mtnt-color-scheme][data-mtnt-code-font="gohu"],
+[data-mtnt-code-font="gohu"] {
+  --mtnt-font-mono: "Cell Lines", "Gohu", monospace;
+  --mtnt-font-mono-plain: "Gohu", monospace;
+  --mtnt-font-mono-spacing: 0;
+  font-family: var(--mtnt-font-mono);
+  letter-spacing: var(--mtnt-font-mono-spacing);
 }
 
 /* The body and the heading font. Inter is proportional, so prose in it leaves
    the column grid. The rows still hold */
-[data-asd14-body-font="jetbrains-mono"] {
-  --asd14-font-body: "Cell Lines", "JetBrains Mono", monospace;
-  --asd14-font-body-spacing: 0.0031px;
+[data-mtnt-body-font="jetbrains-mono"] {
+  --mtnt-font-body: "Cell Lines", "JetBrains Mono", monospace;
+  --mtnt-font-body-spacing: 0.0031px;
 }
 
-[data-asd14-body-font="fira-code"] {
-  --asd14-font-body: "Cell Lines", "Fira Code", monospace;
-  --asd14-font-body-spacing: 0;
+[data-mtnt-body-font="fira-code"] {
+  --mtnt-font-body: "Cell Lines", "Fira Code", monospace;
+  --mtnt-font-body-spacing: 0;
 }
 
-[data-asd14-body-font="gohu"] {
-  --asd14-font-body: "Cell Lines", "Gohu", monospace;
-  --asd14-font-body-spacing: 0;
+[data-mtnt-body-font="gohu"] {
+  --mtnt-font-body: "Cell Lines", "Gohu", monospace;
+  --mtnt-font-body-spacing: 0;
 }
 
-[data-asd14-body-font="inter"] {
-  --asd14-font-body: "Inter", sans-serif;
-  --asd14-font-body-spacing: normal;
+[data-mtnt-body-font="inter"] {
+  --mtnt-font-body: "Inter", sans-serif;
+  --mtnt-font-body-spacing: normal;
 }
 
-[data-asd14-heading-font="jetbrains-mono"] {
-  --asd14-font-heading: "Cell Lines", "JetBrains Mono", monospace;
-  --asd14-font-heading-spacing: 0.0031px;
+[data-mtnt-heading-font="jetbrains-mono"] {
+  --mtnt-font-heading: "Cell Lines", "JetBrains Mono", monospace;
+  --mtnt-font-heading-spacing: 0.0031px;
 }
 
-[data-asd14-heading-font="fira-code"] {
-  --asd14-font-heading: "Cell Lines", "Fira Code", monospace;
-  --asd14-font-heading-spacing: 0;
+[data-mtnt-heading-font="fira-code"] {
+  --mtnt-font-heading: "Cell Lines", "Fira Code", monospace;
+  --mtnt-font-heading-spacing: 0;
 }
 
-[data-asd14-heading-font="gohu"] {
-  --asd14-font-heading: "Cell Lines", "Gohu", monospace;
-  --asd14-font-heading-spacing: 0;
+[data-mtnt-heading-font="gohu"] {
+  --mtnt-font-heading: "Cell Lines", "Gohu", monospace;
+  --mtnt-font-heading-spacing: 0;
 }
 
-[data-asd14-heading-font="inter"] {
-  --asd14-font-heading: "Inter", sans-serif;
-  --asd14-font-heading-spacing: normal;
+[data-mtnt-heading-font="inter"] {
+  --mtnt-font-heading: "Inter", sans-serif;
+  --mtnt-font-heading-spacing: normal;
 }

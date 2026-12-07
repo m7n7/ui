@@ -1,4 +1,4 @@
-import { DescriptionList } from "@asd14/ui"
+import { DescriptionList } from "@mtnt/ui"
 import type { FC } from "react"
 
 import css from "./index.module.css"
@@ -12,7 +12,7 @@ const TEXT_FONTS = [
 ] as const
 
 /**
- * Show the same lines in each text font. `data-asd14-code-font` on an element
+ * Show the same lines in each text font. `data-mtnt-code-font` on an element
  * picks the font for its children.
  *
  * @example
@@ -31,7 +31,7 @@ const TextFonts: FC = () => {
       items={TEXT_FONTS.map(([font, name]) => ({
         term: name,
         details: (
-          <div className={css["rows"]} data-asd14-code-font={font}>
+          <div className={css["rows"]} data-mtnt-code-font={font}>
             {lines}
           </div>
         ),

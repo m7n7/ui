@@ -1,4 +1,4 @@
-import { Heading } from "@asd14/ui"
+import { Heading } from "@mtnt/ui"
 import { Link } from "react-router"
 
 import { META } from "./meta.ts"
@@ -31,8 +31,8 @@ At 26.667px, each glyph fills 2 columns and 2 rows.
   code={`
 <p
   style={{
-    fontSize: "var(--asd14-font-size-mono-double)",
-    lineHeight: "calc(2 * var(--asd14-unit-row))",
+    fontSize: "var(--mtnt-font-size-mono-double)",
+    lineHeight: "calc(2 * var(--mtnt-unit-row))",
   }}>
   The quick brown fox jumps over the lazy dog
 </p>
@@ -61,15 +61,15 @@ One size above the base, so the levels below `h1` step down by case and color.
 ## Text fonts
 
 The three text fonts. `setCodeFont("fira-code")` from `useTheme` picks one for
-the app, `data-asd14-code-font="fira-code"` for one element. Each fills one cell
+the app, `data-mtnt-code-font="fira-code"` for one element. Each fills one cell
 per glyph.
 
 <Example
   aria-label="Text fonts"
   code={`
-<p data-asd14-code-font="fira-code">The quick brown fox jumps over the lazy dog</p>
-<p data-asd14-code-font="jetbrains-mono">{"const unit = { column: 8, row: 16 }"}</p>
-<p data-asd14-code-font="gohu">{"// 0O 1lI {} [] () => != ==="}</p>
+<p data-mtnt-code-font="fira-code">The quick brown fox jumps over the lazy dog</p>
+<p data-mtnt-code-font="jetbrains-mono">{"const unit = { column: 8, row: 16 }"}</p>
+<p data-mtnt-code-font="gohu">{"// 0O 1lI {} [] () => != ==="}</p>
 `}>
   <TextFonts />
 </Example>
@@ -85,17 +85,17 @@ The prose and the code beside it, one line per row.
   The text font draws the prose at 13.333px, one row per line. The code next
   to it takes the same font and the same rows.
 </p>
-<pre>{"$ grep unit- system.css\\n  --asd14-unit-column: 8px;"}</pre>
+<pre>{"$ grep unit- system.css\\n  --mtnt-unit-column: 8px;"}</pre>
 `}>
   <div className="flex items-start gap-2">
     <p className="max-width-sm">The text font draws the prose at 13.333px, one row per line. The code next to it takes the same font and the same rows. So each line of code sits beside a line of prose.</p>
     <pre>
       {[
         "$ grep unit- system.css",
-        "  --asd14-unit-column: 8px;",
-        "  --asd14-unit-row: 16px;",
+        "  --mtnt-unit-column: 8px;",
+        "  --mtnt-unit-row: 16px;",
         "$ grep font-size-mono: system.css",
-        "  --asd14-font-size-mono: calc(var(--asd14-unit-column) / 0.6);",
+        "  --mtnt-font-size-mono: calc(var(--mtnt-unit-column) / 0.6);",
       ].join("\n")}
     </pre>
   </div>

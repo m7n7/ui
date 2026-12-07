@@ -1,4 +1,4 @@
-import { GridBox } from "@asd14/ui"
+import { GridBox } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 

@@ -1,4 +1,4 @@
-import { Fade } from "@asd14/ui"
+import { Fade } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Tone: FC = () => (

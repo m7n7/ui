@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-checked`. This module styles
  * them with the tokens
@@ -11,18 +11,18 @@
   .base {
     display: inline-flex;
     align-items: center;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     cursor: pointer;
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   .base > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* 4 columns by 1 row, with a line across the middle, on pixel 7 of the row,
@@ -30,8 +30,8 @@
   .track {
     position: relative;
     flex-shrink: 0;
-    width: calc(4 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: calc(4 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     padding: 0;
     border: 0;
     background: none;
@@ -42,13 +42,13 @@
     content: "";
     position: absolute;
     inset-inline: 0;
-    top: calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin));
-    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
+    top: calc(var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin));
+    border-top: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
   }
 
   .track:focus-visible {
-    outline: var(--asd14-focus-ring);
-    outline-offset: var(--asd14-focus-offset);
+    outline: var(--mtnt-focus-ring);
+    outline-offset: var(--mtnt-focus-offset);
   }
 
   /* 2 columns by 1 row: at the start and gray when off, at the end and green
@@ -57,35 +57,35 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: calc(2 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
-    background-color: var(--asd14-fg-tertiary);
+    width: calc(2 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
+    background-color: var(--mtnt-fg-tertiary);
   }
 
   .thumb[data-checked] {
-    translate: calc(2 * var(--asd14-unit-column)) 0;
-    background-color: var(--asd14-color-success);
+    translate: calc(2 * var(--mtnt-unit-column)) 0;
+    background-color: var(--mtnt-color-success);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .thumb {
-      transition: var(--asd14-transition-fast);
+      transition: var(--mtnt-transition-fast);
       transition-property: translate, background-color;
     }
   }
 
   .base:hover .thumb:not([data-disabled], [data-checked]) {
-    background-color: var(--asd14-fg-secondary);
+    background-color: var(--mtnt-fg-secondary);
   }
 
   /* === DISABLED === */
 
   .base:has(.track[data-disabled]) {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
   .thumb[data-disabled] {
-    background-color: var(--asd14-fg-muted);
+    background-color: var(--mtnt-fg-muted);
   }
 }

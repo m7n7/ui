@@ -2,7 +2,7 @@
  * Return the PostCSS config of the design-system build.
  *
  * For the main index.css entry:
- * - It inlines the imports, then replaces each `(--asd14-*)` with its query,
+ * - It inlines the imports, then replaces each `(--mtnt-*)` with its query,
  *   so the shipped stylesheet needs no plugin in the app.
  *
  * For `media.css`:

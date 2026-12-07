@@ -51,7 +51,7 @@ const Disclosure: FC<DisclosureProps> = ({
   </Collapsible.Root>
 )
 
-Disclosure.displayName = "ASD14Disclosure"
+Disclosure.displayName = "MTNTDisclosure"
 
 export { Disclosure }
 export type { DisclosureProps }

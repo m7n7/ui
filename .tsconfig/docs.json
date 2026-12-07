@@ -7,8 +7,8 @@
     "types": ["node", "@asd14/vblocks/client", "webpack/module"],
     "paths": {
       "@self/*": ["../docs/site/src/*"],
-      "@asd14/ui": ["../src/index.ts"],
-      "@asd14/ui/*": ["../src/*"]
+      "@mtnt/ui": ["../src/index.ts"],
+      "@mtnt/ui/*": ["../src/*"]
     }
   },
   "include": ["../docs/site/src", "../src/**/docs"]

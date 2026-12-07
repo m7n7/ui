@@ -17,6 +17,6 @@ const FileCodeIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-FileCodeIcon.displayName = "ASD14FileCodeIcon"
+FileCodeIcon.displayName = "MTNTFileCodeIcon"
 
 export { FileCodeIcon }

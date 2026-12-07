@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* No look of its own: the content brings it, eg. a Box with a shadow. The
    popup only caps the size: at most 40 columns wide, and never wider or
    taller than the space Base UI measures beside the trigger, in whole cells.
@@ -11,10 +11,10 @@
     display: flex;
     flex-direction: column;
     max-width: min(
-      calc(40 * var(--asd14-unit-column)),
-      round(down, var(--available-width), var(--asd14-unit-column))
+      calc(40 * var(--mtnt-unit-column)),
+      round(down, var(--available-width), var(--mtnt-unit-column))
     );
-    max-height: round(down, var(--available-height), var(--asd14-unit-row));
+    max-height: round(down, var(--available-height), var(--mtnt-unit-row));
   }
 
   /* A click moves the focus into the popup. The trigger shows it is open */

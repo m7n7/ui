@@ -1,13 +1,13 @@
-import { IsoScene, toIsoCamera, useIsoCamera } from "@asd14/ui"
-import type { IsoBlock, IsoPlane } from "@asd14/ui"
+import { IsoScene, toIsoCamera, useIsoCamera } from "@mtnt/ui"
+import type { IsoBlock, IsoPlane } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
   {
     id: "domain",
-    gridColor: "var(--asd14-dark3)",
-    blockColor: "var(--asd14-dark-aqua)",
+    gridColor: "var(--mtnt-dark3)",
+    blockColor: "var(--mtnt-dark-aqua)",
   },
 ]
 
@@ -32,9 +32,9 @@ const Settings: FC = () => {
       planes={PLANES}
       blocks={BLOCKS}
       selectedBlockId="order"
-      selectionColor="var(--asd14-dark-orange)"
+      selectionColor="var(--mtnt-dark-orange)"
       hasOriginMarker={false}
-      cameraMarkerColor="var(--asd14-dark-blue)"
+      cameraMarkerColor="var(--mtnt-dark-blue)"
     />
   )
 }

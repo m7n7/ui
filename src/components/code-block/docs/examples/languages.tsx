@@ -1,4 +1,4 @@
-import { CodeBlock } from "@asd14/ui"
+import { CodeBlock } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Languages: FC = () => (
@@ -9,7 +9,7 @@ const Languages: FC = () => (
     <CodeBlock language="css" title="save.module.css">
       {".save {\n  margin-left: auto;\n}"}
     </CodeBlock>
-    <CodeBlock language="sh">npm install @asd14/ui</CodeBlock>
+    <CodeBlock language="sh">npm install @mtnt/ui</CodeBlock>
   </>
 )
 

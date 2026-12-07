@@ -1,17 +1,17 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* The container the Fields query, by its name: a group under 48 columns
    stacks them, see field.module.css */
   .base {
-    container: asd14-field-group / inline-size;
+    container: mtnt-field-group / inline-size;
   }
 
   /* One row between the rows */
   .grid {
     display: grid;
-    row-gap: var(--asd14-unit-row);
+    row-gap: var(--mtnt-unit-row);
   }
 
   /* The labels' column fits the longest label, the controls take the rest, 2
@@ -19,7 +19,7 @@
    columns, see field.module.css */
   .horizontal {
     grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: calc(2 * var(--asd14-unit-column));
+    column-gap: calc(2 * var(--mtnt-unit-column));
   }
 
   /* A row that is not a Field, eg. a Checkbox or FormActions, sits in the
@@ -38,12 +38,12 @@
   /* The title spans both columns, on the row above the first Field */
   .legend {
     grid-column: 1 / -1;
-    font-weight: var(--asd14-font-weight-bold);
+    font-weight: var(--mtnt-font-weight-bold);
   }
 
   /* Under 48 columns the group is one column, so a phone stacks the form. At
    48, a label of 14 columns and the gap leave the control 32 columns */
-  @container asd14-field-group (width < 384px) {
+  @container mtnt-field-group (width < 384px) {
     .horizontal {
       grid-template-columns: minmax(0, 1fr);
     }

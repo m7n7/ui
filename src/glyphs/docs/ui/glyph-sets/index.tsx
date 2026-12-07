@@ -1,5 +1,5 @@
-import { DescriptionList } from "@asd14/ui"
-import { GLYPHS } from "@asd14/ui/glyphs"
+import { DescriptionList } from "@mtnt/ui"
+import { GLYPHS } from "@mtnt/ui/glyphs"
 import type { FC } from "react"
 
 /**

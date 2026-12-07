@@ -1,4 +1,4 @@
-import { Button, TextInput } from "@asd14/ui"
+import { Button, TextInput } from "@mtnt/ui"
 import type { FC } from "react"
 
 const NextToAField: FC = () => (

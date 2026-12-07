@@ -11,153 +11,153 @@
 
 /* === DARK === */
 
-[data-asd14-color-scheme="dark"] {
+[data-mtnt-color-scheme="dark"] {
   color-scheme: dark;
 
   /* Background colors */
-  --asd14-bg-overlay: var(--asd14-dark0-hard);
-  --asd14-bg-primary: var(--asd14-dark0);
-  --asd14-bg-secondary: var(--asd14-dark1);
-  --asd14-bg-tertiary: var(--asd14-dark2);
+  --mtnt-bg-overlay: var(--mtnt-dark0-hard);
+  --mtnt-bg-primary: var(--mtnt-dark0);
+  --mtnt-bg-secondary: var(--mtnt-dark1);
+  --mtnt-bg-tertiary: var(--mtnt-dark2);
 
   /* Foreground colors */
-  --asd14-fg-primary: var(--asd14-light0);
-  --asd14-fg-secondary: var(--asd14-light2);
-  --asd14-fg-tertiary: var(--asd14-light4);
-  --asd14-fg-muted: var(--asd14-dark4);
-  --asd14-line-primary: var(--asd14-light4);
+  --mtnt-fg-primary: var(--mtnt-light0);
+  --mtnt-fg-secondary: var(--mtnt-light2);
+  --mtnt-fg-tertiary: var(--mtnt-light4);
+  --mtnt-fg-muted: var(--mtnt-dark4);
+  --mtnt-line-primary: var(--mtnt-light4);
 
   /* Shadow, for the `shadow` utility and the Dialog backdrop. A lighter
      block than the page: the darkest color nearly vanishes on it */
-  --asd14-shadow-color: var(--asd14-dark3);
+  --mtnt-shadow-color: var(--mtnt-dark3);
   /* Half opaque, so the page shows through the shadow and the backdrop */
-  --asd14-shadow-opacity: 0.5;
+  --mtnt-shadow-opacity: 0.5;
 
   /* The grid of GridBox lightens every other cell, or the lines of the
      cells, below it, by one step, so the fills stay apart */
-  --asd14-grid-cell-color: var(--asd14-dark0);
+  --mtnt-grid-cell-color: var(--mtnt-dark0);
   /* A line is 1px, so it takes a larger step than a cell */
-  --asd14-grid-line-color: var(--asd14-dark2);
-  --asd14-grid-blend-mode: screen;
+  --mtnt-grid-line-color: var(--mtnt-dark2);
+  --mtnt-grid-blend-mode: screen;
 
   /* The hues that read on the darks */
-  --asd14-red: var(--asd14-light-red);
-  --asd14-green: var(--asd14-light-green);
-  --asd14-yellow: var(--asd14-light-yellow);
-  --asd14-blue: var(--asd14-light-blue);
-  --asd14-purple: var(--asd14-light-purple);
-  --asd14-aqua: var(--asd14-light-aqua);
-  --asd14-orange: var(--asd14-light-orange);
+  --mtnt-red: var(--mtnt-light-red);
+  --mtnt-green: var(--mtnt-light-green);
+  --mtnt-yellow: var(--mtnt-light-yellow);
+  --mtnt-blue: var(--mtnt-light-blue);
+  --mtnt-purple: var(--mtnt-light-purple);
+  --mtnt-aqua: var(--mtnt-light-aqua);
+  --mtnt-orange: var(--mtnt-light-orange);
 }
 
 /* === LIGHT === */
 
-[data-asd14-color-scheme="light"] {
+[data-mtnt-color-scheme="light"] {
   color-scheme: light;
 
   /* Background colors */
-  --asd14-bg-overlay: var(--asd14-light0-hard);
-  --asd14-bg-primary: var(--asd14-light0);
-  --asd14-bg-secondary: var(--asd14-light1);
-  --asd14-bg-tertiary: var(--asd14-light2);
+  --mtnt-bg-overlay: var(--mtnt-light0-hard);
+  --mtnt-bg-primary: var(--mtnt-light0);
+  --mtnt-bg-secondary: var(--mtnt-light1);
+  --mtnt-bg-tertiary: var(--mtnt-light2);
 
   /* Foreground colors */
-  --asd14-fg-primary: var(--asd14-dark0);
-  --asd14-fg-secondary: var(--asd14-dark2);
-  --asd14-fg-tertiary: var(--asd14-dark3);
-  --asd14-fg-muted: var(--asd14-light4);
-  --asd14-line-primary: var(--asd14-dark3);
+  --mtnt-fg-primary: var(--mtnt-dark0);
+  --mtnt-fg-secondary: var(--mtnt-dark2);
+  --mtnt-fg-tertiary: var(--mtnt-dark3);
+  --mtnt-fg-muted: var(--mtnt-light4);
+  --mtnt-line-primary: var(--mtnt-dark3);
 
   /* Shadow, for the `shadow` utility and the Dialog backdrop */
-  --asd14-shadow-color: var(--asd14-dark0-hard);
-  --asd14-shadow-opacity: 0.5;
+  --mtnt-shadow-color: var(--mtnt-dark0-hard);
+  --mtnt-shadow-opacity: 0.5;
 
   /* The grid of GridBox darkens every other cell, or the lines of the
      cells, below it, by one step, so the fills stay apart */
-  --asd14-grid-cell-color: var(--asd14-light0-soft);
+  --mtnt-grid-cell-color: var(--mtnt-light0-soft);
   /* A line is 1px, so it takes a larger step than a cell */
-  --asd14-grid-line-color: var(--asd14-light2);
-  --asd14-grid-blend-mode: multiply;
+  --mtnt-grid-line-color: var(--mtnt-light2);
+  --mtnt-grid-blend-mode: multiply;
 
   /* The hues that read on the lights: a light hue is 1.5:1 to 3:1 on them */
-  --asd14-red: var(--asd14-dark-red);
-  --asd14-green: var(--asd14-dark-green);
-  --asd14-yellow: var(--asd14-dark-yellow);
-  --asd14-blue: var(--asd14-dark-blue);
-  --asd14-purple: var(--asd14-dark-purple);
-  --asd14-aqua: var(--asd14-dark-aqua);
-  --asd14-orange: var(--asd14-dark-orange);
+  --mtnt-red: var(--mtnt-dark-red);
+  --mtnt-green: var(--mtnt-dark-green);
+  --mtnt-yellow: var(--mtnt-dark-yellow);
+  --mtnt-blue: var(--mtnt-dark-blue);
+  --mtnt-purple: var(--mtnt-dark-purple);
+  --mtnt-aqua: var(--mtnt-dark-aqua);
+  --mtnt-orange: var(--mtnt-dark-orange);
 }
 
 /* === BOTH SCHEMES: THESE READ THE TOKENS ABOVE === */
 
-[data-asd14-color-scheme] {
+[data-mtnt-color-scheme] {
   /* The color of the kit's main action and focus */
-  --asd14-color-accent: var(--asd14-blue);
+  --mtnt-color-accent: var(--mtnt-blue);
 
   /* State of a thing that went right, eg. a passed check */
-  --asd14-color-success: var(--asd14-green);
+  --mtnt-color-success: var(--mtnt-green);
   /* State of a thing that needs care, eg. a check with notes */
-  --asd14-color-warning: var(--asd14-yellow);
+  --mtnt-color-warning: var(--mtnt-yellow);
   /* State of a thing that went wrong, eg. a failed check */
-  --asd14-color-error: var(--asd14-red);
+  --mtnt-color-error: var(--mtnt-red);
   /* State of a thing the reader may want to know, eg. a note */
-  --asd14-color-info: var(--asd14-blue);
+  --mtnt-color-info: var(--mtnt-blue);
   /* What the reader must not miss, eg. an important Callout */
-  --asd14-color-important: var(--asd14-purple);
+  --mtnt-color-important: var(--mtnt-purple);
 
   /* The text or icon color on a fill of the role of the same name */
-  --asd14-color-on-accent: var(--asd14-bg-primary);
-  --asd14-color-on-success: var(--asd14-bg-primary);
-  --asd14-color-on-warning: var(--asd14-bg-primary);
-  --asd14-color-on-error: var(--asd14-bg-primary);
-  --asd14-color-on-info: var(--asd14-bg-primary);
-  --asd14-color-on-important: var(--asd14-bg-primary);
+  --mtnt-color-on-accent: var(--mtnt-bg-primary);
+  --mtnt-color-on-success: var(--mtnt-bg-primary);
+  --mtnt-color-on-warning: var(--mtnt-bg-primary);
+  --mtnt-color-on-error: var(--mtnt-bg-primary);
+  --mtnt-color-on-info: var(--mtnt-bg-primary);
+  --mtnt-color-on-important: var(--mtnt-bg-primary);
 
-  --asd14-focus-ring: 2px solid var(--asd14-color-accent);
+  --mtnt-focus-ring: 2px solid var(--mtnt-color-accent);
   /* The ring sits outside its element, with a gap */
-  --asd14-focus-offset: 2px;
+  --mtnt-focus-offset: 2px;
   /* The fill of a clickable element on hover, and the text on it */
-  --asd14-bg-hover: var(--asd14-bg-tertiary);
-  --asd14-fg-hover: var(--asd14-fg-primary);
+  --mtnt-bg-hover: var(--mtnt-bg-tertiary);
+  --mtnt-fg-hover: var(--mtnt-fg-primary);
   /* A field or a filled surface draws its line inside its edge, so its size
      stays whole cells. No line by default */
-  --asd14-line-surface: transparent;
+  --mtnt-line-surface: transparent;
   /* The corners of a surface line: a theme that draws the line rounds them */
-  --asd14-surface-radius: var(--asd14-radius-none);
+  --mtnt-surface-radius: var(--mtnt-radius-none);
   /* The fill of a focused field: its own fill by default */
-  --asd14-bg-field-focus: var(--asd14-bg-overlay);
+  --mtnt-bg-field-focus: var(--mtnt-bg-overlay);
   /* The ring of a focused field. A theme sets `none` when the focus fill
      alone shows the focus */
-  --asd14-field-focus-ring: var(--asd14-focus-ring);
+  --mtnt-field-focus-ring: var(--mtnt-focus-ring);
   /* The fill of a part that sets itself apart from the fill around it, eg.
      inline code. A component with a fill of its own sets it for the elements
      inside it, eg. Box */
-  --asd14-bg-inset: var(--asd14-bg-secondary);
+  --mtnt-bg-inset: var(--mtnt-bg-secondary);
   /* The corners of the frame around an element, for a part that sits on
      them, eg. Disclosure's row on its Box's line. A component with a frame
      sets it for the elements inside it, eg. Box. Square outside a frame */
-  --asd14-frame-radius: var(--asd14-radius-none);
+  --mtnt-frame-radius: var(--mtnt-radius-none);
 
   /* The syntax roles of code, eg. in a CodeBlock. The defaults follow Gruvbox
      Material, as Neovim 0.12 draws TSX with its regex syntax,
      sainnhe/gruvbox-material@11d779b. A theme overrides a role where its own
      syntax colors differ */
   /* A keyword, eg. `const` */
-  --asd14-syntax-keyword: var(--asd14-red);
+  --mtnt-syntax-keyword: var(--mtnt-red);
   /* A string */
-  --asd14-syntax-string: var(--asd14-green);
+  --mtnt-syntax-string: var(--mtnt-green);
   /* A type, eg. a class name */
-  --asd14-syntax-type: var(--asd14-yellow);
+  --mtnt-syntax-type: var(--mtnt-yellow);
   /* A tag name, eg. a component's, apart from the string's green and the
      property's yellow */
-  --asd14-syntax-tag: var(--asd14-orange);
+  --mtnt-syntax-tag: var(--mtnt-orange);
   /* A property, eg. an attribute name */
-  --asd14-syntax-property: var(--asd14-yellow);
+  --mtnt-syntax-property: var(--mtnt-yellow);
   /* A bracket or an operator, the foreground dimmed */
-  --asd14-syntax-punctuation: var(--asd14-fg-tertiary);
+  --mtnt-syntax-punctuation: var(--mtnt-fg-tertiary);
   /* A comment */
-  --asd14-syntax-comment: var(--asd14-fg-muted);
+  --mtnt-syntax-comment: var(--mtnt-fg-muted);
 }
 
 /*
@@ -169,12 +169,12 @@
  * a component inside it. They have no initial value, so an element without a
  * tone reads its own color
  */
-@property --asd14-tone {
+@property --mtnt-tone {
   syntax: "*";
   inherits: false;
 }
 
-@property --asd14-on-tone {
+@property --mtnt-on-tone {
   syntax: "*";
   inherits: false;
 }

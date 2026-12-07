@@ -109,7 +109,7 @@ const Dialog: FC<DialogProps> = ({
   )
 }
 
-Dialog.displayName = "ASD14Dialog"
+Dialog.displayName = "MTNTDialog"
 
 export { Dialog }
 export type { DialogProps }

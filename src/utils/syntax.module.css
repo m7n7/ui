@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* One class per token type of sugar-high, for CodeBlock and Code.
 
    Each type takes its syntax role, see semantic.css. sugar-high gives every
@@ -9,30 +9,30 @@
    a property the property role */
 
   .keyword {
-    color: var(--asd14-syntax-keyword);
+    color: var(--mtnt-syntax-keyword);
   }
 
   .string {
-    color: var(--asd14-syntax-string);
+    color: var(--mtnt-syntax-string);
   }
 
   .class {
-    color: var(--asd14-syntax-type);
+    color: var(--mtnt-syntax-type);
   }
 
   .entity {
-    color: var(--asd14-syntax-tag);
+    color: var(--mtnt-syntax-tag);
   }
 
   .property {
-    color: var(--asd14-syntax-property);
+    color: var(--mtnt-syntax-property);
   }
 
   .sign {
-    color: var(--asd14-syntax-punctuation);
+    color: var(--mtnt-syntax-punctuation);
   }
 
   .comment {
-    color: var(--asd14-syntax-comment);
+    color: var(--mtnt-syntax-comment);
   }
 }

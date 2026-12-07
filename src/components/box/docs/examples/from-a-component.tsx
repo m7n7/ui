@@ -1,4 +1,4 @@
-import { Box } from "@asd14/ui"
+import { Box } from "@mtnt/ui"
 import type { FC, ReactNode } from "react"
 
 import css from "./from-a-component.module.css"

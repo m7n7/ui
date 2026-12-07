@@ -14,7 +14,7 @@ import { Popover } from "../popover/popover.js"
 import { Swatch } from "../swatch/swatch.js"
 
 type ColorOption = {
-  /** Any CSS color, eg. `var(--asd14-dark-red)` */
+  /** Any CSS color, eg. `var(--mtnt-dark-red)` */
   color: string
   /** The name of the color, in the button and for screen readers */
   label: string
@@ -52,8 +52,8 @@ type ColorSelectProps = {
  * <ColorSelect
  *   aria-label="Grid"
  *   options={[
- *     { color: "var(--asd14-dark3)", label: "dark3" },
- *     { color: "var(--asd14-dark-aqua)", label: "dark-aqua" },
+ *     { color: "var(--mtnt-dark3)", label: "dark3" },
+ *     { color: "var(--mtnt-dark-aqua)", label: "dark-aqua" },
  *   ]}
  *   value={gridColor}
  *   onChange={setGridColor}
@@ -72,7 +72,7 @@ const ColorSelect: FC<ColorSelectProps> = ({
   const [isOpen, setIsOpen] = useState(false)
   const picked = options.find(option => option.color === value)
   const gridStyle: CssVariableStyle = {
-    "--asd14-color-select-columns": columns,
+    "--mtnt-color-select-columns": columns,
   }
 
   return (
@@ -132,7 +132,7 @@ const ColorSelect: FC<ColorSelectProps> = ({
   )
 }
 
-ColorSelect.displayName = "ASD14ColorSelect"
+ColorSelect.displayName = "MTNTColorSelect"
 
 export { ColorSelect }
 export type { ColorOption, ColorSelectProps }

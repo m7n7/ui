@@ -260,7 +260,7 @@ const IsoSettings = memo<IsoSettingsProps>(
   }
 )
 
-IsoSettings.displayName = "ASD14IsoSettings"
+IsoSettings.displayName = "MTNTIsoSettings"
 
 export { IsoSettings }
 export type { IsoSettingsProps, IsoSettingsValue }

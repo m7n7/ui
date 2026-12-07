@@ -4,16 +4,16 @@ import {
   reduceIsoCamera,
   toIsoCamera,
   useIsoCamera,
-} from "@asd14/ui"
-import type { IsoBlock, IsoCameraPublicAction, IsoPlane } from "@asd14/ui"
+} from "@mtnt/ui"
+import type { IsoBlock, IsoCameraPublicAction, IsoPlane } from "@mtnt/ui"
 import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
   {
     id: "domain",
-    gridColor: "var(--asd14-dark3)",
-    blockColor: "var(--asd14-dark-aqua)",
+    gridColor: "var(--mtnt-dark3)",
+    blockColor: "var(--mtnt-dark-aqua)",
   },
 ]
 

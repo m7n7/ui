@@ -2,7 +2,7 @@ import { useContext, useSyncExternalStore } from "react"
 import type { FC } from "react"
 
 import css from "./key-bar.module.css"
-import { KeyboardIcon } from "../../../../components/icon/ui/asd14/keyboard-icon.js"
+import { KeyboardIcon } from "../../../../components/icon/ui/mtnt/keyboard-icon.js"
 import { PowerlineSegment } from "../../../../components/powerline/powerline-segment.js"
 import { Powerline } from "../../../../components/powerline/powerline.js"
 import { cn } from "../../../../utils/cn.js"
@@ -96,7 +96,7 @@ const KeyBar: FC<KeyBarProps> = ({ size = "md", className }) => {
   )
 }
 
-KeyBar.displayName = "ASD14KeyBar"
+KeyBar.displayName = "MTNTKeyBar"
 
 export { KeyBar }
 export type { KeyBarProps, KeyBarSize }

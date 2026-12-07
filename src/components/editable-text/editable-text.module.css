@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   .base {
     display: flex;
     flex-direction: column;
@@ -11,19 +11,19 @@
   .view {
     display: flex;
     align-items: center;
-    gap: var(--asd14-unit-column);
+    gap: var(--mtnt-unit-column);
   }
 
   .size-sm {
-    min-height: var(--asd14-unit-row);
+    min-height: var(--mtnt-unit-row);
   }
 
   .size-md {
-    min-height: calc(2 * var(--asd14-unit-row));
+    min-height: calc(2 * var(--mtnt-unit-row));
   }
 
   .size-lg {
-    min-height: calc(3 * var(--asd14-unit-row));
+    min-height: calc(3 * var(--mtnt-unit-row));
   }
 
   .value {
@@ -35,6 +35,6 @@
   .actions {
     display: flex;
     flex-wrap: wrap;
-    gap: calc(2 * var(--asd14-unit-column));
+    gap: calc(2 * var(--mtnt-unit-column));
   }
 }

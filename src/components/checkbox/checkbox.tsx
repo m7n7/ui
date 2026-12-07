@@ -91,7 +91,7 @@ const Checkbox: FC<CheckboxProps> = ({
   </label>
 )
 
-Checkbox.displayName = "ASD14Checkbox"
+Checkbox.displayName = "MTNTCheckbox"
 
 type CheckboxGroupProps = {
   /** The `Checkbox` options, one per row, each with a `value` */
@@ -146,7 +146,7 @@ const CheckboxGroup: FC<CheckboxGroupProps> = ({
   </Fieldset.Root>
 )
 
-CheckboxGroup.displayName = "ASD14CheckboxGroup"
+CheckboxGroup.displayName = "MTNTCheckboxGroup"
 
 export { Checkbox, CheckboxGroup }
 export type { CheckboxProps, CheckboxGroupProps }

@@ -1,13 +1,13 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* 2 columns by 1 row, on the top of its line as an inline button, so a
      line of swatches and text keeps one row */
   .base {
     display: inline-block;
-    width: calc(2 * var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: calc(2 * var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     vertical-align: top;
   }
 }

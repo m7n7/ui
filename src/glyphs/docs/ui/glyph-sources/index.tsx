@@ -1,4 +1,4 @@
-import { Checkbox, CheckIcon, Radio, RadioGroup, Table } from "@asd14/ui"
+import { Checkbox, CheckIcon, Radio, RadioGroup, Table } from "@mtnt/ui"
 import { useState } from "react"
 import type { FC, ReactNode } from "react"
 

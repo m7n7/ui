@@ -1,17 +1,17 @@
 /* 2 rows of block glyphs, then the blank row of a heading */
 .name {
-  font-size: var(--asd14-font-size-mono);
-  font-weight: var(--asd14-font-weight-regular);
-  line-height: var(--asd14-unit-row);
+  font-size: var(--mtnt-font-size-mono);
+  font-weight: var(--mtnt-font-weight-regular);
+  line-height: var(--mtnt-unit-row);
 }
 
 .name a {
-  color: var(--asd14-fg-primary);
+  color: var(--mtnt-fg-primary);
   text-decoration: none;
 }
 
 .name a:hover {
-  color: var(--asd14-color-accent);
+  color: var(--mtnt-color-accent);
   background-color: transparent;
   text-decoration: none;
 }
@@ -38,6 +38,6 @@
   .text {
     position: static;
     clip-path: none;
-    font-weight: var(--asd14-font-weight-bold);
+    font-weight: var(--mtnt-font-weight-bold);
   }
 }

@@ -40,7 +40,7 @@ const IsInFrameContext = createContext(false)
 
 /**
  * Classes for Box's inner parts, so the component that renders the Box can
- * style them. Its rules go in the `asd14.children` layer, see decisions/12
+ * style them. Its rules go in the `mtnt.children` layer, see decisions/12
  */
 type BoxClassNames = {
   /** The top row, with the title and the toolbar */
@@ -244,7 +244,7 @@ const Box: FC<BoxProps> = ({
   )
 }
 
-Box.displayName = "ASD14Box"
+Box.displayName = "MTNTBox"
 
 export { Box }
 export type { BoxClassNames, BoxProps, BoxTitleVariant }

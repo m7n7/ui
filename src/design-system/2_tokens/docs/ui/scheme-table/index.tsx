@@ -1,4 +1,4 @@
-import { Table, useTheme, useThemeTokens } from "@asd14/ui"
+import { Table, useTheme, useThemeTokens } from "@mtnt/ui"
 import type { FC } from "react"
 
 import { PALETTE_HUES } from "../../../../../utils/palette.ts"
@@ -29,23 +29,23 @@ const SchemeTable: FC<SchemeTableProps> = ({ group }) => {
     hues: () =>
       findSchemeTokens(
         theme,
-        PALETTE_HUES.map(hue => `--asd14-${hue}`)
+        PALETTE_HUES.map(hue => `--mtnt-${hue}`)
       ),
-    surfaces: () => findSchemeTokens(theme, namesOf("--asd14-bg-")),
-    text: () => findSchemeTokens(theme, namesOf("--asd14-fg-")),
+    surfaces: () => findSchemeTokens(theme, namesOf("--mtnt-bg-")),
+    text: () => findSchemeTokens(theme, namesOf("--mtnt-fg-")),
     roles: () =>
       findSchemeTokens(
         theme,
-        ROLES.map(role => `--asd14-color-${role}`),
+        ROLES.map(role => `--mtnt-color-${role}`),
         { hasPurpose: true }
       ),
     onRoles: () =>
       findSchemeTokens(
         theme,
-        ROLES.map(role => `--asd14-color-on-${role}`)
+        ROLES.map(role => `--mtnt-color-on-${role}`)
       ),
     syntax: () =>
-      findSchemeTokens(theme, namesOf("--asd14-syntax-"), { hasPurpose: true }),
+      findSchemeTokens(theme, namesOf("--mtnt-syntax-"), { hasPurpose: true }),
   }[group]()
 
   return (

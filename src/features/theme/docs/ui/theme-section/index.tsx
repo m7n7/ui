@@ -1,4 +1,4 @@
-import { Heading, Swatch, Table } from "@asd14/ui"
+import { Heading, Swatch, Table } from "@mtnt/ui"
 import { useMemo } from "react"
 import type { FC, ReactNode } from "react"
 
@@ -47,7 +47,7 @@ const ThemeSection: FC<ThemeSectionProps> = ({ source }) => {
 
   const slot = (name: string) => (
     <span className="inline-flex gap-1">
-      <Swatch color={`var(--asd14-${name})`} />
+      <Swatch color={`var(--mtnt-${name})`} />
       <code>{palette.get(name)}</code>
     </span>
   )

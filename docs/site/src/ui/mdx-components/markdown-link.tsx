@@ -1,4 +1,4 @@
-import { Link } from "@asd14/ui"
+import { Link } from "@mtnt/ui"
 import type { ComponentPropsWithoutRef, FC } from "react"
 import { Link as RouterLink } from "react-router"
 

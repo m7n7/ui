@@ -36,7 +36,7 @@ import {
   KeyboardProvider,
   useKeyboard,
   useKeyboardShortcuts,
-} from "@asd14/ui"
+} from "@mtnt/ui"
 
 <KeyboardProvider areLayersVisible={isDebug}>
   <App />
@@ -207,7 +207,7 @@ The regions, with `areLayersVisible` on:
     clips, eg. with `overflow: hidden`, clips what its children draw outside its
     edge, but not its outline
   - A region without a box, eg. `display: contents`, shows neither
-- `data-asd14-keyboard-layers-visible` on an element outlines the layers inside
+- `data-mtnt-keyboard-layers-visible` on an element outlines the layers inside
   it only, eg. one example on a page
 
 ## Docs

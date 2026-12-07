@@ -1,4 +1,4 @@
-import { Field, PasswordInput } from "@asd14/ui"
+import { Field, PasswordInput } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Disabled: FC = () => (

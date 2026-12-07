@@ -1,4 +1,4 @@
-import { useDragGesture } from "@asd14/ui/hooks"
+import { useDragGesture } from "@mtnt/ui/hooks"
 import { useState } from "react"
 import type { FC } from "react"
 

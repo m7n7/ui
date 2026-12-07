@@ -46,7 +46,7 @@ type FieldGroupProps = {
  * with a legend is a `role="group"` named by it, as a `<fieldset>` is.
  *
  * @example
- * import { Field, FieldGroup, TextInput } from "@asd14/ui"
+ * import { Field, FieldGroup, TextInput } from "@mtnt/ui"
  *
  * <FieldGroup legend="Address" orientation="horizontal">
  *   <Field label="Street">
@@ -107,7 +107,7 @@ const FieldGroup: FC<FieldGroupProps> = ({
   )
 }
 
-FieldGroup.displayName = "ASD14FieldGroup"
+FieldGroup.displayName = "MTNTFieldGroup"
 
 export { FieldGroup }
 export type { FieldGroupProps }

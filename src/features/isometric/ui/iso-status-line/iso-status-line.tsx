@@ -1,7 +1,7 @@
 import type { FC } from "react"
 
 import css from "./iso-status-line.module.css"
-import { ResetIcon } from "../../../../components/icon/ui/asd14/reset-icon.js"
+import { ResetIcon } from "../../../../components/icon/ui/mtnt/reset-icon.js"
 import { GearIcon } from "../../../../components/icon/ui/octicons/gear-icon.js"
 import { QuestionIcon } from "../../../../components/icon/ui/octicons/question-icon.js"
 import { TerminalIcon } from "../../../../components/icon/ui/octicons/terminal-icon.js"
@@ -146,7 +146,7 @@ const IsoStatusLine: FC<IsoStatusLineProps> = ({
   )
 }
 
-IsoStatusLine.displayName = "ASD14IsoStatusLine"
+IsoStatusLine.displayName = "MTNTIsoStatusLine"
 
 export { IsoStatusLine }
 export type { IsoStatusLineProps }

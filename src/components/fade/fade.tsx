@@ -9,7 +9,7 @@ type FadeProps = {
   children?: ReactNode
   /**
    * The role color the fade starts from, at the bottom row. Without it, the
-   * fade starts from `--asd14-fade-bg`, which a parent sets to its own fill,
+   * fade starts from `--mtnt-fade-bg`, which a parent sets to its own fill,
    * else from the page's
    */
   tone?: Tone
@@ -51,7 +51,7 @@ const Fade: FC<FadeProps> = ({ children, tone, className }) => (
   </div>
 )
 
-Fade.displayName = "ASD14Fade"
+Fade.displayName = "MTNTFade"
 
 export { Fade }
 export type { FadeProps }

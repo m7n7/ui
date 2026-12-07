@@ -1,4 +1,4 @@
-import { Spinner } from "@asd14/ui"
+import { Spinner } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Sizes: FC = () => (

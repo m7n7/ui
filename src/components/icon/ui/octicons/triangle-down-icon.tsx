@@ -17,6 +17,6 @@ const TriangleDownIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-TriangleDownIcon.displayName = "ASD14TriangleDownIcon"
+TriangleDownIcon.displayName = "MTNTTriangleDownIcon"
 
 export { TriangleDownIcon }

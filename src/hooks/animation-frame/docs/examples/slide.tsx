@@ -1,5 +1,5 @@
-import { Button } from "@asd14/ui"
-import { useAnimationFrame } from "@asd14/ui/hooks"
+import { Button } from "@mtnt/ui"
+import { useAnimationFrame } from "@mtnt/ui/hooks"
 import { useCallback, useReducer } from "react"
 import type { FC } from "react"
 
@@ -74,14 +74,14 @@ const Slide: FC = () => {
       <div
         className="bg-secondary"
         // eslint-disable-next-line react/forbid-dom-props -- a track of whole cells
-        style={{ width: "calc(24 * var(--asd14-unit-column))" }}>
+        style={{ width: "calc(24 * var(--mtnt-unit-column))" }}>
         <div
           className="bg-info"
           // eslint-disable-next-line react/forbid-dom-props -- the block's place follows the state, known at render
           style={{
-            width: "calc(2 * var(--asd14-unit-column))",
-            height: "var(--asd14-unit-row)",
-            translate: `calc(${state.column} * var(--asd14-unit-column)) 0`,
+            width: "calc(2 * var(--mtnt-unit-column))",
+            height: "var(--mtnt-unit-row)",
+            translate: `calc(${state.column} * var(--mtnt-unit-column)) 0`,
           }}
         />
       </div>

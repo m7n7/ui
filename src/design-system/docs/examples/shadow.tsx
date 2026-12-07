@@ -1,4 +1,4 @@
-import { Button, Callout } from "@asd14/ui"
+import { Button, Callout } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Shadow: FC = () => (

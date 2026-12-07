@@ -1,4 +1,4 @@
-import { useLocalState } from "@asd14/ui/hooks"
+import { useLocalState } from "@mtnt/ui/hooks"
 
 // Outside the hook, so `useLocalState` parses only a new stored value
 const LAYERS_PROPS = {
@@ -17,6 +17,6 @@ const LAYERS_PROPS = {
  * <KeyboardProvider areLayersVisible={areLayersShown}>…</KeyboardProvider>
  */
 const useAreLayersShown = () =>
-  useLocalState("asd14-sandbox-keyboard-layers", LAYERS_PROPS)
+  useLocalState("mtnt-sandbox-keyboard-layers", LAYERS_PROPS)
 
 export { useAreLayersShown }

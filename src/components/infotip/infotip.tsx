@@ -63,7 +63,7 @@ const Infotip: FC<InfotipProps> = ({
   )
 }
 
-Infotip.displayName = "ASD14Infotip"
+Infotip.displayName = "MTNTInfotip"
 
 export { Infotip }
 export type { InfotipProps }

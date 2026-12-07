@@ -29,7 +29,7 @@ const EmailInput: FC<EmailInputProps> = props => (
   />
 )
 
-EmailInput.displayName = "ASD14EmailInput"
+EmailInput.displayName = "MTNTEmailInput"
 
 export { EmailInput }
 export type { EmailInputProps }

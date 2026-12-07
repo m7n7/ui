@@ -131,7 +131,7 @@ const NumberInput: FC<NumberInputProps> = ({
   )
 }
 
-NumberInput.displayName = "ASD14NumberInput"
+NumberInput.displayName = "MTNTNumberInput"
 
 export { NumberInput }
 export type { NumberInputProps }

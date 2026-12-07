@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-highlighted`. This module styles
  * them with the tokens
@@ -22,18 +22,18 @@
 
   /* The look of `TextInput`: at least 2 rows on a fill, the text half a row
    below the top. A parent that sets a height stretches the fill, and sets the
-   space above and below the text with `--asd14-combobox-padding-top` and
-   `--asd14-combobox-padding-bottom`. The text stops at the arrow */
+   space above and below the text with `--mtnt-combobox-padding-top` and
+   `--mtnt-combobox-padding-bottom`. The text stops at the arrow */
   .input {
     composes: adorned-input has-end from "../text-input/text-input.module.css";
-    min-height: calc(2 * var(--asd14-unit-row));
+    min-height: calc(2 * var(--mtnt-unit-row));
     padding-top: var(
-      --asd14-combobox-padding-top,
-      calc(var(--asd14-unit-row) / 2)
+      --mtnt-combobox-padding-top,
+      calc(var(--mtnt-unit-row) / 2)
     );
     padding-bottom: var(
-      --asd14-combobox-padding-bottom,
-      calc(var(--asd14-unit-row) / 2)
+      --mtnt-combobox-padding-bottom,
+      calc(var(--mtnt-unit-row) / 2)
     );
   }
 
@@ -46,12 +46,12 @@
    the text */
   .trigger {
     composes: end-button from "../text-input/text-input.module.css";
-    padding: var(--asd14-combobox-padding-top, calc(var(--asd14-unit-row) / 2))
-      0 var(--asd14-combobox-padding-bottom, calc(var(--asd14-unit-row) / 2));
+    padding: var(--mtnt-combobox-padding-top, calc(var(--mtnt-unit-row) / 2)) 0
+      var(--mtnt-combobox-padding-bottom, calc(var(--mtnt-unit-row) / 2));
   }
 
   .trigger[data-popup-open] {
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   /* A layer above the page, as wide as the input at least. `.list` scrolls,
@@ -60,30 +60,30 @@
    The borders take their pixels from the padding, so the popup stays whole
    cells */
   .popup {
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     composes: shadow from global;
     min-width: var(--anchor-width);
-    padding: calc(var(--asd14-unit-row) - var(--asd14-border-width-thin))
-      calc(var(--asd14-unit-column) - var(--asd14-border-width-thin));
-    color: var(--asd14-fg-primary);
-    background-color: var(--asd14-bg-secondary);
-    border: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
-    border-radius: var(--asd14-radius-sm);
+    padding: calc(var(--mtnt-unit-row) - var(--mtnt-border-width-thin))
+      calc(var(--mtnt-unit-column) - var(--mtnt-border-width-thin));
+    color: var(--mtnt-fg-primary);
+    background-color: var(--mtnt-bg-secondary);
+    border: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
+    border-radius: var(--mtnt-radius-sm);
   }
 
   /* Without the border, the popup gives its pixel back to the padding: the
    padding is whole cells, as the size of the popup */
   .popup-borderless {
-    --asd14-shadow-border-width: 0px;
-    padding: var(--asd14-unit-row) var(--asd14-unit-column);
+    --mtnt-shadow-border-width: 0px;
+    padding: var(--mtnt-unit-row) var(--mtnt-unit-column);
     border: 0;
-    border-radius: var(--asd14-surface-radius);
+    border-radius: var(--mtnt-surface-radius);
     /* The surface line, inside the edge */
     /* stylelint-disable-next-line property-disallowed-list */
-    box-shadow: inset 0 0 0 var(--asd14-border-width-thin)
-      var(--asd14-line-surface);
+    box-shadow: inset 0 0 0 var(--mtnt-border-width-thin)
+      var(--mtnt-line-surface);
   }
 
   /* At most 12 rows, and never past the viewport, in whole rows */
@@ -91,31 +91,31 @@
     max-height: round(
       down,
       min(
-        var(--available-height) - 2 * var(--asd14-unit-row),
-        calc(12 * var(--asd14-unit-row))
+        var(--available-height) - 2 * var(--mtnt-unit-row),
+        calc(12 * var(--mtnt-unit-row))
       ),
-      var(--asd14-unit-row)
+      var(--mtnt-unit-row)
     );
     overflow-y: auto;
   }
 
   /* An empty row between two groups */
   .group + .group {
-    margin-top: var(--asd14-unit-row);
+    margin-top: var(--mtnt-unit-row);
   }
 
   /* One row, on the column of the item's mark, as `Sidebar` names a group */
   .group-label {
-    padding: 0 var(--asd14-unit-column);
+    padding: 0 var(--mtnt-unit-column);
     text-transform: uppercase;
-    color: var(--asd14-fg-tertiary);
+    color: var(--mtnt-fg-tertiary);
   }
 
   /* One row each. `flex` keeps the mark, the label and the group on that row.
    The label takes the free columns, so the group sits on the right */
   .item {
     display: flex;
-    padding: 0 var(--asd14-unit-column);
+    padding: 0 var(--mtnt-unit-column);
     white-space: pre;
     cursor: default;
   }
@@ -126,8 +126,8 @@
   }
 
   .item[data-highlighted] {
-    background-color: var(--asd14-bg-hover);
-    color: var(--asd14-fg-hover);
+    background-color: var(--mtnt-bg-hover);
+    color: var(--mtnt-fg-hover);
     cursor: pointer;
   }
 
@@ -144,12 +144,12 @@
   }
 
   .item[data-selected] {
-    font-weight: var(--asd14-font-weight-bold);
+    font-weight: var(--mtnt-font-weight-bold);
   }
 
   /* A disabled item stays in the list, dimmed. The user cannot pick it */
   .item[data-disabled] {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
@@ -166,15 +166,15 @@
 
   /* 2 columns after the longest label */
   .item-group {
-    margin-left: calc(2 * var(--asd14-unit-column));
-    font-weight: var(--asd14-font-weight-regular);
-    color: var(--asd14-fg-tertiary);
+    margin-left: calc(2 * var(--mtnt-unit-column));
+    font-weight: var(--mtnt-font-weight-regular);
+    color: var(--mtnt-fg-tertiary);
   }
 
   /* One row, on the column of the item's label */
   .empty {
-    padding: 0 calc(3 * var(--asd14-unit-column));
-    color: var(--asd14-fg-tertiary);
+    padding: 0 calc(3 * var(--mtnt-unit-column));
+    color: var(--mtnt-fg-tertiary);
   }
 
   /* Base UI keeps `Empty` mounted, with no text while items match */

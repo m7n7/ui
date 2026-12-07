@@ -1,9 +1,9 @@
-import { CopyButton } from "@asd14/ui"
+import { CopyButton } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Labels: FC = () => (
   <CopyButton
-    text="npm i @asd14/ui"
+    text="npm i @mtnt/ui"
     labels={{ copy: "Kopiëren", copied: "Gekopieerd" }}
   />
 )

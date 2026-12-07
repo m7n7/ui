@@ -1,4 +1,4 @@
-import type { GridStyle } from "@asd14/ui"
+import type { GridStyle } from "@mtnt/ui"
 import { createContext } from "react"
 
 type Settings = {

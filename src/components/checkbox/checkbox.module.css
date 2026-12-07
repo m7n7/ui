@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /**
  * Base UI sets the state attributes, eg. `data-disabled`. This module styles
  * them with the tokens
@@ -11,30 +11,30 @@
   .base {
     display: inline-flex;
     align-items: center;
-    gap: var(--asd14-unit-row) var(--asd14-unit-column);
-    font-family: var(--asd14-font-mono);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
+    gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
     cursor: pointer;
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   .base > :where(*) {
     /* As gap-N: the gap spaces the children, see decisions/11 */
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* 3 columns by 1 row, drawn with glyphs, as a plain checkbox draws them:
    `[`, the indicator, `■`, and `]`, all in the code font, see
    forms.css. `/ ""` keeps the glyphs out of the name screen readers read */
   .box {
-    font-family: var(--asd14-font-mono-plain);
+    font-family: var(--mtnt-font-mono-plain);
     display: inline-grid;
-    grid-template-columns: repeat(3, var(--asd14-unit-column));
+    grid-template-columns: repeat(3, var(--mtnt-unit-column));
     flex-shrink: 0;
-    height: var(--asd14-unit-row);
-    color: var(--asd14-fg-tertiary);
+    height: var(--mtnt-unit-row);
+    color: var(--mtnt-fg-tertiary);
   }
 
   .box::before {
@@ -47,16 +47,16 @@
   }
 
   .base:hover .box:not([data-disabled]) {
-    color: var(--asd14-fg-secondary);
+    color: var(--mtnt-fg-secondary);
   }
 
   .box:focus-visible {
-    outline: var(--asd14-focus-ring);
+    outline: var(--mtnt-focus-ring);
   }
 
   .indicator {
     grid-column: 2;
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   .indicator::before {
@@ -66,13 +66,13 @@
   /* === DISABLED === */
 
   .base:has(.box[data-disabled]) {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
     cursor: not-allowed;
   }
 
   .box[data-disabled],
   .box[data-disabled] .indicator {
-    color: var(--asd14-fg-muted);
+    color: var(--mtnt-fg-muted);
   }
 
   /* === GROUP === */

@@ -1,4 +1,4 @@
-import { useWheelGesture } from "@asd14/ui/hooks"
+import { useWheelGesture } from "@mtnt/ui/hooks"
 import { useState } from "react"
 import type { FC } from "react"
 

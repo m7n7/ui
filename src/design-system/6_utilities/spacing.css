@@ -1,6 +1,6 @@
 /* Spacing: gaps, stacks, padding and margins, in whole cells */
 
-@scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
+@scope ([data-mtnt-color-scheme]) to ([data-mtnt-boundary]) {
   /*
    * The number counts cells of the grid: rows on the vertical axis, columns
    * on the horizontal one. `p-1` pads 16px above and below, 8px left and
@@ -13,47 +13,47 @@
   /* Gap. The gap is the only space between the children: it sets their
      space before and after to 0, see system.css */
   .gap-1 {
-    --asd14-gap-column: var(--asd14-unit-column);
-    gap: var(--asd14-unit-row) var(--asd14-gap-column);
+    --mtnt-gap-column: var(--mtnt-unit-column);
+    gap: var(--mtnt-unit-row) var(--mtnt-gap-column);
   }
   .gap-2 {
-    --asd14-gap-column: calc(2 * var(--asd14-unit-column));
-    gap: calc(2 * var(--asd14-unit-row)) var(--asd14-gap-column);
+    --mtnt-gap-column: calc(2 * var(--mtnt-unit-column));
+    gap: calc(2 * var(--mtnt-unit-row)) var(--mtnt-gap-column);
   }
   .gap-3 {
-    --asd14-gap-column: calc(3 * var(--asd14-unit-column));
-    gap: calc(3 * var(--asd14-unit-row)) var(--asd14-gap-column);
+    --mtnt-gap-column: calc(3 * var(--mtnt-unit-column));
+    gap: calc(3 * var(--mtnt-unit-row)) var(--mtnt-gap-column);
   }
   .gap-4 {
-    --asd14-gap-column: calc(4 * var(--asd14-unit-column));
-    gap: calc(4 * var(--asd14-unit-row)) var(--asd14-gap-column);
+    --mtnt-gap-column: calc(4 * var(--mtnt-unit-column));
+    gap: calc(4 * var(--mtnt-unit-row)) var(--mtnt-gap-column);
   }
   :is(.gap-1, .gap-2, .gap-3, .gap-4) > :where(*) {
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
   }
 
   /* Stack. N rows between the children, in the block flow. `:where()`
      keeps the specificity of one class, so a child's own `mt-*` or `mb-*`,
      below, wins */
   .stack-1 > :where(*) {
-    --asd14-space-before: 0;
-    --asd14-space-after: var(--asd14-unit-row);
+    --mtnt-space-before: 0;
+    --mtnt-space-after: var(--mtnt-unit-row);
   }
   .stack-2 > :where(*) {
-    --asd14-space-before: 0;
-    --asd14-space-after: calc(2 * var(--asd14-unit-row));
+    --mtnt-space-before: 0;
+    --mtnt-space-after: calc(2 * var(--mtnt-unit-row));
   }
   .stack-3 > :where(*) {
-    --asd14-space-before: 0;
-    --asd14-space-after: calc(3 * var(--asd14-unit-row));
+    --mtnt-space-before: 0;
+    --mtnt-space-after: calc(3 * var(--mtnt-unit-row));
   }
   .stack-4 > :where(*) {
-    --asd14-space-before: 0;
-    --asd14-space-after: calc(4 * var(--asd14-unit-row));
+    --mtnt-space-before: 0;
+    --mtnt-space-after: calc(4 * var(--mtnt-unit-row));
   }
   :is(.stack-1, .stack-2, .stack-3, .stack-4) > :where(:last-child) {
-    --asd14-space-after: 0;
+    --mtnt-space-after: 0;
   }
 
   /* Padding */
@@ -61,16 +61,16 @@
     padding: 0;
   }
   .p-1 {
-    padding: var(--asd14-unit-row) var(--asd14-unit-column);
+    padding: var(--mtnt-unit-row) var(--mtnt-unit-column);
   }
   .p-2 {
-    padding: calc(2 * var(--asd14-unit-row)) calc(2 * var(--asd14-unit-column));
+    padding: calc(2 * var(--mtnt-unit-row)) calc(2 * var(--mtnt-unit-column));
   }
   .p-3 {
-    padding: calc(3 * var(--asd14-unit-row)) calc(3 * var(--asd14-unit-column));
+    padding: calc(3 * var(--mtnt-unit-row)) calc(3 * var(--mtnt-unit-column));
   }
   .p-4 {
-    padding: calc(4 * var(--asd14-unit-row)) calc(4 * var(--asd14-unit-column));
+    padding: calc(4 * var(--mtnt-unit-row)) calc(4 * var(--mtnt-unit-column));
   }
 
   .px-0 {
@@ -78,20 +78,20 @@
     padding-right: 0;
   }
   .px-1 {
-    padding-left: var(--asd14-unit-column);
-    padding-right: var(--asd14-unit-column);
+    padding-left: var(--mtnt-unit-column);
+    padding-right: var(--mtnt-unit-column);
   }
   .px-2 {
-    padding-left: calc(2 * var(--asd14-unit-column));
-    padding-right: calc(2 * var(--asd14-unit-column));
+    padding-left: calc(2 * var(--mtnt-unit-column));
+    padding-right: calc(2 * var(--mtnt-unit-column));
   }
   .px-3 {
-    padding-left: calc(3 * var(--asd14-unit-column));
-    padding-right: calc(3 * var(--asd14-unit-column));
+    padding-left: calc(3 * var(--mtnt-unit-column));
+    padding-right: calc(3 * var(--mtnt-unit-column));
   }
   .px-4 {
-    padding-left: calc(4 * var(--asd14-unit-column));
-    padding-right: calc(4 * var(--asd14-unit-column));
+    padding-left: calc(4 * var(--mtnt-unit-column));
+    padding-right: calc(4 * var(--mtnt-unit-column));
   }
 
   .py-0 {
@@ -99,111 +99,111 @@
     padding-bottom: 0;
   }
   .py-1 {
-    padding-top: var(--asd14-unit-row);
-    padding-bottom: var(--asd14-unit-row);
+    padding-top: var(--mtnt-unit-row);
+    padding-bottom: var(--mtnt-unit-row);
   }
   .py-2 {
-    padding-top: calc(2 * var(--asd14-unit-row));
-    padding-bottom: calc(2 * var(--asd14-unit-row));
+    padding-top: calc(2 * var(--mtnt-unit-row));
+    padding-bottom: calc(2 * var(--mtnt-unit-row));
   }
   .py-3 {
-    padding-top: calc(3 * var(--asd14-unit-row));
-    padding-bottom: calc(3 * var(--asd14-unit-row));
+    padding-top: calc(3 * var(--mtnt-unit-row));
+    padding-bottom: calc(3 * var(--mtnt-unit-row));
   }
   .py-4 {
-    padding-top: calc(4 * var(--asd14-unit-row));
-    padding-bottom: calc(4 * var(--asd14-unit-row));
+    padding-top: calc(4 * var(--mtnt-unit-row));
+    padding-bottom: calc(4 * var(--mtnt-unit-row));
   }
 
   /* Margin. In the block axis, a class sets the space before or after the
      element, see system.css. In the inline axis, it sets the margin */
   .m-0 {
-    --asd14-space-before: 0;
-    --asd14-space-after: 0;
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
     margin-inline: 0;
   }
   .m-1 {
-    --asd14-space-before: var(--asd14-unit-row);
-    --asd14-space-after: var(--asd14-unit-row);
-    margin-inline: var(--asd14-unit-column);
+    --mtnt-space-before: var(--mtnt-unit-row);
+    --mtnt-space-after: var(--mtnt-unit-row);
+    margin-inline: var(--mtnt-unit-column);
   }
   .m-2 {
-    --asd14-space-before: calc(2 * var(--asd14-unit-row));
-    --asd14-space-after: calc(2 * var(--asd14-unit-row));
-    margin-inline: calc(2 * var(--asd14-unit-column));
+    --mtnt-space-before: calc(2 * var(--mtnt-unit-row));
+    --mtnt-space-after: calc(2 * var(--mtnt-unit-row));
+    margin-inline: calc(2 * var(--mtnt-unit-column));
   }
   .m-3 {
-    --asd14-space-before: calc(3 * var(--asd14-unit-row));
-    --asd14-space-after: calc(3 * var(--asd14-unit-row));
-    margin-inline: calc(3 * var(--asd14-unit-column));
+    --mtnt-space-before: calc(3 * var(--mtnt-unit-row));
+    --mtnt-space-after: calc(3 * var(--mtnt-unit-row));
+    margin-inline: calc(3 * var(--mtnt-unit-column));
   }
   .m-4 {
-    --asd14-space-before: calc(4 * var(--asd14-unit-row));
-    --asd14-space-after: calc(4 * var(--asd14-unit-row));
-    margin-inline: calc(4 * var(--asd14-unit-column));
+    --mtnt-space-before: calc(4 * var(--mtnt-unit-row));
+    --mtnt-space-after: calc(4 * var(--mtnt-unit-row));
+    margin-inline: calc(4 * var(--mtnt-unit-column));
   }
   .m-auto {
-    --asd14-space-before: auto;
-    --asd14-space-after: auto;
+    --mtnt-space-before: auto;
+    --mtnt-space-after: auto;
     margin-inline: auto;
   }
 
   .mx-1 {
-    margin-inline: var(--asd14-unit-column);
+    margin-inline: var(--mtnt-unit-column);
   }
   .mx-2 {
-    margin-inline: calc(2 * var(--asd14-unit-column));
+    margin-inline: calc(2 * var(--mtnt-unit-column));
   }
   .mx-3 {
-    margin-inline: calc(3 * var(--asd14-unit-column));
+    margin-inline: calc(3 * var(--mtnt-unit-column));
   }
   .mx-4 {
-    margin-inline: calc(4 * var(--asd14-unit-column));
+    margin-inline: calc(4 * var(--mtnt-unit-column));
   }
   .mx-auto {
     margin-inline: auto;
   }
 
   .my-1 {
-    --asd14-space-before: var(--asd14-unit-row);
-    --asd14-space-after: var(--asd14-unit-row);
+    --mtnt-space-before: var(--mtnt-unit-row);
+    --mtnt-space-after: var(--mtnt-unit-row);
   }
   .my-2 {
-    --asd14-space-before: calc(2 * var(--asd14-unit-row));
-    --asd14-space-after: calc(2 * var(--asd14-unit-row));
+    --mtnt-space-before: calc(2 * var(--mtnt-unit-row));
+    --mtnt-space-after: calc(2 * var(--mtnt-unit-row));
   }
   .my-3 {
-    --asd14-space-before: calc(3 * var(--asd14-unit-row));
-    --asd14-space-after: calc(3 * var(--asd14-unit-row));
+    --mtnt-space-before: calc(3 * var(--mtnt-unit-row));
+    --mtnt-space-after: calc(3 * var(--mtnt-unit-row));
   }
   .my-4 {
-    --asd14-space-before: calc(4 * var(--asd14-unit-row));
-    --asd14-space-after: calc(4 * var(--asd14-unit-row));
+    --mtnt-space-before: calc(4 * var(--mtnt-unit-row));
+    --mtnt-space-after: calc(4 * var(--mtnt-unit-row));
   }
 
   .mt-1 {
-    --asd14-space-before: var(--asd14-unit-row);
+    --mtnt-space-before: var(--mtnt-unit-row);
   }
   .mt-2 {
-    --asd14-space-before: calc(2 * var(--asd14-unit-row));
+    --mtnt-space-before: calc(2 * var(--mtnt-unit-row));
   }
   .mt-3 {
-    --asd14-space-before: calc(3 * var(--asd14-unit-row));
+    --mtnt-space-before: calc(3 * var(--mtnt-unit-row));
   }
   .mt-4 {
-    --asd14-space-before: calc(4 * var(--asd14-unit-row));
+    --mtnt-space-before: calc(4 * var(--mtnt-unit-row));
   }
 
   .mb-1 {
-    --asd14-space-after: var(--asd14-unit-row);
+    --mtnt-space-after: var(--mtnt-unit-row);
   }
   .mb-2 {
-    --asd14-space-after: calc(2 * var(--asd14-unit-row));
+    --mtnt-space-after: calc(2 * var(--mtnt-unit-row));
   }
   .mb-3 {
-    --asd14-space-after: calc(3 * var(--asd14-unit-row));
+    --mtnt-space-after: calc(3 * var(--mtnt-unit-row));
   }
   .mb-4 {
-    --asd14-space-after: calc(4 * var(--asd14-unit-row));
+    --mtnt-space-after: calc(4 * var(--mtnt-unit-row));
   }
 }

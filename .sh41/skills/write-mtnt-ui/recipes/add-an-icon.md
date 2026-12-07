@@ -42,7 +42,7 @@ const CopyIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-CopyIcon.displayName = "ASD14CopyIcon"
+CopyIcon.displayName = "MTNTCopyIcon"
 
 export { CopyIcon }
 ```

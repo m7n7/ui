@@ -90,7 +90,7 @@ const Tree: FC<TreeProps> = ({ items, className }) => (
   </ul>
 )
 
-Tree.displayName = "ASD14Tree"
+Tree.displayName = "MTNTTree"
 
 export { Tree }
 export type { TreeProps, TreeItem }

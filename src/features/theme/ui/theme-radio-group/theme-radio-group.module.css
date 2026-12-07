@@ -1,15 +1,15 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* An option: its swatches, then its name. The swatches come first, so they
      line up whatever the length of the names */
   .option {
     display: inline-flex;
-    gap: var(--asd14-unit-column);
+    gap: var(--mtnt-unit-column);
   }
 
-  /* The swatches carry `data-asd14-color-scheme`, which paints a background,
+  /* The swatches carry `data-mtnt-color-scheme`, which paints a background,
      a font and a color in the html-elements layer. The swatches need none */
   .swatches {
     display: inline-flex;

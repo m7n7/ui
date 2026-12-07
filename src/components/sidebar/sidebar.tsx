@@ -55,7 +55,7 @@ const Sidebar: FC<SidebarProps> = ({
   </aside>
 )
 
-Sidebar.displayName = "ASD14Sidebar"
+Sidebar.displayName = "MTNTSidebar"
 
 /**
  * Top of the sidebar, eg. the app name.
@@ -64,7 +64,7 @@ const SidebarHeader: FC<SidebarPartProps> = ({ children, className }) => (
   <div className={cn(css["header"], className)}>{children}</div>
 )
 
-SidebarHeader.displayName = "ASD14SidebarHeader"
+SidebarHeader.displayName = "MTNTSidebarHeader"
 
 /**
  * Middle of the sidebar, the navigation landmark. It scrolls when the groups
@@ -74,7 +74,7 @@ const SidebarContent: FC<SidebarPartProps> = ({ children, className }) => (
   <nav className={cn(css["content"], className)}>{children}</nav>
 )
 
-SidebarContent.displayName = "ASD14SidebarContent"
+SidebarContent.displayName = "MTNTSidebarContent"
 
 /**
  * Bottom of the sidebar, eg. settings or the color scheme switch.
@@ -83,7 +83,7 @@ const SidebarFooter: FC<SidebarPartProps> = ({ children, className }) => (
   <div className={cn(css["footer"], className)}>{children}</div>
 )
 
-SidebarFooter.displayName = "ASD14SidebarFooter"
+SidebarFooter.displayName = "MTNTSidebarFooter"
 
 /**
  * A labeled section of the sidebar content.
@@ -92,25 +92,25 @@ const SidebarGroup: FC<SidebarPartProps> = ({ children, className }) => (
   <section className={cn(css["group"], className)}>{children}</section>
 )
 
-SidebarGroup.displayName = "ASD14SidebarGroup"
+SidebarGroup.displayName = "MTNTSidebarGroup"
 
 const SidebarGroupLabel: FC<SidebarPartProps> = ({ children, className }) => (
   <h2 className={cn(css["group-label"], className)}>{children}</h2>
 )
 
-SidebarGroupLabel.displayName = "ASD14SidebarGroupLabel"
+SidebarGroupLabel.displayName = "MTNTSidebarGroupLabel"
 
 const SidebarMenu: FC<SidebarPartProps> = ({ children, className }) => (
   <ul className={cn(css["menu"], className)}>{children}</ul>
 )
 
-SidebarMenu.displayName = "ASD14SidebarMenu"
+SidebarMenu.displayName = "MTNTSidebarMenu"
 
 const SidebarMenuItem: FC<SidebarPartProps> = ({ children, className }) => (
   <li className={cn(css["menu-item"], className)}>{children}</li>
 )
 
-SidebarMenuItem.displayName = "ASD14SidebarMenuItem"
+SidebarMenuItem.displayName = "MTNTSidebarMenuItem"
 
 type SidebarMenuButtonProps = Omit<ButtonProps, "variant" | "size"> & {
   /** Mark the item of the current page */
@@ -141,7 +141,7 @@ const SidebarMenuButton: FC<SidebarMenuButtonProps> = ({
   />
 )
 
-SidebarMenuButton.displayName = "ASD14SidebarMenuButton"
+SidebarMenuButton.displayName = "MTNTSidebarMenuButton"
 
 export {
   Sidebar,

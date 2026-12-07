@@ -6,21 +6,21 @@
 .grid {
   composes: font-mono from global;
   display: grid;
-  gap: var(--asd14-unit-row) var(--asd14-unit-column);
+  gap: var(--mtnt-unit-row) var(--mtnt-unit-column);
   align-items: start;
 }
 
 .grid[data-kind="sizes"] {
   grid-template-columns:
-    calc(14 * var(--asd14-unit-column))
-    repeat(2, calc(13 * var(--asd14-unit-column)))
-    calc(16 * var(--asd14-unit-column));
+    calc(14 * var(--mtnt-unit-column))
+    repeat(2, calc(13 * var(--mtnt-unit-column)))
+    calc(16 * var(--mtnt-unit-column));
 }
 
 .grid[data-kind="states"] {
   grid-template-columns:
-    calc(14 * var(--asd14-unit-column))
-    repeat(3, calc(13 * var(--asd14-unit-column)));
+    calc(14 * var(--mtnt-unit-column))
+    repeat(3, calc(13 * var(--mtnt-unit-column)));
 }
 
 .head {
@@ -31,5 +31,5 @@
 .name {
   display: flex;
   align-items: center;
-  height: calc(2 * var(--asd14-unit-row));
+  height: calc(2 * var(--mtnt-unit-row));
 }

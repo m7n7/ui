@@ -5,14 +5,14 @@ const SCHEMES = ["dark", "light"] as const
 
 /**
  * What a token points to in each scheme: a palette name, eg.
- * `--asd14-light-red`, or a literal, eg. a hex.
+ * `--mtnt-light-red`, or a literal, eg. a hex.
  */
 type SchemeToken = { name: string; purpose?: string } & Record<
   (typeof SCHEMES)[number],
   string | undefined
 >
 
-// The name inside a plain `var(<name>)`, eg. "--asd14-light-red", or the value
+// The name inside a plain `var(<name>)`, eg. "--mtnt-light-red", or the value
 const findVariableName = (value: string | undefined): string | undefined =>
   value === undefined
     ? undefined
@@ -27,10 +27,10 @@ const findSchemeValue = (
   name: string
 ): string | undefined => {
   for (const selector of [
-    `[data-asd14-theme="${theme}"][data-asd14-color-scheme="${scheme}"]`,
-    `[data-asd14-theme="${theme}"]`,
-    `[data-asd14-color-scheme="${scheme}"]`,
-    "[data-asd14-color-scheme]",
+    `[data-mtnt-theme="${theme}"][data-mtnt-color-scheme="${scheme}"]`,
+    `[data-mtnt-theme="${theme}"]`,
+    `[data-mtnt-color-scheme="${scheme}"]`,
+    "[data-mtnt-color-scheme]",
   ]) {
     const value = findDeclaredValue(selector, name)
 
@@ -44,8 +44,8 @@ const findSchemeValue = (
  * Find what each token points to in the dark and the light scheme of a theme.
  *
  * @example
- * findSchemeTokens("gruvbox", ["--asd14-color-accent"], { hasPurpose: true })
- * // => [{ name: "--asd14-color-accent", dark: "--asd14-dark-yellow", light: …, purpose: … }]
+ * findSchemeTokens("gruvbox", ["--mtnt-color-accent"], { hasPurpose: true })
+ * // => [{ name: "--mtnt-color-accent", dark: "--mtnt-dark-yellow", light: …, purpose: … }]
  */
 const findSchemeTokens = (
   theme: string,

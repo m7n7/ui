@@ -1,4 +1,4 @@
-import { Button } from "@asd14/ui"
+import { Button } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Disabled: FC = () => (

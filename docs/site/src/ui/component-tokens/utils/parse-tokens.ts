@@ -42,17 +42,17 @@ const findClosingParen = (text: string, start: number): number => {
 }
 
 /**
- * Find each `--asd14-*` token a CSS text declares, with its first value.
+ * Find each `--mtnt-*` token a CSS text declares, with its first value.
  *
  * @example
- * findDeclarations("a { --asd14-x: 1px; }")
- * // => Map { "--asd14-x" => "1px" }
+ * findDeclarations("a { --mtnt-x: 1px; }")
+ * // => Map { "--mtnt-x" => "1px" }
  */
 const findDeclarations = (css: string): Map<string, string> => {
   const text = removeComments(css)
   const declarations = new Map<string, string>()
 
-  for (const match of text.matchAll(/(?<=[{;\s])(--asd14-[\w-]+)\s*:/g)) {
+  for (const match of text.matchAll(/(?<=[{;\s])(--mtnt-[\w-]+)\s*:/g)) {
     if (declarations.has(match[1] ?? "")) {
       continue
     }
@@ -88,30 +88,30 @@ const findDeclarations = (css: string): Map<string, string> => {
 }
 
 /**
- * Find each `--asd14-*` token a CSS text registers with `@property`, eg. a
+ * Find each `--mtnt-*` token a CSS text registers with `@property`, eg. a
  * token that every element reads with a fallback of its own.
  *
  * @example
- * findRegistrations("@property --asd14-x { syntax: \"*\"; inherits: false; }")
- * // => ["--asd14-x"]
+ * findRegistrations("@property --mtnt-x { syntax: \"*\"; inherits: false; }")
+ * // => ["--mtnt-x"]
  */
 const findRegistrations = (css: string): string[] =>
-  [...removeComments(css).matchAll(/@property\s+(--asd14-[\w-]+)/g)].flatMap(
+  [...removeComments(css).matchAll(/@property\s+(--mtnt-[\w-]+)/g)].flatMap(
     match => (match[1] === undefined ? [] : [match[1]])
   )
 
 /**
- * Find each outermost `var(--asd14-*)` call of a CSS text, with its fallback.
+ * Find each outermost `var(--mtnt-*)` call of a CSS text, with its fallback.
  * A call inside a fallback belongs to that fallback.
  *
  * @example
- * findVariableCalls("a { color: var(--asd14-x, var(--asd14-y)); }")
- * // => [{ token: "--asd14-x", fallback: "var(--asd14-y)" }]
+ * findVariableCalls("a { color: var(--mtnt-x, var(--mtnt-y)); }")
+ * // => [{ token: "--mtnt-x", fallback: "var(--mtnt-y)" }]
  */
 const findVariableCalls = (css: string): VariableCall[] => {
   const text = removeComments(css)
   const calls: VariableCall[] = []
-  const pattern = /var\(\s*(--asd14-[\w-]+)\s*([,)])/g
+  const pattern = /var\(\s*(--mtnt-[\w-]+)\s*([,)])/g
 
   for (
     let match = pattern.exec(text);
@@ -141,11 +141,11 @@ const findVariableCalls = (css: string): VariableCall[] => {
 /**
  * Find the file that claims each token: the first of `declarers` that
  * declares it, registers it, or reads it with a fallback, eg. a utility that
- * reads `--asd14-shadow-x` with its own default.
+ * reads `--mtnt-shadow-x` with its own default.
  *
  * @example
- * findClaims({ "system.css": "@property --asd14-x { inherits: false; }" })
- * // => Map { "--asd14-x" => "system.css" }
+ * findClaims({ "system.css": "@property --mtnt-x { inherits: false; }" })
+ * // => Map { "--mtnt-x" => "system.css" }
  */
 const findClaims = (
   declarers: Readonly<Record<string, string>>
@@ -180,12 +180,12 @@ const findClaims = (
  *
  * @example
  * parseTokens(
- *   ["a { margin: var(--asd14-tag-gap, 0); --asd14-space-after: 0; }"],
- *   { "system.css": "@property --asd14-space-after { inherits: false; }" }
+ *   ["a { margin: var(--mtnt-tag-gap, 0); --mtnt-space-after: 0; }"],
+ *   { "system.css": "@property --mtnt-space-after { inherits: false; }" }
  * )
  * // => [
- * //   { token: "--asd14-tag-gap", kind: "Public", file: undefined, value: "0" },
- * //   { token: "--asd14-space-after", kind: "Overrides", file: "system.css", value: "0" },
+ * //   { token: "--mtnt-tag-gap", kind: "Public", file: undefined, value: "0" },
+ * //   { token: "--mtnt-space-after", kind: "Overrides", file: "system.css", value: "0" },
  * // ]
  */
 const parseTokens = (

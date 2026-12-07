@@ -1,4 +1,4 @@
-import { Box, Button } from "@asd14/ui"
+import { Box, Button } from "@mtnt/ui"
 import type { FC } from "react"
 
 const Footer: FC = () => (

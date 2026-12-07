@@ -39,7 +39,7 @@ type OverlayProps = {
  * A layer over its positioned parent that the pointer passes through, with its
  * children at a placement, eg. the numbers over a scene. It has no look of its
  * own: the content brings it. It keeps 1 column and 1 row from the edges, as
- * `--asd14-overlay-inset-x` and `--asd14-overlay-inset-y`.
+ * `--mtnt-overlay-inset-x` and `--mtnt-overlay-inset-y`.
  *
  * @example
  * <div className="relative">
@@ -70,7 +70,7 @@ const Overlay: FC<OverlayProps> = ({
   </div>
 )
 
-Overlay.displayName = "ASD14Overlay"
+Overlay.displayName = "MTNTOverlay"
 
 export { Overlay }
 export type { OverlayPlacement, OverlayProps }

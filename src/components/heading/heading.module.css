@@ -1,12 +1,12 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* The plain `h1`, `h2` and `h3` set the font, the size, the case and the
      space, see elements.css. This module adds the color, and the rule under
      the text, which the plain `h2` draws only without a class */
   .base {
-    color: var(--asd14-fg-primary);
+    color: var(--mtnt-fg-primary);
   }
 
   /*
@@ -20,19 +20,19 @@
     content: "════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════" /
       "";
     display: block;
-    width: round(down, 100%, var(--asd14-unit-column));
-    height: var(--asd14-unit-row);
+    width: round(down, 100%, var(--mtnt-unit-column));
+    height: var(--mtnt-unit-row);
     overflow: hidden;
     /* The long text adds nothing to the width of the parent */
     contain: inline-size;
     white-space: nowrap;
-    font-family: var(--asd14-font-mono);
+    font-family: var(--mtnt-font-mono);
     /* stylelint-disable-next-line property-disallowed-list -- the code font's
        spacing, not the heading font's */
-    letter-spacing: var(--asd14-font-mono-spacing);
-    font-size: var(--asd14-font-size-mono);
-    line-height: var(--asd14-unit-row);
-    font-weight: var(--asd14-font-weight-regular);
+    letter-spacing: var(--mtnt-font-mono-spacing);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    font-weight: var(--mtnt-font-weight-regular);
   }
 
   .level-2:not(.has-rule)::after {

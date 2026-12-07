@@ -17,6 +17,6 @@ const StopIcon: FC<OcticonProps> = props => (
   </Icon>
 )
 
-StopIcon.displayName = "ASD14StopIcon"
+StopIcon.displayName = "MTNTStopIcon"
 
 export { StopIcon }

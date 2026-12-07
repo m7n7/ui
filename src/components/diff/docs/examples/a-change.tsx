@@ -1,4 +1,4 @@
-import { Diff } from "@asd14/ui"
+import { Diff } from "@mtnt/ui"
 import type { FC } from "react"
 
 const AChange: FC = () => (

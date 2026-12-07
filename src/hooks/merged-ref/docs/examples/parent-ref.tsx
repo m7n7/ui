@@ -1,5 +1,5 @@
-import { Button, TextInput } from "@asd14/ui"
-import { useMergedRef } from "@asd14/ui/hooks"
+import { Button, TextInput } from "@mtnt/ui"
+import { useMergedRef } from "@mtnt/ui/hooks"
 import { useRef } from "react"
 import type { FC, Ref } from "react"
 

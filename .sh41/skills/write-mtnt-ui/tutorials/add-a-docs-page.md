@@ -134,7 +134,7 @@ const META = {
 - Write each example in its own file in `examples/`, and import it twice: the
   component for the View tab, and its text with `?raw` for the Code tab
 - Write every example so it renders when pasted into an app that set up the kit:
-  only the kit's names, imported from `@asd14/ui` or `@asd14/ui/hooks`
+  only the kit's names, imported from `@mtnt/ui` or `@mtnt/ui/hooks`
 - In each section, link the members it teaches with `TSTypeLinks`, not every
   member its example sets. Put the line above its `Example`, or under its
   heading when it shows only a code block. Its line, eg.

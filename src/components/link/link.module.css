@@ -1,17 +1,17 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* A bare `a`, as in elements.css, in the tone's color: underlined, with the
      colors reversed on hover. a `tone-*` class sets the tone */
   .variant-text {
-    color: var(--asd14-tone);
+    color: var(--mtnt-tone);
     text-decoration-line: underline;
   }
 
   .variant-text:hover {
-    color: var(--asd14-on-tone);
-    background-color: var(--asd14-tone);
+    color: var(--mtnt-on-tone);
+    background-color: var(--mtnt-tone);
   }
 
   /* The looks of a button, from Button's module */

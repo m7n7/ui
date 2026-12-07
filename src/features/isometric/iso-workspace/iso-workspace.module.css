@@ -1,7 +1,7 @@
 /* Sets the order of the kit's layers, when this file loads first */
-@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
-@layer asd14.components {
+@layer mtnt.components {
   /* Fills its parent's width, 24 rows tall: the scene, then the status
      line's row. The drawer slides over it, so it clips what slides out.
      `clip`, not `hidden`: a hidden box still scrolls to show a focused
@@ -13,12 +13,12 @@
        scrolls in it, and does not push the status line out */
     grid-template-rows: minmax(0, 1fr) auto;
     width: 100%;
-    height: calc(24 * var(--asd14-unit-row));
+    height: calc(24 * var(--mtnt-unit-row));
     overflow: clip;
   }
 }
 
-@layer asd14.children {
+@layer mtnt.children {
   /* The scene fills the rows the status line leaves. The keys and the debug overlay share its cell */
   .scene {
     grid-area: 1 / 1;
