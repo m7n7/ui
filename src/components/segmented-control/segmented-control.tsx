@@ -6,10 +6,11 @@ import type { ChangeEvent, ReactNode } from "react"
 
 import css from "./segmented-control.module.css"
 import { cn } from "../../utils/cn.js"
+import { Tooltip } from "../tooltip/tooltip.js"
 
 type SegmentedControlOption<T extends string> = {
   value: T
-  /** Name of the option for screen readers and the hover title */
+  /** Name of the option for screen readers, and its tooltip when it shows an icon */
   label: string
   /** The control shows it in place of the label, eg. an icon */
   icon?: ReactNode
@@ -100,11 +101,8 @@ const SegmentedControl: SegmentedControlUI = ({
           aria-hidden="true"
         />
       )}
-      {options.map(option => (
-        <label
-          key={option.value}
-          className={css["option"]}
-          title={option.label}>
+      {options.map(option => {
+        const radio = (
           <input
             className={css["input"]}
             type="radio"
@@ -114,9 +112,21 @@ const SegmentedControl: SegmentedControlUI = ({
             aria-label={option.label}
             onChange={handleChange}
           />
-          <span aria-hidden="true">{option.icon ?? option.label}</span>
-        </label>
-      ))}
+        )
+
+        // An icon hides the label, so a tooltip shows it. It wraps the radio,
+        // which covers the segment and takes the focus
+        return (
+          <label key={option.value} className={css["option"]}>
+            {option.icon === undefined ? (
+              radio
+            ) : (
+              <Tooltip content={option.label}>{radio}</Tooltip>
+            )}
+            <span aria-hidden="true">{option.icon ?? option.label}</span>
+          </label>
+        )
+      })}
     </div>
   )
 }
