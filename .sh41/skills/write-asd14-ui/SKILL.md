@@ -181,8 +181,13 @@ docs/site/src/
   Box's `hasBorder` or GridBox's `hasGrid`
 - Name a module-level constant in caps, eg. `THEMES`, `LINK_LABELS` or `GLYPHS`.
   The keys inside it stay camelCase, eg. `GLYPHS.lines.cornerTopLeft`
-- Offer the controlled and the uncontrolled mode: `value` with `onChange`, or
-  `defaultValue`, and `isX` with `onChange`, or `defaultIsX`
+- Take every committed state as a prop with its `onChange`, eg. `value` or
+  `isOpen`. Keep only transient state, eg. a drag, as a delta over the prop
+  - A native field, eg. TextInput, also takes `defaultValue`, as its HTML
+    element does
+  - Export the state's rules as a pure reducer when the app changes the state
+    too, eg. `reduceIsoWorkspace`
+  - The why: `docs/decisions/14.control-every-committed-state.md`
 - Add a component with its docs page, in the shape of the Button page: one prop
   per section, each example a file in `examples/` loaded with `?raw`
 - On a page, show an icon in parentheses after its name, eg.
