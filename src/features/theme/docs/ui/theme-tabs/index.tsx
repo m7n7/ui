@@ -38,7 +38,7 @@ const ThemeTabs: FC = () => {
       aria-label="Theme"
       value={theme}
       onChange={setTheme}
-      toolbar={<ColorSchemeSwitch />}
+      toolbar={<ColorSchemeSwitch size="sm" />}
       tabs={availableThemes.map(({ name, label }) => ({
         value: name,
         label,
