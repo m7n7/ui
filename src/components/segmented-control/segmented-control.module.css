@@ -38,7 +38,7 @@
     left: 0;
     width: var(--mtnt-segmented-width);
     height: 100%;
-    background-color: var(--mtnt-bg-primary);
+    background-color: var(--mtnt-fg-secondary);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -60,7 +60,7 @@
   }
 
   .option:has(.input:checked) {
-    color: var(--mtnt-fg-primary);
+    color: var(--mtnt-bg-primary);
   }
 
   .option:hover:not(:has(.input:checked)) {
