@@ -1,0 +1,23 @@
+import { Copy } from "./examples/copy.tsx"
+import copyCode from "./examples/copy.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Output
+
+<TSTypeList source={META.source} name="UseCopyToClipboardResult" />
+
+## Copy
+
+<Example aria-label="Copy" code={copyCode}>
+  <Copy />
+</Example>

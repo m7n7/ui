@@ -15,6 +15,13 @@ import { useDeepMemo } from "../deep-memo/deep-memo.js"
  */
 const getServerSnapshot = () => undefined
 
+type UseLocalStateResult<T> = readonly [
+  /** The stored value, or `defaultValue` when nothing is stored or `isValid` rejects it */
+  value: T,
+  /** Store the value. `undefined` removes the key, so the hook returns `defaultValue` */
+  setValue: (value: T | undefined) => void,
+]
+
 /**
  * Keep a value across tab reloads and browser restarts.
  *
@@ -22,7 +29,6 @@ const getServerSnapshot = () => undefined
  * with the same `key` shares one value, in this tab and in the others.
  *
  * @example
- * ```tsx
  * const [isModalOpen, setIsModalOpen] = useLocalState("modal-open", {
  *   isValid: value => typeof value === "boolean",
  *   defaultValue: true,
@@ -36,12 +42,11 @@ const getServerSnapshot = () => undefined
  *   isValid: isSettings,
  *   defaultValue: { language: "en" },
  * })
- * ```
  */
 const useLocalState = <T>(
   key: string,
   { isValid, defaultValue }: ParseJsonProps<T>
-): readonly [T, (value: T | undefined) => void] => {
+): UseLocalStateResult<T> => {
   const subscribe = useCallback(
     (listener: () => void) => subscribeToStorage(key, listener),
     [key]
@@ -72,7 +77,8 @@ const useLocalState = <T>(
     [key]
   )
 
-  return [value, setValue]
+  return [value, setValue] as const
 }
 
 export { useLocalState }
+export type { UseLocalStateResult }

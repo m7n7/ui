@@ -1,0 +1,24 @@
+import { Size } from "./examples/size.tsx"
+import sizeCode from "./examples/size.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Output
+
+<TSTypeList source={META.source} name="UseElementSizeResult" />
+
+## Size
+
+<Example aria-label="Size" code={sizeCode}>
+  <Size />
+</Example>
+

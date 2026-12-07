@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 
 const COPIED_DURATION_MS = 2000
 
-type UseCopyToClipboardFn = () => [
+type UseCopyToClipboardResult = readonly [
   /** Whether the last copy happened in the last 2 seconds */
   isCopied: boolean,
   /** Copy the text. It rejects, and `isCopied` stays false, if the browser refuses */
@@ -19,8 +19,10 @@ type UseCopyToClipboardFn = () => [
  * <button type="button" onClick={() => void copy("npm i @asd14/ui")}>
  *   {isCopied ? "Copied" : "Copy"}
  * </button>
+ *
+ * @see {@link CopyButton} for an icon button that copies a text
  */
-const useCopyToClipboard: UseCopyToClipboardFn = () => {
+const useCopyToClipboard = (): UseCopyToClipboardResult => {
   const [isCopied, setIsCopied] = useState(false)
 
   useEffect(() => {
@@ -42,8 +44,8 @@ const useCopyToClipboard: UseCopyToClipboardFn = () => {
     setIsCopied(true)
   }
 
-  return [isCopied, copy]
+  return [isCopied, copy] as const
 }
 
 export { useCopyToClipboard }
-export type { UseCopyToClipboardFn }
+export type { UseCopyToClipboardResult }

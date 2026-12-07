@@ -1,0 +1,33 @@
+import { Fields } from "./examples/fields.tsx"
+import fieldsCode from "./examples/fields.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSTypeList source={META.source} name="UseControlledFieldsProps" />
+
+## Output
+
+<TSTypeList source={META.source} name="UseControlledFieldsResult" />
+
+## The parent's fields and the component's
+
+Here the parent holds `theme`, and the panel holds `size`.
+
+<TSTypeLinks source={META.source} name="UseControlledFieldsProps" members={["defaultValue", "onChange"]} />
+
+<Example aria-label="The parent's fields and the component's" code={fieldsCode}>
+  <Fields />
+</Example>
+
+

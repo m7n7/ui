@@ -16,7 +16,6 @@ type ParseJsonProps<T> = {
  * `undefined`, is not valid JSON or `isValid` rejects the value.
  *
  * @example
- * ```ts
  * parseJson("true", {
  *   isValid: value => typeof value === "boolean",
  *   defaultValue: false,
@@ -28,7 +27,6 @@ type ParseJsonProps<T> = {
  *   defaultValue: () => (window.innerWidth > 1200 ? 16 : 14),
  * })
  * // => 14 on a narrow screen
- * ```
  */
 const parseJson = <T>(
   text: string | undefined,

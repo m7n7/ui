@@ -1,0 +1,38 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* One class per token type of sugar-high, for CodeBlock and Code.
+
+   Each type takes its syntax role, see semantic.css. sugar-high gives every
+   tag name and every property one type, so a tag name takes the tag role and
+   a property the property role */
+
+  .keyword {
+    color: var(--asd14-syntax-keyword);
+  }
+
+  .string {
+    color: var(--asd14-syntax-string);
+  }
+
+  .class {
+    color: var(--asd14-syntax-type);
+  }
+
+  .entity {
+    color: var(--asd14-syntax-tag);
+  }
+
+  .property {
+    color: var(--asd14-syntax-property);
+  }
+
+  .sign {
+    color: var(--asd14-syntax-punctuation);
+  }
+
+  .comment {
+    color: var(--asd14-syntax-comment);
+  }
+}

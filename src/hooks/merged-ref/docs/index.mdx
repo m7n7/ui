@@ -1,0 +1,37 @@
+import { ParentRef } from "./examples/parent-ref.tsx"
+import parentRefCode from "./examples/parent-ref.tsx?raw"
+import { TwoHooks } from "./examples/two-hooks.tsx"
+import twoHooksCode from "./examples/two-hooks.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSType source={META.source} names={["UseMergedRefProps"]} />
+
+## Output
+
+<TSType source={META.source} names={["UseMergedRefResult"]} />
+
+## Two hooks
+
+<Example aria-label="Two hooks" code={twoHooksCode}>
+  <TwoHooks />
+</Example>
+
+## A parent's ref
+
+The second field's parent passes no ref.
+
+<Example aria-label="A parent's ref" code={parentRefCode}>
+  <ParentRef />
+</Example>

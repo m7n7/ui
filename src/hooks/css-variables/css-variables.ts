@@ -10,8 +10,8 @@ type UseCSSVariablesFn = (
     /** The start of the names to read, eg. `--asd14-color-` */
     prefix: string
     /**
-     * The values the CSS depends on, eg. the theme. A change of CSS renders no
-     * component, so the hook reads again when one of them changes
+     * The values the CSS depends on, eg. the theme. A change of CSS does not
+     * render a component, so the hook reads again when one of them changes
      *
      * @default []
      */

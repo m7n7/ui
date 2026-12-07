@@ -1,0 +1,47 @@
+import { Distance } from "./examples/distance.tsx"
+import distanceCode from "./examples/distance.tsx?raw"
+import { Notch } from "./examples/notch.tsx"
+import notchCode from "./examples/notch.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSTypeList source={META.source} name="UseWheelGestureProps" />
+
+## Output
+
+<TSTypeList source={META.source} name="UseWheelGestureResult" />
+
+## Notch
+
+<TSTypeLinks
+  source={META.source}
+  name="UseWheelGestureProps"
+  members={["shouldHandle", "onNotch", "notch"]}
+/>
+
+<Example aria-label="Notch" code={notchCode}>
+  <Notch />
+</Example>
+
+## Distance
+
+<TSTypeLinks
+  source={META.source}
+  name="UseWheelGestureProps"
+  members={["onWheel", "onEnd", "endDelay"]}
+/>
+
+<Example aria-label="Distance" code={distanceCode}>
+  <Distance />
+</Example>

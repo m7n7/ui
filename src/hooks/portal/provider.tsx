@@ -14,11 +14,9 @@ type PortalContainerProviderProps = {
  * provider's parent.
  *
  * @example
- * ```tsx
  * <PortalContainerProvider>
  *   <App />
  * </PortalContainerProvider>
- * ```
  */
 const PortalContainerProvider: FC<PortalContainerProviderProps> = ({
   children,

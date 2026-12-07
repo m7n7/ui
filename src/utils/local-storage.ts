@@ -27,13 +27,11 @@ const readFromStorage = (key: string): string | undefined => {
  * is full.
  *
  * @example
- * ```ts
  * writeToStorage("modal-open", true)
  * // localStorage["modal-open"] === "true"
  *
  * writeToStorage("modal-open", undefined)
  * // localStorage["modal-open"] === undefined
- * ```
  */
 const writeToStorage = (key: string, value: unknown) => {
   try {

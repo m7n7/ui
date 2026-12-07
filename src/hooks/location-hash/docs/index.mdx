@@ -1,0 +1,25 @@
+import { PickAColor } from "./examples/pick-a-color.tsx"
+import pickAColorCode from "./examples/pick-a-color.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Output
+
+<TSType source={META.source} names={["UseLocationHashResult"]} />
+
+## Set the hash
+
+Each button sets the hash without a scroll, then tells the hook.
+
+<Example aria-label="Set the hash" code={pickAColorCode}>
+  <PickAColor />
+</Example>

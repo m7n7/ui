@@ -7,14 +7,12 @@ import type { DependencyList } from "react"
  * deep-equal `deps` array returns the earlier value.
  *
  * @example
- * ```tsx
  * const Settings: FC<{ raw: string }> = ({ raw }) => {
  *   // `{ raw }` is a new object on each render, the parse runs once
  *   const settings = useDeepMemo(() => JSON.parse(raw), [{ raw }])
  *
  *   return <p>{settings.language}</p>
  * }
- * ```
  */
 const useDeepMemo = <T>(fn: () => T, deps: DependencyList): T => {
   // Store the deps in state and set them during render, only when they differ

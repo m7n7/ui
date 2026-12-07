@@ -1,0 +1,63 @@
+import { Button } from "./examples/button.tsx"
+import buttonCode from "./examples/button.tsx?raw"
+import { Move } from "./examples/move.tsx"
+import moveCode from "./examples/move.tsx?raw"
+import { StartAndEnd } from "./examples/start-and-end.tsx"
+import startAndEndCode from "./examples/start-and-end.tsx?raw"
+import { Threshold } from "./examples/threshold.tsx"
+import thresholdCode from "./examples/threshold.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSTypeList source={META.source} name="UseDragGestureProps" />
+
+## Output
+
+<TSTypeList source={META.source} name="UseDragGestureResult" />
+
+## Move
+
+<TSTypeLinks source={META.source} name="UseDragGestureProps" members={["onMove"]} />
+
+<Example aria-label="Move" code={moveCode}>
+  <Move />
+</Example>
+
+
+## Start and end
+
+<TSTypeLinks source={META.source} name="UseDragGestureProps" members={["onStart", "onEnd"]} />
+
+<Example aria-label="Start and end" code={startAndEndCode}>
+  <StartAndEnd />
+</Example>
+
+
+## Threshold
+
+<TSTypeLinks source={META.source} name="UseDragGestureProps" members={["threshold"]} />
+
+<Example aria-label="Threshold" code={thresholdCode}>
+  <Threshold />
+</Example>
+
+
+## Button
+
+<TSTypeLinks source={META.source} name="UseDragGestureProps" members={["button"]} />
+
+<Example aria-label="Button" code={buttonCode}>
+  <Button />
+</Example>
+

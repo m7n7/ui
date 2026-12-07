@@ -30,7 +30,7 @@ void describe("utils/code-spans :: toCodeSpans :: edge", () => {
     deepStrictEqual(toShape(toCodeSpans("Plain text")), ["Plain text"])
   })
 
-  void test("given [a span at both ends] should [add no empty text]", () => {
+  void test("given [a span at both ends] should [not add an empty text]", () => {
     deepStrictEqual(toShape(toCodeSpans("`a` and `b`")), [
       "<a>",
       " and ",

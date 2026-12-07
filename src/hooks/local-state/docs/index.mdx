@@ -1,0 +1,53 @@
+import parseJsonSource from "../../../utils/parse-json.ts?raw"
+import { Fallback } from "./examples/fallback.tsx"
+import fallbackCode from "./examples/fallback.tsx?raw"
+import { Persist } from "./examples/persist.tsx"
+import persistCode from "./examples/persist.tsx?raw"
+import { Share } from "./examples/share.tsx"
+import shareCode from "./examples/share.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSTypeList source={parseJsonSource} name="ParseJsonProps" />
+
+## Output
+
+<TSTypeList source={META.source} name="UseLocalStateResult" />
+
+## Persist
+
+Count, then reload the page.
+
+<Example aria-label="Persist" code={persistCode}>
+  <Persist />
+</Example>
+
+## Fallback
+
+"Store xx" writes a value that `isValid` rejects.
+
+<TSTypeLinks source={parseJsonSource} name="ParseJsonProps" members={["isValid", "defaultValue"]} />
+
+<Example aria-label="Fallback" code={fallbackCode}>
+  <Fallback />
+</Example>
+
+
+## Share
+
+Count in one, or in this page in another tab.
+
+<Example aria-label="Share" code={shareCode}>
+  <Share />
+</Example>

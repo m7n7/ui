@@ -1,0 +1,36 @@
+import { Slide } from "./examples/slide.tsx"
+import slideCode from "./examples/slide.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSTypeList source={META.source} name="UseAnimationFrameProps" />
+
+<TSType source={META.source} names={["FrameCallback"]} />
+
+## A tick per frame
+
+The example's state contains the block's column and `slide`: the slide in
+progress, or `undefined`. `tick` is the `onFrame`: it dispatches one action per
+frame, with the frame's time. `isActive` is true while a slide is in progress.
+
+<Example aria-label="A tick per frame" code={slideCode}>
+  <Slide />
+</Example>
+
+- The first `tick` of a slide stores its time as the start. Each later `tick`
+  finds the column from the time since the start
+- The last `tick` sets `slide` to `undefined`, so `isActive` turns `false` and
+  the frames stop
+- A click during a slide starts a new slide from the column the block is on,
+  because the reducer computes each state from the one before it
