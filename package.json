@@ -121,5 +121,8 @@
     "@base-ui/react": "^1.9.0",
     "react": "^19",
     "react-dom": "^19"
+  },
+  "engines": {
+    "node": "^26.13.0"
   }
 }
