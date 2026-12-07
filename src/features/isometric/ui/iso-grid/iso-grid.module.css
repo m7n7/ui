@@ -1,0 +1,87 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* The plane sets `--asd14-iso-grid-color` and `--asd14-iso-block-color` on
+     its group, from its props. A block may set its own, eg. the selection */
+
+  .line {
+    fill: none;
+    stroke: var(--asd14-iso-grid-color);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+
+  /* A marker's cell, filled faintly in its color, which the cell sets */
+  .marked {
+    fill-opacity: 0.25;
+    stroke: none;
+    pointer-events: none;
+  }
+
+  /* No paint, but a transparent fill still takes the pointer. A click clears
+     the selection in normal mode, and adds a block in edit mode */
+  .cell {
+    fill: transparent;
+    stroke: none;
+  }
+
+  .is-edit .cell {
+    cursor: pointer;
+  }
+
+  .wireframe {
+    fill: none;
+    stroke: var(--asd14-iso-block-color);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+
+  /* Each face takes an edge in the shade of the right side, so two blocks side
+     by side stay two. A click selects it in normal mode */
+  .block {
+    stroke: color-mix(
+      in oklab,
+      var(--asd14-iso-block-color) 45%,
+      var(--asd14-bg-primary)
+    );
+    stroke-width: 1;
+    cursor: pointer;
+  }
+
+  .is-edit .block {
+    cursor: default;
+  }
+
+  /* In edit mode, the block under the pointer is the one a click or `x`
+     deletes */
+  .is-doomed {
+    --asd14-iso-block-color: var(--asd14-color-error);
+  }
+
+  /* A click deletes it, so the cursor says a click acts. As specific as
+     `.is-edit .block`, and after it */
+  .is-edit .is-doomed {
+    cursor: pointer;
+  }
+
+  .top {
+    fill: var(--asd14-iso-block-color);
+  }
+
+  .left {
+    fill: color-mix(
+      in oklab,
+      var(--asd14-iso-block-color) 70%,
+      var(--asd14-bg-primary)
+    );
+  }
+
+  .right {
+    fill: color-mix(
+      in oklab,
+      var(--asd14-iso-block-color) 45%,
+      var(--asd14-bg-primary)
+    );
+  }
+}

@@ -1,0 +1,46 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* Fills its parent's width, 24 rows tall: the scene, then the status
+     line's row. The drawer slides over it, so it clips what slides out.
+     `clip`, not `hidden`: a hidden box still scrolls to show a focused
+     child, eg. a palette's option in the drawer */
+  .base {
+    position: relative;
+    display: grid;
+    /* `minmax(0, …)`: the scene's row keeps its height, so a tall panel
+       scrolls in it, and does not push the status line out */
+    grid-template-rows: minmax(0, 1fr) auto;
+    width: 100%;
+    height: calc(24 * var(--asd14-unit-row));
+    overflow: clip;
+  }
+}
+
+@layer asd14.children {
+  /* The scene fills the rows the status line leaves. The keys and the debug overlay share its cell */
+  .scene {
+    grid-area: 1 / 1;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .status-line {
+    grid-area: 2 / 1;
+  }
+
+  /* The keys panel sits over the scene, in its cell, at the start of its
+     bottom row */
+  .panel {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: start;
+  }
+
+  /* The debug overlay covers the scene's cell only, not the status line's row.
+     An absolute child needs its end lines: `auto` is the container's edge */
+  .debug {
+    grid-area: 1 / 1 / 2 / 2;
+  }
+}

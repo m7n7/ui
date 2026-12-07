@@ -1,0 +1,21 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* 40 columns wide, so it sits beside the Debug overlay, 32 wide, in a
+     workspace of 78 columns. A row and a column clear of the edges of the
+     area the parent gives it. At most that area's height, in whole rows: the
+     list scrolls past it */
+  .base {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: calc(40 * var(--asd14-unit-column));
+    max-height: round(
+      down,
+      calc(100% - 2 * var(--asd14-unit-row)),
+      var(--asd14-unit-row)
+    );
+    margin: var(--asd14-unit-row) var(--asd14-unit-column);
+  }
+}

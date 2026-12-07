@@ -1,0 +1,60 @@
+import { Demo } from "./examples/demo.tsx"
+import demoCode from "./examples/demo.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>{META.description}</PageHeader>
+
+{/* The Demo comes first, as the pitch: the reader sees the whole feature
+before its terms and its parts. Parts lists the pages of the parts in reading
+order: each page assumes the terms here and the pages before it */}
+
+## Demo
+
+This app uses every part of the feature. It holds the blocks and the selection.
+Its buttons select a block and move the camera. `NL` switches its labels to
+Dutch. Its `?` button lists the keys and the gestures.
+
+<Example aria-label="Demo" code={demoCode} hasLayersCheckbox>
+  <Demo />
+</Example>
+
+## Terms
+
+- The scene is the drawing of the planes, seen through the camera
+- A plane is a flat level of the scene, with its grid and blocks
+- A cell is a square of a plane, at a whole column `x` and row `y`
+  - The origin is the cell (0, 0)
+- The grid is the cells of a plane a block can go on, drawn as lines
+- A block is a cube on a cell
+- The camera is the point of a plane the scene centers on, with its zoom and
+  angle
+
+> [!NOTE]
+> The scene draws every plane on one level, the last in `planes` on top. Planes
+> that stack are not built yet.
+
+## Parts
+
+`IsoWorkspace` is the workspace: the scene, with its status line and its
+settings drawer. For an app with a status line of its own, use `IsoScene` and
+`useIsoCamera` without `IsoWorkspace`.
+
+> [!IMPORTANT] KeyboardProvider
+> `IsoWorkspace` binds its keys through the [keyboard](/keyboard) feature, so it
+> throws without a `KeyboardProvider` above it. `IsoScene` alone binds no keys,
+> and needs none.
+>
+> ```tsx
+> import { KeyboardProvider } from "@asd14/ui"
+>
+> <KeyboardProvider>
+>   <App />
+> </KeyboardProvider>
+> ```
+
+Each page assumes the terms above, and the pages before it:
+
+- [IsoScene](/iso-scene): draws the planes, seen through a camera
+- [useIsoCamera](/use-iso-camera): holds the camera, and moves it
+- [IsoWorkspace](/iso-workspace): holds the camera, the mode, the selection
+  and the settings

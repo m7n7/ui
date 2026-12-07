@@ -1,0 +1,273 @@
+import { CodeBlock } from "@asd14/ui"
+
+import { Actions } from "./examples/actions.tsx"
+import actionsCode from "./examples/actions.tsx?raw"
+import { CameraAtRest } from "./examples/camera-at-rest.tsx"
+import cameraAtRestCode from "./examples/camera-at-rest.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { KeyboardLayers } from "./examples/keyboard-layers.tsx"
+import keyboardLayersCode from "./examples/keyboard-layers.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
+import { PlaneColors } from "./examples/plane-colors.tsx"
+import planeColorsCode from "./examples/plane-colors.tsx?raw"
+import { SavedSession } from "./examples/saved-session.tsx"
+import savedSessionCode from "./examples/saved-session.tsx?raw"
+import { Workspace } from "./examples/workspace.tsx"
+import workspaceCode from "./examples/workspace.tsx?raw"
+import { META } from "./meta.ts"
+import labelsSource from "../../labels.ts?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="IsoWorkspaceProps" />
+
+> [!IMPORTANT] KeyboardProvider
+> `IsoWorkspace` binds its keys through the [keyboard](/keyboard) feature, so it
+> throws without a `KeyboardProvider` above it. [IsoScene](/iso-scene) alone
+> binds no keys, and needs none.
+>
+> ```tsx
+> import { KeyboardProvider } from "@asd14/ui"
+>
+> <KeyboardProvider>
+>   <App />
+> </KeyboardProvider>
+> ```
+
+{/* The sections start with the smallest workspace, and each adds one part.
+The page assumes the pages before it: Isometric, IsoScene and useIsoCamera */}
+
+## The workspace
+
+`IsoWorkspace` holds the camera, the mode, the selection and the settings. It
+adds a status line under the scene, as nvim's, and a settings drawer. The app
+passes the planes, the blocks, `onCellClick` and `onBlockDelete`.
+
+For the blocks and the modes, see [IsoScene](/iso-scene). For the camera's
+gestures, see [useIsoCamera](/use-iso-camera). `IsoWorkspace` adds these keys:
+
+| Key              | Normal mode          | Edit mode              |
+| :--------------- | :------------------- | :--------------------- |
+| `e`              | enters edit mode     | nothing                |
+| `Esc`            | clears the selection | returns to normal mode |
+| `x` over a block | nothing              | calls `onBlockDelete`  |
+| `0`              | goes home            | goes home              |
+| `?`              | shows the keys       | shows the keys         |
+
+The keys run while the workspace's layer is active, see
+[Keyboard layers](#keyboard-layers).
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["planes", "blocks", "onCellClick", "onBlockDelete"]} />
+
+<Example aria-label="The workspace" code={workspaceCode}>
+  <Workspace />
+</Example>
+
+- On the left of the status line: the mode, then the plane's `name`, or its
+  `id` when it has no `name`
+  - A click on the mode switches it, as `e` and `Esc` do
+- On the right: Home, Debug, Keys and Settings, as icons, then the zoom and the
+  angle, then the camera's cell
+- A tooltip on each part of the status line says what it is, and its key or
+  gesture
+- Debug toggles an overlay of the camera's numbers, at the top right of the
+  scene
+  - The pointer passes through the overlay, so the scene keeps its gestures
+- Keys toggles a panel of the keys
+  - The overlay and the panel may show at once
+- Settings opens a drawer over the workspace from its left edge
+  - It is modal: it traps the focus, and its backdrop covers the workspace
+    until it closes
+  - In it, the user changes each plane's colors, the selection color, the
+    markers, and the camera's snap to cells, zoom step and angle step
+
+## Keyboard layers
+
+`IsoWorkspace` renders three layers of the [keyboard](/keyboard) feature. A
+layer is a named set of shortcuts on a region: an element, and everything React
+renders inside it. One layer is active at a time: the layer of the innermost
+region around the last focus or pointer press. Base is the layer without a
+region: its shortcuts run anywhere. A key runs the active layer's shortcut,
+else base's.
+
+- `workspace`, around the scene and the status line
+- `settings`, around the drawer
+- `keys`, the keys panel. It takes the focus when it opens, so `Esc` or `?`
+  closes it before the keys reach the scene, and it gives the focus back when
+  it closes
+
+The example puts a [KeyBar](/key-bar) under the workspace. The KeyBar shows the
+active layer's path: its name after its parents' names, eg.
+`workspace.settings`. Then it shows that layer's shortcuts, then base's.
+
+<Example
+  aria-label="Keyboard layers"
+  code={keyboardLayersCode}
+  hasLayersCheckbox>
+  <KeyboardLayers />
+</Example>
+
+- Check "Layers" to outline each layer, the active one in the accent color
+  - The `settings` layer shows no outline: its element has no box of its own
+- The mode loses its color while the workspace's layer is not active, as nvim
+  dims the status line of a window without the focus
+
+## State
+
+The workspace takes its state as one object: the camera, the mode, the
+selection, the settings and the panels. The app holds the planes and the
+blocks.
+
+```ts
+/**
+ * What a workspace holds, eg. to save a session and bring it back. The
+ * camera is the camera at rest: the workspace reports it once each move
+ * ends
+ */
+type IsoWorkspaceState = {
+  camera: IsoCamera
+  mode: "normal" | "edit"
+  selectedBlockId: string | undefined
+  settings: IsoSceneSettings
+  /**
+   * What opens over the scene.
+   * The keys and the debug numbers may both show
+   */
+  panels: {
+    isSettingsOpen: boolean
+    isKeysOpen: boolean
+    isDebugOpen: boolean
+  }
+}
+```
+
+The workspace calls `onStateChange` with each new state, after a key, a click,
+a setting or an `actionsRef` action.
+
+### The camera at rest
+
+A move of the camera calls `onStateChange` once, when the camera comes to rest:
+not on each frame of a drag or an ease. The example prints the camera
+`onStateChange` gets, under the workspace.
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["onStateChange"]} />
+
+<Example aria-label="The camera at rest" code={cameraAtRestCode}>
+  <CameraAtRest />
+</Example>
+
+- During a drag, the status line follows each frame, and the printed camera
+  does not change
+- When the drag ends, the camera snaps, then the printed camera changes, once
+
+### A saved session
+
+Pass `defaultState` to let the workspace hold the state, eg. to restore a saved
+session. The example saves each new state in localStorage, and passes it back
+as `defaultState`. Turn the scene, switch to edit mode, then reload the page.
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["defaultState", "onStateChange"]} />
+
+<Example aria-label="A saved session" code={savedSessionCode}>
+  <SavedSession />
+</Example>
+
+- `defaultState` takes any part of the state, at any depth, eg.
+  `{ camera: { zoom: 2 }, panels: { isDebugOpen: true } }`. A field left out,
+  or set to `undefined`, starts at its default: the home camera, normal mode,
+  no selection, the default settings and every panel closed
+  - A list, eg. `settings.planes`, replaces the default one whole
+- The example leaves the panels out of what it saves: an open drawer or keys
+  panel would take the focus when the page loads
+- The example saves no blocks, so a reload brings back its first three
+
+### Controlled
+
+Pass any of the state's fields but the camera in `state`, eg.
+`{ selectedBlockId }`, with `onStateChange`, to hold them in the app. The
+workspace holds the rest. The example holds the selection: its buttons set it,
+and the button of the selected block takes the accent fill.
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["state", "onStateChange"]} />
+
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
+</Example>
+
+- The first render decides which fields are the app's
+- `onStateChange` gets the whole new state, whoever holds each field
+- The camera is never the app's: [useIsoCamera](/use-iso-camera) holds it,
+  inside the workspace
+  - Restore it with `defaultState`, see [A saved session](#state-a-saved-session)
+  - Move it with `actionsRef`, see [Actions](#actions)
+
+## Plane colors
+
+A plane's colors in `planes` are its defaults. The settings change them in
+`state.settings.planes`, one entry per plane. So the state contains the colors,
+and an app saves them with the rest.
+
+The example's plane has an aqua `blockColor`. Its state starts with a red one,
+as a saved session would, so the scene draws the blocks red. Under the
+workspace, the example prints `state.settings.planes`.
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["planes"]} />
+
+<Example aria-label="Plane colors" code={planeColorsCode}>
+  <PlaneColors />
+</Example>
+
+- For a color an entry leaves out, the scene takes the plane's own
+- `isBlockColorSameAsGrid` is the "Same as the grid" switch. While it is on,
+  the blocks take `gridColor`, not `blockColor`
+
+## Actions
+
+`actionsRef` lets code outside the workspace, eg. a chat's tool call, change
+its state.
+
+| Action               | Does                                                  |
+| :------------------- | :---------------------------------------------------- |
+| `selectBlock(id)`    | selects the block, and eases the camera onto its cell |
+| `centerOnCell(cell)` | eases the camera onto the center of a cell            |
+| `goHome()`           | eases the camera home                                 |
+| `zoomTo(zoom)`       | eases the zoom, to a value from 0.5 to 2              |
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["actionsRef"]} />
+
+<Example aria-label="Actions" code={actionsCode}>
+  <Actions />
+</Example>
+
+- Each action changes the state, and `onStateChange` reports it
+  - The example prints the selection it reports
+- `selectBlock` also returns to normal mode, where a selection shows
+
+## Labels
+
+`labels` sets the strings IsoWorkspace renders. Useful for i18n and screen
+readers. A label left out uses its English default, from
+`ISO_WORKSPACE_LABELS`. A plane's `name` is not a label: the app passes it in
+`planes`.
+
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["labels"]} />
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
+</Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>

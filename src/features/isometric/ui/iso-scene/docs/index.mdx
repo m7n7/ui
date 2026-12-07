@@ -1,0 +1,135 @@
+import { Blocks } from "./examples/blocks.tsx"
+import blocksCode from "./examples/blocks.tsx?raw"
+import { Hover } from "./examples/hover.tsx"
+import hoverCode from "./examples/hover.tsx?raw"
+import { Scene } from "./examples/scene.tsx"
+import sceneCode from "./examples/scene.tsx?raw"
+import { Settings } from "./examples/settings.tsx"
+import settingsCode from "./examples/settings.tsx?raw"
+import { META } from "./meta.ts"
+import gridCss from "../../iso-grid/iso-grid.module.css?raw"
+import sceneCss from "../iso-scene.module.css?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="IsoSceneProps" />
+
+{/* The sections start with the smallest example that renders, an empty plane.
+The page assumes the terms of the Isometric page, eg. plane, cell and grid */}
+
+## The scene
+
+[useIsoCamera](/use-iso-camera) holds the camera, and returns two halves. The
+scene takes both:
+
+- `camera`: the camera, and whether it moves
+- `cameraActions`: the camera's moves, which the gestures call
+
+For an app with a status line of its own, use `IsoScene` and `useIsoCamera`
+without [IsoWorkspace](/iso-workspace).
+
+<TSTypeLinks source={META.source} name="IsoSceneProps" members={["camera", "cameraActions"]} />
+
+<Example aria-label="The scene" code={sceneCode}>
+  <Scene />
+</Example>
+
+- A plane with no blocks shows the 5×5 cells around the origin, the cell
+  (0, 0)
+- A line of the grid fades 20% per cell of distance from the origin, or from a
+  block when one is nearer
+- The origin marker, a vertical line in the grid's color, stands on the center
+  of the origin
+- The camera marker stands on the camera, in purple
+  - Here the camera is on the origin, so its marker covers the origin's
+- Shift + wheel zooms, a horizontal drag turns the scene and a middle-button
+  drag moves the camera
+  - [useIsoCamera](/use-iso-camera) lists each gesture
+- A plane's `gridColor` takes any CSS color, eg. `var(--asd14-dark3)`, a color
+  of the theme's palette
+
+> [!NOTE]
+> The scene draws every plane on one level, the last in `planes` on top. Planes
+> that stack are not built yet.
+
+## Blocks
+
+The app creates and deletes the blocks. The scene only calls `onCellClick` and
+`onBlockDelete`. The mode sets what the pointer does: in `normal` a click
+selects a block, in `edit` it asks the app to create or delete one.
+
+| Input                  | Normal mode          | Edit mode              |
+| :--------------------- | :------------------- | :--------------------- |
+| click on a block       | selects it           | calls `onBlockDelete`  |
+| click on an empty cell | clears the selection | calls `onCellClick`    |
+
+<TSTypeLinks source={META.source} name="IsoSceneProps" members={["mode", "onCellClick", "onBlockDelete"]} />
+
+<Example aria-label="Blocks" code={blocksCode}>
+  <Blocks />
+</Example>
+
+- `IsoScene` holds neither the mode nor the selection: the app passes `mode`,
+  and `selectedBlockId` with `onSelect`
+- `IsoScene` binds no keys. [IsoWorkspace](/iso-workspace) binds `e`, `Esc` and
+  `x` for the mode
+- A block's `x` and `y` are the column and the row of its cell
+  - `x` is negative left of the origin, and `y` behind it
+- A block goes on a cell of the grid only: every cell at most 2 cells from the
+  origin or from a block, counted along columns, rows or diagonals
+- A cell contains at most one block
+- A block takes the `blockColor` of its plane. Without it, blocks take
+  `gridColor`
+
+## Hover
+
+`onBlockHover` gets the `id` of the block under the pointer, and `undefined`
+when the pointer leaves it. Use it eg. for a key that deletes the block under
+the pointer. The example prints the `id` it gets, under the scene.
+
+<TSTypeLinks source={META.source} name="IsoSceneProps" members={["onBlockHover"]} />
+
+<Example aria-label="Hover" code={hoverCode}>
+  <Hover />
+</Example>
+
+- The scene calls `onBlockHover` once per change of the block under the
+  pointer
+- [IsoWorkspace](/iso-workspace) keeps the `id` it gets, for `x`, which deletes
+  the block under the pointer in edit mode
+
+## Settings
+
+The scene takes each setting it reads as a prop. The example draws the
+selected block in orange and the camera marker in blue, and no origin marker.
+
+<TSTypeLinks source={META.source} name="IsoSceneProps" members={["hasOriginMarker", "cameraMarkerColor", "selectionColor"]} />
+
+<Example aria-label="Settings" code={settingsCode}>
+  <Settings />
+</Example>
+
+| Prop                | Default                       | Does                      |
+| :------------------ | :---------------------------- | :------------------------ |
+| `hasOriginMarker`   | `true`                        | draws the origin marker   |
+| `originMarkerColor` | the first plane's `gridColor` | colors the origin marker  |
+| `hasCameraMarker`   | `true`                        | draws the camera marker   |
+| `cameraMarkerColor` | `var(--asd14-dark-purple)`    | colors the camera marker  |
+| `selectionColor`    | `var(--asd14-dark-yellow)`    | colors the selected block |
+
+- Each color prop takes any CSS color
+- `ISO_SCENE_SETTINGS` contains the defaults
+- The planes' colors come in `planes`, and the camera's settings go to
+  [useIsoCamera](/use-iso-camera), which holds the camera the scene gets
+
+<ComponentTokens modules={[sceneCss, gridCss]} />

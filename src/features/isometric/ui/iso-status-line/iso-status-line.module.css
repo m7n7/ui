@@ -1,0 +1,26 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* One row on the secondary fill, the row the soft segments sit on: the mode
+     and the plane at the start, the rest at the end */
+  .base {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    height: var(--asd14-unit-row);
+    background-color: var(--asd14-bg-secondary);
+  }
+}
+
+@layer asd14.children {
+  .end {
+    grid-column: 3;
+  }
+
+  /* The zoom and the angle, a step darker than the cell at the end, as nvim
+     steps its last two sections */
+  .mid {
+    --asd14-powerline-bg: var(--asd14-bg-tertiary);
+    --asd14-powerline-fg: var(--asd14-fg-primary);
+  }
+}

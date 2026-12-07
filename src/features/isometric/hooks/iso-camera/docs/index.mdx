@@ -1,0 +1,61 @@
+import { Camera } from "./examples/camera.tsx"
+import cameraCode from "./examples/camera.tsx?raw"
+import { CustomCamera } from "./examples/custom-camera.tsx"
+import customCameraCode from "./examples/custom-camera.tsx?raw"
+import { Moves } from "./examples/moves.tsx"
+import movesCode from "./examples/moves.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSTypeList source={META.source} name="UseIsoCameraFn" />
+
+## Output
+
+<TSTypeList source={META.source} name="UseIsoCameraResult" depth={2} />
+
+## The camera
+
+Drag the scene, or press Home, and watch the camera ease back.
+
+<Example aria-label="The camera" code={cameraCode}>
+  <Camera />
+</Example>
+
+## Moves
+
+<TSTypeLinks
+  source={META.source}
+  name="IsoCameraActions"
+  members={["zoomBy", "easeTo", "goHome"]}
+  label="Moves"
+/>
+
+<Example aria-label="Moves" code={movesCode}>
+  <Moves />
+</Example>
+
+## Props
+
+<TSTypeLinks
+  source={META.source}
+  name="UseIsoCameraProps"
+  members={["defaultCamera", "isSnapped", "zoomStep", "angleStep"]}
+/>
+
+Shift + wheel zooms by 0.5, and Shift + drag turns by 45°. A middle-button drag
+leaves the camera where it ends.
+
+<Example aria-label="Props" code={customCameraCode}>
+  <CustomCamera />
+</Example>
