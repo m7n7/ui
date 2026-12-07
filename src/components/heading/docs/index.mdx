@@ -1,21 +1,29 @@
 import headingCss from "../heading.module.css?raw"
-import headingSource from "../heading.tsx?raw"
 import { Levels } from "./examples/levels.tsx"
 import levelsCode from "./examples/levels.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={headingSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="HeadingProps" />
 
 ## Levels
 
 `h1` doubles the size, `h2` is uppercase, and `h3` is the base.
 
-<Example
-  aria-label="Levels"
-  code={levelsCode}>
+<TSTypeLinks source={META.source} name="HeadingProps" members={["level"]} />
+
+<Example aria-label="Levels" code={levelsCode}>
   <Levels />
 </Example>
 

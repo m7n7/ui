@@ -1,19 +1,29 @@
 import labelCss from "../label.module.css?raw"
-import labelSource from "../label.tsx?raw"
 import { NamesAControl } from "./examples/names-a-control.tsx"
 import namesAControlCode from "./examples/names-a-control.tsx?raw"
 import { PlainLabel } from "./examples/plain-label.tsx"
 import plainLabelCode from "./examples/plain-label.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={labelSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="LabelProps" />
 
 ## Names a control
 
 A click on a name focuses its control.
+
+<TSTypeLinks source={META.source} name="LabelProps" members={["htmlFor"]} />
 
 <Example aria-label="Names a control" code={namesAControlCode}>
   <NamesAControl />

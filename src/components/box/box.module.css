@@ -19,13 +19,12 @@
     display: flex;
     flex-direction: column;
     width: round(down, 100%, var(--asd14-unit-column));
-    /* CodeBlock sets `--asd14-box-bg` for a fill of its own */
+    /* CodeBlock sets `--asd14-box-bg` for one fill at any depth */
     --asd14-box-fill: var(--asd14-box-bg, var(--asd14-bg-secondary));
     /* The inset fill, other than its Box's, for the elements inside it, eg.
-     inline code and the top of an IsoStack slab. CodeBlock's fill holds no
-     inline code */
+     inline code. CodeBlock's fill does not hold inline code */
     --asd14-bg-inset: var(--asd14-bg-tertiary);
-    /* `tone` sets `data-asd14-tone`, which does not inherit, so the root
+    /* `tone` adds a `tone-*` class, which does not inherit, so the root
      maps it into these tokens for its parts. The line colors the frame, the
      rule, the tab and the legend-reverse block. The tone fills a reverse
      title, and the on-tone writes on it */
@@ -65,6 +64,9 @@
   }
 
   .frame {
+    /* A Fade inside ends on the box's fill, eg. a ReadMore's */
+    --asd14-fade-bg: var(--asd14-box-fill);
+
     position: relative;
     /* The shadow needs a 1px border. The fill shows through it */
     border: var(--asd14-border-width-thin) solid transparent;

@@ -2,8 +2,10 @@
 @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
-  /* One row */
+  /* One row. `isolate` keeps the triangles' `z-index` inside the row, so a
+     drawer or a popup over it covers them */
   .base {
+    isolation: isolate;
     display: inline-flex;
     font-family: var(--asd14-font-mono);
     font-size: var(--asd14-font-size-mono);
@@ -111,10 +113,70 @@
     left: 100%;
   }
 
+  /* === SOFT ===
+   *
+   * On the row's background, in the secondary text color. Its triangle turns
+   * into a thin chevron in the line color, which parts it from its neighbor,
+   * as lualine parts the items of one section. The first one of a row takes
+   * none, since nothing comes before it
+   */
+  .variant-soft {
+    color: var(--asd14-fg-secondary);
+    background-color: transparent;
+  }
+
+  .variant-soft.has-tone {
+    color: var(--asd14-tone);
+  }
+
+  .variant-soft::after {
+    background-color: var(--asd14-line-primary);
+  }
+
+  .direction-right > .variant-soft::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16' shape-rendering='crispEdges'%3E%3Cpath d='M0 0L8 8L0 16' fill='none' stroke='black'/%3E%3C/svg%3E")
+      0 0 / 100% 100% no-repeat;
+  }
+
+  .direction-left > .variant-soft::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 16' shape-rendering='crispEdges'%3E%3Cpath d='M8 0L0 8L8 16' fill='none' stroke='black'/%3E%3C/svg%3E")
+      0 0 / 100% 100% no-repeat;
+  }
+
+  .direction-left > .variant-soft:first-child::after,
+  .direction-right > .variant-soft:last-child::after {
+    content: none;
+  }
+
+  /* === BUTTON === */
+
+  /* A segment that acts: a button in the segment's look. Hover lifts its fill
+     to the text color, as a pressed key does */
+  .is-button {
+    border: 0;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    cursor: pointer;
+  }
+
+  .is-button.variant-solid:not(.has-tone):hover {
+    --asd14-powerline-bg: var(--asd14-fg-primary);
+  }
+
+  .is-button.variant-soft:hover {
+    color: var(--asd14-fg-primary);
+  }
+
+  .is-button:focus-visible {
+    outline: var(--asd14-focus-ring);
+    outline-offset: calc(0px - var(--asd14-border-width-thick));
+  }
+
   /* === TONES === */
 
   /* A tone fills the segment and its triangle with the role's color */
-  .segment[data-asd14-tone] {
+  .segment.has-tone {
     --asd14-powerline-bg: var(--asd14-tone);
     --asd14-powerline-fg: var(--asd14-on-tone);
   }

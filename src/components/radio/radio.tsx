@@ -12,6 +12,7 @@ import { cn } from "../../utils/cn.js"
 type RadioProps = {
   /** Visible name of the option, one column right of the mark. Screen readers read it too */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /** The value `RadioGroup` takes when the user picks this option */
   value: string
@@ -57,6 +58,7 @@ Radio.displayName = "ASD14Radio"
 type RadioGroupProps = {
   /** The `Radio` options, one per row */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /** Visible name of the group, one row above the options. Screen readers read it too */
   label: string
@@ -107,8 +109,8 @@ const RadioGroup: FC<RadioGroupProps> = props => {
     name,
     disabled: isDisabled,
   } = props
-  // A `value` key, even `undefined`, holds the state: Base UI picks none for
-  // `null`, and keeps its own state for `undefined`
+  // A `value` key, even `undefined`, holds the state: Base UI does not pick an
+  // option for `null`, and keeps its own state for `undefined`
   const isControlled = "value" in props
 
   return (

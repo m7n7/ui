@@ -1,4 +1,4 @@
-import { Field, Input } from "@asd14/ui"
+import { Field, TextInput } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -18,7 +18,7 @@ const CheckedAsTheUserTypes: FC = () => {
       className="max-width-sm"
       label="Email"
       error={isValid ? undefined : "Type an email, eg. ada@example.com"}>
-      <Input
+      <TextInput
         type="email"
         value={email}
         onChange={event => {

@@ -3,7 +3,7 @@ import type { FC } from "react"
 import css from "./copy-button.module.css"
 import { COPY_BUTTON_LABELS } from "./labels.js"
 import type { CopyButtonLabels } from "./labels.js"
-import { useCopyToClipboard } from "../../hooks/copy-to-clipboard.js"
+import { useCopyToClipboard } from "../../hooks/copy-to-clipboard/copy-to-clipboard.js"
 import { cn } from "../../utils/cn.js"
 import { Button } from "../button/button.js"
 import { CheckIcon, CopyIcon } from "../icon/index.js"
@@ -23,6 +23,7 @@ type CopyButtonProps = {
    * left out uses its English default, from `COPY_BUTTON_LABELS`
    */
   labels?: Partial<CopyButtonLabels>
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
@@ -30,11 +31,14 @@ type CopyButtonProps = {
  * An icon button that copies `text` to the clipboard. A copy turns it into a
  * green check for 2 seconds.
  *
+ * On hover and focus, its colors flip: the accent fills the button.
+ *
  * @example
  * <CopyButton text="npm i @asd14/ui" />
  *
  * @see {@link Button} for an action other than copying
  * @see {@link CodeBlock} for a block of code that comes with a CopyButton
+ * @see {@link useCopyToClipboard} to copy from a control of your own
  */
 const CopyButton: FC<CopyButtonProps> = ({
   text,

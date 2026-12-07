@@ -1,7 +1,6 @@
 import { CodeBlock } from "@asd14/ui"
 
 import copyButtonCss from "../copy-button.module.css?raw"
-import copyButtonSource from "../copy-button.tsx?raw"
 import labelsSource from "../labels.ts?raw"
 import { Sizes } from "./examples/sizes.tsx"
 import sizesCode from "./examples/sizes.tsx?raw"
@@ -9,7 +8,19 @@ import { Labels } from "./examples/labels.tsx"
 import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={copyButtonSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="CopyButtonProps" />
 
 ## Sizes
 
@@ -18,6 +29,8 @@ import { META } from "./meta.ts"
 - `icon`, the default, is 4 columns by 2 rows
 - `inline` is one row high and as wide as its icon
   - For a button inside a line of text
+
+<TSTypeLinks source={META.source} name="CopyButtonProps" members={["size"]} />
 
 <Example aria-label="Sizes" code={sizesCode}>
   <Sizes />
@@ -28,6 +41,8 @@ import { META } from "./meta.ts"
 `labels` sets the strings CopyButton renders. Useful for i18n and screen
 readers.
 
+<TSTypeLinks source={META.source} name="CopyButtonProps" members={["labels"]} />
+
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />
 </Example>
@@ -35,10 +50,5 @@ readers.
 <CodeBlock language="ts" title="labels.ts">
   {labelsSource.trim()}
 </CodeBlock>
-
-## States
-
-- On hover and focus, the colors flip: the accent fills the button
-- After a copy, the icon turns into a green check for 2 seconds
 
 <ComponentTokens modules={[copyButtonCss]} />

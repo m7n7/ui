@@ -1,9 +1,11 @@
 import powerlineCss from "../powerline.module.css?raw"
-import powerlineSource from "../powerline.tsx?raw"
+import segmentSource from "../powerline-segment.tsx?raw"
 import { Direction } from "./examples/direction.tsx"
 import directionCode from "./examples/direction.tsx?raw"
 import { InACodeBlock } from "./examples/in-a-code-block.tsx"
 import inACodeBlockCode from "./examples/in-a-code-block.tsx?raw"
+import { StatusLine } from "./examples/status-line.tsx"
+import statusLineCode from "./examples/status-line.tsx?raw"
 import { Tones } from "./examples/tones.tsx"
 import tonesCode from "./examples/tones.tsx?raw"
 import { Trail } from "./examples/trail.tsx"
@@ -12,11 +14,25 @@ import { WithAnIcon } from "./examples/with-an-icon.tsx"
 import withAnIconCode from "./examples/with-an-icon.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={powerlineSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeTabs source={META.source} names={["PowerlineProps", { name: "PowerlineSegmentProps", source: segmentSource }]} />
 
 ## Tones
 
 Without a `tone`, a segment is in reverse video, as a Tag. A tone fills it with a role color of the theme.
+
+<TSTypeLinks source={segmentSource} name="PowerlineSegmentProps" members={["tone"]} />
 
 <Example aria-label="Tones" code={tonesCode}>
   <Tones />
@@ -26,6 +42,8 @@ Without a `tone`, a segment is in reverse video, as a Tag. A tone fills it with 
 
 `hasTrail` fades the row in with `░▒▓`, in the fill of the first segment.
 
+<TSTypeLinks source={META.source} name="PowerlineProps" members={["hasTrail"]} />
+
 <Example aria-label="Trail" code={trailCode}>
   <Trail />
 </Example>
@@ -33,6 +51,8 @@ Without a `tone`, a segment is in reverse video, as a Tag. A tone fills it with 
 ## Direction
 
 `direction="left"` turns the triangles to the left, as a terminal's right prompt draws them. The trail moves to the right end.
+
+<TSTypeLinks source={META.source} name="PowerlineProps" members={["direction"]} />
 
 <Example aria-label="Direction" code={directionCode}>
   <Direction />
@@ -44,6 +64,19 @@ A segment may start with an icon, one column before its text.
 
 <Example aria-label="With an icon" code={withAnIconCode}>
   <WithAnIcon />
+</Example>
+
+## A status line
+
+`variant="soft"` leaves a segment on the row's background, parted from the next
+by a thin chevron, as lualine parts the items of one section. With `onClick`, a
+segment is a button, and `tooltip` says what it is. A tone colors a soft
+segment's text, eg. for a panel that shows.
+
+<TSTypeLinks source={segmentSource} name="PowerlineSegmentProps" members={["variant", "onClick", "tooltip", "tone"]} />
+
+<Example aria-label="A status line" code={statusLineCode}>
+  <StatusLine />
 </Example>
 
 ## In a CodeBlock

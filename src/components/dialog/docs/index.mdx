@@ -2,7 +2,6 @@ import { CodeBlock } from "@asd14/ui"
 
 
 import dialogCss from "../dialog.module.css?raw"
-import dialogSource from "../dialog.tsx?raw"
 import labelsSource from "../labels.ts?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
@@ -12,15 +11,26 @@ import { Labels } from "./examples/labels.tsx"
 import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={dialogSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="DialogProps" />
 
 ## Controlled
 
 Pass `isOpen` with `onChange`. Esc, a click outside and Close call
 `onChange(false)`.
+
+<TSTypeLinks source={META.source} name="DialogProps" members={["isOpen", "onChange"]} />
 
 <Example aria-label="Controlled" code={controlledCode}>
   <Controlled />
@@ -31,6 +41,8 @@ Pass `isOpen` with `onChange`. Esc, a click outside and Close call
 Pass `footer` for the buttons under a line, at the end. `hasCloseButton={false}`
 hides Close in the title row.
 
+<TSTypeLinks source={META.source} name="DialogProps" members={["footer", "hasCloseButton"]} />
+
 <Example aria-label="Footer" code={footerCode}>
   <Footer />
 </Example>
@@ -38,6 +50,8 @@ hides Close in the title row.
 ## Labels
 
 `labels` sets the strings Dialog renders. Useful for i18n and screen readers.
+
+<TSTypeLinks source={META.source} name="DialogProps" members={["labels"]} />
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />

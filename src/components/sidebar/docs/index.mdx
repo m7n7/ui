@@ -1,20 +1,33 @@
 
 import sidebarCss from "../sidebar.module.css?raw"
-import sidebarSource from "../sidebar.tsx?raw"
 import { META } from "./meta.ts"
 import { AppSidebar } from "./ui/app-sidebar/index.tsx"
 import appSidebarSource from "./ui/app-sidebar/index.tsx?raw"
 
-<ComponentHeader
-  title={META.title}
-  source={sidebarSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeTabs source={META.source} names={["SidebarProps", "SidebarMenuButtonProps"]} />
 
 ## App layout
 
 `Sidebar` sits left of the page in a flex row, and fills the height of the page. `isActive` marks the current item. In an app, `render={<a href={…} />}` makes each `SidebarMenuButton` a link, and the current path picks the active one. An icon sits one column left of its label.
 
 The example fills a box of 16 rows instead of the page, 2 rows short of its groups. The groups scroll between the header and the footer, and each scroll rests on a row. Click an item to mark it.
+
+<TSTypeLinkList>
+  <TSTypeLinks source={META.source} name="SidebarProps" members={["aria-label"]} />
+  <TSTypeLinks source={META.source} name="SidebarMenuButtonProps" members={["isActive"]} />
+</TSTypeLinkList>
 
 <Example aria-label="App layout" code={appSidebarSource}>
   <AppSidebar />

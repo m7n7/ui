@@ -23,6 +23,7 @@ type PowerlineProps = {
    * @default false
    */
   hasTrail?: boolean
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 

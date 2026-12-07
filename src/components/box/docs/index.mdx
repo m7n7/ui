@@ -1,6 +1,5 @@
 
 import boxCss from "../box.module.css?raw"
-import boxSource from "../box.tsx?raw"
 import { TitleBar } from "./examples/title-bar.tsx"
 import titleBarCode from "./examples/title-bar.tsx?raw"
 import { TitleLegend } from "./examples/title-legend.tsx"
@@ -37,18 +36,32 @@ import fromAUtilityCode from "./examples/from-a-utility.tsx?raw"
 import { META } from "./meta.ts"
 import { Anatomy } from "./ui/anatomy/index.tsx"
 
-<ComponentHeader title={META.title} source={boxSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="BoxProps" />
 
 ## Title variants
 
 `titleVariant` sets how the title row shows the title. `legend`,
 `legend-center`, `legend-reverse` and `tab` draw a border through the middle of
 the outer cells, on the pixels of Cell Lines' box glyphs. `bar`, `reverse` and
-`rule` draw none, and the fill marks the box.
+`rule` do not draw one, and the fill marks the box.
 
 ### bar
 
 The title row gets its own fill.
+
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
 
 <Example aria-label="bar" code={titleBarCode}>
   <TitleBar />
@@ -58,6 +71,8 @@ The title row gets its own fill.
 
 The title sits in the top line, between brackets.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
+
 <Example aria-label="legend" code={titleLegendCode}>
   <TitleLegend />
 </Example>
@@ -65,6 +80,8 @@ The title sits in the top line, between brackets.
 ### legend-center
 
 The title sits in the middle of the top line.
+
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
 
 <Example aria-label="legend-center" code={titleLegendCenterCode}>
   <TitleLegendCenter />
@@ -74,6 +91,8 @@ The title sits in the middle of the top line.
 
 The title sits in the top line, in a block of the border's color.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
+
 <Example aria-label="legend-reverse" code={titleLegendReverseCode}>
   <TitleLegendReverse />
 </Example>
@@ -81,6 +100,8 @@ The title sits in the top line, in a block of the border's color.
 ### tab
 
 The title sits in a tab above the box.
+
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
 
 <Example aria-label="tab" code={titleTabCode}>
   <TitleTab />
@@ -90,6 +111,8 @@ The title sits in a tab above the box.
 
 The title sits alone, its text and fill colors swapped.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
+
 <Example aria-label="reverse" code={titleReverseCode}>
   <TitleReverse />
 </Example>
@@ -98,6 +121,8 @@ The title sits alone, its text and fill colors swapped.
 
 A rule sits under the title row.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["titleVariant"]} />
+
 <Example aria-label="rule" code={titleRuleCode}>
   <TitleRule />
 </Example>
@@ -105,6 +130,8 @@ A rule sits under the title row.
 ## Toolbar
 
 `toolbar` places actions on the right of the title row, one row high.
+
+<TSTypeLinks source={META.source} name="BoxProps" members={["toolbar"]} />
 
 <Example aria-label="Toolbar" code={toolbarCode}>
   <Toolbar />
@@ -116,6 +143,8 @@ A rule sits under the title row.
 sits between `┤` and `├`, in the line's row. Without one, the items sit in the
 last row.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["footer"]} />
+
 <Example aria-label="Footer" code={footerCode}>
   <Footer />
 </Example>
@@ -125,6 +154,8 @@ last row.
 `hasBorder={false}` drops the border of a framed title variant. The fill marks
 the box.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["hasBorder"]} />
+
 <Example aria-label="Border" code={borderCode}>
   <Border />
 </Example>
@@ -132,6 +163,8 @@ the box.
 ## Shadow
 
 `hasShadow` casts the shadow, one column right and half a row down.
+
+<TSTypeLinks source={META.source} name="BoxProps" members={["hasShadow"]} />
 
 <Example aria-label="Shadow" code={shadowCode}>
   <Shadow />
@@ -142,6 +175,8 @@ the box.
 `isScrollable` scrolls the body when the parent gives the box less height than
 its content, eg. a Popover. The title row and the footer stay.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["isScrollable"]} />
+
 <Example aria-label="Is scrollable" code={scrollableCode}>
   <Scrollable />
 </Example>
@@ -151,13 +186,15 @@ its content, eg. a Popover. The title row and the footer stay.
 `tone` sets the role color of the border and of a `reverse` or `legend-reverse`
 title.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["tone"]} />
+
 <Example aria-label="Tone" code={toneCode}>
   <Tone />
 </Example>
 
 ## Nested
 
-A Box inside a framed Box draws no border of its own. The fills alternate, so
+A Box inside a framed Box does not draw a border of its own. The fills alternate, so
 it shows by its fill.
 
 <Example aria-label="Nested" code={nestedCode}>
@@ -179,6 +216,8 @@ A component that renders a Box can override its parts' styles using the
 `asd14.children` layer. That layer comes after `asd14.components`, so its
 rules win over Box's own.
 
+<TSTypeLinks source={META.source} name="BoxProps" members={["classNames"]} />
+
 <Example
   aria-label="From a component"
   code={[
@@ -196,6 +235,8 @@ rules win over Box's own.
 
 The `asd14.utilities` layer comes last, so a utility wins over both, eg.
 `p-0`.
+
+<TSTypeLinks source={META.source} name="BoxProps" members={["classNames"]} />
 
 <Example aria-label="From a utility" code={fromAUtilityCode}>
   <FromAUtility />

@@ -14,6 +14,7 @@ type TreeItem = {
 type TreeProps = {
   /** The top items, without lines. Their children render under them, with lines */
   items: readonly TreeItem[]
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 

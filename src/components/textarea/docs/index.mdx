@@ -1,18 +1,35 @@
-import textareaSource from "../textarea.tsx?raw"
+import textareaCss from "../textarea.module.css?raw"
+import textInputCss from "../../text-input/text-input.module.css?raw"
 import { Rows } from "./examples/rows.tsx"
 import rowsCode from "./examples/rows.tsx?raw"
 import { PlainTextarea } from "./examples/plain-textarea.tsx"
 import plainTextareaCode from "./examples/plain-textarea.tsx?raw"
+import { Invalid } from "./examples/invalid.tsx"
+import invalidCode from "./examples/invalid.tsx?raw"
+import { Disabled } from "./examples/disabled.tsx"
+import disabledCode from "./examples/disabled.tsx?raw"
+import { ReadOnly } from "./examples/read-only.tsx"
+import readOnlyCode from "./examples/read-only.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={textareaSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="TextareaProps" />
 
 ## Rows
 
-`rows` sets the lines, and the box is one row taller.
+`rows` sets the lines, and the box is one row taller. It takes the place of
+`size`.
 
 <Example aria-label="Rows" code={rowsCode}>
   <Rows />
@@ -27,4 +44,36 @@ styles.
   <PlainTextarea />
 </Example>
 
-<ComponentTokens modules={[]} />
+## Invalid
+
+`isInvalid` marks the value wrong: it sets `aria-invalid`, which turns the edge
+red. A `Field` with an `error` sets it too.
+
+<TSTypeLinks source={META.source} name="TextareaProps" members={["isInvalid"]} />
+
+<Example aria-label="Invalid" code={invalidCode}>
+  <Invalid />
+</Example>
+
+## Disabled
+
+`disabled` keeps the user from focusing or changing the value. The text dims.
+
+<TSTypeLinks source={META.source} name="TextareaProps" members={["disabled"]} />
+
+<Example aria-label="Disabled" code={disabledCode}>
+  <Disabled />
+</Example>
+
+## Read-only
+
+`readOnly` lets the user focus, select and copy the value, but not change it.
+The text takes the secondary color, and the fill stays on focus.
+
+<TSTypeLinks source={META.source} name="TextareaProps" members={["readOnly"]} />
+
+<Example aria-label="Read-only" code={readOnlyCode}>
+  <ReadOnly />
+</Example>
+
+<ComponentTokens modules={[textareaCss, textInputCss]} />

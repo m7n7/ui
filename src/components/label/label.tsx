@@ -6,8 +6,9 @@ import { cn } from "../../utils/cn.js"
 type LabelProps = {
   /** Visible name of the control. Screen readers read it too */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
-  /** The `id` of the control it names, eg. an `Input` */
+  /** The `id` of the control it names, eg. a `TextInput` */
   htmlFor?: string
 }
 
@@ -20,7 +21,7 @@ type LabelProps = {
  *
  * @example
  * <Label htmlFor="class-name">Name</Label>
- * <Input id="class-name" />
+ * <TextInput id="class-name" />
  */
 const Label: FC<LabelProps> = ({ children, className, htmlFor }) => (
   <label className={cn(css["base"], className)} htmlFor={htmlFor}>

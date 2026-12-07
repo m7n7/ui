@@ -1,15 +1,28 @@
 import swatchCss from "../swatch.module.css?raw"
-import swatchSource from "../swatch.tsx?raw"
 import { Colors } from "./examples/colors.tsx"
 import colorsCode from "./examples/colors.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={swatchSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="SwatchProps" />
 
 ## Colors
 
 `color` takes any CSS color: a token, so the swatch follows the theme, or a
 fixed value.
+
+<TSTypeLinks source={META.source} name="SwatchProps" members={["color"]} />
 
 <Example aria-label="Colors" code={colorsCode}>
   <Colors />

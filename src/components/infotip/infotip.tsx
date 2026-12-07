@@ -10,7 +10,7 @@ type InfotipProps = {
   "children": ReactNode
   /** Names the button and the popup for screen readers, eg. "About xl" */
   "aria-label": string
-  /** Classes of the button */
+  /** Classes on the button */
   "className"?: string
   /** The `i` button, eg. to focus it */
   "ref"?: Ref<HTMLButtonElement>
@@ -21,13 +21,15 @@ type InfotipProps = {
  * click, a tap and Enter. Escape, or a press outside, closes it. The note sits
  * under the `i`, from its left edge, at most 40 columns wide.
  *
- * It is a Popover, not a tooltip: a touch screen shows no tooltip, and the
+ * It is a Popover, not a tooltip: a touch screen does not show a tooltip, and the
  * note is content the reader needs.
  *
  * @example
  * <Infotip aria-label="About xl">
  *   <code>xl</code> has <code>-up</code> only, because no breakpoint follows it.
  * </Infotip>
+ *
+ * @see {@link Tooltip} for a short label of an element
  */
 const Infotip: FC<InfotipProps> = ({
   children,

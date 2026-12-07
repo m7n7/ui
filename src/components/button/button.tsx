@@ -11,15 +11,16 @@ import type { Tone } from "../types.js"
  * - `solid`: raised, filled with the tone color
  * - `secondary`: raised, with a neutral fill
  * - `input`: raised, with a field's fill, border and corner radius, eg. a
- *   "Browse" button next to an `Input`
+ *   "Browse" button next to a `TextInput`
  * - `ghost`: no fill until hover
  * - `link`: its text in the tone color
  */
 type ButtonVariant = "solid" | "secondary" | "input" | "ghost" | "link"
 
-type ButtonSize = "default" | "sm" | "lg" | "icon" | "inline"
+type ButtonSize = "md" | "sm" | "lg" | "icon" | "inline"
 
 type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /**
    * The role color of the button. `solid` fills with it, and `link` colors
@@ -32,15 +33,15 @@ type ButtonProps = Omit<ComponentProps<"button">, "className"> & {
     | {
         /** @default "solid" */
         variant?: ButtonVariant
-        /** @default "default" */
+        /** @default "md" */
         size?: Exclude<ButtonSize, "inline">
       }
     | {
+        variant: "ghost" | "link"
         /**
          * Size `inline` accepts only `ghost` and `link`. A raised button's
          * shadow would cover the next word and the line below
          */
-        variant: "ghost" | "link"
         size: "inline"
       }
   )
@@ -59,7 +60,7 @@ const Button: FC<ButtonProps> = ({
   className,
   variant = "solid",
   tone = "accent",
-  size = "default",
+  size = "md",
   type = "button",
   ...props
 }) => (
@@ -71,9 +72,9 @@ const Button: FC<ButtonProps> = ({
       css["base"],
       css[`variant-${variant}`],
       css[`size-${size}`],
+      `tone-${tone}`,
       className
     )}
-    data-asd14-tone={tone}
   />
 )
 

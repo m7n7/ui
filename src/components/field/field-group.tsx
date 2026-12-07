@@ -20,6 +20,7 @@ type FieldGroupProps = {
    * column
    */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
@@ -30,7 +31,7 @@ type FieldGroupProps = {
  * @example
  * <FieldGroup orientation="horizontal">
  *   <Field label="Email">
- *     <Input name="email" type="email" />
+ *     <EmailInput name="email" />
  *   </Field>
  *   <Field label="Password" description="At least 6 characters">
  *     <PasswordInput name="password" />

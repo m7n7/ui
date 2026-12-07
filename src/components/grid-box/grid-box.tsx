@@ -1,7 +1,7 @@
-import { useState } from "react"
 import type { FC, ReactNode } from "react"
 
 import css from "./grid-box.module.css"
+import { useControlledState } from "../../hooks/controlled-state/controlled-state.js"
 import { cn } from "../../utils/cn.js"
 import { Box } from "../box/box.js"
 import { Checkbox } from "../checkbox/checkbox.js"
@@ -15,6 +15,7 @@ type GridStyle = "lines" | "chessboard"
 type GridBoxProps = {
   /** The content, drawn under the grid */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /**
    * Short label in the title row, eg. "Cells". Leave it out where a heading
@@ -31,7 +32,7 @@ type GridBoxProps = {
   /**
    * Whether the box draws the grid, set by the parent. The GridBox then draws
    * no "Grid" checkbox: the parent places its own, eg. in a `Tabs` toolbar.
-   * Leave it out to let the checkbox in the toolbar decide
+   * Leave the key out to let the checkbox in the toolbar decide
    */
   hasGrid?: boolean
   /**
@@ -66,18 +67,21 @@ type GridBoxProps = {
  *   <Button>Save</Button>
  * </GridBox>
  */
-const GridBox: FC<GridBoxProps> = ({
-  children,
-  className,
-  title,
-  defaultHasGrid = false,
-  gridStyle = "lines",
-  hasGrid: controlledHasGrid,
-  toolbar,
-}) => {
-  const [hasOwnGrid, setHasOwnGrid] = useState(defaultHasGrid)
-  const isControlled = controlledHasGrid !== undefined
-  const hasGrid = controlledHasGrid ?? hasOwnGrid
+const GridBox: FC<GridBoxProps> = props => {
+  const {
+    children,
+    className,
+    title,
+    defaultHasGrid = false,
+    gridStyle = "lines",
+    hasGrid: hasParentGrid,
+    toolbar,
+  } = props
+  const isControlled = "hasGrid" in props
+  const [hasGrid, setHasGrid] = useControlledState(hasParentGrid, {
+    isControlled,
+    defaultValue: defaultHasGrid,
+  })
 
   return (
     <Box
@@ -89,7 +93,7 @@ const GridBox: FC<GridBoxProps> = ({
         ) : (
           <>
             {toolbar}
-            <Checkbox isChecked={hasGrid} onChange={setHasOwnGrid}>
+            <Checkbox isChecked={hasGrid} onChange={setHasGrid}>
               Grid
             </Checkbox>
           </>

@@ -1,6 +1,5 @@
 
 import spinnerCss from "../spinner.module.css?raw"
-import spinnerSource from "../spinner.tsx?raw"
 import { Default } from "./examples/default.tsx"
 import defaultCode from "./examples/default.tsx?raw"
 import { InAButton } from "./examples/in-a-button.tsx"
@@ -15,7 +14,19 @@ import { Tones } from "./examples/tones.tsx"
 import tonesCode from "./examples/tones.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={spinnerSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="SpinnerProps" />
 
 ## Default
 
@@ -31,6 +42,8 @@ One cell, a gap running around 8 dots. Screen readers announce "Loading".
 glyph but the bar's, on the cell's pixels, so the mark turns in place in every
 text font. The text font draws `bouncing-bar`.
 
+<TSTypeLinks source={META.source} name="SpinnerProps" members={["variant"]} />
+
 <Example aria-label="Variants" code={variantsCode}>
   <Variants />
 </Example>
@@ -39,6 +52,8 @@ text font. The text font draws `bouncing-bar`.
 
 `tone` colors the glyphs. Without it, they take the tertiary text color.
 
+<TSTypeLinks source={META.source} name="SpinnerProps" members={["tone"]} />
+
 <Example aria-label="Tone" code={tonesCode}>
   <Tones />
 </Example>
@@ -46,6 +61,8 @@ text font. The text font draws `bouncing-bar`.
 ## Size
 
 `size="lg"` doubles each glyph, to 2 columns by 2 rows.
+
+<TSTypeLinks source={META.source} name="SpinnerProps" members={["size"]} />
 
 <Example aria-label="Size" code={sizesCode}>
   <Sizes />
@@ -56,13 +73,17 @@ text font. The text font draws `bouncing-bar`.
 `aria-label` names the wait for screen readers. The word beside it names it for
 everyone else.
 
+<TSTypeLinks source={META.source} name="SpinnerProps" members={["aria-label"]} />
+
 <Example aria-label="With a label" code={withALabelCode}>
   <WithALabel />
 </Example>
 
 ## In a button
 
-The button shows the spinner while it saves, and takes no second click.
+The button shows the spinner while it saves, and does not take a second click.
+
+<TSTypeLinks source={META.source} name="SpinnerProps" members={["aria-label"]} />
 
 <Example aria-label="In a button" code={inAButtonCode}>
   <InAButton />

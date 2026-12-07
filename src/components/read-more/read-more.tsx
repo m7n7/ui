@@ -1,5 +1,5 @@
 /* eslint-disable react/forbid-dom-props --
-   The line clamp takes `maxLines`, known at render */
+   The cut takes `maxLines`, known at render */
 
 import { useLayoutEffect, useRef, useState } from "react"
 import type { FC, ReactNode } from "react"
@@ -7,8 +7,10 @@ import type { FC, ReactNode } from "react"
 import { READ_MORE_LABELS } from "./labels.js"
 import type { ReadMoreLabels } from "./labels.js"
 import css from "./read-more.module.css"
+import { useControlledState } from "../../hooks/controlled-state/controlled-state.js"
 import { cn } from "../../utils/cn.js"
 import { Button } from "../button/button.js"
+import { Fade } from "../fade/fade.js"
 
 type ReadMoreProps = {
   /** The content to cut, eg. a paragraph */
@@ -20,12 +22,23 @@ type ReadMoreProps = {
    */
   maxLines?: number
   /**
+   * Whether a Fade covers the last rows of the cut, with the toggle over it,
+   * as CodeBlock's `maxLines` draws. Use it on content of blocks, eg. a list,
+   * where the ellipsis of the last line would cut a block in two
+   *
+   * @default false
+   */
+  hasFade?: boolean
+  /**
    * Whether the user can collapse the content again, once expanded
    *
    * @default true
    */
   isCollapsible?: boolean
-  /** Whether the content shows in full. Pass it with `onChange` */
+  /**
+   * Whether the content shows in full. Pass it with `onChange`. Leave the key
+   * out, and ReadMore keeps its own state
+   */
   isExpanded?: boolean
   /**
    * Whether the content shows in full at first, when ReadMore keeps its own
@@ -41,34 +54,42 @@ type ReadMoreProps = {
    * English default, from `READ_MORE_LABELS`
    */
   labels?: Partial<ReadMoreLabels>
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
 /**
  * Content cut at `maxLines` lines, with a "See more" toggle under it. The
  * toggle shows only when the content is longer than that. Once expanded, a
- * "See less" collapses it again, unless `isCollapsible` is `false`.
+ * "See less" collapses it again, unless `isCollapsible` is `false`. With
+ * `hasFade`, a Fade covers the last rows of the cut, and "See more" sits over
+ * it.
  *
  * @example
  * <ReadMore maxLines={3}>
  *   <p>{summary}</p>
  * </ReadMore>
  */
-const ReadMore: FC<ReadMoreProps> = ({
-  children,
-  maxLines = 3,
-  isCollapsible = true,
-  isExpanded,
-  defaultIsExpanded = false,
-  onChange,
-  labels,
-  className,
-}) => {
+const ReadMore: FC<ReadMoreProps> = props => {
+  const {
+    children,
+    maxLines = 3,
+    hasFade = false,
+    isCollapsible = true,
+    isExpanded,
+    defaultIsExpanded = false,
+    onChange,
+    labels,
+    className,
+  } = props
   const { more, less } = { ...READ_MORE_LABELS, ...labels }
   const content = useRef<HTMLDivElement>(null)
-  const [isOwnExpanded, setIsOwnExpanded] = useState(defaultIsExpanded)
+  const [isShownInFull, setIsShownInFull] = useControlledState(isExpanded, {
+    isControlled: "isExpanded" in props,
+    defaultValue: defaultIsExpanded,
+    onChange,
+  })
   const [isLonger, setIsLonger] = useState(false)
-  const isShownInFull = isExpanded ?? isOwnExpanded
 
   // The content is longer than `maxLines` when the clamp hides some of it.
   // A new width changes the lines, so the check runs again on a resize
@@ -93,24 +114,41 @@ const ReadMore: FC<ReadMoreProps> = ({
   }, [isShownInFull, children, maxLines])
 
   const toggle = () => {
-    const willShowInFull = !isShownInFull
-
-    if (isExpanded === undefined) {
-      setIsOwnExpanded(willShowInFull)
-    }
-
-    onChange?.(willShowInFull)
+    setIsShownInFull(previous => !previous)
   }
+
+  const isCut = !isShownInFull
+  const isFaded = hasFade && isCut && isLonger
 
   return (
     <div className={cn(css["base"], className)}>
-      <div
-        ref={content}
-        className={cn(css["content"], !isShownInFull && css["is-cut"])}
-        style={isShownInFull ? undefined : { WebkitLineClamp: maxLines }}>
-        {children}
+      <div className={css["cut"]}>
+        <div
+          ref={content}
+          className={cn(
+            css["content"],
+            isCut && (hasFade ? css["is-cut-by-height"] : css["is-cut"])
+          )}
+          style={
+            isCut
+              ? hasFade
+                ? {
+                    maxHeight: `calc(${String(maxLines)} * var(--asd14-unit-row))`,
+                  }
+                : { WebkitLineClamp: maxLines }
+              : undefined
+          }>
+          {children}
+        </div>
+        {isFaded ? (
+          <Fade>
+            <Button variant="ghost" aria-expanded={false} onClick={toggle}>
+              {more}
+            </Button>
+          </Fade>
+        ) : undefined}
       </div>
-      {isLonger && (!isShownInFull || isCollapsible) ? (
+      {isLonger && !isFaded && (!isShownInFull || isCollapsible) ? (
         <Button
           variant="link"
           size="inline"

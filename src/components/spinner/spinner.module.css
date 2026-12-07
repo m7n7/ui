@@ -20,7 +20,7 @@
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
     vertical-align: top;
-    /* `tone` sets `data-asd14-tone`, which sets `--asd14-tone` */
+    /* `tone` adds a `tone-*` class, which sets `--asd14-tone` */
     color: var(--asd14-tone, var(--asd14-fg-tertiary));
   }
 

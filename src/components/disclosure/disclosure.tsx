@@ -8,6 +8,7 @@ import { Box } from "../box/box.js"
 type DisclosureProps = {
   /** The body, shown while the disclosure is open */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /** Text of the one-row summary, after the `▶` or `▼` */
   title: string

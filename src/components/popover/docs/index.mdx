@@ -1,6 +1,6 @@
-
 import popoverCss from "../popover.module.css?raw"
-import popoverSource from "../popover.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
 import { InfotipExample } from "./examples/infotip.tsx"
 import infotipCode from "./examples/infotip.tsx?raw"
 import { OnClick } from "./examples/on-click.tsx"
@@ -9,7 +9,19 @@ import { WordDefinition } from "./examples/word-definition.tsx"
 import wordDefinitionCode from "./examples/word-definition.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={popoverSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="PopoverProps" />
 
 ## On hover
 
@@ -18,6 +30,8 @@ trigger. The popover has no look of its own: here a Box brings the frame, the
 title, the footer and the shadow. The content mounts on the first open, so it
 fetches the definition from Wikipedia then. `isScrollable` lets the Box scroll
 its body when the expanded text is taller than the space under the word.
+
+<TSTypeLinks source={META.source} name="PopoverProps" members={["shouldOpenOnHover"]} />
 
 <Example aria-label="On hover" code={wordDefinitionCode}>
   <WordDefinition />
@@ -28,8 +42,22 @@ its body when the expanded text is taller than the space under the word.
 Without `shouldOpenOnHover`, a click, a tap or Enter opens it. Escape, or a
 press outside, closes it.
 
+<TSTypeLinks source={META.source} name="PopoverProps" members={["shouldOpenOnHover"]} />
+
 <Example aria-label="On click" code={onClickCode}>
   <OnClick />
+</Example>
+
+## Controlled
+
+Pass `isOpen` with `onChange` to close the popup from inside, eg. after a
+pick. Popover calls `onChange` when a click, Esc or a press outside opens or
+closes it.
+
+<TSTypeLinks source={META.source} name="PopoverProps" members={["isOpen", "onChange"]} />
+
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
 </Example>
 
 ## Infotip

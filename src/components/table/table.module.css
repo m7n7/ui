@@ -86,7 +86,7 @@
   }
 
   /* The table draws the outer top and left lines on the pixels the first row
-   and the first column drew them on, so those cells draw none. The first row
+   and the first column drew them on, so those cells do not draw them. The first row
    group is the one with no row group before it: a `colgroup` or a `caption`
    may come first */
   .table

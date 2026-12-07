@@ -8,6 +8,7 @@ type IconProps = {
   "children": ReactNode
   /** Names the icon for screen readers. Without it, screen readers skip the icon */
   "aria-label"?: string
+  /** Classes on the root element, eg. a utility like `stack-2` */
   "className"?: string
 }
 

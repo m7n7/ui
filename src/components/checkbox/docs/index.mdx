@@ -1,6 +1,5 @@
 
 import checkboxCss from "../checkbox.module.css?raw"
-import checkboxSource from "../checkbox.tsx?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
 import { Group } from "./examples/group.tsx"
@@ -13,13 +12,27 @@ import { UncontrolledGroup } from "./examples/uncontrolled-group.tsx"
 import uncontrolledGroupCode from "./examples/uncontrolled-group.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={checkboxSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeTabs source={META.source} names={["CheckboxProps", "CheckboxGroupProps"]} />
 
 ## States
 
 The mark shows `[ ]`, and checked, `[■]`. `defaultIsChecked` checks the box at
 first, and the checkbox keeps its own state. `disabled` dims the mark and the
 label.
+
+<TSTypeLinks source={META.source} name="CheckboxProps" members={["defaultIsChecked", "disabled"]} />
 
 <Example aria-label="States" code={statesCode}>
   <States />
@@ -30,6 +43,8 @@ label.
 `isChecked` with `onChange` keeps the state in the parent. The line below follows
 the box.
 
+<TSTypeLinks source={META.source} name="CheckboxProps" members={["isChecked", "onChange"]} />
+
 <Example aria-label="Controlled" code={controlledCode}>
   <Controlled />
 </Example>
@@ -38,6 +53,8 @@ the box.
 
 `name` and `value` set what the form submits while the box is checked.
 `required` stops the form until the user checks the box.
+
+<TSTypeLinks source={META.source} name="CheckboxProps" members={["name", "value", "required"]} />
 
 <Example aria-label="In a form" code={inAFormCode}>
   <InAForm />
@@ -48,6 +65,8 @@ the box.
 `CheckboxGroup` holds the values of its checked options. `value` with `onChange`
 keeps them in the parent.
 
+<TSTypeLinks source={META.source} name="CheckboxGroupProps" members={["value", "onChange"]} />
+
 <Example aria-label="Group" code={groupCode}>
   <Group />
 </Example>
@@ -55,6 +74,8 @@ keeps them in the parent.
 ## Uncontrolled group
 
 `defaultValue` checks the options at first, and the group keeps its own state.
+
+<TSTypeLinks source={META.source} name="CheckboxGroupProps" members={["defaultValue"]} />
 
 <Example aria-label="Uncontrolled group" code={uncontrolledGroupCode}>
   <UncontrolledGroup />

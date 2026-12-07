@@ -23,6 +23,7 @@ type TagProps = {
    * `--asd14-tag-fg`, which a parent can set to any two colors
    */
   tone?: Tone
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
@@ -36,8 +37,13 @@ type TagProps = {
  */
 const Tag: FC<TagProps> = ({ children, shape = "square", tone, className }) => (
   <span
-    className={cn(css["base"], css[shape], className)}
-    data-asd14-tone={tone}>
+    className={cn(
+      css["base"],
+      css[shape],
+      tone !== undefined && css["has-tone"],
+      tone !== undefined && `tone-${tone}`,
+      className
+    )}>
     {children}
   </span>
 )

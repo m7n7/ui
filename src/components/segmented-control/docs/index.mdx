@@ -1,6 +1,5 @@
 
 import segmentedControlCss from "../segmented-control.module.css?raw"
-import segmentedControlSource from "../segmented-control.tsx?raw"
 import { AnyCount } from "./examples/any-count.tsx"
 import anyCountCode from "./examples/any-count.tsx?raw"
 import { Controlled } from "./examples/controlled.tsx"
@@ -13,12 +12,26 @@ import { Sizes } from "./examples/sizes.tsx"
 import sizesCode from "./examples/sizes.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={segmentedControlSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="SegmentedControlProps" />
 
 ## Controlled
 
 `value` with `onChange` keeps the picked option in the parent. The thumb slides
 to it, and the line below follows it.
+
+<TSTypeLinks source={META.source} name="SegmentedControlProps" members={["value", "onChange"]} />
 
 <Example aria-label="Controlled" code={controlledCode}>
   <Controlled />
@@ -27,6 +40,8 @@ to it, and the line below follows it.
 ## Uncontrolled
 
 `defaultValue` picks an option at first, and the control keeps its own state.
+
+<TSTypeLinks source={META.source} name="SegmentedControlProps" members={["defaultValue"]} />
 
 <Example aria-label="Uncontrolled" code={uncontrolledCode}>
   <Uncontrolled />
@@ -37,6 +52,8 @@ to it, and the line below follows it.
 An option's `icon` shows in place of its label. The label still names the
 option for screen readers, and as the hover title.
 
+<TSTypeLinks source={META.source} name="SegmentedControlOption" members={["icon"]} />
+
 <Example aria-label="Icons" code={iconsCode}>
   <Icons />
 </Example>
@@ -44,6 +61,8 @@ option for screen readers, and as the hover title.
 ## Any count
 
 The control takes 2 options or more, each 4 columns wide.
+
+<TSTypeLinks source={META.source} name="SegmentedControlProps" members={["options"]} />
 
 <Example aria-label="Any count" code={anyCountCode}>
   <AnyCount />
@@ -53,6 +72,8 @@ The control takes 2 options or more, each 4 columns wide.
 
 `size` sets the height to Button's: 1, 2 or 3 rows. A segment is 4 columns
 wide, and 6 at `lg`. Next to a button of the same size, the control lines up.
+
+<TSTypeLinks source={META.source} name="SegmentedControlProps" members={["size"]} />
 
 <Example aria-label="Sizes" code={sizesCode}>
   <Sizes />

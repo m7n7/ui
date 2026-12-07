@@ -7,10 +7,11 @@ import type { FC, FocusEvent, KeyboardEvent, ReactNode, Ref } from "react"
 import css from "./combobox.module.css"
 import { COMBOBOX_LABELS } from "./labels.js"
 import type { ComboboxLabels } from "./labels.js"
+import { usePopupPosition } from "../../hooks/popup-position.js"
 import { usePortalContainer } from "../../hooks/portal/portal.js"
 import { cn } from "../../utils/cn.js"
+import { markLetters } from "../../utils/mark-letters.js"
 import { TriangleDownIcon } from "../icon/index.js"
-import { usePopupPosition } from "../popover/use-popup-position.js"
 
 type ComboboxItem = {
   /** The value `onChange` gets when the user picks the item */
@@ -35,6 +36,7 @@ type ComboboxGroup = {
 }
 
 type ComboboxProps = {
+  /** Classes on the root element, eg. a utility like `stack-2` */
   "className"?: string
   /** The `id` of the input, so a `Label` with the same `htmlFor` names it */
   "id"?: string
@@ -131,36 +133,6 @@ const rankEntries = (
       ]
 }
 
-/** The label, with each run of matched letters in a `mark` */
-const markLetters = (
-  label: string,
-  indexes: readonly number[]
-): ReactNode[] => {
-  const marked = new Set(indexes)
-  const runs: { text: string; isMatch: boolean }[] = []
-
-  for (let index = 0; index < label.length; index++) {
-    const isMatch = marked.has(index)
-    const lastRun = runs.at(-1)
-
-    if (lastRun?.isMatch === isMatch) {
-      lastRun.text += label.charAt(index)
-    } else {
-      runs.push({ text: label.charAt(index), isMatch })
-    }
-  }
-
-  return runs.map((run, index) =>
-    run.isMatch ? (
-      <mark key={index} className={css["match"]}>
-        {run.text}
-      </mark>
-    ) : (
-      run.text
-    )
-  )
-}
-
 /**
  * Turn Ctrl+N and Ctrl+P into the arrow keys, which Base UI handles. Some
  * browsers keep Ctrl+N for a new window, and never send it to the page
@@ -195,8 +167,8 @@ type ListPositionerProps = {
 /**
  * Place the list under the input, its left edge on the input's, so it stays on
  * the grid. Near an edge of the viewport, Base UI shifts it onto a column. It
- * mounts only while the list is open, so a closed Combobox listens to no
- * resize.
+ * mounts only while the list is open, so a closed Combobox does not
+ * listen to a resize.
  */
 const ListPositioner: FC<ListPositionerProps> = ({ container, children }) => (
   <BaseCombobox.Positioner {...usePopupPosition(container)}>
@@ -241,6 +213,8 @@ const ListPositioner: FC<ListPositionerProps> = ({ container, children }) => (
  *   placeholder="Search pages"
  *   hasPopupBorder={false}
  * />
+ *
+ * @see {@link CommandPalette} for a search over pages or actions
  */
 const Combobox: FC<ComboboxProps> = props => {
   const {
@@ -257,8 +231,8 @@ const Combobox: FC<ComboboxProps> = props => {
     ref,
   } = props
   const { trigger, empty } = { ...COMBOBOX_LABELS, ...labels }
-  // A `value` key, even `undefined`, holds the state: Base UI picks none for
-  // `null`, and keeps its own state for `undefined`
+  // A `value` key, even `undefined`, holds the state: Base UI does not pick an
+  // item for `null`, and keeps its own state for `undefined`
   const isControlled = "value" in props
   const entryGroups = useMemo(() => toEntryGroups(groups), [groups])
   const entries = useMemo(
@@ -368,7 +342,9 @@ const Combobox: FC<ComboboxProps> = props => {
                         value={entry}
                         disabled={entry.disabled}>
                         <span className={css["item-label"]}>
-                          {markLetters(entry.label, entry.indexes)}
+                          {markLetters(entry.label, entry.indexes, {
+                            className: css["match"],
+                          })}
                         </span>
                         {/* The space keeps the label and the group two
                             words in the item's name */}

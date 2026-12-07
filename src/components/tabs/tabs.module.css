@@ -8,21 +8,35 @@
  * line under the tab row, `bar` fills the tab row
  */
 
+  /* `size` sets the height of the tab row and the padding of each tab */
+  .size-sm {
+    --asd14-tabs-height: var(--asd14-unit-row);
+    --asd14-tabs-padding: var(--asd14-unit-column);
+  }
+
+  .size-md {
+    --asd14-tabs-height: calc(2 * var(--asd14-unit-row));
+    --asd14-tabs-padding: calc(2 * var(--asd14-unit-column));
+  }
+
+  .size-lg {
+    --asd14-tabs-height: calc(3 * var(--asd14-unit-row));
+    --asd14-tabs-padding: calc(4 * var(--asd14-unit-column));
+  }
+
   .row {
     display: flex;
     align-items: center;
     position: relative;
-    height: var(--asd14-unit-row);
+    height: var(--asd14-tabs-height);
   }
 
-  /* The line takes the row under the tab row, on pixel 7 of it, as `hr` draws
-   it. No text shares its cell */
+  /* The line takes the first pixel of the row under the tab row, so the
+   selected tab stands on it. No text shares its cell */
   .variant-line > .row::after {
     content: "";
     position: absolute;
-    top: calc(
-      100% + var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin)
-    );
+    top: 100%;
     right: 0;
     left: 0;
     border-top: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
@@ -34,32 +48,19 @@
     align-items: center;
     position: relative;
     min-width: 0;
-    height: var(--asd14-unit-row);
+    height: var(--asd14-tabs-height);
   }
 
-  /* A dimmer fill under the selected tab, as wide as it, down to the line, so
-   the tab stands on the line. Base UI sets the tab's place on the indicator.
-   The line draws over it */
-  .indicator {
-    position: absolute;
-    top: 100%;
-    left: var(--active-tab-left);
-    width: var(--active-tab-width);
-    height: calc(var(--asd14-unit-row) / 2);
-    background-color: var(--asd14-fg-tertiary);
-    pointer-events: none;
-  }
-
-  /* One column of padding on each side of the label. Tabs cuts the top
-   corners of a `line` tab, `pxb-1-top`: a bar's tab sits in its row */
+  /* The label in the middle of the tab, `size` sets its padding on each side.
+   `hasRoundedCorners` cuts its top corners, `pxb-1-top` */
   .tab {
     cursor: pointer;
     font-family: var(--asd14-font-mono);
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
     width: calc-size(fit-content, round(up, size, var(--asd14-unit-column)));
-    height: var(--asd14-unit-row);
-    padding: 0 var(--asd14-unit-column);
+    height: var(--asd14-tabs-height);
+    padding: 0 var(--asd14-tabs-padding);
     color: var(--asd14-fg-secondary);
     background-color: transparent;
     border: none;
@@ -81,33 +82,6 @@
   .tab[data-active] {
     color: var(--asd14-bg-primary);
     font-weight: var(--asd14-font-weight-bold);
-    background-color: var(--asd14-fg-secondary);
-  }
-
-  /*
- * A line tab reaches down to the line: its label row, then half a row, which
- * the line draws over. A hovered tab fills both, so the hover reaches the
- * line as the selected tab's indicator does. The selected tab fills its label
- * row only, and the indicator shows under it
- */
-  .variant-line .tab {
-    align-self: flex-start;
-    height: calc(3 * var(--asd14-unit-row) / 2);
-    padding-bottom: calc(var(--asd14-unit-row) / 2);
-    position: relative;
-    isolation: isolate;
-  }
-
-  .variant-line .tab[data-active] {
-    background-color: transparent;
-  }
-
-  .variant-line .tab[data-active]::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: var(--asd14-unit-row);
     background-color: var(--asd14-fg-secondary);
   }
 

@@ -4,27 +4,27 @@ import { cleanup, render, screen } from "@testing-library/react"
 
 import { FieldGroup } from "./field-group.js"
 import { Field } from "./field.js"
-import { Input } from "../input/input.js"
+import { TextInput } from "../text-input/text-input.js"
 
 void describe("ui/field :: Field :: valid", () => {
   // node:test does not define a global afterEach, so Testing Library cannot
   // clean up after each test on its own
   afterEach(cleanup)
 
-  void test("given [a label] should [name its Input]", () => {
+  void test("given [a label] should [name its TextInput]", () => {
     render(
       <Field label="Email">
-        <Input name="email" />
+        <TextInput name="email" />
       </Field>
     )
 
     strictEqual(screen.getByRole("textbox", { name: "Email" }).tagName, "INPUT")
   })
 
-  void test("given [a description] should [describe its Input]", () => {
+  void test("given [a description] should [describe its TextInput]", () => {
     render(
       <Field label="Email" description="The one you signed up with">
-        <Input name="email" />
+        <TextInput name="email" />
       </Field>
     )
 
@@ -36,10 +36,10 @@ void describe("ui/field :: Field :: valid", () => {
     )
   })
 
-  void test("given [an error] should [mark its Input invalid and describe it with the error]", () => {
+  void test("given [an error] should [mark its TextInput invalid and describe it with the error]", () => {
     render(
       <Field label="Email" error="Type an email">
-        <Input name="email" />
+        <TextInput name="email" />
       </Field>
     )
 
@@ -59,7 +59,7 @@ void describe("ui/field :: Field :: edge", () => {
   void test("given [a description and no error] should [show the description]", () => {
     render(
       <Field label="Password" description="At least 6 characters">
-        <Input name="password" />
+        <TextInput name="password" />
       </Field>
     )
 
@@ -72,7 +72,7 @@ void describe("ui/field :: Field :: edge", () => {
         label="Password"
         description="At least 6 characters"
         error="Type at least 6 characters">
-        <Input name="password" />
+        <TextInput name="password" />
       </Field>
     )
 
@@ -85,10 +85,10 @@ void describe("ui/field :: Field :: edge", () => {
     )
   })
 
-  void test("given [no orientation] should [put the label above its Input]", () => {
+  void test("given [no orientation] should [put the label above its TextInput]", () => {
     render(
       <Field label="Email">
-        <Input name="email" />
+        <TextInput name="email" />
       </Field>
     )
 
@@ -98,10 +98,10 @@ void describe("ui/field :: Field :: edge", () => {
     )
   })
 
-  void test("given [a horizontal orientation] should [put the label left of its Input]", () => {
+  void test("given [a horizontal orientation] should [put the label left of its TextInput]", () => {
     render(
       <Field label="Email" orientation="horizontal">
-        <Input name="email" />
+        <TextInput name="email" />
       </Field>
     )
 
@@ -115,10 +115,10 @@ void describe("ui/field :: Field :: edge", () => {
     render(
       <FieldGroup orientation="horizontal">
         <Field label="Email">
-          <Input name="email" />
+          <TextInput name="email" />
         </Field>
         <Field label="Password">
-          <Input name="password" />
+          <TextInput name="password" />
         </Field>
       </FieldGroup>
     )
@@ -135,7 +135,7 @@ void describe("ui/field :: Field :: edge", () => {
     render(
       <FieldGroup orientation="horizontal">
         <Field label="Email" orientation="vertical">
-          <Input name="email" />
+          <TextInput name="email" />
         </Field>
       </FieldGroup>
     )
@@ -146,10 +146,10 @@ void describe("ui/field :: Field :: edge", () => {
     )
   })
 
-  void test("given [no error] should [leave its Input valid]", () => {
+  void test("given [no error] should [leave its TextInput valid]", () => {
     render(
       <Field label="Email">
-        <Input name="email" />
+        <TextInput name="email" />
       </Field>
     )
 

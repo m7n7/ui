@@ -1,7 +1,6 @@
 import { CodeBlock, LinkExternalIcon } from "@asd14/ui"
 
 import linkCss from "../link.module.css?raw"
-import linkSource from "../link.tsx?raw"
 import labelsSource from "../labels.ts?raw"
 import { NewTab } from "./examples/new-tab.tsx"
 import newTabCode from "./examples/new-tab.tsx?raw"
@@ -17,7 +16,19 @@ import { Labels } from "./examples/labels.tsx"
 import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={linkSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="LinkProps" />
 
 ## Variants
 
@@ -25,6 +36,8 @@ import { META } from "./meta.ts"
 
 - `text`, the default, underlines the text, as a bare `a`
 - `solid`, `secondary`, `input` and `ghost` take [Button](/button)'s looks
+
+<TSTypeLinks source={META.source} name="LinkProps" members={["variant"]} />
 
 <Example aria-label="Variants" code={variantsCode}>
   <Variants />
@@ -39,6 +52,8 @@ import { META } from "./meta.ts"
 - `solid` fills with it
 - `secondary`, `input` and `ghost` ignore it
 
+<TSTypeLinks source={META.source} name="LinkProps" members={["tone"]} />
+
 <Example aria-label="Tones" code={tonesCode}>
   <Tones />
 </Example>
@@ -52,6 +67,8 @@ import { META } from "./meta.ts"
   - For a link inside a line of text
   - Only `ghost` accepts it, as the shadow of a `solid`, `secondary` or
     `input` link would cover the next word and the line below
+
+<TSTypeLinks source={META.source} name="LinkProps" members={["size"]} />
 
 <Example aria-label="Sizes" code={sizesCode}>
   <Sizes />
@@ -78,7 +95,7 @@ A link to an `http://` or `https://` URL opens in a new tab.
 `render` takes a router's link, so the app navigates without a reload.
 
 - Link keeps its look
-- Link adds no `target` or `rel`, even for an `https://` URL
+- Link does not add a `target` or a `rel`, even for an `https://` URL
 
 <Example aria-label="With a router" code={withARouterCode}>
   <WithARouter />
@@ -87,6 +104,8 @@ A link to an `http://` or `https://` URL opens in a new tab.
 ## Labels
 
 `labels` sets the strings Link renders. Useful for i18n and screen readers.
+
+<TSTypeLinks source={META.source} name="LinkProps" members={["labels"]} />
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />

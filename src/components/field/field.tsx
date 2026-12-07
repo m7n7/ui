@@ -13,7 +13,7 @@ type FieldProps = {
    * `horizontal` Field. Screen readers read it too
    */
   label: ReactNode
-  /** The control: an `Input`, a `PasswordInput` or a `Combobox` */
+  /** The control, eg. a `TextInput`, a `NumberInput` or a `Combobox` */
   children: ReactNode
   /** Tells what to type, on the row under the control */
   description?: ReactNode
@@ -31,6 +31,7 @@ type FieldProps = {
    * @default "vertical", or the orientation of the `FieldGroup` around it
    */
   orientation?: FieldOrientation
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
@@ -39,12 +40,12 @@ type FieldProps = {
  * with no row between. An error replaces the description, so write each
  * error to say how to fix the value, eg. "Type at least 6 characters", not
  * "Too short". Base UI links them: the name labels the control, and the
- * description or the error describes it, so the control takes no `id` and
- * no `aria-describedby` of its own.
+ * description or the error describes it, so the control does not take an `id`
+ * or an `aria-describedby` of its own.
  *
  * @example
  * <Field label="Email" error="Type an email, eg. ada@example.com">
- *   <Input name="email" type="email" />
+ *   <EmailInput name="email" />
  * </Field>
  */
 const Field: FC<FieldProps> = ({

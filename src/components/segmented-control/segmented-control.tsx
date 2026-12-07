@@ -1,10 +1,11 @@
 /* eslint-disable react/forbid-dom-props --
    The thumb's place follows the picked option, known at render */
 
-import { useId, useState } from "react"
+import { useId } from "react"
 import type { ReactNode } from "react"
 
 import css from "./segmented-control.module.css"
+import { useControlledState } from "../../hooks/controlled-state/controlled-state.js"
 import { cn } from "../../utils/cn.js"
 
 type SegmentedControlOption<T extends string> = {
@@ -32,11 +33,12 @@ type SegmentedControlProps<T extends string> = {
   /**
    * The height, as Button's sizes: 1, 2 or 3 rows
    *
-   * @default "default"
+   * @default "md"
    */
-  "size"?: "sm" | "default" | "lg"
+  "size"?: "sm" | "md" | "lg"
   /** Identifies the value when a form submits it */
   "name"?: string
+  /** Classes on the root element, eg. a utility like `stack-2` */
   "className"?: string
 }
 
@@ -72,14 +74,16 @@ const SegmentedControl: SegmentedControlUI = props => {
     value,
     defaultValue,
     onChange,
-    size = "default",
+    size = "md",
     name,
     className,
   } = props
-  // A `value` key, even `undefined`, holds the state in the parent
-  const isControlled = "value" in props
-  const [ownValue, setOwnValue] = useState(defaultValue)
-  const pickedValue = isControlled ? value : ownValue
+  // A `value` key, even `undefined`, holds the state in the parent. The
+  // handler calls `onChange`, which never gets `undefined`
+  const [pickedValue, setPickedValue] = useControlledState(value, {
+    isControlled: "value" in props,
+    defaultValue,
+  })
   const pickedIndex = options.findIndex(option => option.value === pickedValue)
   const generatedName = useId()
 
@@ -109,10 +113,7 @@ const SegmentedControl: SegmentedControlUI = props => {
             checked={option.value === pickedValue}
             aria-label={option.label}
             onChange={() => {
-              if (!isControlled) {
-                setOwnValue(option.value)
-              }
-
+              setPickedValue(option.value)
               onChange?.(option.value)
             }}
           />

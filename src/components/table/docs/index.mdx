@@ -1,5 +1,4 @@
 import tableCss from "../table.module.css?raw"
-import tableSource from "../table.tsx?raw"
 import { Rows } from "./examples/rows.tsx"
 import rowsCode from "./examples/rows.tsx?raw"
 import { Spans } from "./examples/spans.tsx"
@@ -8,10 +7,15 @@ import { MeetsTheBoxGlyphs } from "./examples/meets-the-box-glyphs.tsx"
 import meetsTheBoxGlyphsCode from "./examples/meets-the-box-glyphs.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={tableSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
 
 ## Rows
 

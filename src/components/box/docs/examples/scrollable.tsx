@@ -1,4 +1,4 @@
-import { Box } from "@asd14/ui"
+import { Box, Button } from "@asd14/ui"
 import type { FC } from "react"
 
 const Scrollable: FC = () => (
@@ -10,7 +10,11 @@ const Scrollable: FC = () => (
       title="Log"
       titleVariant="legend"
       isScrollable={true}
-      footer={<a href="#log">Open the log</a>}>
+      footer={
+        <Button variant="link" size="inline">
+          Open the log
+        </Button>
+      }>
       <ol>
         <li>Read the config</li>
         <li>Resolve 42 packages</li>

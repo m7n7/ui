@@ -22,7 +22,7 @@
     height: var(--asd14-unit-row);
   }
 
-  .size-default {
+  .size-md {
     --asd14-segmented-width: calc(4 * var(--asd14-unit-column));
     height: calc(2 * var(--asd14-unit-row));
   }

@@ -1,25 +1,42 @@
 import { CodeBlock } from "@asd14/ui"
 
-
 import codeBlockCss from "../code-block.module.css?raw"
-import codeBlockSource from "../code-block.tsx?raw"
 import labelsSource from "../labels.ts?raw"
+import { Highlight } from "./examples/highlight.tsx"
+import highlightCode from "./examples/highlight.tsx?raw"
 import { Languages } from "./examples/languages.tsx"
 import languagesCode from "./examples/languages.tsx?raw"
 import { Tsx } from "./examples/tsx.tsx"
 import tsxCode from "./examples/tsx.tsx?raw"
 import { Labels } from "./examples/labels.tsx"
+import { LineNumbers } from "./examples/line-numbers.tsx"
+import { MaxLines } from "./examples/max-lines.tsx"
+import maxLinesCode from "./examples/max-lines.tsx?raw"
+import lineNumbersCode from "./examples/line-numbers.tsx?raw"
+import { TitleRow } from "./examples/title-row.tsx"
+import titleRowCode from "./examples/title-row.tsx?raw"
 import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={codeBlockSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="CodeBlockProps" />
 
 ## Languages
 
 `language` sets the colors and the label, and `title` adds a file name after it.
+
+<TSTypeLinks source={META.source} name="CodeBlockProps" members={["language", "title"]} />
 
 <Example aria-label="Languages" code={languagesCode}>
   <Languages />
@@ -34,9 +51,57 @@ them dim.
   <Tsx />
 </Example>
 
+## Highlighted lines
+
+End a line with `// [!code highlight]`, Shiki's notation, to show it on a fill.
+In JSX children, end it with `{/* [!code highlight] */}`. The block shows and
+copies the code without the marks. A mark in the middle of a line stays code.
+
+A mark alone on its line highlights the line below, and `:N` makes it N lines,
+eg. `// [!code highlight:3]` above a function of 3 lines.
+
+<Example aria-label="Highlighted lines" code={highlightCode}>
+  <Highlight />
+</Example>
+
+## Line numbers
+
+`hasLineNumbers` numbers each line, from 1, in a column on its left. A select
+or a copy takes the code without the numbers.
+
+<TSTypeLinks source={META.source} name="CodeBlockProps" members={["hasLineNumbers"]} />
+
+<Example aria-label="Line numbers" code={lineNumbersCode}>
+  <LineNumbers />
+</Example>
+
+## Title row
+
+`hasTitleRow={false}` leaves out the title row. `title` then shows as a comment
+above the code, in the language's syntax. Copy copies the code without it.
+
+<TSTypeLinks source={META.source} name="CodeBlockProps" members={["hasTitleRow", "title"]} />
+
+<Example aria-label="Title row" code={titleRowCode}>
+  <TitleRow />
+</Example>
+
+## Max lines
+
+`maxLines` shows that many lines until the user expands the block. A Fade
+covers the last of them, with a button that shows the rest.
+
+<TSTypeLinks source={META.source} name="CodeBlockProps" members={["maxLines"]} />
+
+<Example aria-label="Max lines" code={maxLinesCode}>
+  <MaxLines />
+</Example>
+
 ## Labels
 
 `labels` sets the strings CodeBlock renders. Useful for i18n and screen readers.
+
+<TSTypeLinks source={META.source} name="CodeBlockProps" members={["labels"]} />
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />

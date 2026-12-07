@@ -2,7 +2,6 @@ import { CodeBlock } from "@asd14/ui"
 
 
 import comboboxCss from "../combobox.module.css?raw"
-import comboboxSource from "../combobox.tsx?raw"
 import labelsSource from "../labels.ts?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
@@ -22,12 +21,26 @@ import { Labels } from "./examples/labels.tsx"
 import labelsCode from "./examples/labels.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={comboboxSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="ComboboxProps" />
 
 ## Grouped items
 
 An empty query lists each group under its label, in the order of `groups`. ↓ or
 a click on the arrow opens the list.
+
+<TSTypeLinks source={META.source} name="ComboboxProps" members={["groups"]} />
 
 <Example aria-label="Grouped items" code={groupedItemsCode}>
   <GroupedItems />
@@ -48,6 +61,8 @@ Type `cb`: `CodeBlock` ranks first, as both letters start a word in it.
 item's label. Focus selects it, so typing replaces it. Esc puts it back, and a
 second Esc leaves the input.
 
+<TSTypeLinks source={META.source} name="ComboboxProps" members={["value", "onChange"]} />
+
 <Example aria-label="Controlled" code={controlledCode}>
   <Controlled />
 </Example>
@@ -56,6 +71,8 @@ second Esc leaves the input.
 
 `defaultValue` picks an item at first, and the combobox keeps its own state.
 
+<TSTypeLinks source={META.source} name="ComboboxProps" members={["defaultValue"]} />
+
 <Example aria-label="Uncontrolled" code={uncontrolledCode}>
   <Uncontrolled />
 </Example>
@@ -63,6 +80,8 @@ second Esc leaves the input.
 ## Flat list
 
 One group with no `label` lists its items with no name above them.
+
+<TSTypeLinks source={META.source} name="ComboboxProps" members={["groups"]} />
 
 <Example aria-label="Flat list" code={flatListCode}>
   <FlatList />
@@ -81,6 +100,8 @@ One group with no `label` lists its items with no name above them.
 `hasPopupBorder={false}` draws the list with its fill and shadow only. Use it
 where the list opens next to lines of its own, eg. a table.
 
+<TSTypeLinks source={META.source} name="ComboboxProps" members={["hasPopupBorder"]} />
+
 <Example aria-label="Without the border" code={withoutTheBorderCode}>
   <WithoutTheBorder />
 </Example>
@@ -88,6 +109,8 @@ where the list opens next to lines of its own, eg. a table.
 ## Labels
 
 `labels` sets the strings Combobox renders. Useful for i18n and screen readers.
+
+<TSTypeLinks source={META.source} name="ComboboxProps" members={["labels"]} />
 
 <Example aria-label="Labels" code={labelsCode}>
   <Labels />

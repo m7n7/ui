@@ -57,6 +57,7 @@ type BoxClassNames = {
 
 type BoxProps = {
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /** Classes for the inner parts, eg. `{ title: css["box-title"] }` */
   classNames?: BoxClassNames
@@ -79,7 +80,7 @@ type BoxProps = {
    *
    * `legend`, `legend-center`, `legend-reverse` and `tab` draw the border on the
    * pixels of Cell Lines' box glyphs, so it meets a box drawn in `┌─┐` glyphs.
-   * `bar`, `reverse` and `rule` draw no border: its line would sit on the edge
+   * `bar`, `reverse` and `rule` do not draw a border: its line would sit on the edge
    * of a cell the content shares. The background marks the box
    *
    * @default "bar"
@@ -112,7 +113,7 @@ type BoxProps = {
   footer?: ReactNode
   /**
    * Whether the box draws its border, with `legend`, `legend-center`,
-   * `legend-reverse` and `tab`. A Box inside a Box with a border draws none,
+   * `legend-reverse` and `tab`. A Box inside a Box with a border does not draw one,
    * and shows by its background
    *
    * @default true
@@ -197,9 +198,9 @@ const Box: FC<BoxProps> = ({
         hasFrame && css["has-border"],
         isScrollable && css["is-scrollable"],
         !isTab && frameClassName,
+        tone !== undefined && `tone-${tone}`,
         className
       )}
-      data-asd14-tone={tone}
       role={hasTitle ? role : undefined}
       aria-labelledby={hasTitle ? titleId : undefined}>
       {(hasTitle || hasToolbar) && (

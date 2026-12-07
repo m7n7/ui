@@ -8,7 +8,7 @@ const Sizes: FC = () => (
         sm
       </Link>
       <Link variant="secondary" href="/box">
-        default
+        md
       </Link>
       <Link variant="secondary" size="lg" href="/box">
         lg

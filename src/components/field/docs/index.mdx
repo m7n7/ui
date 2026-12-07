@@ -1,6 +1,6 @@
 import fieldGroupCss from "../field-group.module.css?raw"
+import fieldGroupSource from "../field-group.tsx?raw"
 import fieldCss from "../field.module.css?raw"
-import fieldSource from "../field.tsx?raw"
 import { States } from "./examples/states.tsx"
 import statesCode from "./examples/states.tsx?raw"
 import { CheckedAsTheUserTypes } from "./examples/checked-as-the-user-types.tsx"
@@ -17,15 +17,26 @@ import { NarrowGroup } from "./examples/narrow-group.tsx"
 import narrowGroupCode from "./examples/narrow-group.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={fieldSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeTabs source={META.source} names={["FieldProps", { name: "FieldGroupProps", source: fieldGroupSource }]} />
 
 ## States
 
 The name sits on the row above the control, the description or the error on the
 row under it.
+
+<TSTypeLinks source={META.source} name="FieldProps" members={["label", "description"]} />
 
 <Example
   aria-label="States"
@@ -37,6 +48,8 @@ row under it.
 
 Pass `error` while the value is wrong. The control turns red, and screen readers
 read the error after its name.
+
+<TSTypeLinks source={META.source} name="FieldProps" members={["error"]} />
 
 <Example
   aria-label="Checked as the user types"
@@ -70,6 +83,8 @@ With `orientation` set to `horizontal`, it puts each name left of its control,
 in one column as wide as the longest name. A row that is not a Field sits under
 the controls.
 
+<TSTypeLinks source={fieldGroupSource} name="FieldGroupProps" members={["orientation"]} />
+
 <Example
   aria-label="Horizontal group"
   code={horizontalGroupCode}>
@@ -80,6 +95,8 @@ the controls.
 
 The error takes the description's row, so the Field keeps its height. Write the
 error to say how to fix the value.
+
+<TSTypeLinks source={META.source} name="FieldProps" members={["error"]} />
 
 <Example
   aria-label="Error in place of the description"

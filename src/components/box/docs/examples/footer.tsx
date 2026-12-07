@@ -1,4 +1,4 @@
-import { Box } from "@asd14/ui"
+import { Box, Button } from "@asd14/ui"
 import type { FC } from "react"
 
 const Footer: FC = () => (
@@ -8,8 +8,12 @@ const Footer: FC = () => (
       titleVariant="legend"
       footer={
         <>
-          <a href="#reset">Reset</a>
-          <a href="#register">Register</a>
+          <Button variant="link" size="inline">
+            Reset
+          </Button>
+          <Button variant="link" size="inline">
+            Register
+          </Button>
         </>
       }>
       <p>With a border.</p>
@@ -18,8 +22,12 @@ const Footer: FC = () => (
       title="Sign in"
       footer={
         <>
-          <a href="#reset">Reset</a>
-          <a href="#register">Register</a>
+          <Button variant="link" size="inline">
+            Reset
+          </Button>
+          <Button variant="link" size="inline">
+            Register
+          </Button>
         </>
       }>
       <p>Without one.</p>

@@ -1,5 +1,4 @@
 import disclosureCss from "../disclosure.module.css?raw"
-import disclosureSource from "../disclosure.tsx?raw"
 import { ClosedAndOpen } from "./examples/closed-and-open.tsx"
 import closedAndOpenCode from "./examples/closed-and-open.tsx?raw"
 import { Controlled } from "./examples/controlled.tsx"
@@ -8,14 +7,25 @@ import { PlainDetails } from "./examples/plain-details.tsx"
 import plainDetailsCode from "./examples/plain-details.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={disclosureSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="DisclosureProps" />
 
 ## Closed and open
 
 The summary starts with `▶` while closed and `▼` while open.
+
+<TSTypeLinks source={META.source} name="DisclosureProps" members={["defaultIsOpen"]} />
 
 <Example
   aria-label="Closed and open"
@@ -26,6 +36,8 @@ The summary starts with `▶` while closed and `▼` while open.
 ## Controlled
 
 Pass `isOpen` with `onChange`, and the text below follows the body.
+
+<TSTypeLinks source={META.source} name="DisclosureProps" members={["isOpen", "onChange"]} />
 
 <Example
   aria-label="Controlled"

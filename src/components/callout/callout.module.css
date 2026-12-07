@@ -5,7 +5,7 @@
   /**
  * GitHub-style Callout Component
  *
- * Box draws the badge, the fill and the padding, with no frame. Each variant
+ * Box draws the badge, the fill, the shadow and the padding, with no border. Each variant
  * sets one accent color, for the badge's fill, and the text color on it
  */
 

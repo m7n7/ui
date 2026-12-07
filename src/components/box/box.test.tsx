@@ -49,7 +49,7 @@ void describe("ui/box :: Box :: valid", () => {
 void describe("ui/box :: Box :: edge", () => {
   afterEach(cleanup)
 
-  void test("given [a false and a null child in the footer] should [render no item for them]", () => {
+  void test("given [a false and a null child in the footer] should [not render an item for them]", () => {
     render(
       <Box
         title="Sign in"

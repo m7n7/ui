@@ -9,6 +9,7 @@ import { cn } from "../../utils/cn.js"
 type SwatchProps = {
   /** Any CSS color, eg. `var(--asd14-color-accent)` or `#83a598` */
   color: string
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
@@ -17,6 +18,8 @@ type SwatchProps = {
  *
  * @example
  * <Swatch color="var(--asd14-color-accent)" />
+ *
+ * @see {@link ColorSelect} to pick a color
  */
 const Swatch: FC<SwatchProps> = ({ color, className }) => (
   <span

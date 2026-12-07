@@ -1,6 +1,4 @@
-
 import radioCss from "../radio.module.css?raw"
-import radioSource from "../radio.tsx?raw"
 import { DisabledGroup } from "./examples/disabled-group.tsx"
 import disabledGroupCode from "./examples/disabled-group.tsx?raw"
 import { Group } from "./examples/group.tsx"
@@ -11,12 +9,26 @@ import { UncontrolledGroup } from "./examples/uncontrolled-group.tsx"
 import uncontrolledGroupCode from "./examples/uncontrolled-group.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={radioSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeTabs source={META.source} names={["RadioProps", "RadioGroupProps"]} />
 
 ## Group
 
 The user picks one option, and the arrow keys move between them. `value` with
 `onChange` keeps the picked option in the parent. The line below follows it.
+
+<TSTypeLinks source={META.source} name="RadioGroupProps" members={["value", "onChange"]} />
 
 <Example aria-label="Group" code={groupCode}>
   <Group />
@@ -26,6 +38,8 @@ The user picks one option, and the arrow keys move between them. `value` with
 
 `defaultValue` picks an option at first, and the group keeps its own state.
 
+<TSTypeLinks source={META.source} name="RadioGroupProps" members={["defaultValue"]} />
+
 <Example aria-label="Uncontrolled group" code={uncontrolledGroupCode}>
   <UncontrolledGroup />
 </Example>
@@ -33,6 +47,8 @@ The user picks one option, and the arrow keys move between them. `value` with
 ## Disabled group
 
 `disabled` on the group dims every option.
+
+<TSTypeLinks source={META.source} name="RadioGroupProps" members={["disabled"]} />
 
 <Example aria-label="Disabled group" code={disabledGroupCode}>
   <DisabledGroup />

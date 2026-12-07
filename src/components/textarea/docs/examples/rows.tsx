@@ -17,15 +17,6 @@ const Rows: FC = () => (
       <Label htmlFor="textarea-rows-three">Three rows</Label>
       <Textarea id="textarea-rows-three" rows={3} defaultValue={PERSON_LINES} />
     </div>
-    <div>
-      <Label htmlFor="textarea-rows-disabled">Disabled</Label>
-      <Textarea
-        id="textarea-rows-disabled"
-        rows={2}
-        defaultValue="The root of every class."
-        disabled={true}
-      />
-    </div>
   </div>
 )
 

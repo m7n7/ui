@@ -29,31 +29,33 @@ const VARIANTS: Record<
 
 type CalloutProps = {
   children: ReactNode
-  /** Sets the icon, the accent color and the default title */
+  /**
+   * Sets the icon, the default title and the tone of the badge: `note` takes
+   * info, `tip` success, `important` important, `warning` warning and
+   * `caution` error, as GitHub names its alerts
+   *
+   * @default "note"
+   */
   variant?: CalloutVariant
   /** Replaces the default title of the variant */
   title?: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
 /**
  * GitHub-style callout, eg. a note or a warning next to the text it is about.
- * A Box with a `reverse` title and no frame: the icon and the title sit in a
- * badge in the first row, in the variant's color, and the fill marks the box.
+ * A Box with a `reverse` title, a shadow and no border: the icon and the title
+ * sit in a badge in the first row, in the variant's color, and the fill marks
+ * the box.
  *
  * It is a `role="note"` named by its title. A static callout is never an
  * `alert`: screen readers would announce it as soon as the page loads.
  *
  * @example
- * ```tsx
- * <Callout variant="note">
- *   Highlights information that users should take into account.
- * </Callout>
+ * import { Callout } from "@asd14/ui"
  *
- * <Callout variant="warning" title="Custom Title">
- *   Critical content with a custom title.
- * </Callout>
- * ```
+ * <Callout variant="warning">The import replaces every row.</Callout>
  */
 const Callout: FC<CalloutProps> = ({
   children,

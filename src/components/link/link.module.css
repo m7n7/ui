@@ -3,7 +3,7 @@
 
 @layer asd14.components {
   /* A bare `a`, as in elements.css, in the tone's color: underlined, with the
-     colors reversed on hover. `data-asd14-tone` sets the tone */
+     colors reversed on hover. a `tone-*` class sets the tone */
   .variant-text {
     color: var(--asd14-tone);
     text-decoration-line: underline;
@@ -39,8 +39,8 @@
     text-decoration-line: none;
   }
 
-  .size-default {
-    composes: size-default from "../button/button.module.css";
+  .size-md {
+    composes: size-md from "../button/button.module.css";
   }
 
   .size-sm {

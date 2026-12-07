@@ -12,6 +12,7 @@ import { cn } from "../../utils/cn.js"
 type CheckboxProps = {
   /** Visible name of the checkbox, one column right of the mark. Screen readers read it too */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /** Whether the box is checked. Pass it with `onChange` */
   isChecked?: boolean
@@ -58,6 +59,8 @@ type CheckboxProps = {
  *
  * @example
  * <Checkbox defaultIsChecked={true}>Grid</Checkbox>
+ *
+ * @see {@link Switch} for a setting that applies at once
  */
 const Checkbox: FC<CheckboxProps> = ({
   children,
@@ -94,6 +97,7 @@ Checkbox.displayName = "ASD14Checkbox"
 type CheckboxGroupProps = {
   /** The `Checkbox` options, one per row, each with a `value` */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /** Visible name of the group, one row above the options. Screen readers read it too */
   label: string

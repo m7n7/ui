@@ -1,0 +1,11 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* The look of `TextInput`, in its `md` padding: half a row above the text
+     and half below. `rows` sets the lines, so the height follows them */
+  .base {
+    composes: base size-md from "../text-input/text-input.module.css";
+    height: auto;
+  }
+}

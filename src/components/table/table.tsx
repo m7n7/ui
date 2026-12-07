@@ -6,6 +6,7 @@ import { cn } from "../../utils/cn.js"
 type TableProps = {
   /** The parts of a native table: `thead`, `tbody`, `tr`, `th` and `td` */
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 

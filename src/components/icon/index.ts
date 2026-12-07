@@ -1,6 +1,7 @@
 /**
  * `Icon`, which draws any 16×16 path, and the icons the kit draws with it: the
- * Octicons, then the brand logos of Simple Icons. An app wraps `Icon` to draw
+ * Octicons, the kit's own where Octicons has none, then the brand logos of
+ * Simple Icons. An app wraps `Icon` to draw
  * its own
  */
 
@@ -40,6 +41,7 @@ export * from "./ui/octicons/paintbrush-icon.js"
 export * from "./ui/octicons/pencil-icon.js"
 export * from "./ui/octicons/people-icon.js"
 export * from "./ui/octicons/person-icon.js"
+export * from "./ui/octicons/plug-icon.js"
 export * from "./ui/octicons/plus-icon.js"
 export * from "./ui/octicons/question-icon.js"
 export * from "./ui/octicons/report-icon.js"
@@ -53,4 +55,6 @@ export * from "./ui/octicons/triangle-left-icon.js"
 export * from "./ui/octicons/triangle-right-icon.js"
 export * from "./ui/octicons/triangle-up-icon.js"
 export * from "./ui/octicons/x-icon.js"
+export * from "./ui/asd14/keyboard-icon.js"
+export * from "./ui/asd14/reset-icon.js"
 export * from "./ui/simple-icons/wikipedia-icon.js"

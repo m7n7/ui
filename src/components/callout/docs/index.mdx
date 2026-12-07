@@ -1,6 +1,5 @@
 
 import calloutCss from "../callout.module.css?raw"
-import calloutSource from "../callout.tsx?raw"
 import { Variants } from "./examples/variants.tsx"
 import variantsCode from "./examples/variants.tsx?raw"
 import { CustomTitle } from "./examples/custom-title.tsx"
@@ -9,13 +8,25 @@ import { Space } from "./examples/space.tsx"
 import spaceCode from "./examples/space.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader title={META.title} source={calloutSource} />
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="CalloutProps" />
 
 ## Variants
 
-`variant` sets the icon, the default title and the tone. The tone fills the
-badge: `note` takes info, `tip` success, `important` important, `warning`
-warning and `caution` error, as GitHub names its alerts.
+Each variant, with its icon and default title.
+
+<TSTypeLinks source={META.source} name="CalloutProps" members={["variant"]} />
 
 <Example aria-label="Variants" code={variantsCode}>
   <Variants />
@@ -24,6 +35,8 @@ warning and `caution` error, as GitHub names its alerts.
 ## Custom title
 
 `title` replaces the default title of the variant.
+
+<TSTypeLinks source={META.source} name="CalloutProps" members={["title"]} />
 
 <Example aria-label="Custom title" code={customTitleCode}>
   <CustomTitle />

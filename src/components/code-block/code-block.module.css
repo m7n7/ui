@@ -2,13 +2,14 @@
 @layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
 
 @layer asd14.components {
-  /* A fill of its own, darker than the page in the dark scheme and lighter in
-   the light one, so the block stands apart from a Box around it. The space
-   is the `pre`'s, see elements.css */
+  /* The fill of a Box and of a tab's content, at any depth: the block does
+   not alternate fills as a Box in a Box does. The space is the `pre`'s, see
+   elements.css */
   .base {
     margin-block: var(--asd14-space-before, 0)
       var(--asd14-space-after, var(--asd14-unit-row));
-    --asd14-box-bg: var(--asd14-bg-overlay);
+    --asd14-box-bg: var(--asd14-bg-secondary);
+    --asd14-fade-bg: var(--asd14-bg-secondary);
   }
 
   /* The copy button places itself against this box */
@@ -16,62 +17,63 @@
     position: relative;
   }
 
-  /* The code scrolls, the block keeps the width of its parent. The 3 columns
-   on the right are the copy button's, its 4th is the body's padding: the
-   code scrolls left of them, so a long first line never runs under the
-   button */
+  /* The code scrolls, the block keeps the width of its parent. The copy
+   button takes no columns: it shows over the code, on hover */
   .code {
     overflow-x: auto;
     margin-block: 0;
-    margin-right: calc(3 * var(--asd14-unit-column));
     color: var(--asd14-fg-primary);
   }
 
-  /* === TOKENS, one class per token type of sugar-high ===
-
-   Each type takes its syntax role, see semantic.css. sugar-high gives every
-   tag name and every property one type, so a tag name takes the tag role and
-   a property the property role */
-
-  .keyword {
-    color: var(--asd14-syntax-keyword);
+  /* A highlighted line: a fill as wide as the code, or as its longest line
+   when that runs wider. The fill is one step lighter than the block's own in
+   the dark scheme, and one darker in the light one */
+  .is-highlighted {
+    display: inline-block;
+    min-width: 100%;
+    min-height: var(--asd14-unit-row);
+    vertical-align: top;
+    background-color: var(
+      --asd14-code-block-highlight,
+      var(--asd14-bg-tertiary)
+    );
   }
 
-  .string {
-    color: var(--asd14-syntax-string);
+  /* Cut at `maxLines` rows, which the element's own `max-height` sets. The
+   rows below it hide under the block's edge, and a Fade covers the last ones
+   in the block's fill */
+  .is-cut {
+    overflow-y: hidden;
   }
 
-  .class {
-    color: var(--asd14-syntax-type);
-  }
-
-  .entity {
-    color: var(--asd14-syntax-tag);
-  }
-
-  .property {
-    color: var(--asd14-syntax-property);
-  }
-
-  .sign {
-    color: var(--asd14-syntax-punctuation);
-  }
-
-  .comment {
+  /* The number of a line: dim, and left out of a select, so a copy by hand
+   takes the code alone */
+  .line-number {
     color: var(--asd14-syntax-comment);
+    user-select: none;
   }
 }
 
 /*
  * The CopyButton sits in the top right corner, over the body's padding: its
- * top row covers the top padding, its right column the right padding.
- * CodeBlock places its child, so the rule sits in the children's layer, see
- * docs/decisions/12
+ * top row covers the top padding, its right column the right padding. It
+ * takes no columns of the code, and covers the code under it on the block's
+ * fill. CodeBlock places its child, so the rule sits in the children's layer,
+ * see docs/decisions/12
  */
 @layer asd14.children {
   .copy {
     position: absolute;
     top: calc(-1 * var(--asd14-unit-row));
     right: calc(-1 * var(--asd14-unit-column));
+    background-color: var(--asd14-bg-secondary);
+  }
+
+  /* It shows while the pointer is over the block or the focus is inside it.
+   A screen without hover shows it always */
+  @media (hover: hover) {
+    .base:not(:hover, :focus-within) .copy {
+      opacity: 0;
+    }
   }
 }

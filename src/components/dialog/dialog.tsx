@@ -12,6 +12,7 @@ import { Button } from "../button/button.js"
 type DialogProps = {
   /** The content of the window, under the title */
   children: ReactNode
+  /** Classes on the popup */
   className?: string
   /** Names the window, in a block in its top line. Screen readers read it as the dialog's name */
   title: ReactNode
@@ -37,7 +38,7 @@ type DialogProps = {
 /**
  * Modal window in the middle of the viewport, on the grid. It draws a Box with
  * the title in its top line and a Close button, and casts the shadow solid.
- * Dots of the shadow color dim the page behind it. Base UI owns the keys, the
+ * The shadow color, half opaque, dims the page behind it. Base UI owns the keys, the
  * focus trap and the ARIA. A `footer` adds a line and a row of buttons under
  * the content.
  *
@@ -50,6 +51,8 @@ type DialogProps = {
  *   footer={<Button onClick={() => setIsOpen(false)}>Close</Button>}>
  *   <Checkbox>Show the grid</Checkbox>
  * </Dialog>
+ *
+ * @see {@link Drawer} for a panel beside the content, eg. settings
  */
 const Dialog: FC<DialogProps> = ({
   children,

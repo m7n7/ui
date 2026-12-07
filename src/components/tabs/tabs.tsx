@@ -21,7 +21,10 @@ type TabsItem<TValue extends string = string> = {
 
 type TabsVariant = "line" | "bar"
 
+type TabsSize = "sm" | "md" | "lg"
+
 type TabsProps<TValue extends string = string> = {
+  /** Classes on the root element, eg. a utility like `stack-2` */
   "className"?: string
   /** Name of the tab row, for screen readers */
   "aria-label": string
@@ -38,14 +41,27 @@ type TabsProps<TValue extends string = string> = {
   /**
    * How the tab row stands apart from the panel:
    *
-   * - `line`: a line under the row, and a dimmer fill under the selected tab
-   *   down to it. The panel starts under the line's row
+   * - `line`: a line under the row. The panel starts under the line's row
    * - `bar`: the row gets its own background, as Box's `bar` title. The panel
    *   starts right under it
    *
    * @default "line"
    */
   "variant"?: TabsVariant
+  /**
+   * The height of the tab row, as Button's sizes: `sm` is 1 row, `md` 2 and
+   * `lg` 3. Each tab pads its label by 1, 2 or 4 columns on each side
+   *
+   * @default "sm"
+   */
+  "size"?: TabsSize
+  /**
+   * Whether each tab cuts its top corners, as a tab of a folder
+   *
+   * @default false
+   */
+  // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
+  "hasRoundedCorners"?: boolean
   /**
    * Whether the tabs sit on a Box's fill, so the text of the selected tab
    * takes that fill
@@ -82,12 +98,15 @@ const Tabs = <TValue extends string = string>({
   onChange,
   toolbar,
   variant = "line",
+  size = "sm",
+  hasRoundedCorners = false,
   isInBox = false,
 }: TabsProps<TValue>) => (
   <BaseTabs.Root
     className={cn(
       "font-mono",
       css[`variant-${variant}`],
+      css[`size-${size}`],
       isInBox && css["is-in-box"],
       className
     )}
@@ -111,15 +130,12 @@ const Tabs = <TValue extends string = string>({
         {tabs.map(tab => (
           <BaseTabs.Tab
             key={tab.value}
-            className={cn(css["tab"], variant === "line" && "pxb-1-top")}
+            className={cn(css["tab"], hasRoundedCorners && "pxb-1-top")}
             value={tab.value}
             disabled={tab.disabled}>
             {tab.label}
           </BaseTabs.Tab>
         ))}
-        {variant === "line" && (
-          <BaseTabs.Indicator className={css["indicator"]} />
-        )}
       </BaseTabs.List>
       {toolbar === undefined ? undefined : (
         <div className={css["toolbar"]}>{toolbar}</div>
@@ -139,4 +155,4 @@ const Tabs = <TValue extends string = string>({
 Tabs.displayName = "ASD14Tabs"
 
 export { Tabs }
-export type { TabsItem, TabsProps, TabsVariant }
+export type { TabsItem, TabsProps, TabsSize, TabsVariant }

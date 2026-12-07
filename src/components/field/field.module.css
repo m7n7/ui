@@ -19,7 +19,7 @@
   }
 
   /* The name centers in the rows of the control, so it shares a baseline with
-   the control's text, eg. half a row down in a 2-row `Input` */
+   the control's text, eg. half a row down in a 2-row `TextInput` */
   .horizontal > .label {
     grid-column: 1;
     align-content: center;

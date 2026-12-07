@@ -42,12 +42,12 @@ type LinkProps = useRender.ComponentProps<"a"> & {
       }
     | {
         variant: "solid" | "secondary" | "input"
-        /** @default "default" */
+        /** @default "md" */
         size?: Exclude<ButtonSize, "inline">
       }
     | {
         variant: "ghost"
-        /** @default "default" */
+        /** @default "md" */
         size?: ButtonSize
       }
   )
@@ -73,7 +73,7 @@ const Link: FC<LinkProps> = ({
   className,
   variant = "text",
   tone = "accent",
-  size = "default",
+  size = "md",
   labels,
   children,
   ...props
@@ -89,16 +89,16 @@ const Link: FC<LinkProps> = ({
   // A variable, not a literal. TypeScript checks a literal for unknown keys,
   // and an anchor's props type has no data attributes
   const ownProps = {
-    "className": cn(
+    className: cn(
       css[`variant-${variant}`],
       !isText && css[`size-${size}`],
+      `tone-${tone}`,
       className
     ),
-    "data-asd14-tone": tone,
     target,
     // `noreferrer` contains `noopener`: the new tab cannot reach this one
-    "rel": props.rel ?? (isNewTab ? "noreferrer" : undefined),
-    "children":
+    rel: props.rel ?? (isNewTab ? "noreferrer" : undefined),
+    children:
       isText && isNewTab ? (
         <>
           {children}

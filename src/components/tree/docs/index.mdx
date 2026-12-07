@@ -1,15 +1,23 @@
 import treeCss from "../tree.module.css?raw"
-import treeSource from "../tree.tsx?raw"
 import { Classes } from "./examples/classes.tsx"
 import classesCode from "./examples/classes.tsx?raw"
 import { Files } from "./examples/files.tsx"
 import filesCode from "./examples/files.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={treeSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="TreeProps" />
 
 ## Classes
 
@@ -22,6 +30,8 @@ import { META } from "./meta.ts"
 ## Files
 
 Two top items, and labels that are not plain text.
+
+<TSTypeLinks source={META.source} name="TreeProps" members={["items"]} />
 
 <Example aria-label="Files" code={filesCode}>
   <Files />

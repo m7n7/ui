@@ -25,6 +25,7 @@ import {
   HomeFillIcon,
   HomeIcon,
   InfoIcon,
+  KeyboardIcon,
   KebabHorizontalIcon,
   LightBulbIcon,
   LinkExternalIcon,
@@ -32,8 +33,10 @@ import {
   MoonIcon,
   PaintbrushIcon,
   PencilIcon,
+  PlugIcon,
   PlusIcon,
   QuestionIcon,
+  ResetIcon,
   ReportIcon,
   SearchIcon,
   SquareIcon,
@@ -85,6 +88,7 @@ const OCTICONS = [
   ["MoonIcon", MoonIcon],
   ["PaintbrushIcon", PaintbrushIcon],
   ["PencilIcon", PencilIcon],
+  ["PlugIcon", PlugIcon],
   ["PlusIcon", PlusIcon],
   ["QuestionIcon", QuestionIcon],
   ["ReportIcon", ReportIcon],
@@ -109,7 +113,29 @@ const OCTICONS = [
  * <Octicons />
  */
 // The brand icons of the kit, from simple-icons
+const KIT_ICONS = [
+  ["KeyboardIcon", KeyboardIcon],
+  ["ResetIcon", ResetIcon],
+] as const
+
 const BRAND_ICONS = [["WikipediaIcon", WikipediaIcon]] as const
+
+/**
+ * The icons the kit draws itself, with the name to import, as `Octicons`
+ * lists its own.
+ *
+ * @example
+ * <KitIcons />
+ */
+const KitIcons: FC = () => (
+  <ul className={css["grid"]}>
+    {KIT_ICONS.map(([name, Icon]) => (
+      <li key={name} className={css["cell"]}>
+        <Icon /> {name}
+      </li>
+    ))}
+  </ul>
+)
 
 /**
  * The brand icons of the kit, with the name to import, as `Octicons` lists
@@ -138,4 +164,4 @@ const Octicons: FC = () => (
   </ul>
 )
 
-export { BrandIcons, Octicons }
+export { BrandIcons, KitIcons, Octicons }

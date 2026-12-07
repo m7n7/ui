@@ -25,10 +25,10 @@ type SpinnerVariant =
 /**
  * The scale of the glyphs:
  *
- * - `default`: one row, as the text around it
+ * - `md`: one row, as the text around it
  * - `lg`: two rows, each glyph twice as wide and high
  */
-type SpinnerSize = "default" | "lg"
+type SpinnerSize = "md" | "lg"
 
 type SpinnerProps = {
   /**
@@ -44,7 +44,7 @@ type SpinnerProps = {
   /**
    * The scale of the glyphs
    *
-   * @default "default"
+   * @default "md"
    */
   "size"?: SpinnerSize
   /**
@@ -53,6 +53,7 @@ type SpinnerProps = {
    * @default "Loading"
    */
   "aria-label"?: string
+  /** Classes on the root element, eg. a utility like `stack-2` */
   "className"?: string
 }
 
@@ -68,7 +69,7 @@ type SpinnerProps = {
 const Spinner: FC<SpinnerProps> = ({
   variant = "dots-2",
   tone,
-  size = "default",
+  size = "md",
   "aria-label": ariaLabel = "Loading",
   className,
 }) => (
@@ -77,9 +78,9 @@ const Spinner: FC<SpinnerProps> = ({
       css["base"],
       css[`variant-${variant}`],
       css[`size-${size}`],
+      tone !== undefined && `tone-${tone}`,
       className
     )}
-    data-asd14-tone={tone}
     role="status"
     aria-label={ariaLabel}
   />

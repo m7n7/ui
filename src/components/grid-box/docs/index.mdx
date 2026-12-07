@@ -1,21 +1,31 @@
 import gridBoxCss from "../grid-box.module.css?raw"
-import gridBoxSource from "../grid-box.tsx?raw"
 import { WithATitle } from "./examples/with-a-title.tsx"
 import withATitleCode from "./examples/with-a-title.tsx?raw"
 import { GridOnAtFirst } from "./examples/grid-on-at-first.tsx"
 import gridOnAtFirstCode from "./examples/grid-on-at-first.tsx?raw"
 import { META } from "./meta.ts"
 
-<ComponentHeader
-  title={META.title}
-  source={gridBoxSource}
-/>
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="GridBoxProps" />
 
 {/* The example draws its own GridBox, with its own Grid, so this one starts off */}
 
 ## With a title
 
 `title` names the block in its title row. Check Grid to draw the cells over the text.
+
+<TSTypeLinks source={META.source} name="GridBoxProps" members={["title"]} />
 
 <Example
   aria-label="With a title"
@@ -26,6 +36,8 @@ import { META } from "./meta.ts"
 ## Grid on at first
 
 `defaultHasGrid` checks Grid at first, so each control shows its rows.
+
+<TSTypeLinks source={META.source} name="GridBoxProps" members={["defaultHasGrid"]} />
 
 <Example
   aria-label="Grid on at first"

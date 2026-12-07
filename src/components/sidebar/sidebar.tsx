@@ -5,8 +5,13 @@ import { cn } from "../../utils/cn.js"
 import { Button } from "../button/button.js"
 import type { ButtonProps } from "../button/button.js"
 
+/**
+ * The props of `SidebarHeader`, `SidebarContent`, `SidebarFooter`,
+ * `SidebarGroup`, `SidebarGroupLabel`, `SidebarMenu` and `SidebarMenuItem`
+ */
 type SidebarPartProps = {
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
@@ -20,7 +25,6 @@ type SidebarProps = SidebarPartProps & {
  * while the page scrolls.
  *
  * @example
- * ```tsx
  * <div className="flex">
  *   <Sidebar aria-label="Main">
  *     <SidebarHeader>ontology</SidebarHeader>
@@ -40,7 +44,6 @@ type SidebarProps = SidebarPartProps & {
  *   </Sidebar>
  *   <main className="flex-1">…</main>
  * </div>
- * ```
  */
 const Sidebar: FC<SidebarProps> = ({
   children,
@@ -119,12 +122,10 @@ type SidebarMenuButtonProps = Omit<ButtonProps, "variant" | "size"> & {
  * link. Render it inside `SidebarMenu`, whose styles it extends.
  *
  * @example
- * ```tsx
  * <SidebarMenuButton isActive>Classes</SidebarMenuButton>
  * <SidebarMenuButton render={<a href="#properties" />}>
  *   Properties
  * </SidebarMenuButton>
- * ```
  */
 const SidebarMenuButton: FC<SidebarMenuButtonProps> = ({
   className,
