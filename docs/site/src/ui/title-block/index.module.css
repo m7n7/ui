@@ -86,19 +86,6 @@
   border-left: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
 }
 
-/* The value fills the pixels between the lines: from the pixel after the top
-   and left lines to the pixel before the bottom and right ones, eg. a field
-   whose fill reaches them. The cell is 47px for 3 rows, so a field centers
-   its text with a row above and a row minus 1px below, on whole pixels */
-.value-filled {
-  composes: value;
-  --asd14-combobox-padding-top: var(--asd14-unit-row);
-  --asd14-combobox-padding-bottom: calc(
-    var(--asd14-unit-row) - var(--asd14-border-width-thin)
-  );
-  padding: 0;
-}
-
 /* From 1024px up, the rows sit right of the title, in 56 columns. The title
    takes the rest */
 @media (--asd14-lg-up) {

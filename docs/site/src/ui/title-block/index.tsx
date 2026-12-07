@@ -3,7 +3,7 @@ import type { FC, ReactNode } from "react"
 import css from "./index.module.css"
 
 type TitleBlockProps = {
-  /** The left cell, eg. the name and the tagline. It spans every row */
+  /** The left cell, eg. the name and the description. It spans every row */
   title: ReactNode
   /** The rows on the right, each a `TitleBlockRow` */
   children: ReactNode
@@ -33,13 +33,6 @@ const TitleBlock: FC<TitleBlockProps> = ({ title, children }) => (
 type TitleBlockRowProps = {
   /** Name of the row, eg. "Version" */
   label: string
-  /**
-   * Whether a blank column separates the value from the lines on each side.
-   * Pass `false` for a field whose fill reaches the lines, eg. a `Combobox`
-   *
-   * @default true
-   */
-  hasPadding?: boolean
   children: ReactNode
 }
 
@@ -50,16 +43,10 @@ type TitleBlockRowProps = {
  * @example
  * <TitleBlockRow label="Version">4.0.0</TitleBlockRow>
  */
-const TitleBlockRow: FC<TitleBlockRowProps> = ({
-  label,
-  hasPadding = true,
-  children,
-}) => (
+const TitleBlockRow: FC<TitleBlockRowProps> = ({ label, children }) => (
   <div className={css["row"]}>
     <dt className={css["label"]}>{label}</dt>
-    <dd className={hasPadding ? css["value"] : css["value-filled"]}>
-      {children}
-    </dd>
+    <dd className={css["value"]}>{children}</dd>
   </div>
 )
 

@@ -1,0 +1,6 @@
+export { JSDocDescription } from "./ui/jsdoc-description.tsx"
+export { JSDocProse } from "./ui/jsdoc-prose.tsx"
+export { JSDocExample } from "./ui/jsdoc-example.tsx"
+export { JSDocSeeAlso } from "./ui/jsdoc-see-also.tsx"
+export { JSDocSummary } from "./ui/jsdoc-summary.tsx"
+export { JSDocThrows } from "./ui/jsdoc-throws.tsx"

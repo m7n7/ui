@@ -1,22 +1,73 @@
 /*
  * The header and the page in one box, 2 rows apart, under the grid.
- * The box starts at the column's top-left corner
+ * The box starts at the column's top-left corner. Its width decides whether
+ * the sidebar shows, see `.main`
  */
 .base {
   composes: grid gap-2 from global;
   grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
 }
 
 /*
- * The page: its sections one under the other at most 80 columns, centered
- * under the header.
+ * The sidebar and the page, under the header. The page alone, at most 82
+ * columns, centers in the box, and the header takes its width.
  *
  * The layout column has an even number of columns, so `margin-inline: auto`
  * leaves whole columns on both sides and the content stays on the grid's
  * cells. A section never grows past the content: a wide example scrolls inside
  * its own box
  */
-.content {
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.content,
+.header {
+  width: 100%;
   max-width: var(--asd14-content-width);
   margin-inline: auto;
+}
+
+/* Hidden while the 110 columns of the sidebar, the gap and the content do not
+   fit. A shortcut, `/`, opens the palette of pages on any width */
+.sidebar {
+  display: none;
+}
+
+/*
+ * From 110 columns up, the sidebar, 2 blank columns, then the content, all
+ * centered as one group under the header, which spans the group. The box has an even number of
+ * columns, as the group, so each side keeps whole columns. A container query
+ * does not take a custom property: 880px is 110 columns of 8px.
+ *
+ * The sidebar sticks to the top of the viewport while the page scrolls. It is
+ * as tall as its tree, at most the viewport in whole rows, and scrolls inside
+ */
+@container (width >= 880px) {
+  .main {
+    grid-template-columns:
+      calc(26 * var(--asd14-unit-column))
+      var(--asd14-content-width);
+    justify-content: center;
+    column-gap: calc(2 * var(--asd14-unit-column));
+  }
+
+  .header {
+    max-width: calc(28 * var(--asd14-unit-column) + var(--asd14-content-width));
+  }
+
+  .sidebar {
+    display: flex;
+    align-self: start;
+    width: auto;
+    height: auto;
+    /* Two rows less, so the key bar does not cover its last rows */
+    max-height: round(
+      down,
+      calc(100dvh - 2 * var(--asd14-unit-row)),
+      var(--asd14-unit-row)
+    );
+  }
 }

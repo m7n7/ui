@@ -1,5 +1,5 @@
 import { CodeBlock } from "@asd14/ui"
-import type { CodeLanguage } from "@asd14/ui"
+import { isCodeLanguage } from "@self/utils/code-language.ts"
 import { isValidElement } from "react"
 import type { FC, ReactElement, ReactNode } from "react"
 
@@ -12,21 +12,6 @@ type FencedCode = ReactElement<{
   /** The code, with the newline MDX adds at its end */
   children: string
 }>
-
-// A record, not a list, so a language the kit adds fails the typecheck here
-const IS_CODE_LANGUAGE: Record<CodeLanguage, true> = {
-  tsx: true,
-  ts: true,
-  jsx: true,
-  js: true,
-  css: true,
-  json: true,
-  sh: true,
-  diff: true,
-}
-
-const isCodeLanguage = (value: string): value is CodeLanguage =>
-  Object.hasOwn(IS_CODE_LANGUAGE, value)
 
 const isFencedCode = (value: unknown): value is FencedCode =>
   isValidElement(value) &&

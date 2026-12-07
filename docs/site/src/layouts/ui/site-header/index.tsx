@@ -1,5 +1,5 @@
 import { CopyButton, MarkGithubIcon } from "@asd14/ui"
-import { PagePicker } from "@self/features/page-picker/index.ts"
+import { PagesButton } from "@self/features/navigation/index.ts"
 import { ViewControls } from "@self/features/settings/index.ts"
 import { SiteTitle } from "@self/ui/site-title/index.tsx"
 import { TitleBlock, TitleBlockRow } from "@self/ui/title-block/index.tsx"
@@ -15,6 +15,8 @@ const INSTALL_COMMAND = `npm i ${PACKAGE.name}`
 const PAGE_COUNT = Object.keys(PAGE_METAS).length
 
 type SiteHeaderProps = {
+  /** The layout's placement of the header, eg. its width */
+  className?: string
   /**
    * Show the command that installs the kit
    *
@@ -43,28 +45,20 @@ type SiteHeaderProps = {
 
 /**
  * The title block at the top of every layout: the kit's name in block glyphs,
- * the page picker and the view controls. The props show the rows between them.
+ * then the view controls. The props show the rows between them.
  *
  * @example
  * <SiteHeader hasInstall={true} hasPeers={true} hasRevision={true} />
  */
 const SiteHeader: FC<SiteHeaderProps> = ({
+  className,
   hasInstall = false,
   hasPeers = false,
   hasRevision = false,
   hasVersion = false,
 }) => (
-  <header>
-    <TitleBlock
-      title={
-        <SiteTitle
-          description={PACKAGE.description}
-          tagline="8×16 cells · 2 fonts · 1 shadow"
-        />
-      }>
-      <TitleBlockRow label="Page" hasPadding={false}>
-        <PagePicker />
-      </TitleBlockRow>
+  <header className={className}>
+    <TitleBlock title={<SiteTitle description={PACKAGE.description} />}>
       {hasInstall && (
         <TitleBlockRow label="Install">
           <span className={css["install"]}>
@@ -98,6 +92,7 @@ const SiteHeader: FC<SiteHeaderProps> = ({
       )}
       <TitleBlockRow label="View">
         <ViewControls />
+        <PagesButton />
       </TitleBlockRow>
     </TitleBlock>
   </header>

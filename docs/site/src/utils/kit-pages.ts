@@ -1,7 +1,7 @@
 import type { ComponentType } from "react"
 
-import { GROUP_LABELS } from "./page-meta.ts"
-import type { GroupLabel, PageMeta } from "./page-meta.ts"
+import { GROUP_LABELS, PAGE_TYPES } from "./page-meta.ts"
+import type { GroupLabel, PageMeta, PageType } from "./page-meta.ts"
 
 /**
  * An MDX page. `components` takes any component, eg. `Example` with its own
@@ -36,6 +36,9 @@ const CONTENT_MODULES = import.meta.glob("../../../../src/**/docs/index.mdx", {
 const isGroupLabel = (value: unknown): value is GroupLabel =>
   GROUP_LABELS.some(label => label === value)
 
+const isPageType = (value: unknown): value is PageType =>
+  PAGE_TYPES.some(type => type === value)
+
 const isPageMeta = (value: unknown): value is PageMeta =>
   typeof value === "object" &&
   value !== null &&
@@ -45,7 +48,12 @@ const isPageMeta = (value: unknown): value is PageMeta =>
   typeof value.path === "string" &&
   value.path.startsWith("/") &&
   "group" in value &&
-  isGroupLabel(value.group)
+  isGroupLabel(value.group) &&
+  (!("type" in value) || isPageType(value.type)) &&
+  // The page's description: the JSDoc summary of `source`, or `description`
+  // for a page that documents no single file
+  (("source" in value && typeof value.source === "string") ||
+    ("description" in value && typeof value.description === "string"))
 
 const hasPageMeta = (module: unknown): module is { META: PageMeta } =>
   typeof module === "object" &&
@@ -77,7 +85,7 @@ const findKitPages = (): KitPage[] =>
 
       if (!hasPageMeta(metaModule)) {
         throw new TypeError(
-          `${metaPath} exports no META with a title, a path and a group`
+          `${metaPath} exports no META with a title, a path, a group, and a source or a description`
         )
       }
 

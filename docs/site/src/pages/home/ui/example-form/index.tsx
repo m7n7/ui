@@ -2,7 +2,7 @@ import {
   Button,
   Checkbox,
   Combobox,
-  Input,
+  TextInput,
   Label,
   Radio,
   RadioGroup,
@@ -13,7 +13,7 @@ import type { FC } from "react"
 
 /**
  * A form with one of each control. It holds the pick of the Combobox and of
- * the RadioGroup, which take no default.
+ * the RadioGroup, which do not take a default.
  *
  * @example
  * <ExampleForm />
@@ -31,11 +31,11 @@ const ExampleForm: FC = () => {
       <div className="grid grid-cols-2 gap-2">
         <div className="stack-1">
           <Label htmlFor="home-name">Name</Label>
-          <Input id="home-name" placeholder="@asd14/ui" />
+          <TextInput id="home-name" placeholder="@asd14/ui" />
         </div>
         <div className="stack-1">
           <Label htmlFor="home-version">Version</Label>
-          <Input id="home-version" defaultValue="1.0.0" aria-invalid="true" />
+          <TextInput id="home-version" defaultValue="1.0.0" isInvalid={true} />
         </div>
       </div>
       <div className="stack-1">

@@ -3,9 +3,9 @@ import {
   Button,
   Callout,
   Checkbox,
+  EmailInput,
   Field,
   FieldGroup,
-  Input,
   MarkGithubIcon,
   PasswordInput,
 } from "@asd14/ui"
@@ -139,9 +139,8 @@ const SignInForm: FC = () => {
       <form noValidate={true} aria-busy={isPending} onSubmit={handleSubmit}>
         <FieldGroup orientation="horizontal">
           <Field label="Email" error={errors.email}>
-            <Input
+            <EmailInput
               name="email"
-              type="email"
               autoComplete="username"
               placeholder="ada@example.com"
               onChange={clearError("email")}

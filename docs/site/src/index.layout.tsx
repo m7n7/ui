@@ -1,7 +1,9 @@
-import { Callout, ThemeProvider } from "@asd14/ui"
-import { KeyboardProvider } from "@asd14/ui/hooks"
-import { PagePickerProvider } from "@self/features/page-picker/index.ts"
-import { SettingsProvider } from "@self/features/settings/index.ts"
+import { Callout, KeyBar, KeyboardProvider, ThemeProvider } from "@asd14/ui"
+import { NavigationProvider } from "@self/features/navigation/index.ts"
+import {
+  SettingsProvider,
+  useAreLayersShown,
+} from "@self/features/settings/index.ts"
 import { PAGE_METAS } from "@self/utils/pages.ts"
 import type { FC, ReactNode } from "react"
 import {
@@ -19,18 +21,27 @@ type ProvidersProps = {
 }
 
 /**
- * The providers every route shares: the theme and its fonts, the settings of
- * the docs site, and the pages the page picker lists.
+ * The providers every route shares: the theme and its fonts, the keyboard
+ * layers, the settings of the docs site, and the pages the sidebar and the
+ * palette list. The key bar ends every page.
  */
-const Providers: FC<ProvidersProps> = ({ children }) => (
-  <ThemeProvider className={css["canvas"]}>
-    <KeyboardProvider>
-      <SettingsProvider>
-        <PagePickerProvider pages={PAGE_METAS}>{children}</PagePickerProvider>
-      </SettingsProvider>
-    </KeyboardProvider>
-  </ThemeProvider>
-)
+const Providers: FC<ProvidersProps> = ({ children }) => {
+  // The setting lives in localStorage, so this read and the checkbox's agree
+  const [areLayersShown] = useAreLayersShown()
+
+  return (
+    <ThemeProvider className={css["canvas"]}>
+      <KeyboardProvider areLayersVisible={areLayersShown}>
+        <SettingsProvider>
+          <NavigationProvider pages={PAGE_METAS}>
+            {children}
+            <KeyBar className={css["keys"]} />
+          </NavigationProvider>
+        </SettingsProvider>
+      </KeyboardProvider>
+    </ThemeProvider>
+  )
+}
 
 /**
  * Read a message out of what a route threw: an `Error`, a response, or any

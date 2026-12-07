@@ -10,9 +10,8 @@ const SITE_PAGE_METAS = {
 
 /**
  * The metadata of every page, by its route id. The root alone knows every
- * page, so it passes them to the features that list pages, eg. the page picker.
- * The page picker lists the pages of a group in this order: the site's pages,
- * then the kit's pages by title
+ * page, so it passes them to the features that list pages, eg. the sidebar.
+ * The site's pages come first, then the kit's pages by title
  */
 const PAGE_METAS: typeof SITE_PAGE_METAS & Readonly<Record<string, PageMeta>> =
   {

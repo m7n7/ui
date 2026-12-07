@@ -1,0 +1,35 @@
+/* The code of the list, its signatures and the code in its descriptions,
+   leaves out the inset fill inline code takes in a sentence: the list is code
+   on every line */
+.list :where(code) {
+  background-color: transparent;
+}
+
+/* One row between two members of the top list, none after the last */
+.spaced {
+  margin-bottom: var(--asd14-unit-row);
+}
+
+.spaced:last-child {
+  margin-bottom: 0;
+}
+
+/* The member a link points to, eg. from a demo's Props: the fill of a
+   highlighted line, in a dotted frame as far out as the focus ring, so it
+   clears the line above and stands apart
+   from the code blocks on the same fill. Only the member whose own line is the
+   target, not the member it nests in */
+.member:has(> dt [data-is-target]) {
+  background-color: var(--asd14-bg-inset);
+  outline: 1px dotted var(--asd14-line-primary);
+  outline-offset: var(--asd14-focus-offset);
+}
+
+/* A type's popover: 56 columns, so a union of a few literals fits on a line
+   or two. It still fits the space beside its trigger, as the kit's own 40 do */
+.popover {
+  max-width: min(
+    calc(56 * var(--asd14-unit-column)),
+    round(down, var(--available-width), var(--asd14-unit-column))
+  );
+}

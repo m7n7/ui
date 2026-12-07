@@ -6,12 +6,15 @@ type Settings = {
   gridStyle: GridStyle
   /** Whether the grid draws over the content */
   isGridShown: boolean
+  /** Whether each keyboard layer draws its outline and name */
+  areLayersShown: boolean
   isDialogOpen: boolean
 }
 
 type SettingsActions = {
   setGridStyle: (gridStyle: GridStyle) => void
   setIsGridShown: (isGridShown: boolean) => void
+  setAreLayersShown: (areLayersShown: boolean) => void
   setIsDialogOpen: (isDialogOpen: boolean) => void
 }
 

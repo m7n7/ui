@@ -6,9 +6,10 @@
   background-color: var(--asd14-bg-primary);
 }
 
-/* The Grid checkbox sets the attribute to the grid style. The grid draws over
-   the children, as GridBox draws it, and the clicks pass through */
-.base[data-asd14-site-grid]::after {
+/* The Grid checkbox adds the class `grid-lines` or `grid-chessboard`. The grid
+   draws over the children, as GridBox draws it, and the clicks pass through */
+.grid-lines::after,
+.grid-chessboard::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -18,12 +19,12 @@
   pointer-events: none;
 }
 
-.base[data-asd14-site-grid="lines"]::after {
+.grid-lines::after {
   mask-image: var(--asd14-grid-lines);
   background-color: var(--asd14-grid-line-color);
 }
 
-.base[data-asd14-site-grid="chessboard"]::after {
+.grid-chessboard::after {
   mask-image: var(--asd14-grid-chessboard);
   background-color: var(--asd14-grid-cell-color);
 }

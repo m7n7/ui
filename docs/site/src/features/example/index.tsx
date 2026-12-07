@@ -72,12 +72,20 @@ type ExampleProps = {
    */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
   "defaultHasGrid"?: boolean
+  /**
+   * Whether the toolbar has a "Layers" checkbox, which outlines the keyboard
+   * layers in the view, eg. on a page of the keyboard feature
+   *
+   * @default false
+   */
+  // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
+  "hasLayersCheckbox"?: boolean
 }
 
 /**
  * One example in two Tabs, on a bar. The "View" tab shows the children in a
  * GridBox, in the grid style of the settings, with a "Grid" checkbox in the
- * toolbar.
+ * toolbar, and a "Layers" checkbox when asked for.
  * The "TSX" tab shows `code`. The page writes the heading and the text
  * above it.
  *
@@ -101,9 +109,11 @@ const Example: FC<ExampleProps> = ({
   code,
   children,
   defaultHasGrid = false,
+  hasLayersCheckbox = false,
 }) => {
   const [{ gridStyle }] = useSettings()
   const [hasGrid, setHasGrid] = useState(defaultHasGrid)
+  const [areLayersShown, setAreLayersShown] = useState(false)
 
   return (
     <Tabs
@@ -112,9 +122,16 @@ const Example: FC<ExampleProps> = ({
       aria-label={ariaLabel}
       defaultValue="view"
       toolbar={
-        <Checkbox isChecked={hasGrid} onChange={setHasGrid}>
-          Grid
-        </Checkbox>
+        <div className={css["controls"]}>
+          {hasLayersCheckbox ? (
+            <Checkbox isChecked={areLayersShown} onChange={setAreLayersShown}>
+              Layers
+            </Checkbox>
+          ) : undefined}
+          <Checkbox isChecked={hasGrid} onChange={setHasGrid}>
+            Grid
+          </Checkbox>
+        </div>
       }
       tabs={[
         {
@@ -125,7 +142,15 @@ const Example: FC<ExampleProps> = ({
               className={css["sample"]}
               hasGrid={hasGrid}
               gridStyle={gridStyle}>
-              {children}
+              {/* The attribute outlines the layers inside. `contents` keeps
+                  the wrapper out of the layout */}
+              <div
+                className={css["layers"]}
+                data-asd14-keyboard-layers-visible={
+                  areLayersShown ? "" : undefined
+                }>
+                {children}
+              </div>
             </GridBox>
           ),
         },
@@ -134,14 +159,24 @@ const Example: FC<ExampleProps> = ({
               {
                 value: "code",
                 label: <TabLabel language="tsx" />,
-                content: <CodeBlock>{code.trim()}</CodeBlock>,
+                // The tab names the language, so the block draws no title
+                // row of its own
+                content: (
+                  <CodeBlock hasTitleRow={false} hasLineNumbers={true}>
+                    {code.trim()}
+                  </CodeBlock>
+                ),
               },
             ]
           : code.map(file => ({
               value: file.name,
               label: <TabLabel language={file.language ?? "tsx"} />,
               content: (
-                <CodeBlock language={file.language} title={file.name}>
+                <CodeBlock
+                  language={file.language}
+                  title={file.name}
+                  hasTitleRow={false}
+                  hasLineNumbers={true}>
                   {file.code.trim()}
                 </CodeBlock>
               ),

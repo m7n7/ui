@@ -1,0 +1,7 @@
+/* The sidebar shows from 110 columns of the layout's box, see
+   layouts/index.module.css, and then lists the pages itself */
+@container (width >= 880px) {
+  .base {
+    display: none;
+  }
+}

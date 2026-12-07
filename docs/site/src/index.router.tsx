@@ -6,8 +6,22 @@ import NotFoundPage from "@self/pages/not-found/index.mdx"
 import { META as NOT_FOUND_META } from "@self/pages/not-found/meta.ts"
 import { ComponentHeader } from "@self/ui/component-header/index.tsx"
 import { ComponentTokens } from "@self/ui/component-tokens/index.tsx"
+import {
+  JSDocDescription,
+  JSDocExample,
+  JSDocSeeAlso,
+  JSDocSummary,
+  JSDocThrows,
+} from "@self/ui/jsdoc/index.ts"
 import { MDX_COMPONENTS } from "@self/ui/mdx-components/index.ts"
 import { PageHeader } from "@self/ui/page-header/index.tsx"
+import {
+  TSType,
+  TSTypeLinkList,
+  TSTypeLinks,
+  TSTypeList,
+  TSTypeTabs,
+} from "@self/ui/ts-type/index.ts"
 import { KIT_PAGES } from "@self/utils/kit-pages.ts"
 import { PAGE_METAS } from "@self/utils/pages.ts"
 import type { FC } from "react"
@@ -29,7 +43,17 @@ const KIT_PAGE_COMPONENTS = {
   ComponentHeader,
   ComponentTokens,
   Example,
+  JSDocDescription,
+  JSDocExample,
+  JSDocSeeAlso,
+  JSDocSummary,
+  JSDocThrows,
   PageHeader,
+  TSType,
+  TSTypeLinkList,
+  TSTypeLinks,
+  TSTypeList,
+  TSTypeTabs,
 }
 
 // A data router, so the root layout can restore the scroll and catch errors

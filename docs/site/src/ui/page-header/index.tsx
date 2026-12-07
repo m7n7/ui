@@ -11,7 +11,7 @@ type PageHeaderProps = {
 
 /**
  * The header of a page: its title, as the heading and the browser tab's title,
- * then its summary. It renders no wrapper, so the heading and the summary take
+ * then its summary. It does not render a wrapper, so the heading and the summary take
  * their space in the page's flow.
  *
  * @example

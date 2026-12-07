@@ -1,4 +1,5 @@
 export { useSettings } from "./hook.ts"
+export { useAreLayersShown } from "./hooks/use-are-layers-shown/index.ts"
 export { SettingsProvider } from "./provider.tsx"
 export type { SettingsProviderProps } from "./provider.tsx"
 export { GridOverlay } from "./ui/grid-overlay/index.tsx"

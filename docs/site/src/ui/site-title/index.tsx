@@ -15,21 +15,19 @@ const NAME_TEXT = "@asd14/ui"
 type SiteTitleProps = {
   /** What the kit is, one line, under the name */
   description: string
-  /** A short line of facts, under the description */
-  tagline: string
 }
 
 /**
  * The left cell of every page's title block: the kit's name in block glyphs,
- * linked home, then its description and a tagline. On a narrow cell the glyphs
+ * linked home, then its description. On a narrow cell the glyphs
  * give way to the name in bold.
  *
  * @example
- * <TitleBlock title={<SiteTitle description="A UI kit" tagline="8×16 cells" />}>
+ * <TitleBlock title={<SiteTitle description="A UI kit" />}>
  *   <TitleBlockRow label="Version">4.0.0</TitleBlockRow>
  * </TitleBlock>
  */
-const SiteTitle: FC<SiteTitleProps> = ({ description, tagline }) => (
+const SiteTitle: FC<SiteTitleProps> = ({ description }) => (
   <>
     <h1 className={css["name"]}>
       <Link to="/">
@@ -40,7 +38,6 @@ const SiteTitle: FC<SiteTitleProps> = ({ description, tagline }) => (
       </Link>
     </h1>
     <p className="text-secondary">{description}</p>
-    <p className="text-tertiary">{tagline}</p>
   </>
 )
 

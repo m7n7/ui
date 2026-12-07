@@ -1,0 +1,32 @@
+/* The tree starts and ends a row inside the sidebar, as the header's block
+   starts a row below the page's top */
+.tree {
+  padding: var(--asd14-unit-row) 0;
+}
+
+.group {
+  color: var(--asd14-fg-tertiary);
+}
+
+/* Top-aligned: an icon has no text baseline, so on the baseline the row would
+   grow past its 16px, and break the tree's lines */
+.link {
+  display: inline-flex;
+  gap: var(--asd14-unit-column);
+  align-items: center;
+  vertical-align: top;
+  color: var(--asd14-fg-secondary);
+  text-decoration: none;
+}
+
+.link:hover {
+  background-color: var(--asd14-bg-hover);
+  color: var(--asd14-fg-hover);
+}
+
+/* NavLink sets `aria-current` on the link of the current page */
+.link[aria-current="page"] {
+  font-weight: var(--asd14-font-weight-bold);
+  color: var(--asd14-fg-primary);
+  background-color: var(--asd14-bg-tertiary);
+}

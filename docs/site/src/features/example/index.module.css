@@ -18,3 +18,13 @@
     overflow-x: visible;
   }
 }
+
+/* The checkboxes on one row, 2 columns apart */
+.controls {
+  composes: flex items-center from global;
+  gap: 0 calc(2 * var(--asd14-unit-column));
+}
+
+.layers {
+  display: contents;
+}

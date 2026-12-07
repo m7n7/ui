@@ -40,7 +40,7 @@ Wickström.
 
 ## The basics
 
-This is a paragraph. Each line of text takes one row. The kit loads no italic
+This is a paragraph. Each line of text takes one row. The kit does not load an italic
 face, so _emphasis_ takes an underline. **Strong** text is bold. `code` keeps
 the text font, on a fill. A <Link to="/html-elements">link</Link> takes
 the accent color and an underline. On hover, its colors swap.
@@ -213,7 +213,7 @@ lines join across rows and columns:
   {[
     "docs/site/src/",
     "├── features/",
-    "│   ├── page-picker/",
+    "│   ├── navigation/",
     "│   └── settings/",
     "├── layouts/",
     "│   ├── home/",
@@ -323,15 +323,15 @@ the pixels of the CSS lines.
 
 ### One palette per theme, in a light and a dark scheme
 
-No transparencies or derivative colors: only colors from the theme's palette.
+No derivative colors: only colors from the theme's palette. The one
+transparency is the shadow's, half opaque.
 
 [/callout](/callout)
 
 ### Square corners and one shadow
 
 Border radius is 0 or 2px. One shadow, 8px right and 8px down, with no blur, as
-Turbo Pascal drew it. Dots of the shadow color fake its transparency, so the
-browser never blends two colors.
+Turbo Pascal drew it, in the shadow color at half opacity.
 
 [/grid](/grid)
 

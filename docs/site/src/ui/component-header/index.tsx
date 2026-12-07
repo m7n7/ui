@@ -1,10 +1,6 @@
-import { Link } from "@asd14/ui"
+import { JSDocSeeAlso, JSDocSummary } from "@self/ui/jsdoc/index.ts"
 import { PageHeader } from "@self/ui/page-header/index.tsx"
-import { PAGE_METAS } from "@self/utils/pages.ts"
-import { findCommentSees, findCommentSummary } from "@self/utils/source.ts"
 import type { FC } from "react"
-import { Link as RouterLink } from "react-router"
-import { toCodeSpans } from "../../../../../src/utils/code-spans.tsx"
 
 type ComponentHeaderProps = {
   /**
@@ -16,11 +12,6 @@ type ComponentHeaderProps = {
   source: string
 }
 
-// The path of each component's page, by its title, eg. `Link` => `/link`
-const PATHS = new Map(
-  Object.values(PAGE_METAS).map(({ title, path }) => [title, path])
-)
-
 /**
  * The header of a component's page: its title, the summary of its JSDoc, then
  * "See also:" and a list of its `@see` tags, each with the related component
@@ -31,38 +22,14 @@ const PATHS = new Map(
  *
  * <ComponentHeader title={META.title} source={calloutSource} />
  */
-const ComponentHeader: FC<ComponentHeaderProps> = ({ title, source }) => {
-  const sees = findCommentSees(source, title)
-
-  return (
-    <>
-      <PageHeader title={title}>
-        {toCodeSpans(findCommentSummary(source, title))}
-      </PageHeader>
-      {sees.length === 0 ? undefined : (
-        <>
-          <p>See also:</p>
-          <ul>
-            {sees.map(({ name, reason }) => {
-              const path = PATHS.get(name)
-
-              return (
-                <li key={name}>
-                  {path === undefined ? (
-                    name
-                  ) : (
-                    <Link render={<RouterLink to={path} />}>{name}</Link>
-                  )}
-                  , {toCodeSpans(reason)}
-                </li>
-              )
-            })}
-          </ul>
-        </>
-      )}
-    </>
-  )
-}
+const ComponentHeader: FC<ComponentHeaderProps> = ({ title, source }) => (
+  <>
+    <PageHeader title={title}>
+      <JSDocSummary source={source} name={title} />
+    </PageHeader>
+    <JSDocSeeAlso source={source} name={title} />
+  </>
+)
 
 export { ComponentHeader }
 export type { ComponentHeaderProps }

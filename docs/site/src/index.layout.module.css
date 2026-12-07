@@ -1,6 +1,28 @@
-/* The whole page. elements.css paints the background on the root */
+/* The whole page, a column. elements.css paints the background on the root */
 .canvas {
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
+}
+
+/* At the bottom of the viewport: under a short page, the auto margin pushes
+   it down; over a long one, it sticks while the page scrolls, on the page's
+   background, so the content under it does not show */
+.keys {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  background-color: var(--asd14-bg-primary);
+}
+
+/* The top line, in the color of the header's lines. Drawn over the bar, not
+   as its border: a border leaves 31px for the text, which then centers on a
+   half pixel */
+.keys::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  border-top: var(--asd14-border-width-thin) solid var(--asd14-fg-tertiary);
 }
 
 /* The header and the main content in one column, 2 rows apart, in the middle

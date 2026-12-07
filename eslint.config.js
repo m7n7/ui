@@ -16,6 +16,8 @@ const DEV_FILES = [
   "css-modules.config.js",
   "postcss.config.js",
   "stylelint.config.js",
+  "docs/site/webpack.config.js",
+  "docs/site/.webpack/**/*.ts",
   "tools/**/*.ts",
 ]
 

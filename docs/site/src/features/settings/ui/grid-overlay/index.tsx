@@ -27,8 +27,11 @@ const GridOverlay: FC<GridOverlayProps> = ({ className, children }) => {
 
   return (
     <div
-      className={cn(css["base"], className)}
-      data-asd14-site-grid={isGridShown ? gridStyle : undefined}>
+      className={cn(
+        css["base"],
+        isGridShown && css[`grid-${gridStyle}`],
+        className
+      )}>
       {children}
     </div>
   )
