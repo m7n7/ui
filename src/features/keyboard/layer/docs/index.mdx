@@ -1,0 +1,78 @@
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="KeyboardLayerProps" />
+
+## A layer
+
+<TSTypeLinks source={META.source} name="KeyboardLayerProps" members={["name", "shortcuts"]} />
+
+```tsx
+import { KeyboardLayer } from "@asd14/ui"
+
+<KeyboardLayer
+  name="workspace"
+  shortcuts={{
+    e: { label: "Edit mode", run: toEdit },
+    Escape: { label: "Normal mode", run: toNormal },
+  }}>
+  <IsoScene />
+  <IsoStatusLine />
+</KeyboardLayer>
+```
+
+Focus or a pointer press inside the layer activates it. Focus or a pointer
+press outside every layer makes none active, so only base's shortcuts run. A blur
+does not change the active layer.
+
+## Nested layers
+
+<TSTypeLinks source={META.source} name="KeyboardLayerProps" members={["name"]} />
+
+A layer inside another has it as parent, also through a portal, eg. a drawer.
+The path joins their names: `workspace.settings`. When the drawer closes, its
+parent becomes active.
+
+```tsx
+<KeyboardLayer name="workspace" shortcuts={…}>
+  <Drawer>
+    <KeyboardLayer name="settings" shortcuts={{ Escape: close }}>…</KeyboardLayer>
+  </Drawer>
+</KeyboardLayer>
+```
+
+A key runs the active layer's shortcut, else base's. It skips the parents.
+
+## Your own element
+
+<TSTypeLinks source={META.source} name="KeyboardLayerProps" members={["render"]} />
+
+The layer renders a `div`. `render`, as in Base UI, puts it on another element.
+
+```tsx
+<KeyboardLayer name="editor" render={<section className="grid" />}>…</KeyboardLayer>
+```
+
+## Read the layer inside
+
+The components inside the layer read it with
+[useKeyboard](/use-keyboard), eg. a status line that dims while its layer is
+not active.
+
+```tsx
+const StatusLine = () => {
+  const [{ isActive }] = useKeyboard()
+  // …
+}
+```

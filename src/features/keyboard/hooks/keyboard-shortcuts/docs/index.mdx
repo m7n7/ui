@@ -1,0 +1,39 @@
+import typesSource from "../../../types.ts?raw"
+import { HelpDialog } from "./examples/help-dialog.tsx"
+import helpDialogCode from "./examples/help-dialog.tsx?raw"
+import { PressNow } from "./examples/press-now.tsx"
+import pressNowCode from "./examples/press-now.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocThrows source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Output
+
+<TSType source={META.source} names={["UseKeyboardShortcutsResult"]} />
+
+<TSTypeList source={typesSource} name="ShortcutEntry" />
+
+## What the user can press now
+
+The list starts with this site's own shortcuts, in base. Click the area: its
+layer's `/` comes first, and base's Search keeps only its other key.
+
+<Example aria-label="What the user can press now" code={pressNowCode}>
+  <PressNow />
+</Example>
+
+## A help dialog
+
+<Example aria-label="A help dialog" code={helpDialogCode}>
+  <HelpDialog />
+</Example>

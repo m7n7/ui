@@ -1,0 +1,51 @@
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="KeyboardProviderProps" />
+
+## Setup
+
+Render it once, around the app. The keyboard hooks throw outside it.
+
+```tsx
+import { KeyBar, KeyboardProvider } from "@asd14/ui"
+
+<KeyboardProvider>
+  <App />
+  <KeyBar />
+</KeyboardProvider>
+```
+
+No layer is active at first: only base's shortcuts run.
+
+## Show the layers
+
+<TSTypeLinks source={META.source} name="KeyboardProviderProps" members={["areLayersVisible"]} />
+
+`areLayersVisible` outlines each region with a dotted line, half a cell outside
+its edge, with the layer's name on it. The active layer's line is in the accent
+color. It defaults to `false`.
+
+```tsx
+<KeyboardProvider areLayersVisible={isDebug}>
+```
+
+```text
+┌╌ workspace ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
+╎  the scene                         ╎
+╎  ┌╌ settings ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐  ╎
+╎  ╎  Grid color   dark3         ╎  ╎
+╎  └╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘  ╎
+└╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
+```

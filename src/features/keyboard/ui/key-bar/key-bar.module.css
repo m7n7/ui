@@ -1,0 +1,64 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* A row, as a terminal's status line: the path in a powerline segment, the
+     layer's shortcuts, then base's at the end. It leaves its background to the app. The text sits in the middle
+     row. A row too long for the width clips, it does not wrap */
+  .base {
+    /* The items are list items, which take the body font, eg. Inter. The bar
+       keeps the code font, on the columns */
+    --asd14-font-body: var(--asd14-font-mono);
+    --asd14-font-body-spacing: var(--asd14-font-mono-spacing);
+
+    display: flex;
+    gap: 0 calc(2 * var(--asd14-unit-column));
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+  }
+
+  /* The heights and side padding of Button's sizes */
+  .size-sm {
+    height: var(--asd14-unit-row);
+    padding: 0 calc(2 * var(--asd14-unit-column));
+  }
+
+  .size-md {
+    height: calc(2 * var(--asd14-unit-row));
+    padding: 0 calc(2 * var(--asd14-unit-column));
+  }
+
+  .size-lg {
+    height: calc(3 * var(--asd14-unit-row));
+    padding: 0 calc(4 * var(--asd14-unit-column));
+  }
+
+  .list {
+    display: flex;
+    gap: 0 var(--asd14-unit-column);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* A block, not a list item, so it draws no marker: the kit's `■` shows
+     despite `list-style: none` */
+  .item {
+    display: block;
+  }
+
+  /* A dot and a column part two shortcuts */
+  .item + .item::before {
+    content: "·";
+    padding-inline-end: var(--asd14-unit-column);
+    color: var(--asd14-fg-tertiary);
+  }
+
+  .end {
+    margin-inline-start: auto;
+  }
+}

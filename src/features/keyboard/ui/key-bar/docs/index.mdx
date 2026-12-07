@@ -1,0 +1,59 @@
+import { Layers } from "./examples/layers.tsx"
+import layersCode from "./examples/layers.tsx?raw"
+import { META } from "./meta.ts"
+import keyBarCss from "../key-bar.module.css?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="KeyBarProps" />
+
+## What the user can press
+
+The files and the editor each have a layer, and `d` does something else in
+each. Click one: the bar shows its path, its shortcuts, then base's at the end.
+Click outside both, and neither is active: the bar shows base's keys only.
+"Layers" outlines each layer, the active one in the accent color.
+
+<Example aria-label="Layers" code={layersCode} hasLayersCheckbox>
+  <Layers />
+</Example>
+
+## A sticky bar
+
+```tsx
+import { KeyBar, KeyboardProvider } from "@asd14/ui"
+import css from "./app.module.css"
+
+<KeyboardProvider>
+  <App />
+  <KeyBar className={css["keys"]} />
+</KeyboardProvider>
+```
+
+```css
+/* app.module.css */
+.keys {
+  position: sticky;
+  bottom: 0;
+}
+```
+
+## Keys
+
+- A key shows short, eg. `Escape` as `Esc`, `ctrl+k` as `Ctrl+K`, `meta` as `⌘`
+  on a Mac
+- A key shows before its label, bold and in the accent color
+- A shortcut with several keys shows its first key
+- A row too long for the width clips
+
+<ComponentTokens modules={[keyBarCss]} />

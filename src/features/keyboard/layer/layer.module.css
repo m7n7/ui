@@ -1,0 +1,56 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* The outlines show when the layer has the class `are-layers-visible`, from
+     the provider's `areLayersVisible`, or when an element around it has the
+     attribute `data-asd14-keyboard-layers-visible`, eg. one example on a page.
+
+     The line is an outline, half a column outside the edge: an element that
+     clips, eg. a workspace with `overflow: hidden`, clips its own children
+     but not its outline. `relative` holds the name. It sits in this layer, so
+     a utility or an app's class, eg. `absolute`, wins */
+  .base:is(
+    .are-layers-visible,
+    [data-asd14-keyboard-layers-visible] *
+  ) {
+    position: relative;
+    outline: var(--asd14-border-width-thin) dotted var(--asd14-fg-tertiary);
+    outline-offset: calc(var(--asd14-unit-column) / 2);
+  }
+
+  /* The layer's name inside its top-right corner, so a clip does not hide it
+     and it leaves a Box's title, which starts at the left, in view. A round
+     tag in reverse video. The clip of Tag's round shape, in the
+     column of padding at each end */
+  .base:is(
+      .are-layers-visible,
+      [data-asd14-keyboard-layers-visible] *
+    )::before {
+    content: attr(data-asd14-keyboard-layer);
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    padding: 0 var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    font-weight: var(--asd14-font-weight-regular);
+    line-height: var(--asd14-unit-row);
+    white-space: nowrap;
+    color: var(--asd14-bg-primary);
+    background-color: var(--asd14-fg-tertiary);
+    clip-path: inset(0 round calc(var(--asd14-unit-row) / 2));
+    pointer-events: none;
+  }
+
+  /* The active layer's line and name in the accent color */
+  .base.is-active {
+    outline-color: var(--asd14-color-accent);
+  }
+
+  .base.is-active::before {
+    color: var(--asd14-color-on-accent);
+    background-color: var(--asd14-color-accent);
+  }
+}

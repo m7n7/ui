@@ -1,0 +1,79 @@
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>{META.description}</PageHeader>
+
+## Layers
+
+A layer is a named set of shortcuts on a region: an element, and everything
+React renders inside it. Base is the layer without a region: its shortcuts run
+anywhere, eg. `?` and `/`.
+
+```tsx
+<KeyboardProvider>                                   // base: ? Settings · / Search
+  <KeyboardLayer name="workspace" shortcuts={…}>     // e Edit · Esc Normal
+    <Drawer>
+      <KeyboardLayer name="settings" shortcuts={…}>  // Esc Close
+```
+
+A layer's path is its name, after its parents' names, eg. `workspace.settings`.
+The nesting builds it.
+
+## Activation
+
+One layer is active at a time. These change the active layer:
+
+- Focus moves into a region, or a pointer presses in it: the layer of the
+  innermost region around that point
+- The app calls `activate()`, eg. when it opens an editor
+- The active layer unmounts: its nearest mounted parent, else none
+- Focus moves, or a pointer presses, outside every region, eg. to a page link
+  or on the page's margin: none
+
+A blur does not change the active layer.
+
+```text
+click workspace A          A active    e → edit mode in A
+click workspace B          B active    e → edit mode in B
+click the page margin      none        e → base's, if it binds e
+open B's settings drawer   settings    e → base's, if it binds e
+close the drawer           B active    Escape → normal mode in B
+```
+
+## Keys
+
+A key runs the active layer's shortcut, else base's, skipping the layers in
+between. The user remembers the keys of the layer they are on, and base's.
+
+- A key in a text field types, and does not run a shortcut
+- A key whose event has `defaultPrevented` set does not run a shortcut, eg.
+  `Escape` that closed a Base UI dialog
+- A key bound twice in one layer throws
+
+## Display
+
+The key bar, with the focus in a workspace's settings drawer:
+
+```text
+workspace.settings   Esc Close · Tab Next            ? Settings · / Search
+```
+
+The regions, with `areLayersVisible` on:
+
+```text
+┌╌ workspace ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┐
+╎  ┌──────────────────────────────────┐  ╎
+╎  │ the scene                        │  ╎
+╎  └──────────────────────────────────┘  ╎
+╎  NORMAL  domain            100% 0° 1,0 ╎
+└╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌┘
+```
+
+## Parts
+
+- [KeyboardProvider](/keyboard-provider): runs each key, and tracks the active
+  layer
+- [KeyboardLayer](/keyboard-layer): makes a layer on a part of the page
+- [useKeyboard](/use-keyboard): adds shortcuts to the nearest layer, else to
+  base, and reads that layer
+- [useKeyboardShortcuts](/use-keyboard-shortcuts): what the user can press now
+- [KeyBar](/key-bar): shows what the user can press now

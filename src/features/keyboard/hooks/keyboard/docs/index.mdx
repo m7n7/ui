@@ -1,0 +1,43 @@
+import typesSource from "../../../types.ts?raw"
+import { Activate } from "./examples/activate.tsx"
+import activateCode from "./examples/activate.tsx?raw"
+import { Shortcuts } from "./examples/shortcuts.tsx"
+import shortcutsCode from "./examples/shortcuts.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocThrows source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Input
+
+<TSType source={typesSource} names={["Shortcuts", "Shortcut"]} />
+
+## Output
+
+<TSTypeList source={META.source} name="UseKeyboardResult" />
+
+
+## Shortcuts
+
+<Example aria-label="Shortcuts" code={shortcutsCode}>
+  <Shortcuts />
+</Example>
+
+## Activate
+
+Open the editor: its layer is active without a click inside it. Click outside
+it, and it is not.
+
+<Example aria-label="Activate" code={activateCode}>
+  <Activate />
+</Example>
+
