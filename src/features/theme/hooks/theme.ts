@@ -10,7 +10,6 @@ import type { ThemeContextValue } from "../context.js"
  * @throws {Error} Outside `<ThemeProvider>`
  *
  * @example
- * ```tsx
  * const DarkModeButton = () => {
  *   const [{ isDarkMode }, { setColorScheme }] = useTheme()
  *
@@ -20,7 +19,6 @@ import type { ThemeContextValue } from "../context.js"
  *     </Button>
  *   )
  * }
- * ```
  */
 const useTheme = (): ThemeContextValue => {
   const context = useContext(ThemeContext)

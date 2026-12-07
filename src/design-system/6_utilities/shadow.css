@@ -3,10 +3,10 @@
 @scope ([data-asd14-color-scheme]) to ([data-asd14-boundary]) {
   /*
    * A Turbo Pascal shadow: 8px right and 8px down, no blur. That is one
-   * column and half a row, the one half-row length in the kit. Dots of the
-   * shadow color fake its transparency, as Diablo did. The focused window
-   * and every unit inside it cast it solid. For now, the focused window is a
-   * modal dialog.
+   * column and half a row, the one half-row length in the kit. The shadow
+   * color at `--asd14-shadow-opacity`, so the page shows through it. The
+   * focused window and every unit inside it cast it solid. For now, the
+   * focused window is a modal dialog.
    *
    * It draws the right and bottom strips outside the box, so a unit with it
    * scrolls inside a child, never itself. The strips start at the outer edge
@@ -15,16 +15,17 @@
    *
    * It takes its unit's corners, so a rounded unit casts a rounded shadow.
    *
-   * `--asd14-shadow-mask` sets the dots, and `none` casts it solid. A modal
-   * dialog sets it for every unit inside it.
+   * `--asd14-shadow-opacity` sets how much shows through, and `1` casts it
+   * solid. A modal dialog sets it for every unit inside it.
    *
    * `--asd14-shadow-x` and `--asd14-shadow-y` move the shadow from its place, 1
    * column right and half a row down. A unit that moves sets them to move back
    * as far, so its shadow stays where it was, eg. a hovered Button.
    *
-   * `:where()` keeps the specificity at zero, so a unit's own `position` wins.
-   * The browser positions a dialog and a popover itself, so the utility
-   * leaves them alone
+   * This layer comes after a module's, so it beats a unit's own `position`,
+   * whatever the specificity: a unit that places an element with a shadow
+   * positions a wrapper of its own around it. The browser positions a dialog
+   * and a popover itself, so the utility leaves them alone
    */
   :where(.shadow:not(dialog, [popover])) {
     position: relative;
@@ -49,13 +50,11 @@
       calc(100% - var(--asd14-shadow-x, var(--asd14-unit-column)))
         calc(100% - var(--asd14-shadow-y, calc(var(--asd14-unit-row) / 2)))
     );
-    /* The chessboard at 1px a square: the shadow color on every other
-       pixel, so the browser never blends two colors */
     background: var(--asd14-shadow-color);
-    mask: var(--asd14-shadow-mask, var(--asd14-grid-chessboard) 0 0 / 2px 2px);
+    opacity: var(--asd14-shadow-opacity);
     pointer-events: none;
   }
   :modal {
-    --asd14-shadow-mask: none;
+    --asd14-shadow-opacity: 1;
   }
 }

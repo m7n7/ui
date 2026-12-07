@@ -1,16 +1,4 @@
-/** The suffixes of the 14 gray slots of a palette, eg. `dark0-hard` */
-const PALETTE_GRAYS = ["0-hard", "0", "0-soft", "1", "2", "3", "4"] as const
-
-/** The 7 hues of a palette, each in a light and a dark slot, eg. `light-red` */
-const PALETTE_HUES = [
-  "red",
-  "green",
-  "yellow",
-  "blue",
-  "purple",
-  "aqua",
-  "orange",
-] as const
+import { PALETTE_GRAYS, PALETTE_HUES } from "../../../../utils/palette.ts"
 
 /** The scheme a block of a theme applies to */
 type ThemeScheme = "both" | "dark" | "light"
@@ -145,5 +133,5 @@ const parseTheme = (css: string): ParsedTheme => {
   }
 }
 
-export { PALETTE_GRAYS, PALETTE_HUES, parseTheme }
+export { parseTheme }
 export type { ParsedTheme, ThemeBlock, ThemeDeclaration, ThemeScheme }

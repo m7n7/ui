@@ -1,14 +1,8 @@
-const STEPS = ["0-hard", "0", "0-soft", "1", "2", "3", "4"] as const
-
-const HUES = [
-  "red",
-  "green",
-  "yellow",
-  "blue",
-  "purple",
-  "aqua",
-  "orange",
-] as const
+import {
+  PALETTE_GRAYS,
+  PALETTE_HUES,
+  toPaletteToken,
+} from "../../../../utils/palette.ts"
 
 const ROLES = [
   "accent",
@@ -31,9 +25,11 @@ const TEXTS = ["primary", "secondary", "tertiary", "muted"].map(
 
 // The 28 colors every theme sets, with the same names. Down the darks, then
 // down the lights, runs from the darkest color to the brightest
-const DARKS = STEPS.map(step => `--asd14-dark${step}`)
-const LIGHTS = STEPS.map(step => `--asd14-light${step}`).toReversed()
-const DARK_HUES = HUES.map(hue => `--asd14-dark-${hue}`)
-const LIGHT_HUES = HUES.map(hue => `--asd14-light-${hue}`)
+const DARKS = PALETTE_GRAYS.map(step => toPaletteToken(`dark${step}`))
+const LIGHTS = PALETTE_GRAYS.map(step =>
+  toPaletteToken(`light${step}`)
+).toReversed()
+const DARK_HUES = PALETTE_HUES.map(hue => toPaletteToken(`dark-${hue}`))
+const LIGHT_HUES = PALETTE_HUES.map(hue => toPaletteToken(`light-${hue}`))
 
-export { DARK_HUES, DARKS, HUES, LIGHT_HUES, LIGHTS, ROLES, SURFACES, TEXTS }
+export { DARK_HUES, DARKS, LIGHT_HUES, LIGHTS, ROLES, SURFACES, TEXTS }

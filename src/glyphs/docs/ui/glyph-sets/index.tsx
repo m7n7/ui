@@ -1,3 +1,4 @@
+import { DescriptionList } from "@asd14/ui"
 import { GLYPHS } from "@asd14/ui/glyphs"
 import type { FC } from "react"
 
@@ -8,16 +9,22 @@ import type { FC } from "react"
  * <GlyphSets />
  */
 const GlyphSets: FC = () => (
-  <div className="flex flex-wrap items-start gap-2 font-mono">
+  <div className="flex flex-wrap items-start gap-2">
     {Object.entries(GLYPHS).map(([name, set]) => (
-      <dl key={name}>
-        <dt className="font-bold">{name}</dt>
-        {Object.entries(set).map(([key, glyph]) => (
-          <dd key={key}>
-            <span aria-hidden="true">{glyph}</span> {key}
-          </dd>
-        ))}
-      </dl>
+      <DescriptionList
+        key={name}
+        layout="stacked"
+        items={[
+          {
+            term: name,
+            details: Object.entries(set).map(([key, glyph]) => (
+              <>
+                <span aria-hidden="true">{glyph}</span> {key}
+              </>
+            )),
+          },
+        ]}
+      />
     ))}
   </div>
 )

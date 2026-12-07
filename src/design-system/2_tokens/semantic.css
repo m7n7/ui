@@ -30,6 +30,8 @@
   /* Shadow, for the `shadow` utility and the Dialog backdrop. A lighter
      block than the page: the darkest color nearly vanishes on it */
   --asd14-shadow-color: var(--asd14-dark3);
+  /* Half opaque, so the page shows through the shadow and the backdrop */
+  --asd14-shadow-opacity: 0.5;
 
   /* The grid of GridBox lightens every other cell, or the lines of the
      cells, below it, by one step, so the fills stay apart */
@@ -68,6 +70,7 @@
 
   /* Shadow, for the `shadow` utility and the Dialog backdrop */
   --asd14-shadow-color: var(--asd14-dark0-hard);
+  --asd14-shadow-opacity: 0.5;
 
   /* The grid of GridBox darkens every other cell, or the lines of the
      cells, below it, by one step, so the fills stay apart */
@@ -158,8 +161,8 @@
 }
 
 /*
- * A tone: one role's color, and the text on it, on the element that sets
- * `data-asd14-tone`, eg. `<span data-asd14-tone="error">`. A component maps
+ * A tone: one role's color, and the text on it, on the element with a
+ * `tone-*` class, eg. `<span className="tone-error">`. A component maps
  * them into its own tokens, eg. Tag's fill.
  *
  * They do not inherit, so a tone reaches only the element that sets it, never
@@ -174,34 +177,4 @@
 @property --asd14-on-tone {
   syntax: "*";
   inherits: false;
-}
-
-[data-asd14-tone="accent"] {
-  --asd14-tone: var(--asd14-color-accent);
-  --asd14-on-tone: var(--asd14-color-on-accent);
-}
-
-[data-asd14-tone="success"] {
-  --asd14-tone: var(--asd14-color-success);
-  --asd14-on-tone: var(--asd14-color-on-success);
-}
-
-[data-asd14-tone="warning"] {
-  --asd14-tone: var(--asd14-color-warning);
-  --asd14-on-tone: var(--asd14-color-on-warning);
-}
-
-[data-asd14-tone="error"] {
-  --asd14-tone: var(--asd14-color-error);
-  --asd14-on-tone: var(--asd14-color-on-error);
-}
-
-[data-asd14-tone="info"] {
-  --asd14-tone: var(--asd14-color-info);
-  --asd14-on-tone: var(--asd14-color-on-info);
-}
-
-[data-asd14-tone="important"] {
-  --asd14-tone: var(--asd14-color-important);
-  --asd14-on-tone: var(--asd14-color-on-important);
 }

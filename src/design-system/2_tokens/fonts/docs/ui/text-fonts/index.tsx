@@ -1,3 +1,4 @@
+import { DescriptionList } from "@asd14/ui"
 import type { FC } from "react"
 
 import css from "./index.module.css"
@@ -25,16 +26,17 @@ const TextFonts: FC = () => {
   ].join("\n")
 
   return (
-    <dl className="stack-1">
-      {TEXT_FONTS.map(([font, name]) => (
-        <div key={font}>
-          <dt className="font-bold">{name}</dt>
-          <dd className={css["rows"]} data-asd14-code-font={font}>
+    <DescriptionList
+      layout="stacked"
+      items={TEXT_FONTS.map(([font, name]) => ({
+        term: name,
+        details: (
+          <div className={css["rows"]} data-asd14-code-font={font}>
             {lines}
-          </dd>
-        </div>
-      ))}
-    </dl>
+          </div>
+        ),
+      }))}
+    />
   )
 }
 

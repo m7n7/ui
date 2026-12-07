@@ -3,11 +3,8 @@ import { useMemo } from "react"
 import type { FC, ReactNode } from "react"
 
 import css from "./index.module.css"
-import {
-  PALETTE_GRAYS,
-  PALETTE_HUES,
-  parseTheme,
-} from "../../utils/parse-theme.ts"
+import { PALETTE_GRAYS, PALETTE_HUES } from "../../../../../utils/palette.ts"
+import { parseTheme } from "../../utils/parse-theme.ts"
 import type { ThemeScheme } from "../../utils/parse-theme.ts"
 import { ThemePreview } from "../theme-preview/index.tsx"
 

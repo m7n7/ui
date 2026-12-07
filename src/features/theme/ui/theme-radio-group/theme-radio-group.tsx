@@ -22,6 +22,7 @@ type ThemeRadioGroupProps = {
    * A key left out uses its English default, from `THEME_RADIO_GROUP_LABELS`
    */
   labels?: Partial<ThemeRadioGroupLabels>
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 

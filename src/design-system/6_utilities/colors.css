@@ -68,4 +68,30 @@
   .border-error {
     border-color: var(--asd14-color-error);
   }
+
+  /* Tone: one role's color in --asd14-tone and the text on it in --asd14-on-tone. They do not inherit, so a tone reaches only this element */
+  .tone-accent {
+    --asd14-tone: var(--asd14-color-accent);
+    --asd14-on-tone: var(--asd14-color-on-accent);
+  }
+  .tone-success {
+    --asd14-tone: var(--asd14-color-success);
+    --asd14-on-tone: var(--asd14-color-on-success);
+  }
+  .tone-warning {
+    --asd14-tone: var(--asd14-color-warning);
+    --asd14-on-tone: var(--asd14-color-on-warning);
+  }
+  .tone-error {
+    --asd14-tone: var(--asd14-color-error);
+    --asd14-on-tone: var(--asd14-color-on-error);
+  }
+  .tone-info {
+    --asd14-tone: var(--asd14-color-info);
+    --asd14-on-tone: var(--asd14-color-on-info);
+  }
+  .tone-important {
+    --asd14-tone: var(--asd14-color-important);
+    --asd14-on-tone: var(--asd14-color-on-important);
+  }
 }

@@ -13,7 +13,7 @@ type TokenValueProps = {
 const TOKEN_NAME = /^--asd14-[\w-]+$/
 const TOKEN_REFERENCE = /^var\(\s*(--asd14-[\w-]+)\s*[,)]/
 
-// Keywords CSS takes as a color, though they draw none of their own
+// Keywords CSS takes as a color, though they do not draw a color of their own
 const COLORLESS_KEYWORDS = new Set([
   "inherit",
   "initial",

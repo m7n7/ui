@@ -43,13 +43,15 @@
   --asd14-unit-column: 8px;
   --asd14-unit-row: 16px;
 
-  /* The width of a page's content, near 80 characters a line */
-  --asd14-content-width: calc(80 * var(--asd14-unit-column));
+  /* The width of a page's content: 82 columns, so a CodeBlock in it, with a
+     column of padding on each side, shows 80 characters a line, Prettier's
+     print width */
+  --asd14-content-width: calc(82 * var(--asd14-unit-column));
 
   /* A 2x2 SVG tile for `mask-image`, filled at the top-left and bottom-right.
      At a `mask-size` of 2 columns by 2 rows, it draws a chessboard of the
-     cells in the element's `background-color`. At 2px by 2px, it draws the
-     dots of the `shadow` utility and the Dialog backdrop */
+     cells in the element's `background-color`, eg. GridBox's `chessboard`
+     grid style */
   --asd14-grid-chessboard: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
 
   /* A 2x2 cell SVG tile for `mask-image`, 16px by 32px, with a 1px line on

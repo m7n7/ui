@@ -9,6 +9,7 @@ import { PortalContainerProvider } from "../../hooks/portal/provider.js"
 
 type ThemeScopeProps = {
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /**
    * The theme inside the scope
@@ -34,11 +35,9 @@ type ThemeScopeProps = {
  * @throws {Error} Outside `<ThemeProvider>`
  *
  * @example
- * ```tsx
  * <ThemeScope theme="flexoki" colorScheme="light">
  *   <Button>Save</Button>
  * </ThemeScope>
- * ```
  */
 const ThemeScope: FC<ThemeScopeProps> = ({
   children,

@@ -2,8 +2,8 @@
  * Form elements on the grid
  *
  * The plain `label`, `input`, `textarea`, `details` and `summary` take the
- * look of `Label`, `Input`, `Textarea`, `Checkbox`, `Radio` and `Disclosure`.
- * A plain `select` takes the look of `Input`, and its popup stays the
+ * look of `Label`, `TextInput`, `Textarea`, `Checkbox`, `Radio` and `Disclosure`.
+ * A plain `select` takes the look of `TextInput`, and its popup stays the
  * browser's. `:where()` keeps the specificity at zero, so a class wins.
  *
  * These rules apply inside the scheme element only, see elements.css

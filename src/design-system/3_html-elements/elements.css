@@ -36,8 +36,8 @@
     --asd14-space-after: 0;
   }
 
-  /* The kit loads no italic face, so emphasis takes an underline and no
-     slant, as `man` shows italic in a terminal */
+  /* The kit does not load an italic face, so emphasis takes an underline,
+     not a slant, as `man` shows italic in a terminal */
   em,
   i {
     font-style: normal;
@@ -136,6 +136,12 @@
     letter-spacing: var(--asd14-font-mono-spacing);
     font-size: var(--asd14-font-size-mono);
     line-height: var(--asd14-unit-row);
+  }
+
+  /* A key stands out from its label: bold, in the accent color */
+  kbd {
+    font-weight: var(--asd14-font-weight-bold);
+    color: var(--asd14-color-accent);
   }
 
   /* Inline code sits on the inset fill, so it stands apart from the text

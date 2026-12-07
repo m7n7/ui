@@ -1,8 +1,9 @@
 import { Table, useTheme, useThemeTokens } from "@asd14/ui"
 import type { FC } from "react"
 
+import { PALETTE_HUES } from "../../../../../utils/palette.ts"
 import { findSchemeTokens } from "../../utils/scheme-tokens.ts"
-import { ROLES, HUES } from "../../utils/token-names.ts"
+import { ROLES } from "../../utils/token-names.ts"
 import css from "../tables.module.css"
 import { TokenValue } from "../token-value/index.tsx"
 
@@ -28,7 +29,7 @@ const SchemeTable: FC<SchemeTableProps> = ({ group }) => {
     hues: () =>
       findSchemeTokens(
         theme,
-        HUES.map(hue => `--asd14-${hue}`)
+        PALETTE_HUES.map(hue => `--asd14-${hue}`)
       ),
     surfaces: () => findSchemeTokens(theme, namesOf("--asd14-bg-")),
     text: () => findSchemeTokens(theme, namesOf("--asd14-fg-")),

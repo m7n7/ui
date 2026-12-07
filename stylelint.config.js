@@ -7,7 +7,7 @@ const VALUE_ALLOWED_LIST = {
     "/^var\\(--asd14-unit-row\\)$/",
     "/^calc\\(\\d+ \\* var\\(--asd14-unit-row\\)\\)$/",
   ],
-  "opacity": ["0", "1"],
+  "opacity": ["0", "1", "var(--asd14-shadow-opacity)"],
   "transition": ["none", "/^var\\(--asd14-transition-(fast|normal|slow)\\)$/"],
   "transition-property": [
     "/^(color|background-color|border-color|transform|translate)(, (color|background-color|border-color|transform|translate))*$/",

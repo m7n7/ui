@@ -1,3 +1,6 @@
 export * from "./components/index.js"
+export * from "./features/isometric/index.js"
+export * from "./features/keyboard/index.js"
 export * from "./features/theme/index.js"
 export { cn } from "./utils/cn.js"
+export { formatKey } from "./utils/keys.js"

@@ -29,6 +29,7 @@ import { useLocalState } from "../../hooks/local-state/local-state.js"
 
 type ThemeProviderProps = {
   children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
   /**
    * The theme until the user picks one. It is one of `availableThemes`
@@ -90,7 +91,6 @@ type ThemeProviderProps = {
  *   `availableCodeFonts` lacks `defaultCodeFont`
  *
  * @example
- * ```tsx
  * <ThemeProvider
  *   className={css.page}
  *   defaultTheme="mine"
@@ -98,7 +98,6 @@ type ThemeProviderProps = {
  *   <App />
  *   <div data-asd14-boundary id="other-app" />
  * </ThemeProvider>
- * ```
  */
 const ThemeProvider: FC<ThemeProviderProps> = ({
   children,

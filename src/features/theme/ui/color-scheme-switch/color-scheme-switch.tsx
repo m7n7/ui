@@ -12,13 +12,14 @@ import type { SegmentedControlProps } from "../../../../components/segmented-con
 import { useTheme } from "../../hooks/theme.js"
 
 type ColorSchemeSwitchProps = {
-  /** @default "default" */
+  /** @default "md" */
   size?: SegmentedControlProps<string>["size"]
   /**
    * The strings ColorSchemeSwitch renders. Useful for i18n and screen readers.
    * A key left out uses its English default, from `COLOR_SCHEME_SWITCH_LABELS`
    */
   labels?: Partial<ColorSchemeSwitchLabels>
+  /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
 
