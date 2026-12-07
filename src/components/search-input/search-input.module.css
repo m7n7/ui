@@ -1,0 +1,41 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* The magnifier, the input, and the clear button on its right */
+  .base {
+    composes: adorned from "../text-input/text-input.module.css";
+  }
+
+  .size-sm {
+    composes: size-sm from "../text-input/text-input.module.css";
+  }
+
+  .size-md {
+    composes: size-md from "../text-input/text-input.module.css";
+  }
+
+  .size-lg {
+    composes: size-lg from "../text-input/text-input.module.css";
+  }
+
+  /* The look of `TextInput`. The text sits between the magnifier and the
+     clear button. Their columns stay while the button hides, so the text
+     never moves */
+  .input {
+    composes: adorned-input has-start has-end from "../text-input/text-input.module.css";
+  }
+
+  /* The kit draws its own clear button */
+  .input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .icon {
+    composes: start-icon from "../text-input/text-input.module.css";
+  }
+
+  .clear {
+    composes: end-button from "../text-input/text-input.module.css";
+  }
+}

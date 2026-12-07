@@ -1,0 +1,26 @@
+import { META } from "./meta.ts"
+import { InputsGrid } from "./ui/inputs-grid/index.tsx"
+import sizesRowCode from "./examples/sizes-row.tsx?raw"
+import statesRowCode from "./examples/states-row.tsx?raw"
+
+<PageHeader title={META.title}>Every text field of the kit, in each size and state. The fields share one look, so a row that differs from the others shows a drift.</PageHeader>
+
+## Sizes
+
+Each row is one field, each column one size. The fields compose the rules of
+`text-input.module.css`: the sizes and the adornments. Textarea takes no size,
+`rows` sets its height, so it shows in States only. The Code tab shows one row.
+
+<Example aria-label="Sizes" code={sizesRowCode}>
+  <InputsGrid kind="sizes" />
+</Example>
+
+## States
+
+Each row is one field at `md`, each column one state. The fill, the focus, the
+red edge and the disabled text come from the plain elements, see forms.css. The
+read-only look composes `text-input.module.css`. The Code tab shows one row.
+
+<Example aria-label="States" code={statesRowCode}>
+  <InputsGrid kind="states" />
+</Example>

@@ -1,0 +1,165 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /**
+ * Base UI sets the state attributes, eg. `data-highlighted`. This module
+ * places the window on the grid, as Dialog does, and lays out the items
+ */
+
+  /* The shadow color over the page, half opaque, as the shadow draws it */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--asd14-shadow-color);
+    opacity: var(--asd14-shadow-opacity);
+  }
+
+  /*
+ * The window's top-left corner sits on a cell of the viewport. Box draws
+ * whole cells, so the window is whole columns wide and whole rows high, and
+ * half of each, rounded to a cell, keeps it there. At most 64 columns wide,
+ * and 2 columns from each side of a narrow viewport. The list keeps its
+ * height, so the window stays in place while the matches change
+ */
+  .base {
+    position: fixed;
+    top: round(down, 50dvh, var(--asd14-unit-row));
+    left: round(down, 50dvw, var(--asd14-unit-column));
+    width: min(
+      calc(64 * var(--asd14-unit-column)),
+      round(
+        down,
+        100dvw - 4 * var(--asd14-unit-column),
+        var(--asd14-unit-column)
+      )
+    );
+    translate: round(down, -50%, var(--asd14-unit-column))
+      round(down, -50%, var(--asd14-unit-row));
+  }
+
+  /* The focused window casts the shadow solid, as decision 04 says. Base UI
+   draws a `div`, not a modal `<dialog>`, so the `:modal` rule of the `shadow`
+   utility misses it */
+  .base {
+    --asd14-shadow-opacity: 1;
+  }
+
+  /* The plain input's look, 2 rows on a fill, across the window */
+  .input {
+    width: 100%;
+  }
+
+  /* 20 rows under the input, 1 row apart, or fewer on a short viewport: 10
+   items of 2 rows each. It scrolls in whole rows, as Sidebar does: each
+   group label and each item is a snap point */
+  .list {
+    height: round(
+      down,
+      min(
+        100dvh - 10 * var(--asd14-unit-row),
+        calc(20 * var(--asd14-unit-row))
+      ),
+      var(--asd14-unit-row)
+    );
+    margin-top: var(--asd14-unit-row);
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+  }
+
+  /* An empty row between two groups */
+  .group + .group {
+    margin-top: var(--asd14-unit-row);
+  }
+
+  /* One row, on the column of the item's mark, as `Sidebar` names a group */
+  .group-label {
+    padding: 0 var(--asd14-unit-column);
+    text-transform: uppercase;
+    color: var(--asd14-fg-tertiary);
+    scroll-snap-align: start;
+  }
+
+  /*
+ * Two rows each, with or without a description, so each item starts on an
+ * even row of the list. The mark takes 2 columns, then the title and the
+ * group on the first row, the description under the title on the second
+ */
+  .item {
+    display: grid;
+    grid-template-columns:
+      calc(2 * var(--asd14-unit-column)) minmax(0, 1fr)
+      auto;
+    grid-template-rows: repeat(2, var(--asd14-unit-row));
+    padding: 0 var(--asd14-unit-column);
+    cursor: default;
+    scroll-snap-align: start;
+  }
+
+  /* The mark of the highlighted item, `❯`, fills these 2 columns */
+  .item::before {
+    content: "  ";
+    white-space: pre;
+  }
+
+  .item[data-highlighted] {
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
+    cursor: pointer;
+  }
+
+  .item[data-highlighted]::before {
+    content: "❯ " / "";
+  }
+
+  /* The keys move the highlight, which marks the item, so the items drop the
+   ring that elements.css draws on every focused element */
+  .item:focus-visible {
+    outline: none;
+  }
+
+  .title,
+  .description {
+    overflow: hidden;
+    white-space: pre;
+    text-overflow: ellipsis;
+  }
+
+  .title {
+    grid-column: 2;
+    font-weight: var(--asd14-font-weight-bold);
+  }
+
+  /* 2 columns after the title, on the right */
+  .item-group {
+    grid-column: 3;
+    margin-left: calc(2 * var(--asd14-unit-column));
+    white-space: pre;
+    color: var(--asd14-fg-tertiary);
+  }
+
+  .description {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    color: var(--asd14-fg-tertiary);
+  }
+
+  /* The letters the query matched, underlined as a terminal does */
+  .match {
+    color: inherit;
+    text-decoration: underline;
+    background-color: transparent;
+  }
+
+  /* One row under the input, on the column of the items' titles */
+  .empty {
+    margin-top: var(--asd14-unit-row);
+    padding: 0 calc(3 * var(--asd14-unit-column));
+    color: var(--asd14-fg-tertiary);
+  }
+
+  /* Base UI keeps `Empty` mounted, with no text while items match */
+  .empty:empty {
+    display: none;
+  }
+}

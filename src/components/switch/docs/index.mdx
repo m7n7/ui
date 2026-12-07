@@ -1,0 +1,41 @@
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { Disabled } from "./examples/disabled.tsx"
+import disabledCode from "./examples/disabled.tsx?raw"
+import { META } from "./meta.ts"
+import switchCss from "../switch.module.css?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="SwitchProps" />
+
+## Controlled
+
+Pass `isChecked` with `onChange`, or `defaultIsChecked` to let the switch keep
+its own state.
+
+<TSTypeLinks source={META.source} name="SwitchProps" members={["isChecked", "onChange", "defaultIsChecked"]} />
+
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
+</Example>
+
+## Disabled
+
+<TSTypeLinks source={META.source} name="SwitchProps" members={["disabled"]} />
+
+<Example aria-label="Disabled" code={disabledCode}>
+  <Disabled />
+</Example>
+
+<ComponentTokens modules={[switchCss]} />

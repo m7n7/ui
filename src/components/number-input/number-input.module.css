@@ -1,0 +1,44 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* Fills the parent. The group inside rounds the width to whole columns */
+  .base {
+    display: block;
+  }
+
+  .size-sm {
+    composes: size-sm from "../text-input/text-input.module.css";
+  }
+
+  .size-md {
+    composes: size-md from "../text-input/text-input.module.css";
+  }
+
+  .size-lg {
+    composes: size-lg from "../text-input/text-input.module.css";
+  }
+
+  /* The input between the two buttons */
+  .group {
+    composes: adorned from "../text-input/text-input.module.css";
+  }
+
+  /* The look of `TextInput`. The number centers between the buttons, and its
+     digits take one width */
+  .input {
+    composes: adorned-input has-start has-end from "../text-input/text-input.module.css";
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* One step down, on the left */
+  .decrement {
+    composes: start-button from "../text-input/text-input.module.css";
+  }
+
+  /* One step up, on the right, as the eye of `PasswordInput` */
+  .increment {
+    composes: end-button from "../text-input/text-input.module.css";
+  }
+}

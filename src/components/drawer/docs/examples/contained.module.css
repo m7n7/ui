@@ -1,0 +1,5 @@
+/* 16 rows tall, positioned, so the drawer slides over it */
+.area {
+  position: relative;
+  height: calc(16 * var(--asd14-unit-row));
+}

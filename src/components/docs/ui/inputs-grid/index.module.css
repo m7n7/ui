@@ -1,0 +1,35 @@
+/* The name of the field, then one column per size or state. A column is 13
+   columns wide: room for a md field's adornments, and a few glyphs between
+   them. The lg column is 16 wide, as a large field widens its padding and its
+   adornments. 14 + 13 + 13 + 16 + 3 gaps is 59 columns, 14 + 3 * 13 + 3 gaps
+   is 56: both fit the 80 columns of the content */
+.grid {
+  composes: font-mono from global;
+  display: grid;
+  gap: var(--asd14-unit-row) var(--asd14-unit-column);
+  align-items: start;
+}
+
+.grid[data-kind="sizes"] {
+  grid-template-columns:
+    calc(14 * var(--asd14-unit-column))
+    repeat(2, calc(13 * var(--asd14-unit-column)))
+    calc(16 * var(--asd14-unit-column));
+}
+
+.grid[data-kind="states"] {
+  grid-template-columns:
+    calc(14 * var(--asd14-unit-column))
+    repeat(3, calc(13 * var(--asd14-unit-column)));
+}
+
+.head {
+  composes: font-bold text-tertiary from global;
+}
+
+/* The name centers in the 2 rows of a `md` field */
+.name {
+  display: flex;
+  align-items: center;
+  height: calc(2 * var(--asd14-unit-row));
+}

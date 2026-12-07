@@ -1,0 +1,70 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* Covers its positioned parent, or the grid area of a grid parent. The
+     pointer passes through it */
+  .base {
+    --asd14-overlay-inset-x: var(--asd14-unit-column);
+    --asd14-overlay-inset-y: var(--asd14-unit-row);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* The children stack in one column, placed inside the inset. A centered
+     column rounds down to a whole cell, from the middle of the overlay and
+     from half its own size, as Dialog does, so it stays on the grid */
+  .content {
+    position: absolute;
+    display: grid;
+  }
+
+  :is(.placement-top-left, .placement-top, .placement-top-right) > .content {
+    top: var(--asd14-overlay-inset-y);
+  }
+
+  :is(.placement-bottom-left, .placement-bottom, .placement-bottom-right)
+    > .content {
+    bottom: var(--asd14-overlay-inset-y);
+  }
+
+  :is(.placement-left, .placement-center, .placement-right) > .content {
+    top: round(down, 50%, var(--asd14-unit-row));
+  }
+
+  :is(.placement-top-left, .placement-left, .placement-bottom-left) > .content {
+    left: var(--asd14-overlay-inset-x);
+  }
+
+  :is(.placement-top-right, .placement-right, .placement-bottom-right)
+    > .content {
+    right: var(--asd14-overlay-inset-x);
+  }
+
+  :is(.placement-top, .placement-center, .placement-bottom) > .content {
+    left: round(down, 50%, var(--asd14-unit-column));
+  }
+
+  .placement-top > .content,
+  .placement-bottom > .content {
+    translate: round(down, -50%, var(--asd14-unit-column)) 0;
+  }
+
+  .placement-left > .content,
+  .placement-right > .content {
+    translate: 0 round(down, -50%, var(--asd14-unit-row));
+  }
+
+  .placement-center > .content {
+    translate: round(down, -50%, var(--asd14-unit-column))
+      round(down, -50%, var(--asd14-unit-row));
+  }
+}
+
+@layer asd14.children {
+  /* The children take the pointer back, the overlay stays clear of it */
+  .interactive > .content > * {
+    pointer-events: auto;
+  }
+}

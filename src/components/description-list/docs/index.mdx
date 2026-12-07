@@ -1,0 +1,57 @@
+import { Inline } from "./examples/inline.tsx"
+import inlineCode from "./examples/inline.tsx?raw"
+import { META } from "./meta.ts"
+import { Indented } from "./examples/indented.tsx"
+import indentedCode from "./examples/indented.tsx?raw"
+import { Stacked } from "./examples/stacked.tsx"
+import stackedCode from "./examples/stacked.tsx?raw"
+import listCss from "../description-list.module.css?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="DescriptionListProps" />
+
+## Inline
+
+The terms take a column of their own, 14 columns wide, and the details line up
+beside them. `termColumns` sets the width.
+
+<TSTypeLinks source={META.source} name="DescriptionListProps" members={["termColumns"]} />
+
+<Example aria-label="Inline" code={inlineCode}>
+  <Inline />
+</Example>
+
+## Stacked
+
+`layout="stacked"` puts each term on its own row in bold, its details under
+it. A list of details gives one row each.
+
+<TSTypeLinks source={META.source} name="DescriptionListProps" members={["layout"]} />
+
+<Example aria-label="Stacked" code={stackedCode}>
+  <Stacked />
+</Example>
+
+## Indented
+
+`layout="indented"` puts the details under the term and 4 columns in, with no
+row between the items, as a man page lists its options.
+
+<TSTypeLinks source={META.source} name="DescriptionListProps" members={["layout"]} />
+
+<Example aria-label="Indented" code={indentedCode}>
+  <Indented />
+</Example>
+
+<ComponentTokens modules={[listCss]} />

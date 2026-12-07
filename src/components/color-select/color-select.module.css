@@ -1,0 +1,61 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /**
+ * Base UI sets the state attributes, eg. `data-checked`. This module styles
+ * them with the tokens
+ */
+
+  /* One row: the swatch, then the name a column after it */
+  .trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0 var(--asd14-unit-column);
+    height: var(--asd14-unit-row);
+    padding: 0;
+    border: 0;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    color: var(--asd14-fg-primary);
+    background: none;
+    cursor: pointer;
+  }
+
+  .trigger:hover {
+    color: var(--asd14-fg-secondary);
+  }
+
+  .trigger:focus-visible {
+    outline: var(--asd14-focus-ring);
+    outline-offset: var(--asd14-focus-offset);
+  }
+
+  /* Swatches 1 column apart, a row between rows. The component sets the
+     columns from its `columns` prop */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--asd14-color-select-columns), auto);
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+  }
+
+  .option {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .option:focus-visible {
+    outline: var(--asd14-focus-ring);
+    outline-offset: var(--asd14-focus-offset);
+  }
+
+  /* The picked swatch takes a ring in the text color */
+  .option[data-checked] {
+    outline: var(--asd14-border-width-thin) solid var(--asd14-fg-primary);
+    outline-offset: var(--asd14-border-width-thin);
+  }
+}

@@ -1,0 +1,65 @@
+import { CodeBlock } from "@asd14/ui"
+
+import commandPaletteCss from "../command-palette.module.css?raw"
+import labelsSource from "../labels.ts?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
+import { Modal } from "./examples/modal.tsx"
+import modalCode from "./examples/modal.tsx?raw"
+import { NotModal } from "./examples/not-modal.tsx"
+import notModalCode from "./examples/not-modal.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="CommandPaletteProps" />
+
+## Modal
+
+Pass `isOpen` with `onChange`. The backdrop dims the page, and the focus stays
+in the palette. Type `cls` to rank the class commands first. Enter calls
+`onSelect` with the item's `id`, then `onChange(false)`.
+
+<TSTypeLinks source={META.source} name="CommandPaletteProps" members={["isOpen", "onChange", "onSelect"]} />
+
+<Example aria-label="Modal" code={modalCode}>
+  <Modal />
+</Example>
+
+## Not modal
+
+`isModal={false}` does not draw a backdrop. The user can scroll and click the page,
+and a click outside closes the palette.
+
+<TSTypeLinks source={META.source} name="CommandPaletteProps" members={["isModal"]} />
+
+<Example aria-label="Not modal" code={notModalCode}>
+  <NotModal />
+</Example>
+
+## Labels
+
+`labels` sets the strings CommandPalette renders. Useful for i18n and screen
+readers.
+
+<TSTypeLinks source={META.source} name="CommandPaletteProps" members={["labels"]} />
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
+</Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
+
+<ComponentTokens modules={[commandPaletteCss]} />

@@ -1,0 +1,112 @@
+import { CodeBlock } from "@asd14/ui"
+
+import searchInputCss from "../search-input.module.css?raw"
+import textInputCss from "../../text-input/text-input.module.css?raw"
+import labelsSource from "../labels.ts?raw"
+import { Clear } from "./examples/clear.tsx"
+import clearCode from "./examples/clear.tsx?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { Labels } from "./examples/labels.tsx"
+import labelsCode from "./examples/labels.tsx?raw"
+import { Sizes } from "./examples/sizes.tsx"
+import sizesCode from "./examples/sizes.tsx?raw"
+import { Invalid } from "./examples/invalid.tsx"
+import invalidCode from "./examples/invalid.tsx?raw"
+import { Disabled } from "./examples/disabled.tsx"
+import disabledCode from "./examples/disabled.tsx?raw"
+import { ReadOnly } from "./examples/read-only.tsx"
+import readOnlyCode from "./examples/read-only.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="SearchInputProps" />
+
+## Clear
+
+The button shows only while the field has text, and stays out of the tab order:
+Esc empties the field from the keyboard. Esc on an empty field leaves it.
+
+<Example aria-label="Clear" code={clearCode}>
+  <Clear />
+</Example>
+
+## Controlled
+
+Pass `value` with `onChange`. The button and Esc empty the field through
+`onChange`, as typing does.
+
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
+</Example>
+
+## Labels
+
+`labels` sets the strings SearchInput renders. Useful for i18n and screen
+readers.
+
+<TSTypeLinks source={META.source} name="SearchInputProps" members={["labels"]} />
+
+<Example aria-label="Labels" code={labelsCode}>
+  <Labels />
+</Example>
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
+
+## Sizes
+
+`size` sets the height, as Button's sizes: 1, 2 or 3 rows.
+
+<TSTypeLinks source={META.source} name="SearchInputProps" members={["size"]} />
+
+<Example aria-label="Sizes" code={sizesCode}>
+  <Sizes />
+</Example>
+
+## Invalid
+
+`isInvalid` marks the value wrong: it sets `aria-invalid`, which turns the edge
+red. A `Field` with an `error` sets it too.
+
+<TSTypeLinks source={META.source} name="SearchInputProps" members={["isInvalid"]} />
+
+<Example aria-label="Invalid" code={invalidCode}>
+  <Invalid />
+</Example>
+
+## Disabled
+
+`disabled` keeps the user from focusing or changing the value. The text dims.
+
+<TSTypeLinks source={META.source} name="SearchInputProps" members={["disabled"]} />
+
+<Example aria-label="Disabled" code={disabledCode}>
+  <Disabled />
+</Example>
+
+## Read-only
+
+`readOnly` lets the user focus, select and copy the value, but not change it.
+The text takes the secondary color, and the fill stays on focus. The clear
+button does not show.
+
+<TSTypeLinks source={META.source} name="SearchInputProps" members={["readOnly"]} />
+
+<Example aria-label="Read-only" code={readOnlyCode}>
+  <ReadOnly />
+</Example>
+
+<ComponentTokens modules={[searchInputCss, textInputCss]} />

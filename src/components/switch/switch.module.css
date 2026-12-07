@@ -1,0 +1,91 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /**
+ * Base UI sets the state attributes, eg. `data-checked`. This module styles
+ * them with the tokens
+ */
+
+  /* The label sits one column right of the track */
+  .base {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--asd14-unit-row) var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    cursor: pointer;
+    color: var(--asd14-fg-primary);
+  }
+
+  .base > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
+  }
+
+  /* 4 columns by 1 row, with a line across the middle, on pixel 7 of the row,
+     as `hr` draws it */
+  .track {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(4 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: inherit;
+  }
+
+  .track::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin));
+    border-top: var(--asd14-border-width-thin) solid var(--asd14-line-primary);
+  }
+
+  .track:focus-visible {
+    outline: var(--asd14-focus-ring);
+    outline-offset: var(--asd14-focus-offset);
+  }
+
+  /* 2 columns by 1 row: at the start and gray when off, at the end and green
+     when on */
+  .thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(2 * var(--asd14-unit-column));
+    height: var(--asd14-unit-row);
+    background-color: var(--asd14-fg-tertiary);
+  }
+
+  .thumb[data-checked] {
+    translate: calc(2 * var(--asd14-unit-column)) 0;
+    background-color: var(--asd14-color-success);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .thumb {
+      transition: var(--asd14-transition-fast);
+      transition-property: translate, background-color;
+    }
+  }
+
+  .base:hover .thumb:not([data-disabled], [data-checked]) {
+    background-color: var(--asd14-fg-secondary);
+  }
+
+  /* === DISABLED === */
+
+  .base:has(.track[data-disabled]) {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
+  }
+
+  .thumb[data-disabled] {
+    background-color: var(--asd14-fg-muted);
+  }
+}

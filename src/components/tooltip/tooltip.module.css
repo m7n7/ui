@@ -1,0 +1,39 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* Rows in reverse video, a column of padding on each side, the shortcut a
+     column before the text. A `\n` in the text breaks a line, and a line
+     wraps at 40 columns */
+  .popup {
+    display: flex;
+    gap: 0 var(--asd14-unit-column);
+    padding: 0 var(--asd14-unit-column);
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    white-space: pre-line;
+    max-width: calc(40 * var(--asd14-unit-column));
+    color: var(--asd14-bg-primary);
+    background-color: var(--asd14-fg-primary);
+  }
+
+  /* A key, from `shortcut` or in the content, bold in the popup's own color,
+     in brackets: the accent fails contrast on the reverse video, and bold
+     alone does not set it apart */
+  .popup kbd {
+    font-family: inherit;
+    font-size: var(--asd14-font-size-mono);
+    font-weight: var(--asd14-font-weight-bold);
+    color: inherit;
+  }
+
+  /* `/ ""`: a screen reader reads the key, not the brackets */
+  .popup kbd::before {
+    content: "[" / "";
+  }
+
+  .popup kbd::after {
+    content: "]" / "";
+  }
+}

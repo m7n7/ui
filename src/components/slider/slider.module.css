@@ -1,0 +1,73 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /**
+ * Base UI sets the state attributes, eg. `data-dragging`, and the place of
+ * the thumb. This module styles them with the tokens
+ */
+
+  /* Whole columns wide, so the thumb's ends stay on the cells */
+  .base {
+    display: block;
+    width: round(down, 100%, var(--asd14-unit-column));
+  }
+
+  .control {
+    display: flex;
+    align-items: center;
+    height: var(--asd14-unit-row);
+    cursor: pointer;
+  }
+
+  /* A row tall, with a line across the middle, on pixel 7 of the row, as `hr`
+     draws it. Base UI centers the thumb on the track, so a full row keeps the
+     thumb on whole pixels */
+  .track {
+    position: relative;
+    width: 100%;
+    height: var(--asd14-unit-row);
+  }
+
+  /* Base UI sets the indicator's box inline: a row tall, from the start to
+     the thumb. Its line draws in it, as the track's does */
+  .track::before,
+  .indicator::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(var(--asd14-unit-row) / 2 - var(--asd14-border-width-thin));
+    height: var(--asd14-border-width-thin);
+  }
+
+  .track::before {
+    background-color: var(--asd14-line-primary);
+  }
+
+  .indicator::before {
+    background-color: var(--asd14-color-accent);
+  }
+
+  /* 1 column by 1 row */
+  .thumb {
+    width: var(--asd14-unit-column);
+    height: var(--asd14-unit-row);
+    background-color: var(--asd14-color-accent);
+  }
+
+  .thumb:has(:focus-visible) {
+    outline: var(--asd14-focus-ring);
+    outline-offset: var(--asd14-focus-offset);
+  }
+
+  /* === DISABLED === */
+
+  .base[data-disabled] .control {
+    cursor: not-allowed;
+  }
+
+  .base[data-disabled] .indicator::before,
+  .base[data-disabled] .thumb {
+    background-color: var(--asd14-fg-muted);
+  }
+}

@@ -1,0 +1,45 @@
+import overlayCss from "../overlay.module.css?raw"
+import { Placement } from "./examples/placement.tsx"
+import placementCode from "./examples/placement.tsx?raw"
+import { PassThrough } from "./examples/pass-through.tsx"
+import passThroughCode from "./examples/pass-through.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="OverlayProps" />
+
+## Placement
+
+`placement` puts the children in a corner, on an edge or in the center, 1
+column and 1 row in from the edges of the parent. Check Grid to see the cells.
+
+<TSTypeLinks source={META.source} name="OverlayProps" members={["placement"]} />
+
+<Example aria-label="Placement" code={placementCode}>
+  <Placement />
+</Example>
+
+## Pass-through
+
+The pointer passes through the overlay, so the button under the box takes the
+click. `isInteractive` gives the pointer back to the children, eg. a button in
+the overlay.
+
+<TSTypeLinks source={META.source} name="OverlayProps" members={["isInteractive"]} />
+
+<Example aria-label="Pass-through" code={passThroughCode}>
+  <PassThrough />
+</Example>
+
+<ComponentTokens modules={[overlayCss]} />

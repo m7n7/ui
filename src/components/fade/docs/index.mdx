@@ -1,0 +1,36 @@
+import fadeCss from "../fade.module.css?raw"
+import { Default } from "./examples/default.tsx"
+import defaultCode from "./examples/default.tsx?raw"
+import { Tone } from "./examples/tone.tsx"
+import toneCode from "./examples/tone.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="FadeProps" />
+
+## Default
+
+<Example aria-label="Default" code={defaultCode}>
+  <Default />
+</Example>
+
+## Tone
+
+<TSTypeLinks source={META.source} name="FadeProps" members={["tone"]} />
+
+<Example aria-label="Tone" code={toneCode}>
+  <Tone />
+</Example>
+
+<ComponentTokens modules={[fadeCss]} />

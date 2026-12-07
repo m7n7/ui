@@ -1,0 +1,45 @@
+import { Modes } from "./examples/modes.tsx"
+import modesCode from "./examples/modes.tsx?raw"
+import { META } from "./meta.ts"
+import { Sizes } from "./examples/sizes.tsx"
+import sizesCode from "./examples/sizes.tsx?raw"
+import toolbarCss from "../toolbar.module.css?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeTabs source={META.source} names={["ToolbarProps", "ToolbarButtonProps"]} />
+
+## Modes
+
+`isPressed` marks the mode in use, and takes the accent fill. A button without
+it only acts. `ToolbarSeparator` splits the groups. The arrow keys move between
+the buttons.
+
+<TSTypeLinks source={META.source} name="ToolbarButtonProps" members={["isPressed"]} />
+
+<Example aria-label="Modes" code={modesCode}>
+  <Modes />
+</Example>
+
+## Sizes
+
+`size` sets the height, as Button's sizes: `sm` 1 row, `md` 2 rows, `lg` 3
+rows with wider buttons.
+
+<TSTypeLinks source={META.source} name="ToolbarProps" members={["size"]} />
+
+<Example aria-label="Sizes" code={sizesCode}>
+  <Sizes />
+</Example>
+
+<ComponentTokens modules={[toolbarCss]} />

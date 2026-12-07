@@ -1,0 +1,147 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /**
+ * The look of every text field: TextInput, EmailInput, SearchInput,
+ * PasswordInput, NumberInput, Textarea and Combobox compose these classes, so
+ * a change here reaches each of them.
+ *
+ * Base UI renders a plain `input`, so the plain element's look applies, see
+ * forms.css: the fill, the line, the focus, the red edge of `aria-invalid`
+ * and the disabled text. A `Field` with an error sets `aria-invalid` too.
+ * This module adds the sizes, the read-only look and the adornments
+ */
+
+  /* === SIZES === */
+
+  /*
+   * The heights of Button's sizes, so a field lines up with a button in a row.
+   * A size class sits on the root of a field, and its parts read the tokens:
+   * the input, and the adornments on its sides. A large field widens its side
+   * padding and its adornments, as a large button's padding
+   */
+  .size-sm {
+    --asd14-text-input-height: var(--asd14-unit-row);
+    --asd14-text-input-padding-x: var(--asd14-unit-column);
+    --asd14-text-input-adornment-width: calc(4 * var(--asd14-unit-column));
+  }
+
+  .size-md {
+    --asd14-text-input-height: calc(2 * var(--asd14-unit-row));
+    --asd14-text-input-padding-x: var(--asd14-unit-column);
+    --asd14-text-input-adornment-width: calc(4 * var(--asd14-unit-column));
+  }
+
+  .size-lg {
+    --asd14-text-input-height: calc(3 * var(--asd14-unit-row));
+    --asd14-text-input-padding-x: calc(2 * var(--asd14-unit-column));
+    --asd14-text-input-adornment-width: calc(6 * var(--asd14-unit-column));
+  }
+
+  /* === THE INPUT === */
+
+  /* One line of text, centered in the rows of the size: the rows left over
+     split above and below it */
+  .base {
+    height: var(--asd14-text-input-height);
+    padding: calc((var(--asd14-text-input-height) - var(--asd14-unit-row)) / 2)
+      var(--asd14-text-input-padding-x);
+  }
+
+  /*
+   * The user can read, select and copy the value, but not change it. The text
+   * takes the secondary color: dimmer than a value the user can change, and
+   * brighter than the muted text of a disabled field, which the user cannot
+   * use at all. The fill stays on focus: a fill that changes says the field
+   * takes typing. The focus ring still shows where the keyboard is
+   */
+  .base[readonly] {
+    color: var(--asd14-fg-secondary);
+  }
+
+  .base[readonly]:focus {
+    background-color: var(--asd14-bg-overlay);
+  }
+
+  /* === ADORNMENTS === */
+
+  /* A wrapper of an input and the adornments on its sides, eg. the eye of
+     `PasswordInput`. The width fills the parent in whole columns, so the
+     adornments sit on the grid */
+  .adorned {
+    position: relative;
+    width: round(down, 100%, var(--asd14-unit-column));
+  }
+
+  /* The input fills the wrapper, which rounds the width already */
+  .adorned-input {
+    composes: base;
+    width: 100%;
+  }
+
+  /* The text stops at the adornment on the side */
+  .has-start {
+    padding-left: var(--asd14-text-input-adornment-width);
+  }
+
+  .has-end {
+    padding-right: var(--asd14-text-input-adornment-width);
+  }
+
+  /* The field's height, and the columns of the size: a blank column or more,
+     the 2 columns of the icon, and as many blank columns before the edge. The
+     icon sits on the row of the text */
+  .adornment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    width: var(--asd14-text-input-adornment-width);
+    height: 100%;
+    color: var(--asd14-fg-tertiary);
+  }
+
+  /* An icon at the start, eg. the magnifier of `SearchInput`. A click goes
+     through it, to the input */
+  .start-icon {
+    composes: adornment;
+    left: 0;
+    pointer-events: none;
+  }
+
+  /* A button on a side of the fill. Its side is the field's, so it takes the
+     field's corners on that side */
+  .adornment-button {
+    composes: adornment;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .adornment-button:hover:not(:disabled) {
+    background-color: var(--asd14-bg-hover);
+    color: var(--asd14-fg-hover);
+  }
+
+  .adornment-button:disabled {
+    color: var(--asd14-fg-muted);
+    cursor: not-allowed;
+  }
+
+  .start-button {
+    composes: adornment-button;
+    left: 0;
+    border-top-left-radius: var(--asd14-surface-radius);
+    border-bottom-left-radius: var(--asd14-surface-radius);
+  }
+
+  .end-button {
+    composes: adornment-button;
+    right: 0;
+    border-top-right-radius: var(--asd14-surface-radius);
+    border-bottom-right-radius: var(--asd14-surface-radius);
+  }
+}

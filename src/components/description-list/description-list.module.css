@@ -1,0 +1,65 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* The component sets `--asd14-description-list-term-columns` from its
+     `termColumns` prop */
+  .base {
+    display: grid;
+    margin: 0;
+    font-family: var(--asd14-font-mono);
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+  }
+
+  .base > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --asd14-space-before: 0;
+    --asd14-space-after: 0;
+  }
+
+  .term,
+  .detail {
+    margin: 0;
+  }
+
+  /* === INLINE === */
+
+  /* The term in its column, each detail on its own row beside it */
+  .layout-inline .item {
+    display: grid;
+    grid-template-columns:
+      calc(
+        var(--asd14-description-list-term-columns) * var(--asd14-unit-column)
+      )
+      1fr;
+  }
+
+  .layout-inline .detail {
+    grid-column: 2;
+  }
+
+  /* === STACKED === */
+
+  /* The term on its own row in bold, its details under it, a row between
+     items */
+  .layout-stacked {
+    gap: var(--asd14-unit-row) 0;
+  }
+
+  .layout-stacked .term {
+    font-weight: bold;
+  }
+
+  /* === INDENTED === */
+
+  /* As a man page lists its options: the term on its own row in bold, its
+     details under it, 4 columns in, no row between items */
+  .layout-indented .term {
+    font-weight: bold;
+  }
+
+  .layout-indented .detail {
+    padding-left: calc(4 * var(--asd14-unit-column));
+  }
+}

@@ -1,0 +1,24 @@
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>{META.description}</PageHeader>
+
+{/* sh41: scaffold, not written yet (2026-12-01). The plan:
+- The contract: `value` in, one `onChange(nextValue)` out, the same shape
+- Shape the value inside, eg. a date string as day, month and year fields,
+  and put it back in the input's shape before `onChange`
+- Smaller handlers per field, built on one `update(patch)`
+- A memo form: stable `value` and handlers from the parent, so a busy
+  parent, eg. a camera frame, does not render it again
+- The real case: `IsoSettings`, full plane colors in, the workspace stores
+  only what changed (`toPlaneOverrides`)
+Write it with the docs writer, examples first, one per section */}
+
+## The contract
+
+## Shape the value inside
+
+## One handler per field
+
+## Keep it from rendering again
+
+## A real form: IsoSettings

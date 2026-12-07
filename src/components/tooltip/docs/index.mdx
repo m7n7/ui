@@ -1,0 +1,31 @@
+import { IconButton } from "./examples/icon-button.tsx"
+import iconButtonCode from "./examples/icon-button.tsx?raw"
+import { META } from "./meta.ts"
+import tooltipCss from "../tooltip.module.css?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="TooltipProps" />
+
+## Icon button
+
+`content` names the element, and `shortcut` adds its key. Name the element with
+`aria-label` too, since a touch screen does not show a tooltip.
+
+<TSTypeLinks source={META.source} name="TooltipProps" members={["content", "shortcut"]} />
+
+<Example aria-label="Icon button" code={iconButtonCode}>
+  <IconButton />
+</Example>
+
+<ComponentTokens modules={[tooltipCss]} />

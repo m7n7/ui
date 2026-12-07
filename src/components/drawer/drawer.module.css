@@ -1,0 +1,94 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /**
+ * Base UI sets the state attributes, eg. `data-starting-style`. This module
+ * places the panel at the right edge and slides it
+ */
+
+  /* The shadow color over the page, half opaque, as Dialog draws it */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: var(--asd14-shadow-color);
+    opacity: var(--asd14-shadow-opacity);
+  }
+
+  /* The panel's box at the edge of the page, or of the `container`, full
+     height: 40 columns at most, and one more for its shadow. It covers
+     nothing else, so the page beside it keeps its clicks. It clips the panel
+     while it slides in. `clip`, not `hidden`: a hidden box still scrolls to
+     show a focused child, eg. a popup's first option, and the panel would
+     jump */
+  .viewport {
+    position: fixed;
+    inset: 0 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    width: calc(
+      min(
+          calc(40 * var(--asd14-unit-column)),
+          round(down, 100% - var(--asd14-unit-column), var(--asd14-unit-column))
+        ) +
+        var(--asd14-unit-column)
+    );
+    overflow: clip;
+  }
+
+  .side-left {
+    inset: 0 auto 0 0;
+    justify-content: flex-start;
+  }
+
+  /* With a `container`, the viewport and the backdrop cover it, not the
+     page */
+  .is-contained {
+    position: absolute;
+  }
+
+  /* The viewport's width, but the column of the shadow, full height */
+  .base {
+    display: flex;
+    flex: none;
+    width: calc(100% - var(--asd14-unit-column));
+    height: 100%;
+    background-color: var(--asd14-bg-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .base {
+      transition: var(--asd14-transition-normal);
+      transition-property: translate;
+    }
+  }
+
+  .side-right .base[data-starting-style],
+  .side-right .base[data-ending-style] {
+    translate: 100% 0;
+  }
+
+  .side-left .base[data-starting-style],
+  .side-left .base[data-ending-style] {
+    translate: -100% 0;
+  }
+
+  .box {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* The Box scrolls the content, and the scroll stays inside the drawer */
+  .content {
+    overscroll-behavior: contain;
+  }
+
+  /* Base UI draws an `h2`. The title row of Box sets its look */
+  .title {
+    margin: 0;
+    font-size: var(--asd14-font-size-mono);
+    line-height: var(--asd14-unit-row);
+    text-transform: none;
+    color: inherit;
+  }
+}

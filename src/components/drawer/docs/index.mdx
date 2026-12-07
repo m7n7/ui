@@ -1,0 +1,65 @@
+import { CodeBlock } from "@asd14/ui"
+
+import { Contained } from "./examples/contained.tsx"
+import containedCode from "./examples/contained.tsx?raw"
+import containedCss from "./examples/contained.module.css?raw"
+import { Controlled } from "./examples/controlled.tsx"
+import controlledCode from "./examples/controlled.tsx?raw"
+import { META } from "./meta.ts"
+import drawerCss from "../drawer.module.css?raw"
+import labelsSource from "../labels.ts?raw"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="DrawerProps" />
+
+## Controlled
+
+Pass `isOpen` with `onChange`. Esc, a click outside and Close call
+`onChange(false)`.
+
+<TSTypeLinks source={META.source} name="DrawerProps" members={["isOpen", "onChange"]} />
+
+<Example aria-label="Controlled" code={controlledCode}>
+  <Controlled />
+</Example>
+
+## Contained
+
+`container` slides the drawer over an element instead of the viewport. Give the
+element a position, eg. `relative`. With `isModal={false}`, the page behind
+stays usable, and a click outside keeps the drawer open. `side="left"` slides it
+in from the left edge.
+
+<TSTypeLinks source={META.source} name="DrawerProps" members={["container", "isModal", "side"]} />
+
+<Example
+  aria-label="Contained"
+  code={[
+    { name: "contained.tsx", code: containedCode },
+    { name: "contained.module.css", code: containedCss, language: "css" },
+  ]}>
+  <Contained />
+</Example>
+
+## Labels
+
+`labels` sets the strings Drawer renders. Useful for i18n and screen readers.
+
+<TSTypeLinks source={META.source} name="DrawerProps" members={["labels"]} />
+
+<CodeBlock language="ts" title="labels.ts">
+  {labelsSource.trim()}
+</CodeBlock>
+
+<ComponentTokens modules={[drawerCss]} />
