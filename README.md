@@ -3,7 +3,8 @@
 
 # @asd14/ui
 
-> :computer: Terminal inspired React UI kit :sparkles:
+> :computer: Terminal inspired, keyboard first, React UI kit, on a grid of
+> 8×16px cells :sparkles:
 
 - :art: Five themes, eg. [Gruvbox][intro_gruv], each with a dark and a light
   scheme
@@ -29,8 +30,8 @@
 
 - **Terminal-inspired**: Clean, high-contrast design with consistent spacing and
   typography
-- **No transparencies or derivative colors**: Only colors from the theme's
-  palette
+- **No derivative colors**: Only colors from the theme's palette. The one
+  transparency is the shadow's, half opaque
 
 ## Installation
 
