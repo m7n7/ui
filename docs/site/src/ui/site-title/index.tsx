@@ -10,7 +10,7 @@ const NAME_GLYPHS = [
 ].join("\n")
 
 /** The name for screen readers, while the glyphs show it to the eye */
-const NAME_TEXT = "@mtnt/ui"
+const NAME_TEXT = "mtnt/ui"
 
 type SiteTitleProps = {
   /** What the kit is, one line, under the name */
