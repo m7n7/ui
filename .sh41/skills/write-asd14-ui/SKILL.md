@@ -21,10 +21,10 @@ radii, font sizes, line heights and transitions from the tokens only; an
 opacity of 0 or 1; no space-between; no unit in a padding, a margin or a gap
 -->
 
-A part of @asd14/ui, the kit: a token, a theme, a component or a docs page. Each
-part sits on a grid of cells, each one column 8px wide and one row 16px tall,
-and looks the same in every theme. Each theme has a dark and a light color
-scheme. It is not a screen of an app that uses the kit.
+A part of @asd14/ui, the kit: a token, a theme, a component, a hook, a feature
+or a docs page. Each part sits on a grid of cells, each one column 8px wide and
+one row 16px tall, and looks the same in every theme. Each theme has a dark and
+a light color scheme. It is not a screen of an app that uses the kit.
 
 ## Input
 
@@ -107,26 +107,31 @@ src/
 └── glyphs/                # the glyph sets, eg. GLYPHS.lines
 docs/site/src/
 ├── index.router.tsx       # each page's route
+├── utils/kit-pages.ts     # finds each page of the kit, in src/**/docs/
 ├── utils/pages.ts         # PAGE_METAS: each page's META, by its route id
-├── pages/<name>/          # one page per component or foundation, and its meta.ts
-├── features/page-picker/  # PagePicker and its groups of pages
+├── pages/<name>/          # a page of the site alone, eg. home
+├── features/navigation/   # the sidebar of pages, and the palette that searches them
 ├── features/example/      # Example: a View tab and a Code tab
 └── ui/component-tokens/   # ComponentTokens: the Tokens section of a page
 ```
 
 ## Conventions
 
-- When the docs site or an app needs a component another could reuse, build it
-  in the kit first, as a primitive without their nouns. Then import it, eg.
-  `GridBox`, which the docs examples use
+- When a feature, the docs site or an app needs a component or a hook another
+  could reuse, build it in the kit first, as a primitive without their nouns.
+  Then import it, eg. `GridBox`, which the docs examples use, or
+  `useDragGesture`, which the isometric feature uses
 - The kit's prefix is `asd14`: `--asd14-*` tokens, `data-asd14-*` attributes and
   `ASD14<Name>` display names, eg. `ASD14Tag`
   - It keeps the kit's names apart from the app's, eg. in React DevTools
-- Set a value that cascades tokens to an element and its children with a
-  `data-asd14-<key>` attribute, eg. `data-asd14-theme="flexoki"` or
-  `data-asd14-tone="error"`. Keep classes for utilities, which set properties
-  - An attribute holds one value, so two tones cannot both apply, as two classes
-    could
+- The kind of mechanism tells the reader the kind of value:
+  - Environment, a value every element below reads: a `data-asd14-<key>`
+    attribute, eg. `data-asd14-theme="flexoki"`
+  - Every other value: a class, eg. a utility like `tone-error` from the caller,
+    or a module class like `is-active` from the component
+  - A class or an attribute matches only its own element. A custom property it
+    sets reaches the children, unless its `@property` sets `inherits: false`,
+    eg. `--asd14-tone`
 - Put each rule in its cascade layer, never `!important`. A later layer wins,
   whatever the specificity: `asd14.reset`, `asd14.tokens`,
   `asd14.html-elements`, `asd14.components`, `asd14.children`, then
@@ -161,6 +166,8 @@ docs/site/src/
 - Take a component's keys, focus and ARIA from Base UI, the kit's one behavior
   library
   - The why: `docs/decisions/05.use-base-ui-as-behavior-library.md`
+- Blur a text field on Esc with `blurOnEscape` in its `onKeyDown`, unless the
+  field handles Esc first, eg. Combobox closes its list
 - Expose the change of a control as `onChange(value)`, never as Base UI's
   `onCheckedChange` or `onValueChange`
 
@@ -174,8 +181,8 @@ docs/site/src/
   Box's `hasBorder` or GridBox's `hasGrid`
 - Name a module-level constant in caps, eg. `THEMES`, `LINK_LABELS` or `GLYPHS`.
   The keys inside it stay camelCase, eg. `GLYPHS.lines.cornerTopLeft`
-- Offer both modes: `value` with `onChange`, or `defaultValue`, and `isX` with
-  `onChange`, or `defaultIsX`
+- Offer the controlled and the uncontrolled mode: `value` with `onChange`, or
+  `defaultValue`, and `isX` with `onChange`, or `defaultIsX`
 - Add a component with its docs page, in the shape of the Button page: one prop
   per section, each example a file in `examples/` loaded with `?raw`
 - On a page, show an icon in parentheses after its name, eg.

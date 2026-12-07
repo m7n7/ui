@@ -126,7 +126,7 @@ const THEMES = [
 
 ```tsx
 // src/features/theme/docs/ui/theme-tabs/index.tsx
-import gruvboxCss from "../../../../../../../src/design-system/2_tokens/themes/gruvbox.css?raw"
+import gruvboxCss from "../../../../../design-system/2_tokens/themes/gruvbox.css?raw"
 
 const THEME_SOURCES: Record<KitThemeName, string> = {
   "gruvbox": gruvboxCss,

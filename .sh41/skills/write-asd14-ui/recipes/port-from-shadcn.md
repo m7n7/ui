@@ -14,7 +14,9 @@ Sources:
 ## Steps
 
 1. Search the kit's exports. If the kit has it, eg. shadcn's Badge is `Tag`,
-   stop. Otherwise read shadcn/ui, then the WAI-ARIA pattern for its keys
+   stop. Otherwise read its registry file,
+   `https://ui.shadcn.com/r/styles/new-york-v4/<name>.json`, then its keys in
+   the WAI-ARIA pattern, `https://www.w3.org/WAI/ARIA/apg/patterns/`
 2. Read its anatomy: the sections, the Radix parts behind them, the ARIA, the
    keys and the `data-*` state attributes
 3. Take the Base UI component for each Radix part, eg. Base UI's `Dialog` for
@@ -50,7 +52,7 @@ Footer. The kit's Dialog keeps the title, the content and the footer, on Base
 UI's Dialog:
 
 - A `Box` with a `reverse` title draws the window, and casts the shadow
-- Dots of the shadow color dim the page, in place of the Overlay
+- The shadow color, half opaque, dims the page, in place of the Overlay
 - A Close button in the title row replaces the close icon
 
 ```tsx
@@ -107,20 +109,18 @@ const Dialog: FC<DialogProps> = ({
 }
 ```
 
-- The backdrop draws the dots of the shadow, through the chessboard mask
+- The backdrop draws the shadow color at the shadow's opacity
 - The window rounds its position to a cell of the viewport, so its lines stay on
   the grid
 
 ```css
 /* src/components/dialog/dialog.module.css */
-/* Dots of the shadow color over the page, as the shadow draws them. Each
-   pixel is the shadow color or the page, so the browser never blends two
-   colors */
+/* The shadow color over the page, half opaque, as the shadow draws it */
 .backdrop {
   position: fixed;
   inset: 0;
   background-color: var(--asd14-shadow-color);
-  mask: var(--asd14-grid-chessboard) 0 0 / 2px 2px;
+  opacity: var(--asd14-shadow-opacity);
 }
 
 .base {

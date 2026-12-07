@@ -21,8 +21,8 @@ Each section writes the next lines of `Button`.
 
 - Create `<name>.module.css` next to `<name>.tsx`. Import it as `css`, and read
   a class as `css["base"]`
-- Name the classes `base`, `variant-<name>` and `size-<name>`, and each element
-  by its role, eg. `header`
+- Name the classes `base`, `variant-<name>` and `size-<sm|md|lg>`, default `md`,
+  and each element by its role, eg. `header`
 - `cn` joins the caller's `className` last, after the module's classes
 - Open the module with the kit's layer statement, then put its rules in
   `asd14.components`, and its rules for a child's parts in `asd14.children`. The
@@ -64,7 +64,7 @@ const Button: FC<ButtonProps> = ({
   render,
   className,
   variant = "default",
-  size = "default",
+  size = "md",
   ...props
 }) =>
   useRender({
@@ -140,7 +140,7 @@ export * from "./button/button.js"
 }
 
 /* The height sets the rows, the label centers in them */
-.size-default {
+.size-md {
   height: calc(2 * var(--asd14-unit-row));
   padding: 0 calc(2 * var(--asd14-unit-column));
 }
@@ -150,7 +150,7 @@ export * from "./button/button.js"
 
 - Each variant sets the component's own tokens from the roles, and `base` reads
   them
-- Reuse a token another component reads before you add one
+- Reuse a level-3 token before you add one
 
 ```css
 .base {
@@ -198,6 +198,9 @@ export * from "./button/button.js"
 - Cast the shadow with `composes: shadow from global`. It starts at the outer
   edge of a 1px border. A component without one, or with its edge as an overlay,
   sets `--asd14-shadow-border-width: 0px`. A child scrolls, never the component
+  - The utility sets `position: relative` in `asd14.utilities`, which beats a
+    module's `position`. To place an element that casts the shadow, eg. a `Box`
+    with `hasShadow`, position a wrapper of the component's own around it
   - The why: `docs/decisions/04.cast-turbo-pascal-shadow.md`
 - Draw a component's background and title row with `Box`, eg. Callout and
   Disclosure. Box draws only the outermost border, so a nested `Box` shows by

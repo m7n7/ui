@@ -68,7 +68,7 @@ Tailwind, no CSS-in-JS and no blur.
   `<ThemeScope theme="{{flexoki}}" colorScheme="{{light}}">{{…}}</ThemeScope>`
 - Color an element by a role, its fill in `--asd14-tone` and its text in
   `--asd14-on-tone`:\
-  `<span data-asd14-tone="{{warning}}">`
+  `<span className="tone-{{warning}}">`
 - Read the value of each token in the theme in use, eg. to list them:\
   `const tokens = useThemeTokens()`
 - Read the custom properties with a prefix on any element, from
@@ -215,7 +215,7 @@ The kit has four levels of tokens. An app reads two of them:
 
 ### Shape
 
-- An element with a border rounds its corners by 2px, `--asd14-radius-sm`. Its
+- An element with a border rounds its corners by 3px, `--asd14-radius-sm`. Its
   background and its shadow round with it, eg. a `Box` with a border, a `Table`,
   the `Combobox` list. Lines inside stay straight
 - An element without a border stays square, eg. a `Button`

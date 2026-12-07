@@ -32,8 +32,9 @@ one component reads. It is not a palette color: a theme sets those.
 ```css
 /* src/design-system/2_tokens/system.css */
 [data-asd14-color-scheme] {
-  /* The width of a page's content, near 80 characters a line */
-  --asd14-content-width: calc(80 * var(--asd14-unit-column));
+  /* The width of a page's content: 82 columns, so a CodeBlock in it shows 80
+     characters a line */
+  --asd14-content-width: calc(82 * var(--asd14-unit-column));
 }
 ```
 
@@ -86,13 +87,12 @@ one component reads. It is not a palette color: a theme sets those.
 ```css
 /* src/components/code-block/code-block.module.css */
 .base {
-  --asd14-box-bg: var(--asd14-bg-overlay);
+  --asd14-box-bg: var(--asd14-bg-secondary);
 }
 ```
 
 - Name a token that several components read by its role, never after the first
   component that read it, eg. `--asd14-bg-inset`, the background of inline code
-  and of the top of an IsoStack slab
 
 ### 3. The Tokens page
 
@@ -111,7 +111,6 @@ const ROLES = [
   "error",
   "info",
   "important",
-  "hover",
 ] as const
 ```
 
