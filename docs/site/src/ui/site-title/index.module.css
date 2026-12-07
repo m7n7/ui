@@ -29,8 +29,8 @@
   clip-path: inset(50%);
 }
 
-/* The glyphs take 34 columns, 272px. A narrower title shows the name in bold */
-@container (width < 272px) {
+/* The glyphs take 27 columns, 216px. A narrower title shows the name in bold */
+@container (width < 216px) {
   .glyphs {
     display: none;
   }

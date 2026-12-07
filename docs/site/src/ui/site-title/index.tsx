@@ -3,10 +3,10 @@ import { Link } from "react-router"
 
 import css from "./index.module.css"
 
-/** The kit's name in Cell Lines' half blocks, 2 rows high, 3 columns a letter */
+/** The kit's name in Cell Lines' half blocks, 2 rows high */
 const NAME_GLYPHS = [
-  "▄▀▀▄ ▄▀█ █▀▀ ▄▄█ ▄█  █ █  ▄▀ █ █ ▀",
-  "▀▄▀▀ █▀█ ▄▄█ █▄█ ▄█▄ ▀▀█ ▄▀  █▄█ █",
+  "▄▄▄▄  ▄█▄ ▄▄  ▄█▄  ▄▀ ▄ ▄ ▀",
+  "█ █ █  █▄ █ █  █▄ ▄▀  █▄█ █",
 ].join("\n")
 
 /** The name for screen readers, while the glyphs show it to the eye */
@@ -24,7 +24,7 @@ type SiteTitleProps = {
  *
  * @example
  * <TitleBlock title={<SiteTitle description="A UI kit" />}>
- *   <TitleBlockRow label="Version">4.0.0</TitleBlockRow>
+ *   <TitleBlockRow label="Version">1.0.0</TitleBlockRow>
  * </TitleBlock>
  */
 const SiteTitle: FC<SiteTitleProps> = ({ description }) => (

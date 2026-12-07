@@ -17,7 +17,7 @@ type TitleBlockProps = {
  *
  * @example
  * <TitleBlock title={<p>@mtnt/ui</p>}>
- *   <TitleBlockRow label="Version">4.0.0</TitleBlockRow>
+ *   <TitleBlockRow label="Version">1.0.0</TitleBlockRow>
  *   <TitleBlockRow label="License">Apache-2.0</TitleBlockRow>
  * </TitleBlock>
  */
@@ -41,7 +41,7 @@ type TitleBlockRowProps = {
  * rows of its cell.
  *
  * @example
- * <TitleBlockRow label="Version">4.0.0</TitleBlockRow>
+ * <TitleBlockRow label="Version">1.0.0</TitleBlockRow>
  */
 const TitleBlockRow: FC<TitleBlockRowProps> = ({ label, children }) => (
   <div className={css["row"]}>
