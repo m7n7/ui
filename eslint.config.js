@@ -9,6 +9,7 @@ const SRC_FILES = ["src/**/*.{ts,tsx}", "docs/site/src/**/*.{ts,tsx}"]
 const TEST_FILES = [
   "src/**/*.test.{ts,tsx}",
   "docs/site/src/**/*.test.{ts,tsx}",
+  ".node-test/utils/**/*.{ts,tsx}",
 ]
 const DEV_FILES = [
   "eslint.config.js",

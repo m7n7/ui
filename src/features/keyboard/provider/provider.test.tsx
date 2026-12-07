@@ -1,11 +1,11 @@
-import { deepStrictEqual, match, strictEqual } from "node:assert"
+import { deepStrictEqual, strictEqual } from "node:assert"
 import { describe, test } from "node:test"
 import { act, fireEvent, render, screen } from "@testing-library/react"
-import { Component, useEffect, useState } from "react"
-import type { ReactNode } from "react"
+import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 
 import { KeyboardProvider } from "./provider.js"
+import { renderThrowing } from "../../../../.node-test/utils/render-throwing.js"
 import { useKeyboard } from "../hooks/keyboard/keyboard.js"
 import { useKeyboardShortcuts } from "../hooks/keyboard-shortcuts/keyboard-shortcuts.js"
 import { KeyboardLayer } from "../layer/layer.js"
@@ -41,29 +41,6 @@ const Probe = () => {
         .join(" ")}
     </output>
   )
-}
-
-/** Catch an error a child throws, and show its message */
-class Boundary extends Component<
-  { children: ReactNode },
-  { message?: string }
-> {
-  static getDerivedStateFromError(error: Error) {
-    return { message: error.message }
-  }
-
-  override state: { message?: string } = {}
-
-  override render() {
-    const { children } = this.props
-    const { message } = this.state
-
-    return message === undefined ? (
-      children
-    ) : (
-      <p data-testid="error">{message}</p>
-    )
-  }
 }
 
 void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: valid", () => {
@@ -563,27 +540,21 @@ void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: ed
 
 void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: invalid", () => {
   void test("given [a layer name with a dot] should [throw]", () => {
-    render(
+    renderThrowing(
       <KeyboardProvider>
-        <Boundary>
-          <KeyboardLayer name="todo.2" />
-        </Boundary>
-      </KeyboardProvider>
+        <KeyboardLayer name="todo.2" />
+      </KeyboardProvider>,
+      'Layer name "todo.2" must use letters, digits and "-"'
     )
-
-    match(screen.getByTestId("error").textContent, /letters, digits and "-"/u)
   })
 
   void test("given [a layer named base, in any case] should [throw]", () => {
-    render(
+    renderThrowing(
       <KeyboardProvider>
-        <Boundary>
-          <KeyboardLayer name="Base" />
-        </Boundary>
-      </KeyboardProvider>
+        <KeyboardLayer name="Base" />
+      </KeyboardProvider>,
+      'Layer name "Base" is reserved: "base" names the shortcuts that run anywhere'
     )
-
-    match(screen.getByTestId("error").textContent, /reserved/u)
   })
 
   void test("given [two children of a new layer that bind one key] should [name the layer in the error]", () => {
@@ -600,18 +571,15 @@ void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: in
       return null
     }
 
-    render(
+    renderThrowing(
       <KeyboardProvider>
-        <Boundary>
-          <KeyboardLayer name="workspace">
-            <Scene />
-            <StatusLine />
-          </KeyboardLayer>
-        </Boundary>
-      </KeyboardProvider>
+        <KeyboardLayer name="workspace">
+          <Scene />
+          <StatusLine />
+        </KeyboardLayer>
+      </KeyboardProvider>,
+      'The key "e" is bound twice in the layer "workspace": "Edit mode" and "Exit"'
     )
-
-    match(screen.getByTestId("error").textContent, /in the layer "workspace"/u)
   })
 
   void test("given [a key bound twice in one layer] should [throw, with both labels]", () => {
@@ -623,18 +591,12 @@ void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: in
       return null
     }
 
-    render(
+    renderThrowing(
       <KeyboardProvider>
-        <Boundary>
-          <KeyboardLayer name="workspace" shortcuts={{ e: edit.shortcut }}>
-            <StatusLine />
-          </KeyboardLayer>
-        </Boundary>
-      </KeyboardProvider>
-    )
-
-    strictEqual(
-      screen.getByTestId("error").textContent,
+        <KeyboardLayer name="workspace" shortcuts={{ e: edit.shortcut }}>
+          <StatusLine />
+        </KeyboardLayer>
+      </KeyboardProvider>,
       // The child binds before the layer's own shortcuts, so its label comes first
       'The key "e" is bound twice in the layer "workspace": "Exit" and "Edit mode"'
     )
@@ -647,12 +609,6 @@ void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: in
       return null
     }
 
-    render(
-      <Boundary>
-        <Base />
-      </Boundary>
-    )
-
-    match(screen.getByTestId("error").textContent, /KeyboardProvider/u)
+    renderThrowing(<Base />, "The keyboard needs a KeyboardProvider above it")
   })
 })
