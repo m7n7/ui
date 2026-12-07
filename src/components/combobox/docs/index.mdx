@@ -13,8 +13,6 @@ import { FuzzyRanking } from "./examples/fuzzy-ranking.tsx"
 import fuzzyRankingCode from "./examples/fuzzy-ranking.tsx?raw"
 import { GroupedItems } from "./examples/grouped-items.tsx"
 import groupedItemsCode from "./examples/grouped-items.tsx?raw"
-import { Uncontrolled } from "./examples/uncontrolled.tsx"
-import uncontrolledCode from "./examples/uncontrolled.tsx?raw"
 import { WithoutTheBorder } from "./examples/without-the-border.tsx"
 import withoutTheBorderCode from "./examples/without-the-border.tsx?raw"
 import { Labels } from "./examples/labels.tsx"
@@ -55,7 +53,7 @@ Type `cb`: `CodeBlock` ranks first, as both letters start a word in it.
   <FuzzyRanking />
 </Example>
 
-## Controlled
+## Value
 
 `value` with `onChange` keeps the pick in the parent. The input shows the
 item's label. Focus selects it, so typing replaces it. Esc puts it back, and a
@@ -63,18 +61,8 @@ second Esc leaves the input.
 
 <TSTypeLinks source={META.source} name="ComboboxProps" members={["value", "onChange"]} />
 
-<Example aria-label="Controlled" code={controlledCode}>
+<Example aria-label="Value" code={controlledCode}>
   <Controlled />
-</Example>
-
-## Uncontrolled
-
-`defaultValue` picks an item at first, and the combobox keeps its own state.
-
-<TSTypeLinks source={META.source} name="ComboboxProps" members={["defaultValue"]} />
-
-<Example aria-label="Uncontrolled" code={uncontrolledCode}>
-  <Uncontrolled />
 </Example>
 
 ## Flat list

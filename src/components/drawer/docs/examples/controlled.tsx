@@ -4,6 +4,7 @@ import type { FC } from "react"
 
 const Controlled: FC = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const [isSmooth, setIsSmooth] = useState(true)
 
   return (
     <>
@@ -15,7 +16,9 @@ const Controlled: FC = () => {
         Settings
       </Button>
       <Drawer title="Settings" isOpen={isOpen} onChange={setIsOpen}>
-        <Switch defaultIsChecked={true}>Smooth zoom</Switch>
+        <Switch isChecked={isSmooth} onChange={setIsSmooth}>
+          Smooth zoom
+        </Switch>
       </Drawer>
     </>
   )

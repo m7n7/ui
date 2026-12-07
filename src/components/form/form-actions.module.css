@@ -1,0 +1,14 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer asd14.reset, asd14.tokens, asd14.html-elements, asd14.components, asd14.children, asd14.utilities;
+
+@layer asd14.components {
+  /* One row of buttons that wraps on a narrow screen. A raised button's
+   shadow takes the column on its right, so 2 columns leave 1 empty column
+   between the shadow and the next button */
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(2 * var(--asd14-unit-column));
+  }
+}

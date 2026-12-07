@@ -18,20 +18,35 @@
     column-gap: calc(2 * var(--asd14-unit-column));
   }
 
-  /* The name centers in the rows of the control, so it shares a baseline with
-   the control's text, eg. half a row down in a 2-row `TextInput` */
+  /* The name centers in the first rows of the control, as many as its size,
+   so it shares a baseline with the control's text, eg. half a row down in a
+   2-row `TextInput`. It stays there when the control grows */
   .horizontal > .label {
     grid-column: 1;
+    align-self: start;
     align-content: center;
+    height: var(--asd14-field-label-height);
+  }
+
+  .size-sm {
+    --asd14-field-label-height: var(--asd14-unit-row);
+  }
+
+  .size-md {
+    --asd14-field-label-height: calc(2 * var(--asd14-unit-row));
+  }
+
+  .size-lg {
+    --asd14-field-label-height: calc(3 * var(--asd14-unit-row));
   }
 
   .horizontal > :not(.label) {
     grid-column: 2;
   }
 
-  /* In a horizontal `FieldGroup`, the Field spans the group's 2 columns and
-   takes them as its own, so every name in the group shares one width. Its
-   gap comes from the group */
+  /* In a horizontal `Form` or `FieldGroup`, the Field spans its 2 columns and
+   takes them as its own, so every name in the form shares one width. Its gap
+   comes from the form or the group */
   .in-group {
     grid-column: 1 / -1;
     grid-template-columns: subgrid;

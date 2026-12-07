@@ -1,10 +1,10 @@
-import { TextInput } from "@asd14/ui"
+import { Field, TextInput } from "@asd14/ui"
 import type { FC } from "react"
 
 const Disabled: FC = () => (
-  <div className="max-width-sm">
-    <TextInput aria-label="Name" defaultValue="Thing" disabled={true} />
-  </div>
+  <Field className="max-width-sm" label="Name">
+    <TextInput defaultValue="Thing" disabled={true} />
+  </Field>
 )
 
 export { Disabled }

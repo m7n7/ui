@@ -13,8 +13,11 @@ type NumberInputProps = Pick<
   TextInputProps,
   "size" | "isInvalid" | "disabled" | "readOnly" | "placeholder"
 > & {
-  /** The name of the field, for screen readers, eg. the label beside it */
-  "aria-label": string
+  /**
+   * The name of the field, for screen readers. Leave it out inside a `Field`,
+   * whose label names the field
+   */
+  "aria-label"?: string
   /** Classes on the root element, eg. a utility like `stack-2` */
   "className"?: string
   /**

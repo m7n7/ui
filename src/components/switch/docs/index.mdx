@@ -1,8 +1,6 @@
-import { Controlled } from "./examples/controlled.tsx"
-import controlledCode from "./examples/controlled.tsx?raw"
-import { Disabled } from "./examples/disabled.tsx"
-import disabledCode from "./examples/disabled.tsx?raw"
 import { META } from "./meta.ts"
+import { Switches } from "./examples/switches.tsx"
+import switchesCode from "./examples/switches.tsx?raw"
 import switchCss from "../switch.module.css?raw"
 
 <PageHeader title={META.title}>
@@ -19,23 +17,15 @@ import switchCss from "../switch.module.css?raw"
 
 <TSTypeList source={META.source} name="SwitchProps" />
 
-## Controlled
+## States
 
-Pass `isChecked` with `onChange`, or `defaultIsChecked` to let the switch keep
-its own state.
+Pass `isChecked` with `onChange` to keep the state in the parent. `disabled`
+dims the switch and its label.
 
-<TSTypeLinks source={META.source} name="SwitchProps" members={["isChecked", "onChange", "defaultIsChecked"]} />
+<TSTypeLinks source={META.source} name="SwitchProps" members={["isChecked", "onChange", "disabled"]} />
 
-<Example aria-label="Controlled" code={controlledCode}>
-  <Controlled />
-</Example>
-
-## Disabled
-
-<TSTypeLinks source={META.source} name="SwitchProps" members={["disabled"]} />
-
-<Example aria-label="Disabled" code={disabledCode}>
-  <Disabled />
+<Example aria-label="States" code={switchesCode}>
+  <Switches />
 </Example>
 
 <ComponentTokens modules={[switchCss]} />

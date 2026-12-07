@@ -32,6 +32,7 @@ const WikipediaSummary: FC<{ title: string }> = ({ title }) => {
   const [summary, setSummary] = useState<Summary | "loading" | "failed">(
     "loading"
   )
+  const [isExpanded, setIsExpanded] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -74,7 +75,7 @@ const WikipediaSummary: FC<{ title: string }> = ({ title }) => {
       ) : summary === "failed" ? (
         <p>Wikipedia did not answer.</p>
       ) : (
-        <ReadMore maxLines={3}>
+        <ReadMore maxLines={3} isExpanded={isExpanded} onChange={setIsExpanded}>
           <p>{summary.extract}</p>
         </ReadMore>
       )}
@@ -82,21 +83,27 @@ const WikipediaSummary: FC<{ title: string }> = ({ title }) => {
   )
 }
 
-const WordDefinition: FC = () => (
-  <p>
-    The editor stores one{" "}
-    <Popover
-      aria-label="Ontology"
-      shouldOpenOnHover={true}
-      trigger={
-        <Button variant="link" size="inline">
-          ontology
-        </Button>
-      }>
-      <WikipediaSummary title="Ontology" />
-    </Popover>{" "}
-    per project.
-  </p>
-)
+const WordDefinition: FC = () => {
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <p>
+      The editor stores one{" "}
+      <Popover
+        aria-label="Ontology"
+        shouldOpenOnHover={true}
+        isOpen={isOpen}
+        onChange={setIsOpen}
+        trigger={
+          <Button variant="link" size="inline">
+            ontology
+          </Button>
+        }>
+        <WikipediaSummary title="Ontology" />
+      </Popover>{" "}
+      per project.
+    </p>
+  )
+}
 
 export { WordDefinition }

@@ -4,9 +4,10 @@ import type { FC } from "react"
 
 const PassThrough: FC = () => {
   const [count, setCount] = useState(0)
+  const [hasGrid, setHasGrid] = useState(false)
 
   return (
-    <GridBox>
+    <GridBox hasGrid={hasGrid} onChange={setHasGrid}>
       <div
         className="relative flex items-center"
         // eslint-disable-next-line react/forbid-dom-props -- the parent sets the height the overlay covers

@@ -78,6 +78,7 @@
   "dependencies": {
     "@asd14/m": "^13.0.0",
     "@swc/helpers": "^0.5.24",
+    "diff": "^9.0.0",
     "sugar-high": "^2.7.0"
   },
   "devDependencies": {

@@ -1,7 +1,6 @@
 import type { FC, ReactNode } from "react"
 
 import css from "./grid-box.module.css"
-import { useControlledState } from "../../hooks/controlled-state/controlled-state.js"
 import { cn } from "../../utils/cn.js"
 import { Box } from "../box/box.js"
 import { Checkbox } from "../checkbox/checkbox.js"
@@ -22,19 +21,14 @@ type GridBoxProps = {
    * above already names the block
    */
   title?: string
+  /** Whether the box draws the grid */
+  hasGrid: boolean
   /**
-   * Whether the box draws the grid at first. The "Grid" checkbox in the
-   * toolbar shows and hides it
-   *
-   * @default false
+   * GridBox calls it with the new state when the user checks or unchecks the
+   * "Grid" checkbox. With it, GridBox draws that checkbox in its toolbar.
+   * Leave it out where the parent places its own, eg. in a `Tabs` toolbar
    */
-  defaultHasGrid?: boolean
-  /**
-   * Whether the box draws the grid, set by the parent. The GridBox then draws
-   * no "Grid" checkbox: the parent places its own, eg. in a `Tabs` toolbar.
-   * Leave the key out to let the checkbox in the toolbar decide
-   */
-  hasGrid?: boolean
+  onChange?: (hasGrid: boolean) => void
   /**
    * How the grid draws the cells
    *
@@ -49,16 +43,18 @@ type GridBoxProps = {
 }
 
 /**
- * Box with a "Grid" checkbox in its toolbar. Checked, it draws the cells over
- * the content, as lines or as a chessboard, so a glyph or a box shows whether
- * it sits on the grid.
+ * Box that draws the cells over its content, as lines or as a chessboard, so
+ * a glyph or a box shows whether it sits on the grid. With `onChange`, a
+ * "Grid" checkbox in its toolbar shows and hides them.
  *
  * @example
- * <GridBox title="Cells">
+ * <GridBox title="Cells" hasGrid={hasGrid} onChange={setHasGrid}>
  *   <pre>One glyph per cell</pre>
  * </GridBox>
  * <GridBox
  *   title="Save"
+ *   hasGrid={hasGrid}
+ *   onChange={setHasGrid}
  *   toolbar={
  *     <Checkbox isChecked={isCodeShown} onChange={setIsCodeShown}>
  *       Code
@@ -67,49 +63,40 @@ type GridBoxProps = {
  *   <Button>Save</Button>
  * </GridBox>
  */
-const GridBox: FC<GridBoxProps> = props => {
-  const {
-    children,
-    className,
-    title,
-    defaultHasGrid = false,
-    gridStyle = "lines",
-    hasGrid: hasParentGrid,
-    toolbar,
-  } = props
-  const isControlled = "hasGrid" in props
-  const [hasGrid, setHasGrid] = useControlledState(hasParentGrid, {
-    isControlled,
-    defaultValue: defaultHasGrid,
-  })
-
-  return (
-    <Box
-      className={cn(css["base"], className)}
-      title={title}
-      toolbar={
-        isControlled ? (
-          toolbar
-        ) : (
-          <>
-            {toolbar}
-            <Checkbox isChecked={hasGrid} onChange={setHasGrid}>
-              Grid
-            </Checkbox>
-          </>
-        )
-      }>
-      <div
-        className={cn(
-          css["canvas"],
-          hasGrid && css["canvas-grid"],
-          hasGrid && css[`style-${gridStyle}`]
-        )}>
-        {children}
-      </div>
-    </Box>
-  )
-}
+const GridBox: FC<GridBoxProps> = ({
+  children,
+  className,
+  title,
+  hasGrid,
+  onChange,
+  gridStyle = "lines",
+  toolbar,
+}) => (
+  <Box
+    className={cn(css["base"], className)}
+    title={title}
+    toolbar={
+      onChange === undefined ? (
+        toolbar
+      ) : (
+        <>
+          {toolbar}
+          <Checkbox isChecked={hasGrid} onChange={onChange}>
+            Grid
+          </Checkbox>
+        </>
+      )
+    }>
+    <div
+      className={cn(
+        css["canvas"],
+        hasGrid && css["canvas-grid"],
+        hasGrid && css[`style-${gridStyle}`]
+      )}>
+      {children}
+    </div>
+  </Box>
+)
 
 GridBox.displayName = "ASD14GridBox"
 

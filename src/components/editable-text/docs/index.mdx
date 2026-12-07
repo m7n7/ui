@@ -1,0 +1,56 @@
+import editableTextCss from "../editable-text.module.css?raw"
+import { AlwaysDiff } from "./examples/always-diff.tsx"
+import alwaysDiffCode from "./examples/always-diff.tsx?raw"
+import { Settings } from "./examples/settings.tsx"
+import settingsCode from "./examples/settings.tsx?raw"
+import { Sizes } from "./examples/sizes.tsx"
+import sizesCode from "./examples/sizes.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="EditableTextProps" />
+
+## Settings
+
+Each Field passes its key up, so one handler saves every Field. Edit the summary,
+press "Edit the summary elsewhere in 3s", then edit the summary.
+
+<TSTypeLinks
+  source={META.source}
+  name="EditableTextProps"
+  members={["value", "onChange", "label"]}
+/>
+
+<Example aria-label="Settings" code={settingsCode}>
+  <Settings />
+</Example>
+
+## Sizes
+
+`size` sets the height of the value and of the field, as TextInput's sizes: 1,
+2 or 3 rows.
+
+<TSTypeLinks source={META.source} name="EditableTextProps" members={["size"]} />
+
+<Example aria-label="Sizes" code={sizesCode}>
+  <Sizes />
+</Example>
+
+## Diff
+
+<TSTypeLinks source={META.source} name="EditableTextProps" members={["diff"]} />
+
+<Example aria-label="Diff" code={alwaysDiffCode}>
+  <AlwaysDiff />
+</Example>
+
+<ComponentTokens modules={[editableTextCss]} />

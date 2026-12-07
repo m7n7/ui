@@ -2,8 +2,8 @@ import { Field as BaseField } from "@base-ui/react/field"
 import { useContext } from "react"
 import type { FC, ReactNode } from "react"
 
-import { FieldGroupContext } from "./context.js"
-import type { FieldOrientation } from "./context.js"
+import { FieldLayoutContext } from "./context.js"
+import type { FieldOrientation, FieldSize } from "./context.js"
 import css from "./field.module.css"
 import { cn } from "../../utils/cn.js"
 
@@ -26,11 +26,19 @@ type FieldProps = {
   error?: string
   /**
    * `vertical` puts the name above the control, `horizontal` left of it. A
-   * `FieldGroup` sets it for each Field inside
+   * `Form` or a `FieldGroup` sets it for each Field inside
    *
-   * @default "vertical", or the orientation of the `FieldGroup` around it
+   * @default "vertical", or the orientation of the `Form` or `FieldGroup` around it
    */
   orientation?: FieldOrientation
+  /**
+   * The height of the control, as its own `size`, so a `horizontal` Field
+   * centers its label in the control's first rows. The label stays there when
+   * the control grows, eg. an EditableText that shows a warning
+   *
+   * @default "md", or the size of the `Form` or `FieldGroup` around it
+   */
+  size?: FieldSize
   /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
 }
@@ -54,10 +62,12 @@ const Field: FC<FieldProps> = ({
   description,
   error,
   orientation,
+  size,
   className,
 }) => {
-  const groupOrientation = useContext(FieldGroupContext)
-  const resolvedOrientation = orientation ?? groupOrientation ?? "vertical"
+  const group = useContext(FieldLayoutContext)
+  const resolvedOrientation = orientation ?? group?.orientation ?? "vertical"
+  const resolvedSize = size ?? group?.size ?? "md"
   const isHorizontal = resolvedOrientation === "horizontal"
 
   return (
@@ -67,7 +77,8 @@ const Field: FC<FieldProps> = ({
         // the other, with no row between
         "grid",
         isHorizontal && css["horizontal"],
-        isHorizontal && groupOrientation === "horizontal" && css["in-group"],
+        isHorizontal && css[`size-${resolvedSize}`],
+        isHorizontal && group?.orientation === "horizontal" && css["in-group"],
         className
       )}
       invalid={error !== undefined}>
@@ -91,4 +102,4 @@ const Field: FC<FieldProps> = ({
 Field.displayName = "ASD14Field"
 
 export { Field }
-export type { FieldOrientation, FieldProps }
+export type { FieldOrientation, FieldProps, FieldSize }

@@ -1,6 +1,6 @@
-import { SearchInput } from "@asd14/ui"
-import { useState } from "react"
-import type { FC } from "react"
+import { Field, SearchInput } from "@asd14/ui"
+import { useCallback, useState } from "react"
+import type { ChangeEvent, FC } from "react"
 
 const PAGES = ["Box", "Button", "Grid", "GridBox", "Table", "Tabs"]
 
@@ -10,18 +10,17 @@ const Controlled: FC = () => {
     page.toLowerCase().includes(query.toLowerCase())
   )
 
+  const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
+    setQuery(event.target.value)
+  }, [])
+
   return (
-    <div className="stack-1 max-width-sm font-mono">
-      <SearchInput
-        aria-label="Search pages"
-        placeholder="Search"
-        value={query}
-        onChange={event => {
-          setQuery(event.target.value)
-        }}
-      />
-      <span>{matches.join(", ") || "No match"}</span>
-    </div>
+    <Field
+      className="max-width-sm"
+      label="Search pages"
+      description={matches.join(", ") || "No match"}>
+      <SearchInput placeholder="Search" value={query} onChange={handleChange} />
+    </Field>
   )
 }
 

@@ -10,10 +10,7 @@
      clips, eg. a workspace with `overflow: hidden`, clips its own children
      but not its outline. `relative` holds the name. It sits in this layer, so
      a utility or an app's class, eg. `absolute`, wins */
-  .base:is(
-    .are-layers-visible,
-    [data-asd14-keyboard-layers-visible] *
-  ) {
+  .base:is(.are-layers-visible, [data-asd14-keyboard-layers-visible] *) {
     position: relative;
     outline: var(--asd14-border-width-thin) dotted var(--asd14-fg-tertiary);
     outline-offset: calc(var(--asd14-unit-column) / 2);

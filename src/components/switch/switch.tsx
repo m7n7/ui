@@ -12,16 +12,10 @@ type SwitchProps = {
   children: ReactNode
   /** Classes on the root element, eg. a utility like `stack-2` */
   className?: string
-  /** Whether the switch is on. Pass it with `onChange` */
-  isChecked?: boolean
-  /**
-   * Whether the switch starts on, when it keeps its own state
-   *
-   * @default false
-   */
-  defaultIsChecked?: boolean
+  /** Whether the switch is on */
+  isChecked: boolean
   /** Switch calls it with the new state when the user turns it on or off */
-  onChange?: (isChecked: boolean) => void
+  onChange: (isChecked: boolean) => void
   /** Identifies the value when a form submits it */
   name?: string
   /**
@@ -48,7 +42,6 @@ const Switch: FC<SwitchProps> = ({
   children,
   className,
   isChecked,
-  defaultIsChecked,
   onChange,
   name,
   disabled,
@@ -57,7 +50,6 @@ const Switch: FC<SwitchProps> = ({
     <BaseSwitch.Root
       className={css["track"]}
       checked={isChecked}
-      defaultChecked={defaultIsChecked}
       onCheckedChange={onChange}
       name={name}
       disabled={disabled}>

@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react"
+import { Fragment, useCallback } from "react"
 import type { FC } from "react"
 
 import css from "./code-block.module.css"
@@ -29,7 +29,27 @@ const COMMENT_BY_LANGUAGE: Record<CodeLanguage, [string, string]> = {
   diff: ["# ", ""],
 }
 
-type CodeBlockProps = {
+type CodeBlockWhole = {
+  maxLines?: never
+  isExpanded?: never
+  onChange?: never
+}
+
+type CodeBlockCut = {
+  /**
+   * The lines the block shows until the user expands it. A Fade covers the
+   * last of them, with a button that shows the rest. The title comment counts
+   * as a line. Leave it out, with `isExpanded` and `onChange`, to show every
+   * line
+   */
+  maxLines: number
+  /** Whether the block shows every line, past `maxLines` */
+  isExpanded: boolean
+  /** CodeBlock calls it with `true` when the user expands the block */
+  onChange: (isExpanded: boolean) => void
+}
+
+type CodeBlockProps = (CodeBlockWhole | CodeBlockCut) & {
   /**
    * The code, shown as written. A line that ends in `// [!code highlight]`,
    * `/* [!code highlight] *\/` or `{/* [!code highlight] *\/}` shows
@@ -66,14 +86,6 @@ type CodeBlockProps = {
    */
   hasLineNumbers?: boolean
   /**
-   * The lines the block shows until the user expands it. A Fade covers the
-   * last of them, with a button that shows the rest. The title comment counts
-   * as a line
-   *
-   * @default every line
-   */
-  maxLines?: number
-  /**
    * The strings CodeBlock renders. Useful for i18n and screen readers. A key
    * left out uses its English default, from `CODE_BLOCK_LABELS`
    */
@@ -109,6 +121,8 @@ const CodeBlock: FC<CodeBlockProps> = ({
   hasTitleRow = true,
   hasLineNumbers = false,
   maxLines,
+  isExpanded,
+  onChange,
   labels,
 }) => {
   const {
@@ -116,7 +130,6 @@ const CodeBlock: FC<CodeBlockProps> = ({
     copied,
     expand,
   } = { ...CODE_BLOCK_LABELS, ...labels }
-  const [isExpanded, setIsExpanded] = useState(false)
   const { code, highlightedLines } = toHighlights(children)
   const lines = parseCode(code, language)
   const [commentStart, commentEnd] = COMMENT_BY_LANGUAGE[language]
@@ -126,6 +139,10 @@ const CodeBlock: FC<CodeBlockProps> = ({
   const rowCount = lines.length + (titleComment === undefined ? 0 : 1)
   const hiddenCount =
     maxLines === undefined || isExpanded ? 0 : Math.max(rowCount - maxLines, 0)
+
+  const handleExpand = useCallback(() => {
+    onChange?.(true)
+  }, [onChange])
 
   // The number column: the widest number, then one column of space
   const numberWidth = String(lines.length).length
@@ -197,9 +214,7 @@ const CodeBlock: FC<CodeBlockProps> = ({
             <Button
               variant="ghost"
               aria-expanded={false}
-              onClick={() => {
-                setIsExpanded(true)
-              }}>
+              onClick={handleExpand}>
               {expand(hiddenCount)}
             </Button>
           </Fade>

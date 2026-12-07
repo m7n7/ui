@@ -52,11 +52,11 @@ type PopoverProps = {
   "shouldOpenOnHover"?: boolean
   /** Classes on the popup, not on the trigger */
   "className"?: string
-  /** Whether the popup shows. Pass it with `onChange`, eg. to close it from inside */
+  /** Whether the popup shows */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
-  "isOpen"?: boolean
-  /** Popover calls it with the new state when the popup opens or closes */
-  "onChange"?: (isOpen: boolean) => void
+  "isOpen": boolean
+  /** Popover calls it with the new state when the user opens or closes the popup */
+  "onChange": (isOpen: boolean) => void
 }
 
 type PopupPositionerProps = {
@@ -86,7 +86,9 @@ const PopupPositioner: FC<PopupPositionerProps> = ({ container, children }) => (
  * <Popover
  *   trigger={<span className="underline-dotted">ontology</span>}
  *   aria-label="Ontology"
- *   shouldOpenOnHover={true}>
+ *   shouldOpenOnHover={true}
+ *   isOpen={isOpen}
+ *   onChange={setIsOpen}>
  *   <Box title="Ontology" titleVariant="legend" hasShadow={true}>
  *     <WikipediaSummary title="Ontology" />
  *   </Box>
@@ -109,11 +111,7 @@ const Popover: FC<PopoverProps> = ({
   const isButton = trigger.type === "button" || trigger.type === Button
 
   return (
-    <BasePopover.Root
-      open={isOpen}
-      onOpenChange={nextIsOpen => {
-        onChange?.(nextIsOpen)
-      }}>
+    <BasePopover.Root open={isOpen} onOpenChange={onChange}>
       <BasePopover.Trigger
         render={trigger}
         nativeButton={isButton}

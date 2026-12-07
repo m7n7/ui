@@ -6,16 +6,13 @@ const Group: FC = () => {
   const [layers, setLayers] = useState(["grid"])
 
   return (
-    <div className="stack-1">
-      <CheckboxGroup label="Show" value={layers} onChange={setLayers}>
-        <Checkbox value="grid">Grid</Checkbox>
-        <Checkbox value="baseline">Baseline</Checkbox>
-        <Checkbox value="rulers" disabled={true}>
-          Rulers
-        </Checkbox>
-      </CheckboxGroup>
-      <span>{`Checked ${layers.length === 0 ? "none" : layers.join(", ")}`}</span>
-    </div>
+    <CheckboxGroup label="Show" value={layers} onChange={setLayers}>
+      <Checkbox value="grid">Grid</Checkbox>
+      <Checkbox value="baseline">Baseline</Checkbox>
+      <Checkbox value="rulers" disabled={true}>
+        Rulers
+      </Checkbox>
+    </CheckboxGroup>
   )
 }
 

@@ -1,0 +1,26 @@
+import diffCss from "../diff.module.css?raw"
+import { AChange } from "./examples/a-change.tsx"
+import aChangeCode from "./examples/a-change.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="DiffProps" />
+
+## A change
+
+<TSTypeLinks source={META.source} name="DiffProps" members={["before", "after"]} />
+
+<Example aria-label="A change" code={aChangeCode}>
+  <AChange />
+</Example>
+
+<ComponentTokens modules={[diffCss]} />

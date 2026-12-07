@@ -1,3 +1,4 @@
+import { useState } from "react"
 import type { FC, ReactNode, Ref } from "react"
 
 import css from "./infotip.module.css"
@@ -36,24 +37,31 @@ const Infotip: FC<InfotipProps> = ({
   "aria-label": ariaLabel,
   className,
   ref,
-}) => (
-  <Popover
-    aria-label={ariaLabel}
-    shouldOpenOnHover={true}
-    trigger={
-      <button
-        ref={ref}
-        type="button"
-        className={cn(css["trigger"], className)}
-        aria-label={ariaLabel}>
-        i
-      </button>
-    }>
-    <Box titleVariant="legend" hasShadow={true} isScrollable={true}>
-      {children}
-    </Box>
-  </Popover>
-)
+}) => {
+  // Open while the pointer, the focus or a click keeps it so: transient state
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <Popover
+      aria-label={ariaLabel}
+      shouldOpenOnHover={true}
+      isOpen={isOpen}
+      onChange={setIsOpen}
+      trigger={
+        <button
+          ref={ref}
+          type="button"
+          className={cn(css["trigger"], className)}
+          aria-label={ariaLabel}>
+          i
+        </button>
+      }>
+      <Box titleVariant="legend" hasShadow={true} isScrollable={true}>
+        {children}
+      </Box>
+    </Popover>
+  )
+}
 
 Infotip.displayName = "ASD14Infotip"
 

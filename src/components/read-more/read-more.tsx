@@ -1,13 +1,12 @@
 /* eslint-disable react/forbid-dom-props --
    The cut takes `maxLines`, known at render */
 
-import { useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useLayoutEffect, useRef, useState } from "react"
 import type { FC, ReactNode } from "react"
 
 import { READ_MORE_LABELS } from "./labels.js"
 import type { ReadMoreLabels } from "./labels.js"
 import css from "./read-more.module.css"
-import { useControlledState } from "../../hooks/controlled-state/controlled-state.js"
 import { cn } from "../../utils/cn.js"
 import { Button } from "../button/button.js"
 import { Fade } from "../fade/fade.js"
@@ -35,20 +34,10 @@ type ReadMoreProps = {
    * @default true
    */
   isCollapsible?: boolean
-  /**
-   * Whether the content shows in full. Pass it with `onChange`. Leave the key
-   * out, and ReadMore keeps its own state
-   */
-  isExpanded?: boolean
-  /**
-   * Whether the content shows in full at first, when ReadMore keeps its own
-   * state
-   *
-   * @default false
-   */
-  defaultIsExpanded?: boolean
+  /** Whether the content shows in full */
+  isExpanded: boolean
   /** ReadMore calls it with the new state when the user expands or collapses */
-  onChange?: (isExpanded: boolean) => void
+  onChange: (isExpanded: boolean) => void
   /**
    * The strings ReadMore renders. Useful for i18n. A key left out uses its
    * English default, from `READ_MORE_LABELS`
@@ -66,42 +55,42 @@ type ReadMoreProps = {
  * it.
  *
  * @example
- * <ReadMore maxLines={3}>
+ * <ReadMore maxLines={3} isExpanded={isExpanded} onChange={setIsExpanded}>
  *   <p>{summary}</p>
  * </ReadMore>
  */
-const ReadMore: FC<ReadMoreProps> = props => {
-  const {
-    children,
-    maxLines = 3,
-    hasFade = false,
-    isCollapsible = true,
-    isExpanded,
-    defaultIsExpanded = false,
-    onChange,
-    labels,
-    className,
-  } = props
+const ReadMore: FC<ReadMoreProps> = ({
+  children,
+  maxLines = 3,
+  hasFade = false,
+  isCollapsible = true,
+  isExpanded,
+  onChange,
+  labels,
+  className,
+}) => {
   const { more, less } = { ...READ_MORE_LABELS, ...labels }
   const content = useRef<HTMLDivElement>(null)
-  const [isShownInFull, setIsShownInFull] = useControlledState(isExpanded, {
-    isControlled: "isExpanded" in props,
-    defaultValue: defaultIsExpanded,
-    onChange,
-  })
   const [isLonger, setIsLonger] = useState(false)
 
-  // The content is longer than `maxLines` when the clamp hides some of it.
-  // A new width changes the lines, so the check runs again on a resize
+  // The content is longer than `maxLines` when the clamp hides some of it,
+  // or, shown in full, when it is taller than `maxLines` rows. A new width
+  // changes the lines, so the check runs again on a resize
   useLayoutEffect(() => {
     const element = content.current
 
-    if (!element || isShownInFull) {
+    if (!element) {
       return
     }
 
     const measure = () => {
-      setIsLonger(element.scrollHeight > element.clientHeight)
+      const rowHeight = Number.parseFloat(getComputedStyle(element).lineHeight)
+
+      setIsLonger(
+        isExpanded
+          ? element.scrollHeight > maxLines * rowHeight
+          : element.scrollHeight > element.clientHeight
+      )
     }
     const observer = new ResizeObserver(measure)
 
@@ -111,13 +100,13 @@ const ReadMore: FC<ReadMoreProps> = props => {
     return () => {
       observer.disconnect()
     }
-  }, [isShownInFull, children, maxLines])
+  }, [isExpanded, children, maxLines])
 
-  const toggle = () => {
-    setIsShownInFull(previous => !previous)
-  }
+  const toggle = useCallback(() => {
+    onChange(!isExpanded)
+  }, [onChange, isExpanded])
 
-  const isCut = !isShownInFull
+  const isCut = !isExpanded
   const isFaded = hasFade && isCut && isLonger
 
   return (
@@ -148,13 +137,13 @@ const ReadMore: FC<ReadMoreProps> = props => {
           </Fade>
         ) : undefined}
       </div>
-      {isLonger && !isFaded && (!isShownInFull || isCollapsible) ? (
+      {isLonger && !isFaded && (!isExpanded || isCollapsible) ? (
         <Button
           variant="link"
           size="inline"
-          aria-expanded={isShownInFull}
+          aria-expanded={isExpanded}
           onClick={toggle}>
-          {isShownInFull ? less : more}
+          {isExpanded ? less : more}
         </Button>
       ) : undefined}
     </div>

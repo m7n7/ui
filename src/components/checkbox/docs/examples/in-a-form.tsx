@@ -1,25 +1,35 @@
-import { Button, Checkbox } from "@asd14/ui"
-import { useState } from "react"
+import { Button, Checkbox, Form, FormActions } from "@asd14/ui"
+import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 const InAForm: FC = () => {
-  const [submitted, setSubmitted] = useState("nothing yet")
+  const [isAccepted, setIsAccepted] = useState(false)
+  const [isSubmitted, setIsSubmitted] = useState(false)
+
+  const handleChange = useCallback((isChecked: boolean) => {
+    setIsAccepted(isChecked)
+    setIsSubmitted(false)
+  }, [])
+
+  const handleSubmit = useCallback(() => {
+    setIsSubmitted(true)
+  }, [])
 
   return (
-    <form
-      className="flex flex-col items-start stack-1"
-      onSubmit={event => {
-        event.preventDefault()
-        const terms = new FormData(event.currentTarget).get("terms")
-
-        setSubmitted(typeof terms === "string" ? `terms=${terms}` : "nothing")
-      }}>
-      <Checkbox name="terms" value="accepted" required={true}>
+    <Form className="max-width-sm" onFormSubmit={handleSubmit}>
+      <Checkbox
+        name="terms"
+        value="accepted"
+        required={true}
+        isChecked={isAccepted}
+        onChange={handleChange}>
         I accept the terms
       </Checkbox>
-      <Button type="submit">Submit</Button>
-      <span>{`Submitted ${submitted}`}</span>
-    </form>
+      <FormActions>
+        <Button type="submit">Submit</Button>
+      </FormActions>
+      {isSubmitted && <p role="status">Submitted</p>}
+    </Form>
   )
 }
 

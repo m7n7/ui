@@ -11,8 +11,6 @@ import { Line } from "./examples/line.tsx"
 import lineCode from "./examples/line.tsx?raw"
 import { Toolbar } from "./examples/toolbar.tsx"
 import toolbarCode from "./examples/toolbar.tsx?raw"
-import { Uncontrolled } from "./examples/uncontrolled.tsx"
-import uncontrolledCode from "./examples/uncontrolled.tsx?raw"
 import { Sizes } from "./examples/sizes.tsx"
 import sizesCode from "./examples/sizes.tsx?raw"
 import { RoundedCorners } from "./examples/rounded-corners.tsx"
@@ -75,16 +73,6 @@ The row gets its own fill, as Box's `bar` title does.
 
 <Example aria-label="Rounded corners" code={roundedCornersCode}>
   <RoundedCorners />
-</Example>
-
-## Uncontrolled
-
-`defaultValue` selects a tab at first, and Tabs keeps its own state. Without it, the first tab opens.
-
-<TSTypeLinks source={META.source} name="TabsProps" members={["defaultValue"]} />
-
-<Example aria-label="Uncontrolled" code={uncontrolledCode}>
-  <Uncontrolled />
 </Example>
 
 ## Controlled

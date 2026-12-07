@@ -2,12 +2,10 @@
 import segmentedControlCss from "../segmented-control.module.css?raw"
 import { AnyCount } from "./examples/any-count.tsx"
 import anyCountCode from "./examples/any-count.tsx?raw"
-import { Controlled } from "./examples/controlled.tsx"
-import controlledCode from "./examples/controlled.tsx?raw"
+import { Value } from "./examples/value.tsx"
+import valueCode from "./examples/value.tsx?raw"
 import { Icons } from "./examples/icons.tsx"
 import iconsCode from "./examples/icons.tsx?raw"
-import { Uncontrolled } from "./examples/uncontrolled.tsx"
-import uncontrolledCode from "./examples/uncontrolled.tsx?raw"
 import { Sizes } from "./examples/sizes.tsx"
 import sizesCode from "./examples/sizes.tsx?raw"
 import { META } from "./meta.ts"
@@ -26,25 +24,15 @@ import { META } from "./meta.ts"
 
 <TSTypeList source={META.source} name="SegmentedControlProps" />
 
-## Controlled
+## Value
 
 `value` with `onChange` keeps the picked option in the parent. The thumb slides
-to it, and the line below follows it.
+to it, and the line under the control follows it.
 
 <TSTypeLinks source={META.source} name="SegmentedControlProps" members={["value", "onChange"]} />
 
-<Example aria-label="Controlled" code={controlledCode}>
-  <Controlled />
-</Example>
-
-## Uncontrolled
-
-`defaultValue` picks an option at first, and the control keeps its own state.
-
-<TSTypeLinks source={META.source} name="SegmentedControlProps" members={["defaultValue"]} />
-
-<Example aria-label="Uncontrolled" code={uncontrolledCode}>
-  <Uncontrolled />
+<Example aria-label="Value" code={valueCode}>
+  <Value />
 </Example>
 
 ## Icons

@@ -1,15 +1,14 @@
-import { Textarea } from "@asd14/ui"
+import { Field, Textarea } from "@asd14/ui"
 import type { FC } from "react"
 
 const Disabled: FC = () => (
-  <div className="max-width-sm">
+  <Field className="max-width-sm" label="Comment">
     <Textarea
-      aria-label="Comment"
       rows={2}
       defaultValue="The root of every class."
       disabled={true}
     />
-  </div>
+  </Field>
 )
 
 export { Disabled }

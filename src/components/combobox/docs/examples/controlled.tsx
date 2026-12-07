@@ -1,4 +1,4 @@
-import { Combobox } from "@asd14/ui"
+import { Combobox, Field } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -6,9 +6,11 @@ const Controlled: FC = () => {
   const [value, setValue] = useState<string | undefined>("person")
 
   return (
-    <div className="stack-1 max-width-sm">
+    <Field
+      className="max-width-sm"
+      label="Class"
+      description={`Picked ${value ?? "none"}`}>
       <Combobox
-        aria-label="Class"
         groups={[
           {
             label: "Classes",
@@ -21,8 +23,7 @@ const Controlled: FC = () => {
         value={value}
         onChange={setValue}
       />
-      <span>{`Picked ${value ?? "none"}`}</span>
-    </div>
+    </Field>
   )
 }
 

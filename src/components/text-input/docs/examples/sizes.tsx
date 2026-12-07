@@ -1,12 +1,18 @@
-import { TextInput } from "@asd14/ui"
+import { Field, FieldGroup, TextInput } from "@asd14/ui"
 import type { FC } from "react"
 
 const Sizes: FC = () => (
-  <div className="stack-1 max-width-sm">
-    <TextInput size="sm" aria-label="Small" placeholder="sm, 1 row" />
-    <TextInput aria-label="Medium" placeholder="md, 2 rows" />
-    <TextInput size="lg" aria-label="Large" placeholder="lg, 3 rows" />
-  </div>
+  <FieldGroup className="max-width-md" orientation="horizontal">
+    <Field label="Small" size="sm">
+      <TextInput size="sm" placeholder="sm, 1 row" />
+    </Field>
+    <Field label="Medium">
+      <TextInput placeholder="md, 2 rows" />
+    </Field>
+    <Field label="Large" size="lg">
+      <TextInput size="lg" placeholder="lg, 3 rows" />
+    </Field>
+  </FieldGroup>
 )
 
 export { Sizes }

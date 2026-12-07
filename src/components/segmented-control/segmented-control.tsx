@@ -1,11 +1,10 @@
 /* eslint-disable react/forbid-dom-props --
    The thumb's place follows the picked option, known at render */
 
-import { useId } from "react"
-import type { ReactNode } from "react"
+import { useCallback, useId } from "react"
+import type { ChangeEvent, ReactNode } from "react"
 
 import css from "./segmented-control.module.css"
-import { useControlledState } from "../../hooks/controlled-state/controlled-state.js"
 import { cn } from "../../utils/cn.js"
 
 type SegmentedControlOption<T extends string> = {
@@ -21,15 +20,10 @@ type SegmentedControlProps<T extends string> = {
   "aria-label": string
   /** The options, in order, 2 or more */
   "options": readonly SegmentedControlOption<T>[]
-  /**
-   * The value of the picked option. Pass it with `onChange`. Leave the key
-   * out, and the control keeps its own state
-   */
-  "value"?: T
-  /** The value of the option picked at first, when the control keeps its own state */
-  "defaultValue"?: T
+  /** The value of the picked option, `undefined` for none */
+  "value": T | undefined
   /** SegmentedControl calls it with the option's value when the user picks it */
-  "onChange"?: (value: T) => void
+  "onChange": (value: T) => void
   /**
    * The height, as Button's sizes: 1, 2 or 3 rows
    *
@@ -67,25 +61,31 @@ type SegmentedControlUI = {
  *   onChange={setSize}
  * />
  */
-const SegmentedControl: SegmentedControlUI = props => {
-  const {
-    "aria-label": ariaLabel,
-    options,
-    value,
-    defaultValue,
-    onChange,
-    size = "md",
-    name,
-    className,
-  } = props
-  // A `value` key, even `undefined`, holds the state in the parent. The
-  // handler calls `onChange`, which never gets `undefined`
-  const [pickedValue, setPickedValue] = useControlledState(value, {
-    isControlled: "value" in props,
-    defaultValue,
-  })
-  const pickedIndex = options.findIndex(option => option.value === pickedValue)
+const SegmentedControl: SegmentedControlUI = ({
+  "aria-label": ariaLabel,
+  options,
+  value,
+  onChange,
+  size = "md",
+  name,
+  className,
+}) => {
+  const pickedIndex = options.findIndex(option => option.value === value)
   const generatedName = useId()
+  // The option of the radio the user picked, so `onChange` gets its value as
+  // `T`, not the input's `string`
+  const handleChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      const option = options.find(
+        item => item.value === event.currentTarget.value
+      )
+
+      if (option) {
+        onChange(option.value)
+      }
+    },
+    [options, onChange]
+  )
 
   return (
     <div
@@ -110,12 +110,9 @@ const SegmentedControl: SegmentedControlUI = props => {
             type="radio"
             name={name ?? generatedName}
             value={option.value}
-            checked={option.value === pickedValue}
+            checked={option.value === value}
             aria-label={option.label}
-            onChange={() => {
-              setPickedValue(option.value)
-              onChange?.(option.value)
-            }}
+            onChange={handleChange}
           />
           <span aria-hidden="true">{option.icon ?? option.label}</span>
         </label>

@@ -4,6 +4,7 @@
 import { Fieldset } from "@base-ui/react/fieldset"
 import { Radio as BaseRadio } from "@base-ui/react/radio"
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group"
+import { useCallback } from "react"
 import type { FC, ReactNode, Ref } from "react"
 
 import css from "./radio.module.css"
@@ -62,15 +63,10 @@ type RadioGroupProps = {
   className?: string
   /** Visible name of the group, one row above the options. Screen readers read it too */
   label: string
-  /**
-   * The value of the picked option, `undefined` for none. Pass it with
-   * `onChange`. Leave the key out, and the group keeps its own state
-   */
-  value?: string
-  /** The value of the option picked at first, when the group keeps its own state */
-  defaultValue?: string
+  /** The value of the picked option, `undefined` for none */
+  value: string | undefined
   /** RadioGroup calls it with the option's value when the user picks it */
-  onChange?: (value: string) => void
+  onChange: (value: string) => void
   /** Identifies the value when a form submits it */
   name?: string
   /**
@@ -83,35 +79,31 @@ type RadioGroupProps = {
 
 /**
  * Group of `Radio` options, one per row, under its name. The user picks one.
- * The arrow keys move between the options. Pass `value` and `onChange` to
- * hold the state, or `defaultValue` to let the group hold it.
+ * The arrow keys move between the options.
  *
  * @example
  * <RadioGroup label="Cardinality" value={cardinality} onChange={setCardinality}>
  *   <Radio value="one">One</Radio>
  *   <Radio value="many">Many</Radio>
  * </RadioGroup>
- *
- * @example
- * <RadioGroup label="Cardinality" defaultValue="one">
- *   <Radio value="one">One</Radio>
- *   <Radio value="many">Many</Radio>
- * </RadioGroup>
  */
-const RadioGroup: FC<RadioGroupProps> = props => {
-  const {
-    children,
-    className,
-    label,
-    value,
-    defaultValue,
-    onChange,
-    name,
-    disabled: isDisabled,
-  } = props
-  // A `value` key, even `undefined`, holds the state: Base UI does not pick an
-  // option for `null`, and keeps its own state for `undefined`
-  const isControlled = "value" in props
+const RadioGroup: FC<RadioGroupProps> = ({
+  children,
+  className,
+  label,
+  value,
+  onChange,
+  name,
+  disabled: isDisabled,
+}) => {
+  const handleValueChange = useCallback(
+    (nextValue: unknown) => {
+      if (typeof nextValue === "string") {
+        onChange(nextValue)
+      }
+    },
+    [onChange]
+  )
 
   return (
     // The fieldset's legend names the group, as Base UI's docs compose them
@@ -120,13 +112,10 @@ const RadioGroup: FC<RadioGroupProps> = props => {
       disabled={isDisabled}
       render={
         <BaseRadioGroup
-          value={isControlled ? (value ?? null) : undefined}
-          defaultValue={defaultValue}
-          onValueChange={nextValue => {
-            if (typeof nextValue === "string") {
-              onChange?.(nextValue)
-            }
-          }}
+          // Base UI picks no option for `null`, and keeps its own state for
+          // `undefined`
+          value={value ?? null}
+          onValueChange={handleValueChange}
           name={name}
           disabled={isDisabled}
         />

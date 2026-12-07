@@ -25,7 +25,7 @@ const ThemePreview: FC<ThemePreviewProps> = ({ scheme }) => (
           <Button variant="ghost">Cancel</Button>
         </div>
         <p className="m-0">
-          A <a href="#themes">link</a>, and a note{" "}
+          A <a href="#in-code">link</a>, and a note{" "}
           <Infotip aria-label="About the note">
             The note takes the scheme of its preview.
           </Infotip>

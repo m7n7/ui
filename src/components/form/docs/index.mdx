@@ -1,0 +1,33 @@
+import formActionsCss from "../form-actions.module.css?raw"
+import formCss from "../form.module.css?raw"
+import { NewClass } from "./examples/new-class.tsx"
+import newClassCode from "./examples/new-class.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="FormProps" />
+
+## Save, cancel and reset
+
+<TSTypeLinks source={META.source} name="FormProps" members={["orientation"]} />
+
+FormActions takes the primary first. Cancel leaves the form, and Reset clears it
+and stays: it sets the app's state back, since a form's own reset does not
+change a value that React controls.
+
+<Example aria-label="Save, cancel and reset" code={newClassCode}>
+  <NewClass />
+</Example>
+
+<ComponentTokens modules={[formCss, formActionsCss]} />

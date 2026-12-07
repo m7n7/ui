@@ -1,23 +1,29 @@
-import { Combobox } from "@asd14/ui"
+import { Combobox, Field } from "@asd14/ui"
+import { useState } from "react"
 import type { FC } from "react"
 
-const Labels: FC = () => (
-  <div className="max-width-sm">
-    <Combobox
-      aria-label="Klasse"
-      placeholder="Zoek een klasse"
-      groups={[
-        {
-          label: "Klassen",
-          items: [
-            { value: "agent", label: "Agent" },
-            { value: "person", label: "Persoon" },
-          ],
-        },
-      ]}
-      labels={{ trigger: "Lijst openen", empty: "Geen resultaat" }}
-    />
-  </div>
-)
+const Labels: FC = () => {
+  const [value, setValue] = useState<string | undefined>(undefined)
+
+  return (
+    <Field className="max-width-sm" label="Klasse">
+      <Combobox
+        placeholder="Zoek een klasse"
+        labels={{ trigger: "Lijst openen", empty: "Geen resultaat" }}
+        groups={[
+          {
+            label: "Klassen",
+            items: [
+              { value: "agent", label: "Agent" },
+              { value: "person", label: "Persoon" },
+            ],
+          },
+        ]}
+        value={value}
+        onChange={setValue}
+      />
+    </Field>
+  )
+}
 
 export { Labels }

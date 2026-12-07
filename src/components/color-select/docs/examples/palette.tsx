@@ -1,4 +1,4 @@
-import { ColorSelect } from "@asd14/ui"
+import { ColorSelect, Field } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
 
@@ -15,12 +15,14 @@ const Palette: FC = () => {
   const [color, setColor] = useState("var(--asd14-dark-aqua)")
 
   return (
-    <ColorSelect
-      aria-label="Blocks"
-      options={OPTIONS}
-      value={color}
-      onChange={setColor}
-    />
+    <Field label="Blocks">
+      <ColorSelect
+        aria-label="Blocks"
+        options={OPTIONS}
+        value={color}
+        onChange={setColor}
+      />
+    </Field>
   )
 }
 

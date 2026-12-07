@@ -9,26 +9,30 @@ import type { FC, ReactNode, Ref } from "react"
 import css from "./checkbox.module.css"
 import { cn } from "../../utils/cn.js"
 
-type CheckboxProps = {
-  /** Visible name of the checkbox, one column right of the mark. Screen readers read it too */
-  children: ReactNode
-  /** Classes on the root element, eg. a utility like `stack-2` */
-  className?: string
-  /** Whether the box is checked. Pass it with `onChange` */
-  isChecked?: boolean
-  /**
-   * Whether the box starts checked, when the checkbox keeps its own state
-   *
-   * @default false
-   */
-  defaultIsChecked?: boolean
+type CheckboxOwnState = {
+  /** Whether the box is checked */
+  isChecked: boolean
   /** Checkbox calls it with the new state when the user checks or unchecks the box */
-  onChange?: (isChecked: boolean) => void
+  onChange: (isChecked: boolean) => void
+  /** The value a form submits while the box is checked */
+  value?: string
+}
+
+type CheckboxGroupState = {
   /**
    * The value a `CheckboxGroup` holds while the box is checked. Inside a group,
    * the group holds the state, so leave out `isChecked` and `onChange`
    */
-  value?: string
+  value: string
+  isChecked?: never
+  onChange?: never
+}
+
+type CheckboxProps = (CheckboxOwnState | CheckboxGroupState) & {
+  /** Visible name of the checkbox, one column right of the mark. Screen readers read it too */
+  children: ReactNode
+  /** Classes on the root element, eg. a utility like `stack-2` */
+  className?: string
   /** Identifies the value when a form submits it */
   name?: string
   /**
@@ -49,16 +53,13 @@ type CheckboxProps = {
 
 /**
  * Mark of 3 glyphs, `[ ]`, and checked, `[■]`, with its label. Base UI owns
- * the keys, the focus and the ARIA. Pass `isChecked` and `onChange` to hold
- * the state, or `defaultIsChecked` to let the checkbox hold it.
+ * the keys, the focus and the ARIA. Pass `isChecked` and `onChange`, or,
+ * inside a `CheckboxGroup`, a `value`.
  *
  * @example
  * <Checkbox isChecked={isGridOn} onChange={setGridOn}>
  *   Grid
  * </Checkbox>
- *
- * @example
- * <Checkbox defaultIsChecked={true}>Grid</Checkbox>
  *
  * @see {@link Switch} for a setting that applies at once
  */
@@ -66,7 +67,6 @@ const Checkbox: FC<CheckboxProps> = ({
   children,
   className,
   isChecked,
-  defaultIsChecked,
   onChange,
   value,
   name,
@@ -79,7 +79,6 @@ const Checkbox: FC<CheckboxProps> = ({
       ref={ref}
       className={css["box"]}
       checked={isChecked}
-      defaultChecked={defaultIsChecked}
       onCheckedChange={onChange}
       value={value}
       name={name}
@@ -101,17 +100,10 @@ type CheckboxGroupProps = {
   className?: string
   /** Visible name of the group, one row above the options. Screen readers read it too */
   label: string
-  /** The values of the checked options. Pass it with `onChange` */
-  value?: string[]
-  /**
-   * The values of the options checked at first, when the group keeps its own
-   * state
-   *
-   * @default []
-   */
-  defaultValue?: string[]
+  /** The values of the checked options */
+  value: string[]
   /** CheckboxGroup calls it with the values of the checked options when the user checks or unchecks one */
-  onChange?: (value: string[]) => void
+  onChange: (value: string[]) => void
   /**
    * Whether the user cannot check or uncheck any option
    *
@@ -122,8 +114,7 @@ type CheckboxGroupProps = {
 
 /**
  * Group of `Checkbox` options, one per row, under its name. The user checks
- * any number of them. Pass `value` and `onChange` to hold the state, or
- * `defaultValue` to let the group hold it.
+ * any number of them.
  *
  * @example
  * <CheckboxGroup label="Show" value={layers} onChange={setLayers}>
@@ -136,7 +127,6 @@ const CheckboxGroup: FC<CheckboxGroupProps> = ({
   className,
   label,
   value,
-  defaultValue,
   onChange,
   disabled,
 }) => (
@@ -147,7 +137,6 @@ const CheckboxGroup: FC<CheckboxGroupProps> = ({
     render={
       <BaseCheckboxGroup
         value={value}
-        defaultValue={defaultValue}
         onValueChange={onChange}
         disabled={disabled}
       />

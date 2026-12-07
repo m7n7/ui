@@ -89,9 +89,10 @@ above the code, in the language's syntax. Copy copies the code without it.
 ## Max lines
 
 `maxLines` shows that many lines until the user expands the block. A Fade
-covers the last of them, with a button that shows the rest.
+covers the last of them, with a button that shows the rest. The parent holds
+`isExpanded`, and sets it from `onChange`.
 
-<TSTypeLinks source={META.source} name="CodeBlockProps" members={["maxLines"]} />
+<TSTypeLinks source={META.source} name="CodeBlockProps" members={["maxLines", "isExpanded", "onChange"]} />
 
 <Example aria-label="Max lines" code={maxLinesCode}>
   <MaxLines />

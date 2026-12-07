@@ -12,16 +12,10 @@ type DisclosureProps = {
   className?: string
   /** Text of the one-row summary, after the `▶` or `▼` */
   title: string
-  /** Whether the body shows. Pass it with `onChange` */
-  isOpen?: boolean
-  /**
-   * Whether the body shows at first, when the disclosure keeps its own state
-   *
-   * @default false
-   */
-  defaultIsOpen?: boolean
+  /** Whether the body shows */
+  isOpen: boolean
   /** Disclosure calls it with the new state when the user opens or closes the body */
-  onChange?: (isOpen: boolean) => void
+  onChange: (isOpen: boolean) => void
 }
 
 /**
@@ -30,7 +24,7 @@ type DisclosureProps = {
  * the keys, the focus and the ARIA.
  *
  * @example
- * <Disclosure title="Properties">
+ * <Disclosure title="Properties" isOpen={isOpen} onChange={setIsOpen}>
  *   <p>name, comment, subClassOf</p>
  * </Disclosure>
  */
@@ -39,13 +33,11 @@ const Disclosure: FC<DisclosureProps> = ({
   className,
   title,
   isOpen,
-  defaultIsOpen = false,
   onChange,
 }) => (
   <Collapsible.Root
     className={cn(css["base"], className)}
     open={isOpen}
-    defaultOpen={defaultIsOpen}
     onOpenChange={onChange}>
     <Box
       title={

@@ -1,5 +1,6 @@
 # Decisions - @asd14/ui
 
+- [14. Control every committed state](decisions/14.control-every-committed-state.md)
 - [13. One component per input type](decisions/13.one-component-per-input-type.md)
 - [12. A component owns its look and its children's](decisions/12.a-component-owns-its-look-and-its-childrens.md)
 - [11. Space blocks through two vars](decisions/11.space-blocks-through-two-vars.md)

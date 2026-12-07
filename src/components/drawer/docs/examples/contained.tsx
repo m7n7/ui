@@ -6,6 +6,7 @@ import css from "./contained.module.css"
 
 const Contained: FC = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const [isSmooth, setIsSmooth] = useState(true)
   const [container, setContainer] = useState<HTMLDivElement | null>(null)
 
   return (
@@ -26,7 +27,9 @@ const Contained: FC = () => {
         container={container}
         side="left"
         isModal={false}>
-        <Switch defaultIsChecked={true}>Smooth zoom</Switch>
+        <Switch isChecked={isSmooth} onChange={setIsSmooth}>
+          Smooth zoom
+        </Switch>
       </Drawer>
     </div>
   )

@@ -1,4 +1,4 @@
-import { Label, Textarea } from "@asd14/ui"
+import { Field, FieldGroup, Textarea } from "@asd14/ui"
 import type { FC } from "react"
 
 const PERSON_LINES = [
@@ -8,16 +8,14 @@ const PERSON_LINES = [
 ].join("\n")
 
 const Rows: FC = () => (
-  <div className="stack-1 max-width-sm">
-    <div>
-      <Label htmlFor="textarea-rows-one">One row</Label>
-      <Textarea id="textarea-rows-one" rows={1} placeholder="A label" />
-    </div>
-    <div>
-      <Label htmlFor="textarea-rows-three">Three rows</Label>
-      <Textarea id="textarea-rows-three" rows={3} defaultValue={PERSON_LINES} />
-    </div>
-  </div>
+  <FieldGroup className="max-width-sm">
+    <Field label="One row">
+      <Textarea rows={1} placeholder="A label" />
+    </Field>
+    <Field label="Three rows">
+      <Textarea rows={3} defaultValue={PERSON_LINES} />
+    </Field>
+  </FieldGroup>
 )
 
 export { Rows }

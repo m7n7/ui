@@ -1,12 +1,18 @@
-import { EmailInput } from "@asd14/ui"
+import { Field, FieldGroup, EmailInput } from "@asd14/ui"
 import type { FC } from "react"
 
 const Sizes: FC = () => (
-  <div className="stack-1 max-width-sm">
-    <EmailInput size="sm" aria-label="Small" placeholder="sm@example.com" />
-    <EmailInput aria-label="Medium" placeholder="md@example.com" />
-    <EmailInput size="lg" aria-label="Large" placeholder="lg@example.com" />
-  </div>
+  <FieldGroup className="max-width-md" orientation="horizontal">
+    <Field label="Small" size="sm">
+      <EmailInput size="sm" placeholder="sm@example.com" />
+    </Field>
+    <Field label="Medium">
+      <EmailInput placeholder="md@example.com" />
+    </Field>
+    <Field label="Large" size="lg">
+      <EmailInput size="lg" placeholder="lg@example.com" />
+    </Field>
+  </FieldGroup>
 )
 
 export { Sizes }

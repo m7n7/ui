@@ -1,15 +1,10 @@
-import { PasswordInput } from "@asd14/ui"
+import { Field, PasswordInput } from "@asd14/ui"
 import type { FC } from "react"
 
 const Disabled: FC = () => (
-  <div className="max-width-sm">
-    <PasswordInput
-      aria-label="Password"
-      autoComplete="off"
-      defaultValue="gruvbox"
-      disabled={true}
-    />
-  </div>
+  <Field className="max-width-sm" label="Password">
+    <PasswordInput autoComplete="off" defaultValue="gruvbox" disabled={true} />
+  </Field>
 )
 
 export { Disabled }

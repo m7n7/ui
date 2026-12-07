@@ -1,4 +1,5 @@
-import { Button, SegmentedControl } from "@asd14/ui"
+import { Field, FieldGroup, SegmentedControl } from "@asd14/ui"
+import { useState } from "react"
 import type { FC } from "react"
 
 const OPTIONS = [
@@ -7,35 +8,41 @@ const OPTIONS = [
   { value: "lg", label: "Large", icon: "L" },
 ]
 
-const Sizes: FC = () => (
-  <div className="stack-1">
-    <div className="flex items-start gap-2">
-      <SegmentedControl
-        aria-label="Small"
-        size="sm"
-        options={OPTIONS}
-        defaultValue="md"
-      />
-      <Button size="sm">Small</Button>
-    </div>
-    <div className="flex items-start gap-2">
-      <SegmentedControl
-        aria-label="Default"
-        options={OPTIONS}
-        defaultValue="md"
-      />
-      <Button>Default</Button>
-    </div>
-    <div className="flex items-start gap-2">
-      <SegmentedControl
-        aria-label="Large"
-        size="lg"
-        options={OPTIONS}
-        defaultValue="md"
-      />
-      <Button size="lg">Large</Button>
-    </div>
-  </div>
-)
+const Sizes: FC = () => {
+  const [small, setSmall] = useState("md")
+  const [medium, setMedium] = useState("md")
+  const [large, setLarge] = useState("md")
+
+  return (
+    <FieldGroup className="max-width-md" orientation="horizontal">
+      <Field label="Small" size="sm">
+        <SegmentedControl
+          aria-label="Small"
+          size="sm"
+          options={OPTIONS}
+          value={small}
+          onChange={setSmall}
+        />
+      </Field>
+      <Field label="Default">
+        <SegmentedControl
+          aria-label="Default"
+          options={OPTIONS}
+          value={medium}
+          onChange={setMedium}
+        />
+      </Field>
+      <Field label="Large" size="lg">
+        <SegmentedControl
+          aria-label="Large"
+          size="lg"
+          options={OPTIONS}
+          value={large}
+          onChange={setLarge}
+        />
+      </Field>
+    </FieldGroup>
+  )
+}
 
 export { Sizes }

@@ -43,4 +43,10 @@
   .border-dotted {
     border-style: dotted;
   }
+
+  /* Outline: a line outside the box, which takes no room, eg. to show an
+     element's size in an example */
+  .outline-dotted {
+    outline: var(--asd14-border-width-thin) dotted var(--asd14-line-primary);
+  }
 }

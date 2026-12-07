@@ -3,7 +3,7 @@ import source from "../textarea.tsx?raw"
 const META = {
   title: "Textarea",
   path: "/textarea",
-  group: "Components :: Forms",
+  group: "Components :: Forms :: Inputs",
   type: "component",
   source,
 }

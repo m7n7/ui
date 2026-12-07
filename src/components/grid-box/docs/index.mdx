@@ -35,13 +35,13 @@ import { META } from "./meta.ts"
 
 ## Grid on at first
 
-`defaultHasGrid` checks Grid at first, so each control shows its rows.
+`hasGrid` starts `true` in the parent, so each control shows its rows.
 
-<TSTypeLinks source={META.source} name="GridBoxProps" members={["defaultHasGrid"]} />
+<TSTypeLinks source={META.source} name="GridBoxProps" members={["hasGrid"]} />
 
 <Example
   aria-label="Grid on at first"
-  defaultHasGrid={true}
+  hasGridAtFirst={true}
   code={gridOnAtFirstCode}>
   <GridOnAtFirst />
 </Example>

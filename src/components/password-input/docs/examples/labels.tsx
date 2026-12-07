@@ -1,13 +1,10 @@
-import { PasswordInput } from "@asd14/ui"
+import { Field, PasswordInput } from "@asd14/ui"
 import type { FC } from "react"
 
 const Labels: FC = () => (
-  <div className="max-width-sm">
-    <PasswordInput
-      aria-label="Wachtwoord"
-      labels={{ toggle: "Toon wachtwoord" }}
-    />
-  </div>
+  <Field className="max-width-sm" label="Wachtwoord">
+    <PasswordInput labels={{ toggle: "Toon wachtwoord" }} />
+  </Field>
 )
 
 export { Labels }

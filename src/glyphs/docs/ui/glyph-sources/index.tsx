@@ -1,4 +1,5 @@
 import { Checkbox, CheckIcon, Radio, RadioGroup, Table } from "@asd14/ui"
+import { useState } from "react"
 import type { FC, ReactNode } from "react"
 
 type GlyphSource = {
@@ -6,6 +7,28 @@ type GlyphSource = {
   glyphs: ReactNode
   font: ReactNode
   why: ReactNode
+}
+
+/** A checked Checkbox, to show its mark */
+const CheckboxMark: FC = () => {
+  const [isChecked, setIsChecked] = useState(true)
+
+  return (
+    <Checkbox isChecked={isChecked} onChange={setIsChecked}>
+      Checked
+    </Checkbox>
+  )
+}
+
+/** A RadioGroup with its one option picked, to show its mark */
+const RadioMark: FC = () => {
+  const [value, setValue] = useState("picked")
+
+  return (
+    <RadioGroup label="Radio" value={value} onChange={setValue}>
+      <Radio value="picked">Picked</Radio>
+    </RadioGroup>
+  )
 }
 
 // Each drawing glyph of the kit, the font that draws it, and the measure
@@ -58,7 +81,7 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
   },
   {
     what: "Checkbox mark",
-    glyphs: <Checkbox defaultIsChecked={true}>Checked</Checkbox>,
+    glyphs: <CheckboxMark />,
     font: "The text font, without Cell Lines",
     why: (
       <>
@@ -69,11 +92,7 @@ const GLYPH_SOURCES: readonly GlyphSource[] = [
   },
   {
     what: "Radio mark",
-    glyphs: (
-      <RadioGroup label="Radio" defaultValue="picked">
-        <Radio value="picked">Picked</Radio>
-      </RadioGroup>
-    ),
+    glyphs: <RadioMark />,
     font: "The text font, without Cell Lines",
     why: (
       <>

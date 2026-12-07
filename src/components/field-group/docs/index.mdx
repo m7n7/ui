@@ -1,0 +1,65 @@
+import fieldGroupCss from "../field-group.module.css?raw"
+import { HorizontalGroup } from "./examples/horizontal-group.tsx"
+import horizontalGroupCode from "./examples/horizontal-group.tsx?raw"
+import { NarrowGroup } from "./examples/narrow-group.tsx"
+import narrowGroupCode from "./examples/narrow-group.tsx?raw"
+import { TwoGroups } from "./examples/two-groups.tsx"
+import twoGroupsCode from "./examples/two-groups.tsx?raw"
+import { VerticalGroup } from "./examples/vertical-group.tsx"
+import verticalGroupCode from "./examples/vertical-group.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="FieldGroupProps" />
+
+## Two groups in a form
+
+Each group names its Fields with a `legend`. The form is horizontal, so the
+labels of both groups share one column, as wide as the longest.
+
+<TSTypeLinks source={META.source} name="FieldGroupProps" members={["legend"]} />
+
+<Example aria-label="Two groups in a form" code={twoGroupsCode}>
+  <TwoGroups />
+</Example>
+
+## Vertical group
+
+A group puts its Fields one row apart. Each label sits above its control.
+
+<Example aria-label="Vertical group" code={verticalGroupCode}>
+  <VerticalGroup />
+</Example>
+
+## Horizontal group
+
+With `orientation` set to `horizontal`, it puts each label left of its control,
+in one column as wide as the longest label. A row that is not a Field sits under
+the controls.
+
+<TSTypeLinks source={META.source} name="FieldGroupProps" members={["orientation"]} />
+
+<Example aria-label="Horizontal group" code={horizontalGroupCode}>
+  <HorizontalGroup />
+</Example>
+
+## Narrow group
+
+Under 48 columns, a horizontal group puts each label above its control again.
+
+<Example aria-label="Narrow group" code={narrowGroupCode}>
+  <NarrowGroup />
+</Example>
+
+<ComponentTokens modules={[fieldGroupCss]} />
