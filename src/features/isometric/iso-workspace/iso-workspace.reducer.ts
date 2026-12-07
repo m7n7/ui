@@ -1,9 +1,14 @@
 import { definedWins, mergeDeepBy } from "@asd14/m"
 import type { MergeDeepByPatch } from "@asd14/m"
 
+import {
+  reduceIsoCamera,
+  toIsoCamera,
+} from "../hooks/iso-camera/iso-camera.reducer.js"
+import type { IsoCameraPublicAction } from "../hooks/iso-camera/iso-camera.reducer.js"
 import { ISO_SCENE_SETTINGS } from "../settings.js"
 import type { IsoSceneSettings } from "../settings.js"
-import type { IsoCamera, IsoMode } from "../types.js"
+import type { IsoBlock, IsoCamera, IsoMode } from "../types.js"
 
 /** What opens over the scene. The keys and the debug numbers may both show */
 type IsoWorkspacePanels = {
@@ -13,8 +18,9 @@ type IsoWorkspacePanels = {
 }
 
 /**
- * What a workspace holds, eg. to save a session and bring it back. The camera
- * is the camera at rest: the workspace reports it once each move ends
+ * What a workspace shows, eg. to save a session and bring it back. The app
+ * holds it. The camera is the committed one: a drag changes it once, when it
+ * ends
  */
 type IsoWorkspaceState = {
   camera: IsoCamera
@@ -23,12 +29,6 @@ type IsoWorkspaceState = {
   settings: IsoSceneSettings
   panels: IsoWorkspacePanels
 }
-
-/**
- * The state the reducer changes, and the fields an app may hold: all but the
- * camera, which `useIsoCamera` holds
- */
-type IsoWorkspaceReducedState = Omit<IsoWorkspaceState, "camera">
 
 /** Each way the workspace's state changes: a key, a click, a setting or an app's action */
 type IsoWorkspaceAction =
@@ -40,13 +40,15 @@ type IsoWorkspaceAction =
   | { type: "setSettings"; settings: IsoSceneSettings }
   | { type: "setSettingsOpen"; isOpen: boolean }
   | { type: "togglePanel"; panel: "keys" | "debug" }
+  /** Changes the camera, with `reduceIsoCamera` */
+  | { type: "camera"; action: IsoCameraPublicAction }
 
 /**
  * The state an app starts a workspace with: any part of it, at any depth, eg.
- * `{ camera: { zoom: 2 } }`. The workspace fills in the rest from its
+ * `{ camera: { zoom: 2 } }`. `toIsoWorkspaceState` fills in the rest from its
  * defaults. A list, eg. `settings.planes`, replaces the default one whole
  */
-type IsoWorkspaceDefaultState = MergeDeepByPatch<IsoWorkspaceState>
+type IsoWorkspaceStatePatch = MergeDeepByPatch<IsoWorkspaceState>
 
 const CLOSED_PANELS: IsoWorkspacePanels = {
   isSettingsOpen: false,
@@ -55,41 +57,53 @@ const CLOSED_PANELS: IsoWorkspacePanels = {
 }
 
 /**
- * Build the state a workspace starts with: normal mode, no selection, the
- * default settings and every panel closed, then what the app passes, eg. a
- * saved session, laid over them at every depth. A field the app sets to
- * `undefined` keeps its default. The camera starts in `useIsoCamera`.
+ * Build the state a workspace starts with: the home camera, normal mode, no
+ * selection, the default settings and every panel closed, then `patch`, eg. a
+ * saved session, laid over them at every depth. A field the patch sets to
+ * `undefined` keeps its default.
  *
  * @example
- * toInitialState({ mode: "edit" }).mode
+ * toIsoWorkspaceState(blocks, { mode: "edit" }).mode
  * // => "edit"
  */
-const toInitialState = (
-  defaultState: MergeDeepByPatch<IsoWorkspaceReducedState> = {}
-): IsoWorkspaceReducedState => {
+const toIsoWorkspaceState = (
+  blocks: readonly IsoBlock[],
+  patch: IsoWorkspaceStatePatch = {}
+): IsoWorkspaceState => {
+  const { camera, ...fields } = patch
   // Typed as the state, so a patch may set any value of a field, not only
   // the default's literal
-  const base: IsoWorkspaceReducedState = {
+  const base: Omit<IsoWorkspaceState, "camera"> = {
     mode: "normal",
     selectedBlockId: undefined,
     settings: ISO_SCENE_SETTINGS,
     panels: CLOSED_PANELS,
   }
+  const state = mergeDeepBy(definedWins, base, fields)
 
-  return mergeDeepBy(definedWins, base, defaultState)
+  return {
+    ...state,
+    camera: toIsoCamera(blocks, {
+      camera,
+      isSnapped: state.settings.isCameraSnapped,
+    }),
+  }
 }
 
 /**
- * Apply one action to the workspace's state, and return the new state.
+ * Apply one action to the workspace's state, and return the new state. The
+ * app and the workspace both change the state with it.
  *
  * @example
- * reduceWorkspace(state, { type: "selectBlock", blockId: "user" })
- * // => { ...state, selectedBlockId: "user", mode: "normal" }
+ * setState(state => reduceIsoWorkspace(state, { type: "selectBlock", blockId: "user" }))
+ * // => selects "user", in normal mode
+ *
+ * @see {@link reduceIsoCamera} for the camera's actions
  */
-const reduceWorkspace = (
-  state: IsoWorkspaceReducedState,
+const reduceIsoWorkspace = (
+  state: IsoWorkspaceState,
   action: IsoWorkspaceAction
-): IsoWorkspaceReducedState => {
+): IsoWorkspaceState => {
   switch (action.type) {
     case "setMode": {
       return { ...state, mode: action.mode }
@@ -125,14 +139,16 @@ const reduceWorkspace = (
             },
           }
     }
+    case "camera": {
+      return { ...state, camera: reduceIsoCamera(state.camera, action.action) }
+    }
   }
 }
 
-export { reduceWorkspace, toInitialState }
+export { reduceIsoWorkspace, toIsoWorkspaceState }
 export type {
   IsoWorkspaceAction,
-  IsoWorkspaceDefaultState,
   IsoWorkspacePanels,
-  IsoWorkspaceReducedState,
   IsoWorkspaceState,
+  IsoWorkspaceStatePatch,
 }

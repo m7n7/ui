@@ -1,11 +1,17 @@
-import { Button, IsoWorkspace, SegmentedControl } from "@asd14/ui"
+import {
+  Button,
+  IsoWorkspace,
+  SegmentedControl,
+  reduceIsoWorkspace,
+  toIsoWorkspaceState,
+} from "@asd14/ui"
 import type {
   IsoBlock,
   IsoPlane,
-  IsoWorkspaceActions,
+  IsoWorkspaceAction,
   IsoWorkspaceLabels,
 } from "@asd14/ui"
-import { useRef, useState } from "react"
+import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 type Language = "en" | "nl"
@@ -25,8 +31,16 @@ const FIRST_BLOCKS: IsoBlock[] = [
   { id: "invoice", planeId: "domain", x: 5, y: -1 },
 ]
 
-// The workspace starts with its camera on the `order` block
-const DEFAULT_STATE = { camera: { x: 3, y: 1, zoom: 1, angle: 0 } }
+// The workspace starts with the `order` block selected, its camera on it
+const FIRST_STATE = toIsoWorkspaceState(FIRST_BLOCKS, {
+  selectedBlockId: "order",
+  camera: { x: 3, y: 1 },
+})
+
+const LANGUAGE_OPTIONS: { value: Language; label: string }[] = [
+  { value: "en", label: "EN" },
+  { value: "nl", label: "NL" },
+]
 
 const LABELS: Record<Language, Partial<IsoWorkspaceLabels>> = {
   en: {},
@@ -45,41 +59,73 @@ const LABELS: Record<Language, Partial<IsoWorkspaceLabels>> = {
 
 const Demo: FC = () => {
   const [blocks, setBlocks] = useState(FIRST_BLOCKS)
-  const [selectedBlockId, setSelectedBlockId] = useState<string | undefined>(
-    "order"
-  )
+  const [state, setState] = useState(FIRST_STATE)
   const [language, setLanguage] = useState<Language>("en")
-  const actionsRef = useRef<IsoWorkspaceActions>(null)
+
+  // The buttons change the state with the reducer the workspace calls
+  const dispatch = useCallback((action: IsoWorkspaceAction) => {
+    setState(previous => reduceIsoWorkspace(previous, action))
+  }, [])
+  // The picker selects a block and centers the camera on it, as a middle
+  // click does
+  const handleSelect = useCallback(
+    (blockId: string) => {
+      const block = blocks.find(item => item.id === blockId)
+      if (block === undefined) return
+
+      setState(previous => {
+        const withBlockSelected = reduceIsoWorkspace(previous, {
+          type: "selectBlock",
+          blockId,
+        })
+        const withBlockCentered = reduceIsoWorkspace(withBlockSelected, {
+          type: "camera",
+          action: { type: "setCenter", x: block.x, y: block.y, blocks },
+        })
+
+        return withBlockCentered
+      })
+    },
+    [blocks]
+  )
+  const handleHome = useCallback(() => {
+    dispatch({
+      type: "camera",
+      action: {
+        type: "goHome",
+        blocks,
+        isSnapped: state.settings.isCameraSnapped,
+      },
+    })
+  }, [dispatch, blocks, state.settings.isCameraSnapped])
+  // The id shows in the picker, so the cell names a new block
+  const handleCellClick = useCallback(
+    ({ planeId, x, y }: { planeId: string; x: number; y: number }) => {
+      setBlocks(previous => [...previous, { id: `${x},${y}`, planeId, x, y }])
+    },
+    []
+  )
+  const handleBlockDelete = useCallback((id: string) => {
+    setBlocks(previous => previous.filter(block => block.id !== id))
+  }, [])
 
   return (
     <div className="stack-1">
       <div className="flex flex-wrap items-center gap-2">
-        {blocks.map(block => (
-          <Button
-            key={block.id}
-            variant={block.id === selectedBlockId ? "solid" : "secondary"}
-            size="sm"
-            onClick={() => {
-              actionsRef.current?.selectBlock(block.id)
-            }}>
-            {block.id}
-          </Button>
-        ))}
-        <Button
-          variant="secondary"
+        <SegmentedControl
+          aria-label="Selected block"
           size="sm"
-          onClick={() => {
-            actionsRef.current?.goHome()
-          }}>
+          options={blocks.map(block => ({ value: block.id, label: block.id }))}
+          value={state.selectedBlockId}
+          onChange={handleSelect}
+        />
+        <Button variant="secondary" size="sm" onClick={handleHome}>
           Home
         </Button>
         <SegmentedControl
           aria-label="Language"
           size="sm"
-          options={[
-            { value: "en", label: "EN" },
-            { value: "nl", label: "NL" },
-          ]}
+          options={LANGUAGE_OPTIONS}
           value={language}
           onChange={setLanguage}
         />
@@ -88,19 +134,10 @@ const Demo: FC = () => {
         aria-label="Demo"
         planes={PLANES}
         blocks={blocks}
-        // The id shows on a button, so the cell names a new block
-        onCellClick={({ planeId, x, y }) => {
-          setBlocks([...blocks, { id: `${x},${y}`, planeId, x, y }])
-        }}
-        onBlockDelete={id => {
-          setBlocks(blocks.filter(block => block.id !== id))
-        }}
-        defaultState={DEFAULT_STATE}
-        state={{ selectedBlockId }}
-        onStateChange={state => {
-          setSelectedBlockId(state.selectedBlockId)
-        }}
-        actionsRef={actionsRef}
+        onCellClick={handleCellClick}
+        onBlockDelete={handleBlockDelete}
+        state={state}
+        onChange={setState}
         labels={LABELS[language]}
       />
     </div>

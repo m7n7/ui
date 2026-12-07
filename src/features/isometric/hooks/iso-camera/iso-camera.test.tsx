@@ -1,21 +1,34 @@
-import { strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { act, cleanup, renderHook } from "@testing-library/react"
+import { deepStrictEqual, strictEqual } from "node:assert"
+import { describe, test } from "node:test"
+import { act, renderHook } from "@testing-library/react"
 
 import { useIsoCamera } from "./iso-camera.js"
-
-// node:test does not define a global afterEach, so Testing Library cannot
-// clean up after each test on its own
-afterEach(cleanup)
+import { toIsoCamera } from "./iso-camera.reducer.js"
+import type { IsoCamera } from "../../types.js"
 
 const BLOCKS = [
   { x: 0, y: 0 },
   { x: 2, y: 0 },
 ]
+const HOME = toIsoCamera(BLOCKS)
 
-void describe("isometric/hooks/iso-camera :: useIsoCamera :: valid", () => {
-  void test("given [no props] should [start at home, at rest]", () => {
-    const { result } = renderHook(() => useIsoCamera(BLOCKS))
+/** Render the hook on the home camera, and keep each camera `onChange` gets */
+const renderCamera = (props: { zoomStep?: number } = {}) => {
+  const changes: IsoCamera[] = []
+  const onChange = (camera: IsoCamera) => {
+    changes.push(camera)
+  }
+  const hook = renderHook(
+    ({ camera }) => useIsoCamera(BLOCKS, { camera, onChange, ...props }),
+    { initialProps: { camera: HOME } }
+  )
+
+  return { ...hook, changes }
+}
+
+void describe("src/features/isometric/hooks/iso-camera/iso-camera :: useIsoCamera :: valid", () => {
+  void test("given [the home camera] should [start at home, at rest]", () => {
+    const { result } = renderCamera()
     const [view] = result.current
 
     strictEqual(view.camera.x, 1)
@@ -25,24 +38,48 @@ void describe("isometric/hooks/iso-camera :: useIsoCamera :: valid", () => {
   })
 
   void test("given [a zoom step, then a move at once] should [zoom by the step, and keep the actions]", () => {
-    const { result } = renderHook(() => useIsoCamera(BLOCKS, { zoomStep: 0.5 }))
+    const { result, changes } = renderCamera({ zoomStep: 0.5 })
     const [, actions] = result.current
 
     act(() => {
       actions.zoomBy(1)
     })
 
-    strictEqual(result.current[0].camera.zoom, 1.5)
+    strictEqual(changes[0]?.zoom, 1.5)
     strictEqual(result.current[1], actions)
   })
 
-  void test("given [an ease] should [report it until the camera reaches its target]", () => {
-    const { result } = renderHook(() => useIsoCamera(BLOCKS))
+  void test("given [a new camera] should [report an ease until the camera reaches it]", () => {
+    const { result, rerender } = renderCamera()
 
-    act(() => {
-      result.current[1].easeTo({ zoom: 2 })
-    })
+    rerender({ camera: { ...HOME, zoom: 2 } })
 
     strictEqual(result.current[0].isEasing, true)
+    strictEqual(result.current[0].camera.zoom, 1)
+  })
+
+  void test("given [a drag] should [call onChange once, when it ends]", () => {
+    const { result, changes } = renderCamera()
+
+    act(() => {
+      result.current[1].startDrag()
+    })
+    act(() => {
+      result.current[1].turnBy(20)
+    })
+    act(() => {
+      result.current[1].turnBy(42)
+    })
+
+    strictEqual(result.current[0].isDragging, true)
+    strictEqual(result.current[0].camera.angle, 42)
+    deepStrictEqual(changes, [])
+
+    act(() => {
+      result.current[1].snap()
+    })
+
+    deepStrictEqual(changes, [{ ...HOME, angle: 45 }])
+    strictEqual(result.current[0].isDragging, false)
   })
 })

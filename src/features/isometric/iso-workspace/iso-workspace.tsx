@@ -1,23 +1,13 @@
-import {
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useImperativeHandle,
-  useMemo,
-  useState,
-} from "react"
-import type { FC, RefObject } from "react"
+import { useCallback, useMemo, useState } from "react"
+import type { FC } from "react"
 
 import css from "./iso-workspace.module.css"
-import { reduceWorkspace, toInitialState } from "./iso-workspace.reducer.js"
+import { reduceIsoWorkspace } from "./iso-workspace.reducer.js"
 import type {
   IsoWorkspaceAction,
-  IsoWorkspaceDefaultState,
-  IsoWorkspaceReducedState,
   IsoWorkspaceState,
 } from "./iso-workspace.reducer.js"
 import { toSceneShortcuts } from "./iso-workspace.shortcuts.js"
-import { useControlledFields } from "../../../hooks/controlled-fields/controlled-fields.js"
 import { PortalContainerProvider } from "../../../hooks/portal/provider.js"
 import { cn } from "../../../utils/cn.js"
 import { useKeyboard } from "../../keyboard/hooks/keyboard/keyboard.js"
@@ -27,11 +17,10 @@ import type {
   IsoCameraActions,
   IsoCameraView,
 } from "../hooks/iso-camera/iso-camera.js"
-import { LONG_EASE } from "../hooks/iso-camera/iso-camera.reducer.js"
 import { ISO_WORKSPACE_LABELS } from "../labels.js"
 import type { IsoWorkspaceLabels } from "../labels.js"
 import type { IsoSceneSettings } from "../settings.js"
-import type { IsoBlock, IsoCell, IsoPlane } from "../types.js"
+import type { IsoBlock, IsoCamera, IsoMode, IsoPlane } from "../types.js"
 import { IsoDebugPanel } from "../ui/iso-debug-panel/iso-debug-panel.js"
 import { IsoKeysPanel } from "../ui/iso-keys-panel/iso-keys-panel.js"
 import { IsoScene } from "../ui/iso-scene/iso-scene.js"
@@ -44,18 +33,6 @@ import {
   toScenePlanes,
 } from "../utils/planes.js"
 
-/** Moves an app asks of the workspace. Each one changes its state */
-type IsoWorkspaceActions = {
-  /** Select a block, and ease the camera onto its cell */
-  selectBlock: (blockId: string) => void
-  /** Ease the camera onto the center of a cell */
-  centerOnCell: (cell: IsoCell) => void
-  /** Ease the camera home: the center of the grid box, at zoom 1 and angle 0 */
-  goHome: () => void
-  /** Ease the zoom to a value from 0.5 to 2 */
-  zoomTo: (zoom: number) => void
-}
-
 type IsoWorkspaceProps = {
   /** The planes and their colors. The settings change the colors in `state` */
   "planes": IsoPlane[]
@@ -65,25 +42,16 @@ type IsoWorkspaceProps = {
   /** `x` over a block, in edit mode. The app deletes the block */
   "onBlockDelete"?: (blockId: string) => void
   /**
-   * The fields of the state the app holds, eg. `{ selectedBlockId }`. Pass
-   * them with `onStateChange`. The workspace keeps every field left out. The
-   * first render decides which fields are the app's. The camera is never the
-   * app's: restore it with `defaultState`, and move it with `actionsRef`
+   * What the workspace shows: the camera, the mode, the selection, the
+   * settings and the panels. Build the first one with `toIsoWorkspaceState`,
+   * and change it with `reduceIsoWorkspace`
    */
-  "state"?: Partial<IsoWorkspaceReducedState>
+  "state": IsoWorkspaceState
   /**
-   * The state at first, eg. a saved session: any part of it, at any depth, eg.
-   * `{ camera: { zoom: 2 }, panels: { isDebugOpen: true } }`. The workspace
-   * fills in the rest
+   * Called with each new state: a key, a click or a setting. A drag of the
+   * camera calls it once, when it ends
    */
-  "defaultState"?: IsoWorkspaceDefaultState
-  /**
-   * Called with each new state: a key, a click, a setting or an action. A
-   * move of the camera calls it once, when the camera comes to rest
-   */
-  "onStateChange"?: (state: IsoWorkspaceState) => void
-  /** The moves an app asks of the workspace, eg. from a chat's tool call */
-  "actionsRef"?: RefObject<IsoWorkspaceActions | null>
+  "onChange": (state: IsoWorkspaceState) => void
   /** The name of the scene, for screen readers */
   "aria-label"?: string
   /** Classes on the root element, eg. a utility like `stack-2` */
@@ -99,11 +67,14 @@ type IsoWorkspaceInnerProps = Pick<
   IsoWorkspaceProps,
   "planes" | "blocks" | "onCellClick" | "aria-label"
 > & {
-  state: IsoWorkspaceReducedState
-  dispatch: (action: IsoWorkspaceAction) => void
+  state: IsoWorkspaceState
+  /** Applies the actions in order, and reports the state once */
+  dispatch: (...actions: IsoWorkspaceAction[]) => void
   camera: IsoCameraView
   cameraActions: IsoCameraActions
   labels: IsoWorkspaceLabels
+  /** Takes the camera home: the status line's Home */
+  onHome: () => void
   /** Deletes a block: the workspace's state and the app's */
   onBlockDelete: (blockId: string) => void
   /** The block under the pointer, as the scene reports it */
@@ -126,6 +97,7 @@ const IsoWorkspaceInner: FC<IsoWorkspaceInnerProps> = ({
   labels,
   onBlockDelete,
   onBlockHover,
+  onHome,
 }) => {
   const { isSettingsOpen, isKeysOpen, isDebugOpen } = state.panels
   const [, activate] = useKeyboard()
@@ -178,9 +150,46 @@ const IsoWorkspaceInner: FC<IsoWorkspaceInnerProps> = ({
     [planes, state.settings]
   )
 
-  const togglePanel = (panel: "keys" | "debug") => {
-    dispatch({ type: "togglePanel", panel })
-  }
+  const selectBlock = useCallback(
+    (blockId: string | undefined) => {
+      dispatch({ type: "selectBlock", blockId })
+    },
+    [dispatch]
+  )
+  // In edit mode, a selection would leave the mode: the camera moves alone
+  const centerOnBlock = useCallback(
+    (blockId: string) => {
+      const block = blocks.find(item => item.id === blockId)
+      if (block === undefined) return
+
+      const center: IsoWorkspaceAction = {
+        type: "camera",
+        action: { type: "setCenter", x: block.x, y: block.y, blocks },
+      }
+
+      if (state.mode === "normal") {
+        dispatch({ type: "selectBlock", blockId }, center)
+      } else {
+        dispatch(center)
+      }
+    },
+    [blocks, state.mode, dispatch]
+  )
+  const changeMode = useCallback(
+    (mode: IsoMode) => {
+      dispatch({ type: "setMode", mode })
+    },
+    [dispatch]
+  )
+  const openSettings = useCallback(() => {
+    dispatch({ type: "setSettingsOpen", isOpen: true })
+  }, [dispatch])
+  const toggleKeys = useCallback(() => {
+    dispatch({ type: "togglePanel", panel: "keys" })
+  }, [dispatch])
+  const toggleDebug = useCallback(() => {
+    dispatch({ type: "togglePanel", panel: "debug" })
+  }, [dispatch])
 
   return (
     <>
@@ -193,9 +202,8 @@ const IsoWorkspaceInner: FC<IsoWorkspaceInnerProps> = ({
         cameraActions={cameraActions}
         mode={state.mode}
         selectedBlockId={state.selectedBlockId}
-        onSelect={blockId => {
-          dispatch({ type: "selectBlock", blockId })
-        }}
+        onSelect={selectBlock}
+        onCenter={centerOnBlock}
         onCellClick={onCellClick}
         onBlockDelete={onBlockDelete}
         onBlockHover={onBlockHover}
@@ -205,9 +213,7 @@ const IsoWorkspaceInner: FC<IsoWorkspaceInnerProps> = ({
         <IsoKeysPanel
           className={css["panel"]}
           labels={labels}
-          onClose={() => {
-            togglePanel("keys")
-          }}
+          onClose={toggleKeys}
         />
       ) : undefined}
       {isDebugOpen ? (
@@ -226,23 +232,13 @@ const IsoWorkspaceInner: FC<IsoWorkspaceInnerProps> = ({
         planeName={planes[0]?.name ?? planes[0]?.id ?? ""}
         camera={camera.camera}
         labels={labels}
-        onModeChange={mode => {
-          dispatch({ type: "setMode", mode })
-        }}
-        onHome={() => {
-          cameraActions.goHome()
-        }}
-        onSettings={() => {
-          dispatch({ type: "setSettingsOpen", isOpen: true })
-        }}
+        onModeChange={changeMode}
+        onHome={onHome}
+        onSettings={openSettings}
         isDebugOpen={isDebugOpen}
-        onDebug={() => {
-          togglePanel("debug")
-        }}
+        onDebug={toggleDebug}
         isKeysOpen={isKeysOpen}
-        onKeys={() => {
-          togglePanel("keys")
-        }}
+        onKeys={toggleKeys}
       />
       <IsoSettings
         isOpen={isSettingsOpen}
@@ -265,18 +261,25 @@ const IsoWorkspaceInner: FC<IsoWorkspaceInnerProps> = ({
  * something in the mode. The drawer's keys sit in a `settings` layer and the
  * keys panel's in a `keys` layer, so it needs a `KeyboardProvider` above it.
  *
- * It holds the camera, the mode, the selection and the settings, or reads
- * all but the camera from `state`. The app holds the planes and the blocks.
+ * The app holds its state: the camera, the mode, the selection, the settings
+ * and the panels, as it holds the planes and the blocks. The app changes the
+ * state with `reduceIsoWorkspace`, the reducer the workspace calls too.
  *
  * @example
+ * const [state, setState] = useState(() => toIsoWorkspaceState(blocks))
+ *
  * <IsoWorkspace
  *   planes={planes}
  *   blocks={blocks}
+ *   state={state}
+ *   onChange={setState}
  *   onCellClick={({ planeId, x, y }) =>
  *     setBlocks([...blocks, { id: crypto.randomUUID(), planeId, x, y }])
  *   }
  *   onBlockDelete={id => setBlocks(blocks.filter(block => block.id !== id))}
  * />
+ *
+ * @see {@link reduceIsoWorkspace} to change the state from the app, eg. select a block
  */
 const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
   const {
@@ -284,10 +287,8 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
     blocks,
     onCellClick,
     onBlockDelete,
-    "state": controlledState,
-    defaultState,
-    onStateChange,
-    actionsRef,
+    state,
+    onChange,
     "aria-label": ariaLabel,
     className,
     labels,
@@ -296,51 +297,30 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
     () => ({ ...ISO_WORKSPACE_LABELS, ...labels }),
     [labels]
   )
-  const { camera: defaultCamera, ...defaultFields } = defaultState ?? {}
-  const [state, setState] = useControlledFields(controlledState, {
-    defaultValue: toInitialState(defaultFields),
-    onChange: next => {
-      // A function declaration, hoisted: it runs in an event, after this
-      // render reaches the camera it reports
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
-      reportState(next)
-    },
-  })
 
-  // `useControlledFields` stores the state, the app's fields included, and
-  // the reducer changes it. Each action builds on the newest state, so two
-  // keys before a render both apply
+  // The app's reducer, on the app's state: the workspace keeps none of it.
+  // Several actions fold into one state, so the app gets one onChange
   const dispatch = useCallback(
-    (action: IsoWorkspaceAction) => {
-      setState(previous => reduceWorkspace(previous, action))
+    (...actions: IsoWorkspaceAction[]) => {
+      onChange(actions.reduce(reduceIsoWorkspace, state))
     },
-    [setState]
+    [state, onChange]
   )
 
   const { isCameraSnapped, zoomStep, angleStep } = state.settings
+  const changeCamera = useCallback(
+    (camera: IsoCamera) => {
+      onChange({ ...state, camera })
+    },
+    [state, onChange]
+  )
   const [camera, cameraActions] = useIsoCamera(blocks, {
-    defaultCamera,
+    camera: state.camera,
+    onChange: changeCamera,
     isSnapped: isCameraSnapped,
     zoomStep,
     angleStep,
   })
-
-  // The app gets the whole state: the reducer's fields and the camera of this
-  // render
-  function reportState(next: IsoWorkspaceReducedState) {
-    onStateChange?.({ ...next, camera: camera.camera })
-  }
-
-  // The camera at rest, once per move: not each frame of an ease or a drag
-  const isCameraAtRest = !camera.isEasing && !camera.isDragging
-  const reportCamera = useEffectEvent(() => {
-    reportState(state)
-  })
-  useEffect(() => {
-    if (isCameraAtRest) {
-      reportCamera()
-    }
-  }, [isCameraAtRest, camera.camera])
 
   // The scene owns the hover. The workspace keeps the block it reports, for
   // `x`, which deletes the block under the pointer
@@ -353,28 +333,30 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
     },
     [dispatch, onBlockDelete]
   )
-
-  const { easeTo, goHome } = cameraActions
-  useImperativeHandle(
-    actionsRef,
-    () => ({
-      selectBlock: blockId => {
-        const block = blocks.find(item => item.id === blockId)
-        if (block === undefined) return
-
-        dispatch({ type: "selectBlock", blockId })
-        easeTo({ x: block.x, y: block.y }, { duration: LONG_EASE })
-      },
-      centerOnCell: ({ x, y }) => {
-        easeTo({ x, y }, { duration: LONG_EASE })
-      },
-      goHome,
-      zoomTo: zoom => {
-        easeTo({ zoom })
-      },
-    }),
-    [blocks, dispatch, easeTo, goHome]
+  const deleteHoveredBlock = useCallback(() => {
+    if (hoveredBlockId !== undefined) {
+      deleteBlock(hoveredBlockId)
+      setHoveredBlockId(undefined)
+    }
+  }, [hoveredBlockId, deleteBlock])
+  const changeMode = useCallback(
+    (mode: IsoMode) => {
+      dispatch({ type: "setMode", mode })
+    },
+    [dispatch]
   )
+  const clearSelection = useCallback(() => {
+    dispatch({ type: "selectBlock", blockId: undefined })
+  }, [dispatch])
+  const goHome = useCallback(() => {
+    dispatch({
+      type: "camera",
+      action: { type: "goHome", blocks, isSnapped: isCameraSnapped },
+    })
+  }, [dispatch, blocks, isCameraSnapped])
+  const toggleKeys = useCallback(() => {
+    dispatch({ type: "togglePanel", panel: "keys" })
+  }, [dispatch])
 
   return (
     <KeyboardLayer
@@ -385,25 +367,11 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
         mode: state.mode,
         hasSelection: state.selectedBlockId !== undefined,
         labels: allLabels,
-        onModeChange: mode => {
-          dispatch({ type: "setMode", mode })
-        },
-        onClearSelection: () => {
-          dispatch({ type: "selectBlock", blockId: undefined })
-        },
-        onDelete:
-          onBlockDelete === undefined
-            ? undefined
-            : () => {
-                if (hoveredBlockId !== undefined) {
-                  deleteBlock(hoveredBlockId)
-                  setHoveredBlockId(undefined)
-                }
-              },
+        onModeChange: changeMode,
+        onClearSelection: clearSelection,
+        onDelete: onBlockDelete === undefined ? undefined : deleteHoveredBlock,
         onHome: goHome,
-        onKeys: () => {
-          dispatch({ type: "togglePanel", panel: "keys" })
-        },
+        onKeys: toggleKeys,
       })}
       render={<div className={cn(css["base"], className)} />}>
       {/* Everything the workspace renders stays in its box: the drawer, and
@@ -422,6 +390,7 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
           labels={allLabels}
           onBlockDelete={deleteBlock}
           onBlockHover={setHoveredBlockId}
+          onHome={goHome}
         />
       </PortalContainerProvider>
     </KeyboardLayer>
@@ -431,10 +400,10 @@ const IsoWorkspace: FC<IsoWorkspaceProps> = props => {
 IsoWorkspace.displayName = "ASD14IsoWorkspace"
 
 export { IsoWorkspace }
-export type { IsoWorkspaceActions, IsoWorkspaceProps }
+export type { IsoWorkspaceProps }
 export type {
-  IsoWorkspaceDefaultState,
+  IsoWorkspaceAction,
   IsoWorkspacePanels,
-  IsoWorkspaceReducedState,
   IsoWorkspaceState,
+  IsoWorkspaceStatePatch,
 } from "./iso-workspace.reducer.js"

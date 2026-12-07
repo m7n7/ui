@@ -1,4 +1,4 @@
-import { ISO_SCENE_SETTINGS, IsoWorkspace } from "@asd14/ui"
+import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
 import type { IsoBlock, IsoPlane, IsoPlaneSettings } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
@@ -16,17 +16,15 @@ const SAVED_COLORS: IsoPlaneSettings[] = [
   { id: "domain", blockColor: "var(--asd14-dark-red)" },
 ]
 
-const DEFAULT_STATE = {
-  settings: { ...ISO_SCENE_SETTINGS, planes: SAVED_COLORS },
-}
-
 const PlaneColors: FC = () => {
   const [blocks, setBlocks] = useState<IsoBlock[]>([
     { id: "user", planeId: "domain", x: 0, y: 0 },
     { id: "order", planeId: "domain", x: 2, y: 0 },
     { id: "invoice", planeId: "domain", x: 2, y: 1 },
   ])
-  const [colors, setColors] = useState(SAVED_COLORS)
+  const [state, setState] = useState(() =>
+    toIsoWorkspaceState(blocks, { settings: { planes: SAVED_COLORS } })
+  )
 
   return (
     <div className="stack-1">
@@ -40,12 +38,10 @@ const PlaneColors: FC = () => {
         onBlockDelete={id => {
           setBlocks(blocks.filter(block => block.id !== id))
         }}
-        defaultState={DEFAULT_STATE}
-        onStateChange={state => {
-          setColors(state.settings.planes)
-        }}
+        state={state}
+        onChange={setState}
       />
-      <pre>{JSON.stringify(colors, undefined, 2)}</pre>
+      <pre>{JSON.stringify(state.settings.planes, undefined, 2)}</pre>
     </div>
   )
 }

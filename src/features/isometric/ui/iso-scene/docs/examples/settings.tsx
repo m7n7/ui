@@ -1,5 +1,6 @@
-import { IsoScene, useIsoCamera } from "@asd14/ui"
+import { IsoScene, toIsoCamera, useIsoCamera } from "@asd14/ui"
 import type { IsoBlock, IsoPlane } from "@asd14/ui"
+import { useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
@@ -17,12 +18,16 @@ const BLOCKS: IsoBlock[] = [
 ]
 
 const Settings: FC = () => {
-  const [camera, cameraActions] = useIsoCamera(BLOCKS)
+  const [camera, setCamera] = useState(() => toIsoCamera(BLOCKS))
+  const [view, cameraActions] = useIsoCamera(BLOCKS, {
+    camera,
+    onChange: setCamera,
+  })
 
   return (
     <IsoScene
       aria-label="Settings"
-      camera={camera}
+      camera={view}
       cameraActions={cameraActions}
       planes={PLANES}
       blocks={BLOCKS}

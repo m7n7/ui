@@ -18,7 +18,7 @@ const ALL_HANDLERS = {
   onKeys: noop,
 }
 
-void describe("features/isometric/iso-workspace.shortcuts :: toSceneShortcuts :: valid", () => {
+void describe("src/features/isometric/iso-workspace/iso-workspace.shortcuts :: toSceneShortcuts :: valid", () => {
   void test("given [normal mode, no selection] should [bind e, 0 and ?]", () => {
     deepStrictEqual(
       readKeys(
@@ -52,7 +52,7 @@ void describe("features/isometric/iso-workspace.shortcuts :: toSceneShortcuts ::
   })
 })
 
-void describe("features/isometric/iso-workspace.shortcuts :: toSceneShortcuts :: edge", () => {
+void describe("src/features/isometric/iso-workspace/iso-workspace.shortcuts :: toSceneShortcuts :: edge", () => {
   void test("given [no handlers] should [bind only 0]", () => {
     deepStrictEqual(
       readKeys(

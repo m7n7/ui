@@ -26,7 +26,12 @@ import { META } from "./meta.ts"
 
 ## The camera
 
-Drag the scene, or press Home, and watch the camera ease back.
+The app holds the camera: it builds the first one with `toIsoCamera`, and
+passes it with `onChange`. Drag the scene, or press Home, and watch the camera
+ease back.
+
+- A drag shows its camera on each frame, and calls `onChange` once, when it ends
+- A change of `camera` eases the scene from the camera it shows to the new one
 
 <Example aria-label="The camera" code={cameraCode}>
   <Camera />
@@ -34,12 +39,17 @@ Drag the scene, or press Home, and watch the camera ease back.
 
 ## Moves
 
-<TSTypeLinks
-  source={META.source}
-  name="IsoCameraActions"
-  members={["zoomBy", "easeTo", "goHome"]}
-  label="Moves"
-/>
+The app moves the camera with `reduceIsoCamera`, on the camera it holds:
+`setCamera(camera => reduceIsoCamera(camera, action))`. The scene eases onto
+each new camera.
+
+| Action                                  | Does                                           |
+| :-------------------------------------- | :--------------------------------------------- |
+| `{ type: "setCenter", x, y, blocks }`   | centers the camera on a point, inside the grid |
+| `{ type: "setZoom", zoom }`             | sets the zoom, from 0.5 to 2                   |
+| `{ type: "setAngle", angle }`           | sets the angle                                 |
+| `{ type: "goHome", blocks, isSnapped }` | moves the camera home                          |
+| `{ type: "zoomBy", steps, step }`       | zooms by steps, onto a multiple of the step    |
 
 <Example aria-label="Moves" code={movesCode}>
   <Moves />
@@ -50,7 +60,7 @@ Drag the scene, or press Home, and watch the camera ease back.
 <TSTypeLinks
   source={META.source}
   name="UseIsoCameraProps"
-  members={["defaultCamera", "isSnapped", "zoomStep", "angleStep"]}
+  members={["camera", "onChange", "isSnapped", "zoomStep", "angleStep"]}
 />
 
 Shift + wheel zooms by 0.5, and Shift + drag turns by 45°. A middle-button drag

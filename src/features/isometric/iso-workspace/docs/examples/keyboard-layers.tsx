@@ -1,4 +1,4 @@
-import { IsoWorkspace, KeyBar } from "@asd14/ui"
+import { IsoWorkspace, KeyBar, toIsoWorkspaceState } from "@asd14/ui"
 import type { IsoBlock, IsoPlane } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
@@ -17,6 +17,7 @@ const KeyboardLayers: FC = () => {
     { id: "order", planeId: "domain", x: 2, y: 0 },
     { id: "invoice", planeId: "domain", x: 2, y: 1 },
   ])
+  const [state, setState] = useState(() => toIsoWorkspaceState(blocks))
 
   return (
     <div className="stack-1">
@@ -24,6 +25,8 @@ const KeyboardLayers: FC = () => {
         aria-label="Keyboard layers"
         planes={PLANES}
         blocks={blocks}
+        state={state}
+        onChange={setState}
         onCellClick={({ planeId, x, y }) => {
           setBlocks([...blocks, { id: crypto.randomUUID(), planeId, x, y }])
         }}

@@ -1,5 +1,12 @@
-import { Button, IsoScene, useIsoCamera } from "@asd14/ui"
+import {
+  Button,
+  IsoScene,
+  reduceIsoCamera,
+  toIsoCamera,
+  useIsoCamera,
+} from "@asd14/ui"
 import type { IsoBlock, IsoPlane } from "@asd14/ui"
+import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
@@ -17,29 +24,38 @@ const BLOCKS: IsoBlock[] = [
 ]
 
 const CustomCamera: FC = () => {
-  const [camera, cameraActions] = useIsoCamera(BLOCKS, {
-    defaultCamera: { zoom: 2 }, // [!code highlight]
+  const [camera, setCamera] = useState(
+    () => toIsoCamera(BLOCKS, { camera: { zoom: 2 }, isSnapped: false }) // [!code highlight]
+  )
+  const [view, cameraActions] = useIsoCamera(BLOCKS, {
+    camera,
+    onChange: setCamera,
     isSnapped: false, // [!code highlight]
     zoomStep: 0.5, // [!code highlight]
     angleStep: 45, // [!code highlight]
   })
-  const { x, y, zoom, angle } = camera.camera
+  const { x, y, zoom, angle } = view.camera
+
+  const handleHome = useCallback(() => {
+    setCamera(previous =>
+      reduceIsoCamera(previous, {
+        type: "goHome",
+        blocks: BLOCKS,
+        isSnapped: false,
+      })
+    )
+  }, [])
 
   return (
     <div className="stack-1">
       <IsoScene
         aria-label="Props"
-        camera={camera}
+        camera={view}
         cameraActions={cameraActions}
         planes={PLANES}
         blocks={BLOCKS}
       />
-      <Button
-        variant="secondary"
-        size="sm"
-        onClick={() => {
-          cameraActions.goHome()
-        }}>
+      <Button variant="secondary" size="sm" onClick={handleHome}>
         Home
       </Button>
       <pre>

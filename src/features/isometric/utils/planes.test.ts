@@ -13,7 +13,7 @@ const PLANES: IsoPlane[] = [
   { id: "infra", gridColor: "dark2" },
 ]
 
-void describe("features/isometric/utils/planes :: mergePlaneSettings :: valid", () => {
+void describe("src/features/isometric/utils/planes :: mergePlaneSettings :: valid", () => {
   void test("given [no settings] should [give each plane its own colors]", () => {
     deepStrictEqual(mergePlaneSettings(PLANES, []), [
       {
@@ -44,7 +44,7 @@ void describe("features/isometric/utils/planes :: mergePlaneSettings :: valid", 
   })
 })
 
-void describe("features/isometric/utils/planes :: toScenePlanes :: valid", () => {
+void describe("src/features/isometric/utils/planes :: toScenePlanes :: valid", () => {
   void test("given [blocks the same as the grid] should [leave out blockColor]", () => {
     deepStrictEqual(
       toScenePlanes(PLANES, [
@@ -55,7 +55,7 @@ void describe("features/isometric/utils/planes :: toScenePlanes :: valid", () =>
   })
 })
 
-void describe("features/isometric/utils/planes :: toPlaneOverrides :: valid", () => {
+void describe("src/features/isometric/utils/planes :: toPlaneOverrides :: valid", () => {
   void test("given [the merged colors, unchanged] should [keep nothing]", () => {
     deepStrictEqual(
       toPlaneOverrides(PLANES, mergePlaneSettings(PLANES, [])),
@@ -84,7 +84,7 @@ void describe("features/isometric/utils/planes :: toPlaneOverrides :: valid", ()
   })
 })
 
-void describe("features/isometric/utils/planes :: toPlaneOverrides :: edge", () => {
+void describe("src/features/isometric/utils/planes :: toPlaneOverrides :: edge", () => {
   void test("given [a field set back to the plane's own] should [drop the entry]", () => {
     const changed = toPlaneOverrides(
       PLANES,

@@ -10,7 +10,8 @@ order: each page assumes the terms here and the pages before it */}
 
 ## Demo
 
-This app uses every part of the feature. It holds the blocks and the selection.
+This app uses every part of the feature. It holds the blocks and the
+workspace's state.
 Its buttons select a block and move the camera. `NL` switches its labels to
 Dutch. Its `?` button lists the keys and the gestures.
 
@@ -55,6 +56,7 @@ settings drawer. For an app with a status line of its own, use `IsoScene` and
 Each page assumes the terms above, and the pages before it:
 
 - [IsoScene](/iso-scene): draws the planes, seen through a camera
-- [useIsoCamera](/use-iso-camera): holds the camera, and moves it
-- [IsoWorkspace](/iso-workspace): holds the camera, the mode, the selection
-  and the settings
+- [useIsoCamera](/use-iso-camera): moves the camera the app holds, and eases
+  each change of it
+- [IsoWorkspace](/iso-workspace): shows the camera, the mode, the selection
+  and the settings the app holds

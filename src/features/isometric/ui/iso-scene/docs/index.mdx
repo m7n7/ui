@@ -29,10 +29,10 @@ The page assumes the terms of the Isometric page, eg. plane, cell and grid */}
 
 ## The scene
 
-[useIsoCamera](/use-iso-camera) holds the camera, and returns two halves. The
-scene takes both:
+[useIsoCamera](/use-iso-camera) takes the camera the app holds, and returns two
+halves. The scene takes both:
 
-- `camera`: the camera, and whether it moves
+- `camera`: the camera the scene shows, and whether it moves
 - `cameraActions`: the camera's moves, which the gestures call
 
 For an app with a status line of its own, use `IsoScene` and `useIsoCamera`
@@ -130,6 +130,6 @@ selected block in orange and the camera marker in blue, and no origin marker.
 - Each color prop takes any CSS color
 - `ISO_SCENE_SETTINGS` contains the defaults
 - The planes' colors come in `planes`, and the camera's settings go to
-  [useIsoCamera](/use-iso-camera), which holds the camera the scene gets
+  [useIsoCamera](/use-iso-camera), which moves the camera the scene gets
 
 <ComponentTokens modules={[sceneCss, gridCss]} />

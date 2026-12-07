@@ -1,4 +1,4 @@
-import { IsoScene, useIsoCamera } from "@asd14/ui"
+import { IsoScene, toIsoCamera, useIsoCamera } from "@asd14/ui"
 import type { IsoBlock, IsoPlane } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
@@ -19,13 +19,17 @@ const BLOCKS: IsoBlock[] = [
 
 const Hover: FC = () => {
   const [hoveredBlockId, setHoveredBlockId] = useState<string>()
-  const [camera, cameraActions] = useIsoCamera(BLOCKS)
+  const [camera, setCamera] = useState(() => toIsoCamera(BLOCKS))
+  const [view, cameraActions] = useIsoCamera(BLOCKS, {
+    camera,
+    onChange: setCamera,
+  })
 
   return (
     <div className="stack-1">
       <IsoScene
         aria-label="Hover"
-        camera={camera}
+        camera={view}
         cameraActions={cameraActions}
         planes={PLANES}
         blocks={BLOCKS}

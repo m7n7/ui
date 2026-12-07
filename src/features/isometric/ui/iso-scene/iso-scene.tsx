@@ -32,7 +32,7 @@ const MARKER_REACH = 3
 
 /**
  * The settings the scene reads. The planes' colors come in `planes`, and the
- * camera's settings go to `useIsoCamera`, which holds the camera the scene
+ * camera's settings go to `useIsoCamera`, which moves the camera the scene
  * gets
  */
 type IsoSceneProps = Partial<
@@ -43,7 +43,7 @@ type IsoSceneProps = Partial<
 > & {
   "planes": IsoPlane[]
   "blocks": IsoBlock[]
-  /** The camera, and whether it moves: the first half of `useIsoCamera` */
+  /** The camera to show, and whether it moves: the first half of `useIsoCamera` */
   "camera": IsoCameraView
   /** The camera's moves, which the gestures call: the second half of `useIsoCamera` */
   "cameraActions": IsoCameraActions
@@ -62,6 +62,8 @@ type IsoSceneProps = Partial<
   "onCellClick"?: (cell: { planeId: string; x: number; y: number }) => void
   /** A click on a block, in edit mode */
   "onBlockDelete"?: (blockId: string) => void
+  /** A middle click on a block, in either mode */
+  "onCenter"?: (blockId: string) => void
   /**
    * The block under the pointer, and `undefined` when the pointer leaves it,
    * eg. for a key that deletes the block under the pointer
@@ -129,10 +131,11 @@ const Marker: FC<MarkerProps> = ({ point, color, projection }) => {
  * an app that draws a scene alone binds its own.
  *
  * @example
- * const [camera, cameraActions] = useIsoCamera(blocks)
+ * const [camera, setCamera] = useState(() => toIsoCamera(blocks))
+ * const [view, cameraActions] = useIsoCamera(blocks, { camera, onChange: setCamera })
  *
  * <IsoScene
- *   camera={camera}
+ *   camera={view}
  *   cameraActions={cameraActions}
  *   planes={[{ id: "domain", gridColor: "var(--asd14-dark3)" }]}
  *   blocks={blocks}
@@ -152,6 +155,7 @@ const IsoScene: FC<IsoSceneProps> = ({
   onSelect,
   onCellClick,
   onBlockDelete,
+  onCenter,
   onBlockHover,
   "aria-label": ariaLabel,
   className,
@@ -250,6 +254,9 @@ const IsoScene: FC<IsoSceneProps> = ({
                 } else {
                   onSelect?.(undefined)
                 }
+              }}
+              onBlockMiddleClick={id => {
+                onCenter?.(id)
               }}
               onBlockClick={id => {
                 if (mode === "normal") {

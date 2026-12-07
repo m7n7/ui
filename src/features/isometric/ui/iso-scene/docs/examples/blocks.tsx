@@ -1,4 +1,4 @@
-import { IsoScene, Switch, useIsoCamera } from "@asd14/ui"
+import { IsoScene, Switch, toIsoCamera, useIsoCamera } from "@asd14/ui"
 import type { IsoBlock, IsoMode, IsoPlane } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
@@ -18,7 +18,11 @@ const Blocks: FC = () => {
   ])
   const [mode, setMode] = useState<IsoMode>("edit")
   const [selectedBlockId, setSelectedBlockId] = useState<string>()
-  const [camera, cameraActions] = useIsoCamera(blocks)
+  const [camera, setCamera] = useState(() => toIsoCamera(blocks))
+  const [view, cameraActions] = useIsoCamera(blocks, {
+    camera,
+    onChange: setCamera,
+  })
 
   return (
     <div className="stack-1">
@@ -31,7 +35,7 @@ const Blocks: FC = () => {
       </Switch>
       <IsoScene
         aria-label="Blocks"
-        camera={camera}
+        camera={view}
         cameraActions={cameraActions}
         planes={PLANES}
         blocks={blocks}

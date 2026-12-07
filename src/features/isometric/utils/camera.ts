@@ -1,6 +1,6 @@
 import { clampToBounds, toBoundsCenter } from "../../../utils/bounds.js"
 import type { Bounds } from "../../../utils/bounds.js"
-import { clamp, lerp, lerpAngle, normalizeAngle } from "../../../utils/step.js"
+import { clamp, normalizeAngle, toAngleDelta } from "../../../utils/step.js"
 import type { IsoCamera } from "../types.js"
 
 const ZOOM_MIN = 0.5
@@ -26,27 +26,57 @@ const clampCamera = (camera: IsoCamera, gridBox: Bounds): IsoCamera => {
   }
 }
 
+/** How far one camera sits from another, field by field. The angle turns the short way */
+type IsoCameraOffset = IsoCamera
+
 /**
- * Find the camera a share of the way from one camera to another. The angle
- * turns the short way.
+ * Check whether two cameras are on the same point, at the same zoom and angle.
  *
  * @example
- * toCameraBetween(
+ * isSameCamera({ x: 0, y: 0, zoom: 1, angle: 0 }, { x: 0, y: 0, zoom: 1, angle: 0 })
+ * // => true
+ */
+const isSameCamera = (a: IsoCamera, b: IsoCamera): boolean =>
+  a.x === b.x && a.y === b.y && a.zoom === b.zoom && a.angle === b.angle
+
+/**
+ * Find how far a camera sits from another: the offset to add to `to` to reach
+ * `from`. The angle turns the short way.
+ *
+ * @example
+ * toCameraOffset(
+ *   { x: 2, y: 0, zoom: 1, angle: 10 },
+ *   { x: 0, y: 0, zoom: 1, angle: 350 }
+ * )
+ * // => { x: 2, y: 0, zoom: 0, angle: 20 }
+ */
+const toCameraOffset = (from: IsoCamera, to: IsoCamera): IsoCameraOffset => ({
+  x: from.x - to.x,
+  y: from.y - to.y,
+  zoom: from.zoom - to.zoom,
+  angle: toAngleDelta(to.angle, from.angle),
+})
+
+/**
+ * Move a camera by a share of an offset.
+ *
+ * @example
+ * toOffsetCamera(
  *   { x: 0, y: 0, zoom: 1, angle: 350 },
- *   { x: 2, y: 0, zoom: 2, angle: 10 },
+ *   { x: 2, y: 0, zoom: 0, angle: 20 },
  *   0.5
  * )
- * // => { x: 1, y: 0, zoom: 1.5, angle: 0 }
+ * // => { x: 1, y: 0, zoom: 1, angle: 0 }
  */
-const toCameraBetween = (
-  from: IsoCamera,
-  to: IsoCamera,
-  progress: number
+const toOffsetCamera = (
+  camera: IsoCamera,
+  offset: IsoCameraOffset,
+  share: number
 ): IsoCamera => ({
-  x: lerp(from.x, to.x, progress),
-  y: lerp(from.y, to.y, progress),
-  zoom: lerp(from.zoom, to.zoom, progress),
-  angle: lerpAngle(from.angle, to.angle, progress),
+  x: camera.x + offset.x * share,
+  y: camera.y + offset.y * share,
+  zoom: camera.zoom + offset.zoom * share,
+  angle: normalizeAngle(camera.angle + offset.angle * share),
 })
 
 /**
@@ -77,6 +107,9 @@ export {
   ZOOM_MAX,
   ZOOM_MIN,
   clampCamera,
-  toCameraBetween,
+  isSameCamera,
+  toCameraOffset,
   toHomeCamera,
+  toOffsetCamera,
 }
+export type { IsoCameraOffset }

@@ -1,6 +1,6 @@
 import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { fireEvent, render, screen } from "@testing-library/react"
 
 import { useDragGesture } from "./drag-gesture.js"
 import type { DragDelta } from "./drag-gesture.js"
@@ -9,13 +9,14 @@ import type { DragDelta } from "./drag-gesture.js"
 HTMLElement.prototype.setPointerCapture = () => undefined
 
 /** Render an element to drag on, and keep what the hook reports */
-const renderDragArea = () => {
+const renderDragArea = ({ button = 0 } = {}) => {
   const moves: DragDelta[] = []
   const ends: DragDelta[] = []
   const clicks: string[] = []
 
   const DragArea = () => {
     const [isDragging, ref] = useDragGesture({
+      button,
       onMove: delta => {
         moves.push(delta)
       },
@@ -30,6 +31,9 @@ const renderDragArea = () => {
         type="button"
         onClick={() => {
           clicks.push("click")
+        }}
+        onAuxClick={() => {
+          clicks.push("auxclick")
         }}>
         {isDragging ? "dragging" : "idle"}
       </button>
@@ -41,9 +45,9 @@ const renderDragArea = () => {
   return { area: screen.getByRole("button"), moves, ends, clicks }
 }
 
-const press = (element: Element, { x = 0, y = 0 } = {}) => {
+const press = (element: Element, { x = 0, y = 0, button = 0 } = {}) => {
   fireEvent.pointerDown(element, {
-    button: 0,
+    button,
     pointerId: 1,
     clientX: x,
     clientY: y,
@@ -58,10 +62,7 @@ const release = (element: Element, { x = 0, y = 0 } = {}) => {
   fireEvent.pointerUp(element, { pointerId: 1, clientX: x, clientY: y })
 }
 
-// node:test has no global afterEach for @testing-library to hook into
-afterEach(cleanup)
-
-void describe("hooks/drag-gesture :: useDragGesture :: valid", () => {
+void describe("src/hooks/drag-gesture/drag-gesture :: useDragGesture :: valid", () => {
   void test("given [a press that moves past threshold] should [report the distance while dragging]", () => {
     const { area, moves, ends } = renderDragArea()
 
@@ -96,6 +97,17 @@ void describe("hooks/drag-gesture :: useDragGesture :: valid", () => {
     move(area, { x: 20 })
     release(area, { x: 20 })
     fireEvent.click(area)
+
+    deepStrictEqual(clicks, [])
+  })
+
+  void test("given [a middle-button drag] should [swallow the auxclick its release fires]", () => {
+    const { area, clicks } = renderDragArea({ button: 1 })
+
+    press(area, { button: 1 })
+    move(area, { x: 20 })
+    release(area, { x: 20 })
+    fireEvent(area, new MouseEvent("auxclick", { bubbles: true, button: 1 }))
 
     deepStrictEqual(clicks, [])
   })

@@ -39,6 +39,8 @@ type IsoGridProps = {
   onBlockHover: (id: string | undefined) => void
   onCellClick: (cell: IsoCell) => void
   onBlockClick: (id: string) => void
+  /** A middle click on a block */
+  onBlockMiddleClick: (id: string) => void
 }
 
 /**
@@ -73,6 +75,7 @@ type IsoBlockProps = {
   onPointerEnter: () => void
   onPointerLeave: () => void
   onClick: () => void
+  onMiddleClick: () => void
 }
 
 /** A block: the sides that face the viewer, then its top */
@@ -84,6 +87,7 @@ const IsoBlock: FC<IsoBlockProps> = ({
   onPointerEnter,
   onPointerLeave,
   onClick,
+  onMiddleClick,
 }) => {
   const style: CssVariableStyle | undefined =
     color === undefined ? undefined : { "--asd14-iso-block-color": color }
@@ -94,7 +98,11 @@ const IsoBlock: FC<IsoBlockProps> = ({
       style={style}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
-      onClick={onClick}>
+      onClick={onClick}
+      onAuxClick={event => {
+        // `auxclick` fires for every button but the main one
+        if (event.button === 1) onMiddleClick()
+      }}>
       {findBlockFaces(cell, projection).map(face => (
         <polygon
           key={face.side}
@@ -124,6 +132,7 @@ const IsoGrid: FC<IsoGridProps> = ({
   onBlockHover,
   onCellClick,
   onBlockClick,
+  onBlockMiddleClick,
 }) => {
   const cells = useDeepMemo(() => findGridCells(blocks), [blocks])
   const lines = useDeepMemo(() => findGridLines(cells, blocks), [cells, blocks])
@@ -210,6 +219,9 @@ const IsoGrid: FC<IsoGridProps> = ({
             }}
             onClick={() => {
               onBlockClick(solid.id)
+            }}
+            onMiddleClick={() => {
+              onBlockMiddleClick(solid.id)
             }}
           />
         )

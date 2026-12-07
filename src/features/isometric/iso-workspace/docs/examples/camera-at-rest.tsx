@@ -1,4 +1,4 @@
-import { IsoWorkspace } from "@asd14/ui"
+import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
 import type { IsoBlock, IsoCamera, IsoPlane } from "@asd14/ui"
 import { useState } from "react"
 import type { FC } from "react"
@@ -20,7 +20,7 @@ const CameraAtRest: FC = () => {
     { id: "order", planeId: "domain", x: 2, y: 0 },
     { id: "invoice", planeId: "domain", x: 2, y: 1 },
   ])
-  const [camera, setCamera] = useState<IsoCamera>()
+  const [state, setState] = useState(() => toIsoWorkspaceState(blocks))
 
   return (
     <div className="stack-1">
@@ -34,13 +34,10 @@ const CameraAtRest: FC = () => {
         onBlockDelete={id => {
           setBlocks(blocks.filter(block => block.id !== id))
         }}
-        onStateChange={state => {
-          setCamera(state.camera)
-        }}
+        state={state}
+        onChange={setState}
       />
-      <p className="font-mono">
-        camera: {camera === undefined ? "-" : formatCamera(camera)}
-      </p>
+      <p className="font-mono">camera: {formatCamera(state.camera)}</p>
     </div>
   )
 }

@@ -51,9 +51,10 @@ The page assumes the pages before it: Isometric, IsoScene and useIsoCamera */}
 
 ## The workspace
 
-`IsoWorkspace` holds the camera, the mode, the selection and the settings. It
+`IsoWorkspace` shows the camera, the mode, the selection and the settings. It
 adds a status line under the scene, as nvim's, and a settings drawer. The app
-passes the planes, the blocks, `onCellClick` and `onBlockDelete`.
+passes the planes, the blocks, the state with `onChange`, `onCellClick` and
+`onBlockDelete`.
 
 For the blocks and the modes, see [IsoScene](/iso-scene). For the camera's
 gestures, see [useIsoCamera](/use-iso-camera). `IsoWorkspace` adds these keys:
@@ -69,7 +70,7 @@ gestures, see [useIsoCamera](/use-iso-camera). `IsoWorkspace` adds these keys:
 The keys run while the workspace's layer is active, see
 [Keyboard layers](#keyboard-layers).
 
-<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["planes", "blocks", "onCellClick", "onBlockDelete"]} />
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["planes", "blocks", "state", "onChange", "onCellClick", "onBlockDelete"]} />
 
 <Example aria-label="The workspace" code={workspaceCode}>
   <Workspace />
@@ -126,14 +127,15 @@ active layer's path: its name after its parents' names, eg.
 
 ## State
 
-The workspace takes its state as one object: the camera, the mode, the
-selection, the settings and the panels. The app holds the planes and the
-blocks.
+The app holds the workspace's state as one object: the camera, the mode, the
+selection, the settings and the panels. It builds the first state with
+`toIsoWorkspaceState`, and passes it in `state`, with `onChange`. The app holds
+the planes and the blocks too.
 
 ```ts
 /**
- * What a workspace holds, eg. to save a session and bring it back. The
- * camera is the camera at rest: the workspace reports it once each move
+ * What a workspace shows, eg. to save a session and bring it back. The app
+ * holds it. The camera is the committed one: a drag changes it once, when it
  * ends
  */
 type IsoWorkspaceState = {
@@ -153,16 +155,15 @@ type IsoWorkspaceState = {
 }
 ```
 
-The workspace calls `onStateChange` with each new state, after a key, a click,
-a setting or an `actionsRef` action.
+The workspace calls `onChange` with each new state, after a key, a click or a
+setting.
 
 ### The camera at rest
 
-A move of the camera calls `onStateChange` once, when the camera comes to rest:
-not on each frame of a drag or an ease. The example prints the camera
-`onStateChange` gets, under the workspace.
+A drag of the camera calls `onChange` once, when it ends: not on each frame of
+the drag. The example prints `state.camera`, under the workspace.
 
-<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["onStateChange"]} />
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["onChange"]} />
 
 <Example aria-label="The camera at rest" code={cameraAtRestCode}>
   <CameraAtRest />
@@ -170,21 +171,22 @@ not on each frame of a drag or an ease. The example prints the camera
 
 - During a drag, the status line follows each frame, and the printed camera
   does not change
-- When the drag ends, the camera snaps, then the printed camera changes, once
+- When the drag ends, the printed camera changes, once, and the scene eases onto
+  it
 
 ### A saved session
 
-Pass `defaultState` to let the workspace hold the state, eg. to restore a saved
-session. The example saves each new state in localStorage, and passes it back
-as `defaultState`. Turn the scene, switch to edit mode, then reload the page.
+`toIsoWorkspaceState` builds the first state from any part of it, eg. a saved
+session. The example saves each new state in localStorage, and builds the first
+state from it. Turn the scene, switch to edit mode, then reload the page.
 
-<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["defaultState", "onStateChange"]} />
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["state", "onChange"]} />
 
 <Example aria-label="A saved session" code={savedSessionCode}>
   <SavedSession />
 </Example>
 
-- `defaultState` takes any part of the state, at any depth, eg.
+- `toIsoWorkspaceState` takes any part of the state, at any depth, eg.
   `{ camera: { zoom: 2 }, panels: { isDebugOpen: true } }`. A field left out,
   or set to `undefined`, starts at its default: the home camera, normal mode,
   no selection, the default settings and every panel closed
@@ -195,23 +197,21 @@ as `defaultState`. Turn the scene, switch to edit mode, then reload the page.
 
 ### Controlled
 
-Pass any of the state's fields but the camera in `state`, eg.
-`{ selectedBlockId }`, with `onStateChange`, to hold them in the app. The
-workspace holds the rest. The example holds the selection: its buttons set it,
-and the button of the selected block takes the accent fill.
+The app reads any field of the state, and changes it with
+`reduceIsoWorkspace`, the reducer the workspace calls. The example's picker
+selects a block, and the line under the workspace prints the state.
 
-<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["state", "onStateChange"]} />
+<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["state", "onChange"]} />
 
 <Example aria-label="Controlled" code={controlledCode}>
   <Controlled />
 </Example>
 
-- The first render decides which fields are the app's
-- `onStateChange` gets the whole new state, whoever holds each field
-- The camera is never the app's: [useIsoCamera](/use-iso-camera) holds it,
-  inside the workspace
-  - Restore it with `defaultState`, see [A saved session](#state-a-saved-session)
-  - Move it with `actionsRef`, see [Actions](#actions)
+- `selectBlock` selects the block, and returns to normal mode
+  - A click on a block in the scene does the same. A middle click also centers
+    the camera on it
+- `onChange` gets the whole new state
+- To move the camera, see [Actions](#actions)
 
 ## Plane colors
 
@@ -235,25 +235,31 @@ workspace, the example prints `state.settings.planes`.
 
 ## Actions
 
-`actionsRef` lets code outside the workspace, eg. a chat's tool call, change
-its state.
+`reduceIsoWorkspace` lets code outside the workspace change its state, eg. a
+chat's tool call. The app calls it on the state it holds, as the workspace does:
+`setState(state => reduceIsoWorkspace(state, action))`.
 
-| Action               | Does                                                  |
-| :------------------- | :---------------------------------------------------- |
-| `selectBlock(id)`    | selects the block, and eases the camera onto its cell |
-| `centerOnCell(cell)` | eases the camera onto the center of a cell            |
-| `goHome()`           | eases the camera home                                 |
-| `zoomTo(zoom)`       | eases the zoom, to a value from 0.5 to 2              |
+| Action                             | Does                                                     |
+| :--------------------------------- | :------------------------------------------------------- |
+| `{ type: "selectBlock", blockId }` | selects the block, and returns to normal mode            |
+| `{ type: "camera", action }`       | changes the camera with `reduceIsoCamera`                |
 
-<TSTypeLinks source={META.source} name="IsoWorkspaceProps" members={["actionsRef"]} />
+| Camera action                                | Does                                           |
+| :------------------------------------------- | :--------------------------------------------- |
+| `{ type: "setCenter", x, y, blocks }`        | centers the camera on a point, inside the grid |
+| `{ type: "setZoom", zoom }`                  | sets the zoom, from 0.5 to 2                   |
+| `{ type: "setAngle", angle }`                | sets the angle                                 |
+| `{ type: "goHome", blocks, isSnapped }`      | moves the camera home                          |
+| `{ type: "zoomBy", steps, step }`            | zooms by steps, onto a multiple of the step    |
 
 <Example aria-label="Actions" code={actionsCode}>
   <Actions />
 </Example>
 
-- Each action changes the state, and `onStateChange` reports it
-  - The example prints the selection it reports
-- `selectBlock` also returns to normal mode, where a selection shows
+- The workspace eases the camera onto each new camera
+- `blocks` are the scene's: `selectBlock` finds the block in them, and the
+  camera stays inside their grid box
+- The example prints the selection
 
 ## Labels
 

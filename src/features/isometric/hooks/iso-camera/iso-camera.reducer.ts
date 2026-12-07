@@ -1,224 +1,115 @@
 import { definedWins, mergeDeepBy } from "@asd14/m"
 
-import type { Bounds } from "../../../../utils/bounds.js"
-import { toEasedProgress } from "../../../../utils/ease.js"
-import {
-  clamp,
-  findSnapTarget,
-  normalizeAngle,
-  toNearestStep,
-} from "../../../../utils/step.js"
-import type { IsoCamera } from "../../types.js"
+import { clamp, normalizeAngle, toNearestStep } from "../../../../utils/step.js"
+import { ISO_SCENE_SETTINGS } from "../../settings.js"
+import type { IsoCamera, IsoCell } from "../../types.js"
 import {
   ZOOM_MAX,
   ZOOM_MIN,
   clampCamera,
-  toCameraBetween,
   toHomeCamera,
 } from "../../utils/camera.js"
-import { toProjection } from "../../utils/project.js"
-
-/** A turn that ends this close to an angle step snaps to it, in degrees */
-const ANGLE_PULL = 5
-/** How long a snap eases, in milliseconds: onto a step, or across to a cell's center */
-const SNAP_EASE = 150
-const LONG_EASE = 250
-
-/** A move from one camera to another, over time */
-type IsoCameraEase = {
-  from: IsoCamera
-  to: IsoCamera
-  /** Milliseconds */
-  duration: number
-  /** The time of the ease's first frame. `undefined` until that frame */
-  startedAt: number | undefined
-}
-
-/** The camera, and the move it is in */
-type IsoCameraState = {
-  camera: IsoCamera
-  /** The ease the camera follows, frame by frame */
-  ease: IsoCameraEase | undefined
-  /** The camera when the drag started. A drag measures each move from it */
-  dragStart: IsoCamera | undefined
-}
+import { toGridBox } from "../../utils/grid.js"
 
 /**
- * Each way the camera moves: at once, during a drag or a wheel notch, or eased.
- * An action that clamps carries the grid box, which the reducer cannot see
+ * Each way an app, or a wheel notch, changes the camera. An action that keeps
+ * the camera inside the grid box carries the scene's blocks, which the reducer
+ * cannot see
  */
-type IsoCameraAction =
-  /** Stops an ease, and keeps the camera the drag measures from */
-  | { type: "startDrag" }
-  /** Turns from the drag's start. With `step`, onto the nearest multiple of it */
-  | { type: "turnBy"; degrees: number; step?: number }
-  /** Moves across the plane from the drag's start, by pixels of the screen */
-  | { type: "panBy"; dx: number; dy: number; gridBox: Bounds }
+type IsoCameraPublicAction =
+  /** Centers the camera on a point of the plane, inside the grid box */
+  | { type: "setCenter"; x: number; y: number; blocks: readonly IsoCell[] }
+  /** Sets the zoom, from 0.5 to 2 */
+  | { type: "setZoom"; zoom: number }
+  /** Sets the angle, in degrees */
+  | { type: "setAngle"; angle: number }
+  /**
+   * Moves the camera home: the center of the grid box, at zoom 1 and angle 0.
+   * With `isSnapped`, a center between two cells goes to the cell nearer the
+   * origin
+   */
+  | { type: "goHome"; blocks: readonly IsoCell[]; isSnapped: boolean }
   /** Zooms onto a multiple of `step`, `steps` of it from the nearest one */
   | { type: "zoomBy"; steps: number; step: number }
-  /**
-   * Ends a drag. Eases the angle onto a step within 5 degrees of it and, with
-   * `isSnapped`, the camera onto the center of its cell
-   */
-  | { type: "snap"; angleStep: number; isSnapped: boolean; gridBox: Bounds }
-  /** Eases the fields of `to`, from the camera as it is */
-  | {
-      type: "easeTo"
-      to: Partial<IsoCamera>
-      duration: number
-      gridBox: Bounds
-    }
-  /** One frame of an ease. The first frame starts it */
-  | { type: "tick"; now: number }
 
 /**
- * Build the state a camera starts with: home, then the fields of
- * `defaultCamera` laid over it, inside the grid box.
+ * Build the camera a scene starts with: home, then the fields of `camera` laid
+ * over it, inside the grid box.
  *
  * @example
- * toInitialCamera(toGridBox([]), { defaultCamera: { zoom: 2 } }).camera
+ * toIsoCamera([], { camera: { zoom: 2 } })
  * // => { x: 0, y: 0, zoom: 2, angle: 0 }
  */
-const toInitialCamera = (
-  gridBox: Bounds,
+const toIsoCamera = (
+  blocks: readonly IsoCell[],
   {
-    defaultCamera = {},
-    isSnapped = false,
-  }: { defaultCamera?: Partial<IsoCamera>; isSnapped?: boolean } = {}
-): IsoCameraState => ({
-  camera: clampCamera(
-    mergeDeepBy(
-      definedWins,
-      toHomeCamera(gridBox, { isSnapped }),
-      defaultCamera
-    ),
+    camera = {},
+    isSnapped = ISO_SCENE_SETTINGS.isCameraSnapped,
+  }: {
+    /** Any of the camera's fields, eg. from a saved session */
+    camera?: Partial<IsoCamera>
+    /**
+     * Whether home snaps to the center of a cell
+     *
+     * @default true
+     */
+    isSnapped?: boolean
+  } = {}
+): IsoCamera => {
+  const gridBox = toGridBox(blocks)
+
+  return clampCamera(
+    mergeDeepBy(definedWins, toHomeCamera(gridBox, { isSnapped }), camera),
     gridBox
-  ),
-  ease: undefined,
-  dragStart: undefined,
-})
-
-const isSameCamera = (a: IsoCamera, b: IsoCamera): boolean =>
-  a.x === b.x && a.y === b.y && a.zoom === b.zoom && a.angle === b.angle
-
-/** Start an ease to `to`, or none when the camera is there */
-const startEase = (
-  state: IsoCameraState,
-  to: IsoCamera,
-  duration: number
-): IsoCameraState => ({
-  ...state,
-  ease: isSameCamera(state.camera, to)
-    ? undefined
-    : { from: state.camera, to, duration, startedAt: undefined },
-})
+  )
+}
 
 /**
- * Apply one action to a camera, and return the new state. A move at once
- * stops the ease.
+ * Apply one action to a camera, and return the new camera. The scene eases
+ * from the camera it shows to the new one.
  *
  * @example
- * reduceCamera(state, { type: "zoomBy", steps: 1, step: 0.2 }).camera.zoom
+ * reduceIsoCamera(camera, { type: "zoomBy", steps: 1, step: 0.2 }).zoom
  * // => 1.2, from zoom 1
+ *
+ * @see {@link reduceIsoWorkspace} to change a workspace's camera, with `{ type: "camera", action }`
  */
-const reduceCamera = (
-  state: IsoCameraState,
-  action: IsoCameraAction
-): IsoCameraState => {
+const reduceIsoCamera = (
+  camera: IsoCamera,
+  action: IsoCameraPublicAction
+): IsoCamera => {
   switch (action.type) {
-    case "startDrag": {
-      return { ...state, ease: undefined, dragStart: state.camera }
+    case "setCenter": {
+      return clampCamera(
+        { ...camera, x: action.x, y: action.y },
+        toGridBox(action.blocks)
+      )
     }
-    case "turnBy": {
-      const start = state.dragStart ?? state.camera
-      const free = start.angle + action.degrees
-      const angle =
-        action.step === undefined ? free : toNearestStep(free, action.step)
-
+    case "setZoom": {
       return {
-        ...state,
-        ease: undefined,
-        camera: { ...state.camera, angle: normalizeAngle(angle) },
+        ...camera,
+        zoom: clamp(action.zoom, { min: ZOOM_MIN, max: ZOOM_MAX }),
       }
     }
-    case "panBy": {
-      const start = state.dragStart ?? state.camera
-      const { u, v } = toProjection(start).toPlaneDelta(action.dx, action.dy)
-
-      return {
-        ...state,
-        ease: undefined,
-        camera: clampCamera(
-          { ...state.camera, x: start.x - u, y: start.y - v },
-          action.gridBox
-        ),
-      }
+    case "setAngle": {
+      return { ...camera, angle: normalizeAngle(action.angle) }
+    }
+    case "goHome": {
+      return toHomeCamera(toGridBox(action.blocks), {
+        isSnapped: action.isSnapped,
+      })
     }
     case "zoomBy": {
       const zoom =
-        toNearestStep(state.camera.zoom, action.step) +
-        action.steps * action.step
+        toNearestStep(camera.zoom, action.step) + action.steps * action.step
 
       return {
-        ...state,
-        ease: undefined,
-        camera: {
-          ...state.camera,
-          zoom: clamp(zoom, { min: ZOOM_MIN, max: ZOOM_MAX }),
-        },
+        ...camera,
+        zoom: clamp(zoom, { min: ZOOM_MIN, max: ZOOM_MAX }),
       }
-    }
-    case "snap": {
-      const { camera } = state
-      const angle =
-        findSnapTarget(camera.angle, {
-          step: action.angleStep,
-          pull: ANGLE_PULL,
-        }) ?? camera.angle
-      const target = clampCamera(
-        {
-          ...camera,
-          angle,
-          x: action.isSnapped ? Math.round(camera.x) : camera.x,
-          y: action.isSnapped ? Math.round(camera.y) : camera.y,
-        },
-        action.gridBox
-      )
-      const isAcrossCells = target.x !== camera.x || target.y !== camera.y
-
-      return startEase(
-        { ...state, dragStart: undefined },
-        target,
-        isAcrossCells ? LONG_EASE : SNAP_EASE
-      )
-    }
-    case "easeTo": {
-      return startEase(
-        state,
-        clampCamera({ ...state.camera, ...action.to }, action.gridBox),
-        action.duration
-      )
-    }
-    case "tick": {
-      const { ease } = state
-      if (ease === undefined) return state
-
-      const startedAt = ease.startedAt ?? action.now
-      const progress = toEasedProgress(
-        { startedAt, duration: ease.duration },
-        action.now
-      )
-
-      return progress >= 1
-        ? { ...state, camera: ease.to, ease: undefined }
-        : {
-            ...state,
-            camera: toCameraBetween(ease.from, ease.to, progress),
-            ease: { ...ease, startedAt },
-          }
     }
   }
 }
 
-export { LONG_EASE, reduceCamera, toInitialCamera }
-export type { IsoCameraAction, IsoCameraEase, IsoCameraState }
+export { reduceIsoCamera, toIsoCamera }
+export type { IsoCameraPublicAction }

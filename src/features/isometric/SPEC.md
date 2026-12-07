@@ -37,11 +37,12 @@ and a settings drawer. The app owns the planes and the blocks as data.
 ## Contract
 
 ```tsx
-import { IsoWorkspace } from "@asd14/ui"
+import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
 import type { IsoBlock, IsoPlane } from "@asd14/ui"
 
 const PLANES: IsoPlane[] = [{ id: "domain", gridColor: "var(--asd14-dark3)" }]
 const [blocks, setBlocks] = useState<IsoBlock[]>([])
+const [state, setState] = useState(() => toIsoWorkspaceState(blocks))
 
 <IsoWorkspace
   planes={PLANES}
@@ -50,6 +51,8 @@ const [blocks, setBlocks] = useState<IsoBlock[]>([])
     setBlocks([...blocks, { id: crypto.randomUUID(), planeId, x, y }])
   }
   onBlockDelete={id => setBlocks(blocks.filter(block => block.id !== id))}
+  state={state}
+  onChange={setState}
 />
 ```
 
@@ -88,8 +91,9 @@ type IsoCamera = {
 }
 
 /**
- * What a workspace holds, eg. to save a session and bring it back. The camera
- * is the camera at rest: the workspace reports it once each move ends
+ * What a workspace shows, eg. to save a session and bring it back. The app
+ * holds it. The camera is the committed one: a drag changes it once, when it
+ * ends
  */
 type IsoWorkspaceState = {
   camera: IsoCamera
@@ -101,41 +105,33 @@ type IsoWorkspaceState = {
 }
 ```
 
-- The workspace takes its state as one object, the panels included
-  - One reducer, `reduceWorkspace` in `iso-workspace.reducer.ts`, makes every
-    change but the camera's: a key, a click, a setting, a panel or an app's
-    action
-  - `useIsoCamera` holds the camera. Its reducer, `reduceCamera` in
-    `iso-camera.reducer.ts`, makes each move: a gesture, a frame of an ease or
-    an app's action
-    - `onStateChange` gets the camera once per move, when the camera comes to
-      rest
-  - Pass any of the state's fields but the camera in `state`, eg.
-    `{ selectedBlockId }`, with `onStateChange`, to hold them in the app. The
-    workspace holds the rest
-    - The first render decides which fields are the app's
-    - The camera is never the app's: restore it with `defaultState`, and move it
-      with `actionsRef`
-  - Pass `defaultState` to let the workspace hold it, eg. to restore a saved
-    session
-    - Any part of it, at any depth, eg. `{ camera: { zoom: 2 } }`. The workspace
-      fills in the rest with `mergeDeepBy(definedWins, …)` from `@asd14/m`, so a
-      field set to `undefined` keeps its default, and a list replaces the
-      default one whole
-- `actionsRef` lets code outside the workspace change its state, eg. a chat's
-  tool call
-  - Each action changes the state, and `onStateChange` reports it
-
-  | Action               | Does                                                  |
-  | :------------------- | :---------------------------------------------------- |
-  | `selectBlock(id)`    | selects the block, and eases the camera onto its cell |
-  | `centerOnCell(cell)` | eases the camera onto the center of a cell            |
-  | `goHome()`           | eases the camera home                                 |
-  | `zoomTo(zoom)`       | eases the zoom                                        |
+- The app holds the workspace's state as one object, the panels included, and
+  passes it in `state`, with `onChange`
+  - `toIsoWorkspaceState(blocks, patch)` builds the first state from any part of
+    it, at any depth, eg. `{ camera: { zoom: 2 } }`, as a saved session. It
+    fills in the rest with `mergeDeepBy(definedWins, …)` from `@asd14/m`, so a
+    field set to `undefined` keeps its default, and a list replaces the default
+    one whole
+  - One reducer, `reduceIsoWorkspace` in `iso-workspace.reducer.ts`, makes every
+    change: a key, a click, a setting, a panel or an app's action. The workspace
+    calls it, then `onChange`. The app calls it on the state it holds, eg. a
+    chat's tool call: `setState(state => reduceIsoWorkspace(state, action))`
+    - `selectBlock` selects the block. To also center the camera, the app folds
+      a `selectBlock` and a camera `setCenter` into one state, as a middle click
+      does
+    - `{ type: "camera", action }` changes the camera with `reduceIsoCamera`
+  - `reduceIsoCamera` in `iso-camera.reducer.ts` changes the committed camera:
+    `setCenter`, `setZoom`, `setAngle`, `goHome` and `zoomBy`
+  - `useIsoCamera` keeps only the motion: a drag, or an ease, as a delta over
+    the committed camera. The scene shows the committed camera plus the motion
+    - The end of a drag calls `onChange` once, with the camera it ends on. A
+      wheel notch calls it at once
+    - A change of the committed camera eases the scene from the camera it shows
+      to the new one
 
 ```text
-IsoWorkspace                the state and its reducer, the hover, the keys of its `workspace` layer
-  useIsoCamera()            the camera and its reducer; the workspace passes the two halves it returns to IsoScene
+IsoWorkspace                calls the app's reducer on the app's state, the hover, the keys of its `workspace` layer
+  useIsoCamera()            the camera's motion and its reducer; the workspace passes the two halves it returns to IsoScene
   PortalContainerProvider   the drawer and every popup render inside the workspace
     IsoWorkspaceInner       its parts, inside the layer
       IsoScene              the SVG: the markers, and the gestures, which call the camera's moves; binds no keys, reports the hover
@@ -149,19 +145,24 @@ IsoWorkspace                the state and its reducer, the hover, the keys of it
 
 - The kit exports `IsoWorkspace`, and `IsoScene` with `useIsoCamera` for an app
   with a status line of its own
-  - `useIsoCamera` returns two halves: the camera, and whether it moves, then
-    the camera's moves. `IsoScene` takes both
+  - `useIsoCamera` takes the camera the app holds, and returns two halves: the
+    camera the scene shows, and whether it moves, then the gestures' moves.
+    `IsoScene` takes both
 
   ```tsx
-  const [camera, cameraActions] = useIsoCamera(blocks, { zoomStep: 0.5 })
+  const [camera, setCamera] = useState(() => toIsoCamera(blocks))
+  const [view, cameraActions] = useIsoCamera(blocks, {
+    camera,
+    onChange: setCamera,
+    zoomStep: 0.5,
+  })
 
   <IsoScene
-    camera={camera}
+    camera={view}
     cameraActions={cameraActions}
     planes={planes}
     blocks={blocks}
   />
-  <Button onClick={cameraActions.goHome}>Home</Button>
   ```
 
 - `IsoScene` takes each setting it reads as a prop, with the defaults of
@@ -222,13 +223,14 @@ empty plane         one block at (2, 0)
 - The app creates and deletes the blocks. The scene only calls `onCellClick` and
   `onBlockDelete`
 
-| Input                  | Normal mode          | Edit mode              |
-| :--------------------- | :------------------- | :--------------------- |
-| click on a block       | selects it           | calls `onBlockDelete`  |
-| click on an empty cell | clears the selection | calls `onCellClick`    |
-| `x` over a block       | nothing              | calls `onBlockDelete`  |
-| `e`                    | enters edit mode     | -                      |
-| `Esc`                  | clears the selection | returns to normal mode |
+| Input                   | Normal mode                              | Edit mode                |
+| :---------------------- | :--------------------------------------- | :----------------------- |
+| click on a block        | selects it                               | calls `onBlockDelete`    |
+| middle click on a block | selects it, and centers the camera on it | centers the camera on it |
+| click on an empty cell  | clears the selection                     | calls `onCellClick`      |
+| `x` over a block        | nothing                                  | calls `onBlockDelete`    |
+| `e`                     | enters edit mode                         | -                        |
+| `Esc`                   | clears the selection                     | returns to normal mode   |
 
 - A key that does nothing in the mode, or whose handler the app leaves out, is
   not bound, so the key bar does not list it, eg. `x` in normal mode, `e` in
@@ -312,8 +314,8 @@ popup of the palette.
 - A plane's colors in `planes` are its defaults. The settings change them in
   `state.settings.planes`, one entry per plane, eg.
   `{ id: "domain", gridColor: "var(--asd14-dark3)", isBlockColorSameAsGrid: true }`,
-  so one `onStateChange` carries every change and an app saves the colors with
-  the rest
+  so one `onChange` carries every change and an app saves the colors with the
+  rest
 
 ## Drawing
 
@@ -333,28 +335,26 @@ The scene projects each corner itself and draws SVG. It does not use CSS 3D or a
 
 ## Kit primitives it adds
 
-| Primitive             | Does                                                     |
-| :-------------------- | :------------------------------------------------------- |
-| `useControlledState`  | holds a value, or reads it from the parent               |
-| `useControlledFields` | holds an object, and reads each field the parent passes  |
-| `useAnimationFrame`   | calls a function on each frame, with the frame's time    |
-| `useDragGesture`      | a drag with one button, past a threshold                 |
-| `useWheelGesture`     | a run of wheel events, with a delta in pixels and an end |
-| `useElementSize`      | the size of an element                                   |
-| `useMergedRef`        | one ref for an element that several hooks need           |
-| `Switch`              | on or off, a 2-column block sliding along a line         |
-| `Slider`              | a number in a range, by a step                           |
-| `Drawer`              | a drawer that slides in from an edge                     |
-| `Tooltip`             | a short label over an element                            |
-| `Toolbar`             | a row of icon buttons with tooltips, `sm`, `md` or `lg`  |
-| `PowerlineSegment`    | a segment may act, as a button, and take a tooltip       |
-| `NumberInput`         | a number, with − and + buttons on the grid               |
-| `ColorSelect`         | the chosen color, and a popup of colors to choose from   |
-| `utils/step.ts`       | clamp, round to a step, snap, normalize an angle         |
-| `utils/palette.ts`    | the names of the palette's 28 colors                     |
-| `DescriptionList`     | terms with their details, inline or stacked              |
-| `utils/bounds.ts`     | the box around points, and keeping a point inside it     |
-| `CssVariableStyle`    | a `style` that sets CSS custom properties                |
+| Primitive           | Does                                                     |
+| :------------------ | :------------------------------------------------------- |
+| `useAnimationFrame` | calls a function on each frame, with the frame's time    |
+| `useDragGesture`    | a drag with one button, past a threshold                 |
+| `useWheelGesture`   | a run of wheel events, with a delta in pixels and an end |
+| `useElementSize`    | the size of an element                                   |
+| `useMergedRef`      | one ref for an element that several hooks need           |
+| `Switch`            | on or off, a 2-column block sliding along a line         |
+| `Slider`            | a number in a range, by a step                           |
+| `Drawer`            | a drawer that slides in from an edge                     |
+| `Tooltip`           | a short label over an element                            |
+| `Toolbar`           | a row of icon buttons with tooltips, `sm`, `md` or `lg`  |
+| `PowerlineSegment`  | a segment may act, as a button, and take a tooltip       |
+| `NumberInput`       | a number, with − and + buttons on the grid               |
+| `ColorSelect`       | the chosen color, and a popup of colors to choose from   |
+| `utils/step.ts`     | clamp, round to a step, snap, normalize an angle         |
+| `utils/palette.ts`  | the names of the palette's 28 colors                     |
+| `DescriptionList`   | terms with their details, inline or stacked              |
+| `utils/bounds.ts`   | the box around points, and keeping a point inside it     |
+| `CssVariableStyle`  | a `style` that sets CSS custom properties                |
 
 - The gesture and size hooks return a ref, so they attach whenever the element
   mounts
@@ -397,16 +397,16 @@ pages before it in this list:
 3. `useIsoCamera`, in `src/features/isometric/hooks/iso-camera/docs/`
    1. The camera: the two halves the hook returns, the grid box and home
    2. Gestures: the zoom step, the angle step and the snaps
-   3. Moves: the second half, and the order the gestures call the moves in
-   4. Props: the camera at first, the snap to cells and the two steps
+   3. Moves: `reduceIsoCamera`, and the order the gestures call the moves in
+   4. Props: the camera, its `onChange`, the snap to cells and the two steps
 4. `IsoWorkspace`, in `src/features/isometric/iso-workspace/docs/`
    1. The workspace: `IsoWorkspace`, with its keys, the status line, the panels
       and the settings
    2. Keyboard layers: `workspace`, `settings` and `keys`
-   3. State: the camera at rest, a saved session with `defaultState`, and one
-      field held with `state`
+   3. State: the camera at rest, a saved session with `toIsoWorkspaceState`, and
+      a change from the app with `reduceIsoWorkspace`
    4. Plane colors: a plane's own colors as defaults
-   5. Actions: `actionsRef`, from outside
+   5. Actions: `reduceIsoWorkspace`, from outside
    6. Labels: the strings, eg. in Dutch
 
 ## After the MVP

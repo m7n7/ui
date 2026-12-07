@@ -1,7 +1,7 @@
-import { IsoWorkspace } from "@asd14/ui"
+import { IsoWorkspace, toIsoWorkspaceState } from "@asd14/ui"
 import type { IsoBlock, IsoPlane, IsoWorkspaceState } from "@asd14/ui"
 import { useLocalState } from "@asd14/ui/hooks"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
@@ -28,6 +28,18 @@ const SavedSession: FC = () => {
     "docs-iso-workspace-saved-session",
     SESSION_PROPS
   )
+  const [state, setState] = useState(() => toIsoWorkspaceState(blocks, session))
+
+  // Without the panels: an open drawer or keys panel would take the focus
+  // when the page loads
+  const handleChange = useCallback(
+    (next: IsoWorkspaceState) => {
+      const { camera, mode, selectedBlockId, settings } = next
+      setState(next)
+      setSession({ camera, mode, selectedBlockId, settings })
+    },
+    [setSession]
+  )
 
   return (
     <IsoWorkspace
@@ -40,12 +52,8 @@ const SavedSession: FC = () => {
       onBlockDelete={id => {
         setBlocks(blocks.filter(block => block.id !== id))
       }}
-      defaultState={session}
-      // Without the panels: an open drawer or keys panel would take the focus
-      // when the page loads
-      onStateChange={({ camera, mode, selectedBlockId, settings }) => {
-        setSession({ camera, mode, selectedBlockId, settings })
-      }}
+      state={state}
+      onChange={handleChange}
     />
   )
 }

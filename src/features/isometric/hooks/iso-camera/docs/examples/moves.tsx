@@ -1,5 +1,12 @@
-import { Button, IsoScene, useIsoCamera } from "@asd14/ui"
-import type { IsoBlock, IsoPlane } from "@asd14/ui"
+import {
+  Button,
+  IsoScene,
+  reduceIsoCamera,
+  toIsoCamera,
+  useIsoCamera,
+} from "@asd14/ui"
+import type { IsoBlock, IsoCameraPublicAction, IsoPlane } from "@asd14/ui"
+import { useCallback, useState } from "react"
 import type { FC } from "react"
 
 const PLANES: IsoPlane[] = [
@@ -17,56 +24,54 @@ const BLOCKS: IsoBlock[] = [
 ]
 
 const Moves: FC = () => {
-  const [camera, cameraActions] = useIsoCamera(BLOCKS)
-  const { x, y, zoom, angle } = camera.camera
+  const [camera, setCamera] = useState(() => toIsoCamera(BLOCKS))
+  const [view, cameraActions] = useIsoCamera(BLOCKS, {
+    camera,
+    onChange: setCamera,
+  })
+  const { x, y, zoom, angle } = view.camera
+
+  const dispatch = useCallback((action: IsoCameraPublicAction) => {
+    setCamera(previous => reduceIsoCamera(previous, action)) // [!code highlight]
+  }, [])
+  const handleZoomIn = useCallback(() => {
+    dispatch({ type: "zoomBy", steps: 1, step: 0.2 })
+  }, [dispatch])
+  const handleZoomOut = useCallback(() => {
+    dispatch({ type: "zoomBy", steps: -1, step: 0.2 })
+  }, [dispatch])
+  const handleTurn = useCallback(() => {
+    dispatch({ type: "setAngle", angle: camera.angle + 90 })
+  }, [dispatch, camera.angle])
+  const handleOrigin = useCallback(() => {
+    dispatch({ type: "setCenter", x: 0, y: 0, blocks: BLOCKS })
+  }, [dispatch])
+  const handleHome = useCallback(() => {
+    dispatch({ type: "goHome", blocks: BLOCKS, isSnapped: true })
+  }, [dispatch])
 
   return (
     <div className="stack-1">
       <div className="flex flex-wrap gap-2">
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            cameraActions.zoomBy(1) // [!code highlight]
-          }}>
+        <Button variant="secondary" size="sm" onClick={handleZoomIn}>
           Zoom in
         </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            cameraActions.zoomBy(-1) // [!code highlight]
-          }}>
+        <Button variant="secondary" size="sm" onClick={handleZoomOut}>
           Zoom out
         </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            cameraActions.easeTo({ angle: angle + 90 }) // [!code highlight]
-          }}>
+        <Button variant="secondary" size="sm" onClick={handleTurn}>
           Turn 90°
         </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            cameraActions.easeTo({ x: 0, y: 0 }, { duration: 250 }) // [!code highlight]
-          }}>
+        <Button variant="secondary" size="sm" onClick={handleOrigin}>
           Origin
         </Button>
-        <Button
-          variant="secondary"
-          size="sm"
-          onClick={() => {
-            cameraActions.goHome() // [!code highlight]
-          }}>
+        <Button variant="secondary" size="sm" onClick={handleHome}>
           Home
         </Button>
       </div>
       <IsoScene
         aria-label="Moves"
-        camera={camera}
+        camera={view}
         cameraActions={cameraActions}
         planes={PLANES}
         blocks={BLOCKS}

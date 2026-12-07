@@ -123,13 +123,17 @@ const useDragGesture = ({
 
       if (hasStarted) {
         handleEnd(toDelta(event), event)
-        // The release fires a click right after, unless it lands elsewhere
-        element.addEventListener("click", swallowClick, {
+        // The release fires a click right after, unless it lands elsewhere:
+        // `click` for the main button, `auxclick` for the others
+        const clickType = button === 0 ? "click" : "auxclick"
+        element.addEventListener(clickType, swallowClick, {
           capture: true,
           once: true,
         })
         setTimeout(() => {
-          element.removeEventListener("click", swallowClick, { capture: true })
+          element.removeEventListener(clickType, swallowClick, {
+            capture: true,
+          })
         })
       }
 
