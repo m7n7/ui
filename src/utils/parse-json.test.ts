@@ -12,17 +12,7 @@ const isSettings = (value: unknown): value is Settings =>
 
 const DEFAULT_SETTINGS: Settings = { language: "en" }
 
-void describe("parseJson :: parse JSON text and check the value", () => {
-  void test("given [undefined] should [return the default value]", () => {
-    deepStrictEqual(
-      parseJson(undefined, {
-        isValid: isSettings,
-        defaultValue: DEFAULT_SETTINGS,
-      }),
-      DEFAULT_SETTINGS
-    )
-  })
-
+void describe("src/utils/parse-json :: parseJson :: valid", () => {
   void test("given [JSON that isValid accepts] should [return the parsed value]", () => {
     deepStrictEqual(
       parseJson(JSON.stringify({ language: "ro" }), {
@@ -33,6 +23,44 @@ void describe("parseJson :: parse JSON text and check the value", () => {
     )
   })
 
+  void test("given [a function default and a valid value] should [not call the function]", () => {
+    let callCount = 0
+
+    parseJson("16", {
+      isValid: (value): value is number => typeof value === "number",
+      defaultValue: () => {
+        callCount += 1
+        return 14
+      },
+    })
+
+    strictEqual(callCount, 0)
+  })
+})
+
+void describe("src/utils/parse-json :: parseJson :: edge", () => {
+  void test("given [undefined] should [return the default value]", () => {
+    deepStrictEqual(
+      parseJson(undefined, {
+        isValid: isSettings,
+        defaultValue: DEFAULT_SETTINGS,
+      }),
+      DEFAULT_SETTINGS
+    )
+  })
+
+  void test("given [a function default and no text] should [return the function's result]", () => {
+    strictEqual(
+      parseJson(undefined, {
+        isValid: (value): value is number => typeof value === "number",
+        defaultValue: () => 14,
+      }),
+      14
+    )
+  })
+})
+
+void describe("src/utils/parse-json :: parseJson :: invalid", () => {
   void test("given [a value that isValid rejects] should [return the default value]", () => {
     deepStrictEqual(
       parseJson(JSON.stringify({ language: 42 }), {
@@ -51,29 +79,5 @@ void describe("parseJson :: parse JSON text and check the value", () => {
       }),
       DEFAULT_SETTINGS
     )
-  })
-
-  void test("given [a function default and no text] should [return the function's result]", () => {
-    strictEqual(
-      parseJson(undefined, {
-        isValid: (value): value is number => typeof value === "number",
-        defaultValue: () => 14,
-      }),
-      14
-    )
-  })
-
-  void test("given [a function default and a valid value] should [not call the function]", () => {
-    let callCount = 0
-
-    parseJson("16", {
-      isValid: (value): value is number => typeof value === "number",
-      defaultValue: () => {
-        callCount += 1
-        return 14
-      },
-    })
-
-    strictEqual(callCount, 0)
   })
 })

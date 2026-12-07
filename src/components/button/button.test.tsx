@@ -1,15 +1,12 @@
 import { ok, strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { render, screen } from "@testing-library/react"
 import { createRef } from "react"
 
 import { Button } from "./button.js"
+import type { ButtonSize } from "./button.js"
 
-void describe("ui/button :: Button :: valid", () => {
-  // node:test does not define a global afterEach, so Testing Library cannot
-  // clean up after each test on its own
-  afterEach(cleanup)
-
+void describe("src/components/button/button :: Button :: valid", () => {
   void test("given [a label] should [render a button of type button]", () => {
     render(<Button>Save</Button>)
 
@@ -33,21 +30,28 @@ void describe("ui/button :: Button :: valid", () => {
     ok(classList.contains("size-sm"))
   })
 
-  void test("given [size inline] should [add its class]", () => {
-    render(
-      <Button variant="ghost" size="inline">
-        Copy
-      </Button>
-    )
+  void test("given [each size] should [add its class]", () => {
+    const sizes: ButtonSize[] = ["sm", "md", "lg", "icon", "inline"]
 
-    ok(
-      screen
-        .getByRole("button", { name: "Copy" })
-        .classList.contains("size-inline")
-    )
+    for (const size of sizes) {
+      const { unmount } = render(
+        <Button variant="ghost" size={size}>
+          Copy
+        </Button>
+      )
+
+      ok(
+        screen
+          .getByRole("button", { name: "Copy" })
+          .classList.contains(`size-${size}`),
+        size
+      )
+      unmount()
+    }
   })
 
-  void test("given [size inline and a raised variant] should [fail the type check]", () => {
+  // typecheck:tests checks this test, through its @ts-expect-error
+  void test("given [size inline] should [accept only ghost and link]", () => {
     render(
       <>
         <Button variant="link" size="inline">
@@ -58,12 +62,6 @@ void describe("ui/button :: Button :: valid", () => {
           Copy
         </Button>
       </>
-    )
-
-    ok(
-      screen
-        .getByRole("button", { name: "Docs" })
-        .classList.contains("variant-link")
     )
   })
 
@@ -76,9 +74,7 @@ void describe("ui/button :: Button :: valid", () => {
   })
 })
 
-void describe("ui/button :: Button :: edge", () => {
-  afterEach(cleanup)
-
+void describe("src/components/button/button :: Button :: edge", () => {
   void test("given [a type] should [keep it]", () => {
     render(<Button type="submit">Send</Button>)
 

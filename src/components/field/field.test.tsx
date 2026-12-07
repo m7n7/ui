@@ -1,27 +1,13 @@
 import { strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { render, screen } from "@testing-library/react"
 
-import { FieldGroup } from "./field-group.js"
 import { Field } from "./field.js"
+import { FieldGroup } from "../field-group/field-group.js"
 import { TextInput } from "../text-input/text-input.js"
 
-void describe("ui/field :: Field :: valid", () => {
-  // node:test does not define a global afterEach, so Testing Library cannot
-  // clean up after each test on its own
-  afterEach(cleanup)
-
-  void test("given [a label] should [name its TextInput]", () => {
-    render(
-      <Field label="Email">
-        <TextInput name="email" />
-      </Field>
-    )
-
-    strictEqual(screen.getByRole("textbox", { name: "Email" }).tagName, "INPUT")
-  })
-
-  void test("given [a description] should [describe its TextInput]", () => {
+void describe("src/components/field/field :: Field :: valid", () => {
+  void test("given [a label and a description] should [name its TextInput, and describe it]", () => {
     render(
       <Field label="Email" description="The one you signed up with">
         <TextInput name="email" />
@@ -36,37 +22,7 @@ void describe("ui/field :: Field :: valid", () => {
     )
   })
 
-  void test("given [an error] should [mark its TextInput invalid and describe it with the error]", () => {
-    render(
-      <Field label="Email" error="Type an email">
-        <TextInput name="email" />
-      </Field>
-    )
-
-    const input = screen.getByRole("textbox", { name: "Email" })
-
-    strictEqual(input.getAttribute("aria-invalid"), "true")
-    strictEqual(
-      input.getAttribute("aria-describedby"),
-      screen.getByText("Type an email").id
-    )
-  })
-})
-
-void describe("ui/field :: Field :: edge", () => {
-  afterEach(cleanup)
-
-  void test("given [a description and no error] should [show the description]", () => {
-    render(
-      <Field label="Password" description="At least 6 characters">
-        <TextInput name="password" />
-      </Field>
-    )
-
-    strictEqual(screen.queryByText("At least 6 characters") !== null, true)
-  })
-
-  void test("given [a description and an error] should [show the error in place of the description]", () => {
+  void test("given [a description and an error] should [show the error in place of the description, mark its TextInput invalid and describe it with the error]", () => {
     render(
       <Field
         label="Password"
@@ -76,15 +32,18 @@ void describe("ui/field :: Field :: edge", () => {
       </Field>
     )
 
+    const input = screen.getByRole("textbox", { name: "Password" })
+
     strictEqual(screen.queryByText("At least 6 characters"), null)
+    strictEqual(input.getAttribute("aria-invalid"), "true")
     strictEqual(
-      screen
-        .getByRole("textbox", { name: "Password" })
-        .getAttribute("aria-describedby"),
+      input.getAttribute("aria-describedby"),
       screen.getByText("Type at least 6 characters").id
     )
   })
+})
 
+void describe("src/components/field/field :: Field :: edge", () => {
   void test("given [no orientation] should [put the label above its TextInput]", () => {
     render(
       <Field label="Email">

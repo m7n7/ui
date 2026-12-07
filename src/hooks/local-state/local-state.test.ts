@@ -1,6 +1,6 @@
 import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, beforeEach, describe, test } from "node:test"
-import { act, cleanup, renderHook } from "@testing-library/react"
+import { beforeEach, describe, test } from "node:test"
+import { act, renderHook } from "@testing-library/react"
 
 import { useLocalState } from "./local-state.js"
 
@@ -22,21 +22,11 @@ const SETTINGS_PROPS = {
 const renderSettings = () =>
   renderHook(() => useLocalState(KEY, SETTINGS_PROPS))
 
-void describe("useLocalState :: useState kept in localStorage", () => {
-  beforeEach(() => {
-    localStorage.clear()
-  })
+beforeEach(() => {
+  localStorage.clear()
+})
 
-  // node:test has no global afterEach for @testing-library to hook into
-  afterEach(cleanup)
-
-  void test("given [nothing stored] should [return the default value and write nothing]", () => {
-    const { result } = renderSettings()
-
-    deepStrictEqual(result.current[0], { language: "en" })
-    strictEqual(localStorage.getItem(KEY), null)
-  })
-
+void describe("src/hooks/local-state/local-state :: useLocalState :: valid", () => {
   void test("given [a valid value in storage] should [return it]", () => {
     localStorage.setItem(KEY, JSON.stringify({ language: "ro" }))
 
@@ -54,18 +44,6 @@ void describe("useLocalState :: useState kept in localStorage", () => {
 
     deepStrictEqual(result.current[0], { language: "nl" })
     strictEqual(localStorage.getItem(KEY), JSON.stringify({ language: "nl" }))
-  })
-
-  void test("given [undefined set] should [drop the key and return the default value]", () => {
-    localStorage.setItem(KEY, JSON.stringify({ language: "ro" }))
-    const { result } = renderSettings()
-
-    act(() => {
-      result.current[1](undefined)
-    })
-
-    deepStrictEqual(result.current[0], { language: "en" })
-    strictEqual(localStorage.getItem(KEY), null)
   })
 
   void test("given [two hooks with one key] should [share the value]", () => {
@@ -88,6 +66,43 @@ void describe("useLocalState :: useState kept in localStorage", () => {
     })
 
     deepStrictEqual(result.current[0], { language: "de" })
+  })
+
+  void test("given [a re-render with new, equal props and no new write] should [return the same value object]", () => {
+    localStorage.setItem(KEY, JSON.stringify({ language: "ro" }))
+    // Inline props: a new object on each render, as an app passes them
+    const { result, rerender } = renderHook(() =>
+      useLocalState(KEY, {
+        isValid: isSettings,
+        defaultValue: { language: "en" },
+      })
+    )
+    const firstValue = result.current[0]
+
+    rerender()
+
+    strictEqual(result.current[0], firstValue)
+  })
+})
+
+void describe("src/hooks/local-state/local-state :: useLocalState :: edge", () => {
+  void test("given [nothing stored] should [return the default value and write nothing]", () => {
+    const { result } = renderSettings()
+
+    deepStrictEqual(result.current[0], { language: "en" })
+    strictEqual(localStorage.getItem(KEY), null)
+  })
+
+  void test("given [undefined set] should [drop the key and return the default value]", () => {
+    localStorage.setItem(KEY, JSON.stringify({ language: "ro" }))
+    const { result } = renderSettings()
+
+    act(() => {
+      result.current[1](undefined)
+    })
+
+    deepStrictEqual(result.current[0], { language: "en" })
+    strictEqual(localStorage.getItem(KEY), null)
   })
 
   void test("given [another tab clearing localStorage] should [return the default value]", () => {
@@ -115,15 +130,5 @@ void describe("useLocalState :: useState kept in localStorage", () => {
     rerender({ key: "second" })
 
     deepStrictEqual(result.current[0], { language: "nl" })
-  })
-
-  void test("given [a re-render with no new write] should [return the same value object]", () => {
-    localStorage.setItem(KEY, JSON.stringify({ language: "ro" }))
-    const { result, rerender } = renderSettings()
-    const firstValue = result.current[0]
-
-    rerender()
-
-    strictEqual(result.current[0], firstValue)
   })
 })

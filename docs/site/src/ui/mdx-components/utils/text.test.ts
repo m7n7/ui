@@ -5,7 +5,7 @@ import { createElement } from "react"
 
 import { splitFirstLine, toSlug, toText } from "./text.ts"
 
-void describe("docs/site/ui/mdx-components/utils/text :: toText :: valid", () => {
+void describe("docs/site/src/ui/mdx-components/utils/text :: toText :: valid", () => {
   void test("given [a string] should [return it]", () => {
     strictEqual(toText("Lists"), "Lists")
   })
@@ -18,13 +18,13 @@ void describe("docs/site/ui/mdx-components/utils/text :: toText :: valid", () =>
   })
 })
 
-void describe("docs/site/ui/mdx-components/utils/text :: toText :: edge", () => {
+void describe("docs/site/src/ui/mdx-components/utils/text :: toText :: edge", () => {
   void test("given [no node] should [return an empty string]", () => {
     strictEqual(toText(undefined), "")
   })
 })
 
-void describe("docs/site/ui/mdx-components/utils/text :: toSlug :: valid", () => {
+void describe("docs/site/src/ui/mdx-components/utils/text :: toSlug :: valid", () => {
   void test("given [words] should [lowercase them, a hyphen for each space]", () => {
     strictEqual(toSlug("ASCII drawings"), "ascii-drawings")
   })
@@ -34,13 +34,13 @@ void describe("docs/site/ui/mdx-components/utils/text :: toSlug :: valid", () =>
   })
 })
 
-void describe("docs/site/ui/mdx-components/utils/text :: toSlug :: edge", () => {
+void describe("docs/site/src/ui/mdx-components/utils/text :: toSlug :: edge", () => {
   void test("given [a hyphen and an underscore] should [keep them]", () => {
     strictEqual(toSlug("tri-state_switch"), "tri-state_switch")
   })
 })
 
-void describe("docs/site/ui/mdx-components/utils/text :: splitFirstLine :: valid", () => {
+void describe("docs/site/src/ui/mdx-components/utils/text :: splitFirstLine :: valid", () => {
   void test("given [two lines in one string] should [split it at the newline]", () => {
     deepStrictEqual(splitFirstLine(["WCAG 2.2\n4.5:1 for text"]), [
       ["WCAG 2.2"],
@@ -58,7 +58,7 @@ void describe("docs/site/ui/mdx-components/utils/text :: splitFirstLine :: valid
   })
 })
 
-void describe("docs/site/ui/mdx-components/utils/text :: splitFirstLine :: edge", () => {
+void describe("docs/site/src/ui/mdx-components/utils/text :: splitFirstLine :: edge", () => {
   void test("given [no newline] should [return every node as the first line]", () => {
     deepStrictEqual(splitFirstLine(["WCAG 2.2"]), [["WCAG 2.2"], []])
   })

@@ -12,7 +12,7 @@ import {
   toNearestStep,
 } from "./step.js"
 
-void describe("utils/step :: clamp :: valid", () => {
+void describe("src/utils/step :: clamp :: valid", () => {
   void test("given [a value above the range] should [return the max]", () => {
     strictEqual(clamp(2.4, { min: 0.5, max: 2 }), 2)
   })
@@ -26,19 +26,19 @@ void describe("utils/step :: clamp :: valid", () => {
   })
 })
 
-void describe("utils/step :: toNearestStep :: valid", () => {
+void describe("src/utils/step :: toNearestStep :: valid", () => {
   void test("given [a value near a step] should [return the step]", () => {
     strictEqual(toNearestStep(43, 15), 45)
   })
 })
 
-void describe("utils/step :: toNearestStep :: edge", () => {
+void describe("src/utils/step :: toNearestStep :: edge", () => {
   void test("given [a decimal step] should [not drift]", () => {
     strictEqual(toNearestStep(0.29, 0.1), 0.3)
   })
 })
 
-void describe("utils/step :: isOnStep :: valid", () => {
+void describe("src/utils/step :: isOnStep :: valid", () => {
   void test("given [a multiple of the step] should [return true]", () => {
     strictEqual(isOnStep(90, 45), true)
   })
@@ -48,7 +48,7 @@ void describe("utils/step :: isOnStep :: valid", () => {
   })
 })
 
-void describe("utils/step :: findSnapTarget :: valid", () => {
+void describe("src/utils/step :: findSnapTarget :: valid", () => {
   void test("given [a value within the pull] should [return the step]", () => {
     strictEqual(findSnapTarget(43, { step: 45, pull: 5 }), 45)
   })
@@ -58,13 +58,13 @@ void describe("utils/step :: findSnapTarget :: valid", () => {
   })
 })
 
-void describe("utils/step :: findSnapTarget :: edge", () => {
+void describe("src/utils/step :: findSnapTarget :: edge", () => {
   void test("given [a value on the step] should [return undefined]", () => {
     strictEqual(findSnapTarget(45, { step: 45, pull: 5 }), undefined)
   })
 })
 
-void describe("utils/step :: normalizeAngle :: valid", () => {
+void describe("src/utils/step :: normalizeAngle :: valid", () => {
   void test("given [a negative angle] should [return it within 0 to 360]", () => {
     strictEqual(normalizeAngle(-45), 315)
   })
@@ -74,7 +74,7 @@ void describe("utils/step :: normalizeAngle :: valid", () => {
   })
 })
 
-void describe("utils/step :: toAngleDelta :: valid", () => {
+void describe("src/utils/step :: toAngleDelta :: valid", () => {
   void test("given [two angles across 0] should [return the short turn]", () => {
     strictEqual(toAngleDelta(350, 10), 20)
   })
@@ -84,13 +84,13 @@ void describe("utils/step :: toAngleDelta :: valid", () => {
   })
 })
 
-void describe("utils/step :: lerp :: valid", () => {
+void describe("src/utils/step :: lerp :: valid", () => {
   void test("given [a quarter of the way] should [return the value there]", () => {
     strictEqual(lerp(1, 2, 0.25), 1.25)
   })
 })
 
-void describe("utils/step :: lerpAngle :: valid", () => {
+void describe("src/utils/step :: lerpAngle :: valid", () => {
   void test("given [half of a turn across 0] should [turn the short way]", () => {
     strictEqual(lerpAngle(350, 10, 0.5), 0)
   })

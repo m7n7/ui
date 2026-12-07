@@ -17,19 +17,19 @@ const addElement = (values: Record<string, string>): HTMLElement => {
   return element
 }
 
-void describe("hooks/css-variables :: useCSSVariables", () => {
-  beforeEach(() => {
-    const style = document.createElement("style")
-    style.textContent = ".a { --ui-fill: red; --ui-line: blue; --app-gap: 1px }"
-    document.head.append(style)
-  })
+beforeEach(() => {
+  const style = document.createElement("style")
+  style.textContent = ".a { --ui-fill: red; --ui-line: blue; --app-gap: 1px }"
+  document.head.append(style)
+})
 
-  afterEach(() => {
-    cleanup()
-    document.head.replaceChildren()
-    document.body.replaceChildren()
-  })
+afterEach(() => {
+  cleanup()
+  document.head.replaceChildren()
+  document.body.replaceChildren()
+})
 
+void describe("src/hooks/css-variables/css-variables :: useCSSVariables :: valid", () => {
   void test("given [an element] should [read each prefixed property it has a value for]", () => {
     const element = addElement({ "--ui-fill": "red", "--app-gap": "1px" })
     const { result } = renderHook(() =>
@@ -52,7 +52,9 @@ void describe("hooks/css-variables :: useCSSVariables", () => {
 
     deepStrictEqual(result.current, { "--ui-fill": "black" })
   })
+})
 
+void describe("src/hooks/css-variables/css-variables :: useCSSVariables :: edge", () => {
   void test("given [no element] should [return no values]", () => {
     const { result } = renderHook(() =>
       useCSSVariables(null, { prefix: "--ui-" })

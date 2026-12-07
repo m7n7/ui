@@ -13,7 +13,7 @@ const EDIT: Shortcut = { label: "Edit mode", run }
 const CLOSE: Shortcut = { label: "Close", run }
 const SETTINGS: Shortcut = { label: "Settings", run }
 
-void describe("features/keyboard/utils/shortcuts :: toShortcutEntries :: valid", () => {
+void describe("src/features/keyboard/utils/shortcuts :: toShortcutEntries :: valid", () => {
   void test("given [a shortcut with two keys] should [list its keys and its layer]", () => {
     deepStrictEqual(
       toShortcutEntries({ "?,F1": SETTINGS }, { layer: "base" }),
@@ -22,7 +22,7 @@ void describe("features/keyboard/utils/shortcuts :: toShortcutEntries :: valid",
   })
 })
 
-void describe("features/keyboard/utils/shortcuts :: findDuplicateKey :: valid", () => {
+void describe("src/features/keyboard/utils/shortcuts :: findDuplicateKey :: valid", () => {
   void test("given [different keys] should [find none]", () => {
     strictEqual(findDuplicateKey([{ e: EDIT }, { Escape: CLOSE }]), undefined)
   })
@@ -35,7 +35,7 @@ void describe("features/keyboard/utils/shortcuts :: findDuplicateKey :: valid", 
   })
 })
 
-void describe("features/keyboard/utils/shortcuts :: findDuplicateKey :: edge", () => {
+void describe("src/features/keyboard/utils/shortcuts :: findDuplicateKey :: edge", () => {
   void test("given [one key twice in one shortcut] should [return it]", () => {
     deepStrictEqual(findDuplicateKey([{ "e,e": EDIT }]), {
       key: "e",
@@ -44,7 +44,7 @@ void describe("features/keyboard/utils/shortcuts :: findDuplicateKey :: edge", (
   })
 })
 
-void describe("features/keyboard/utils/shortcuts :: toActiveEntries :: valid", () => {
+void describe("src/features/keyboard/utils/shortcuts :: toActiveEntries :: valid", () => {
   void test("given [active and base entries] should [list the active ones first]", () => {
     const active = toShortcutEntries({ Escape: CLOSE }, { layer: "settings" })
     const base = toShortcutEntries({ "?": SETTINGS }, { layer: "base" })
@@ -53,7 +53,7 @@ void describe("features/keyboard/utils/shortcuts :: toActiveEntries :: valid", (
   })
 })
 
-void describe("features/keyboard/utils/shortcuts :: toActiveEntries :: edge", () => {
+void describe("src/features/keyboard/utils/shortcuts :: toActiveEntries :: edge", () => {
   void test("given [a base key the active layer uses] should [drop that key from base's entry]", () => {
     const active = toShortcutEntries({ "?": CLOSE }, { layer: "settings" })
     const base = toShortcutEntries({ "?,F1": SETTINGS }, { layer: "base" })

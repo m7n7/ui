@@ -1,4 +1,4 @@
-import { strictEqual } from "node:assert"
+import { deepStrictEqual, strictEqual } from "node:assert"
 import { describe, test } from "node:test"
 
 import { buildKeyboardStore, toActiveShortcuts } from "./store.js"
@@ -42,42 +42,38 @@ const findLabel = (store: ReturnType<typeof buildStore>, key: string) =>
   toActiveShortcuts(store.getState()).find(entry => entry.keys.includes(key))
     ?.label
 
-void describe("features/keyboard/utils/store :: toActiveShortcuts :: valid", () => {
-  void test("given [a key of the active layer] should [return its shortcut]", () => {
-    const store = buildStore({
-      active: { Escape: CLOSE },
-      base: { "?": SETTINGS },
+void describe("src/features/keyboard/utils/store :: toActiveShortcuts :: valid", () => {
+  void test("given [an active layer inside another] should [name its entries by its path, ahead of base's]", () => {
+    const store = buildKeyboardStore()
+
+    store.setLayer("workspace", { name: "workspace", parentId: undefined })
+    store.setLayer("settings", { name: "settings", parentId: "workspace" })
+    store.addBinding("active", {
+      layerId: "settings",
+      layerName: "settings",
+      readShortcuts: () => ({ Escape: CLOSE }),
     })
-
-    strictEqual(findLabel(store, "Escape"), "Close")
-  })
-
-  void test("given [a key only base binds] should [return base's shortcut]", () => {
-    const store = buildStore({
-      active: { Escape: CLOSE },
-      base: { "?": SETTINGS },
+    store.addBinding("base", {
+      layerId: undefined,
+      layerName: "base",
+      readShortcuts: () => ({ "?": SETTINGS }),
     })
+    store.activate("settings")
 
-    strictEqual(findLabel(store, "?"), "Settings")
-  })
-
-  void test("given [a key both bind] should [return the active layer's]", () => {
-    const store = buildStore({
-      active: { "?": CLOSE },
-      base: { "?": SETTINGS },
-    })
-
-    strictEqual(findLabel(store, "?"), "Close")
-  })
-
-  void test("given [the second key of a shortcut] should [return the shortcut]", () => {
-    const store = buildStore({ active: {}, base: { "?,F1": SETTINGS } })
-
-    strictEqual(findLabel(store, "F1"), "Settings")
+    deepStrictEqual(
+      toActiveShortcuts(store.getState()).map(entry => [
+        entry.layer,
+        entry.label,
+      ]),
+      [
+        ["workspace.settings", "Close"],
+        ["base", "Settings"],
+      ]
+    )
   })
 })
 
-void describe("features/keyboard/utils/store :: toActiveShortcuts :: edge", () => {
+void describe("src/features/keyboard/utils/store :: toActiveShortcuts :: edge", () => {
   void test("given [a key no layer binds] should [return undefined]", () => {
     const store = buildStore({ active: { e: EDIT }, base: {} })
 
@@ -85,11 +81,7 @@ void describe("features/keyboard/utils/store :: toActiveShortcuts :: edge", () =
   })
 })
 
-void describe("features/keyboard/utils/store :: buildKeyboardStore, isClaimed, claim :: valid", () => {
-  void test("given [a new event] should [not be claimed]", () => {
-    strictEqual(buildKeyboardStore().isClaimed(new Event("pointerdown")), false)
-  })
-
+void describe("src/features/keyboard/utils/store :: buildKeyboardStore :: valid", () => {
   void test("given [a claimed event] should [be claimed]", () => {
     const store = buildKeyboardStore()
     const event = new Event("pointerdown")

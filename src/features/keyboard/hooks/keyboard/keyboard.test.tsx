@@ -1,6 +1,6 @@
 import { strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { fireEvent, render, screen } from "@testing-library/react"
 
 import { useKeyboard } from "./keyboard.js"
 import { KeyboardLayer } from "../../layer/layer.js"
@@ -17,10 +17,7 @@ const Probe = () => {
   )
 }
 
-// node:test has no global afterEach for @testing-library to hook into
-afterEach(cleanup)
-
-void describe("features/keyboard/hooks/keyboard :: useKeyboard :: valid", () => {
+void describe("src/features/keyboard/hooks/keyboard/keyboard :: useKeyboard :: valid", () => {
   void test("given [no layer around it] should [read base, which is always active]", () => {
     render(
       <KeyboardProvider>

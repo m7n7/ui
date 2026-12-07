@@ -30,7 +30,7 @@ const SOURCE = [
   "const Button: FC<ButtonProps> = () => null",
 ].join("\n")
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentSummary :: valid", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentSummary :: valid", () => {
   void test("given [a comment above the const] should [return its text up to the first blank line, on one line]", () => {
     strictEqual(
       findCommentSummary(findCommentLines(SOURCE, "Button")),
@@ -39,7 +39,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentSummary :: valid", () =
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentSummary :: edge", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentSummary :: edge", () => {
   void test("given [a .ts source with a generic arrow, which JSX cannot read] should [return its summary]", () => {
     strictEqual(
       findCommentSummary(
@@ -62,7 +62,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentSummary :: edge", () =>
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentDescription :: valid", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentDescription :: valid", () => {
   void test("given [a paragraph and a list after the summary] should [give each block, its wrapped lines on one line, up to the first tag]", () => {
     const source = [
       "/**",
@@ -98,7 +98,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentDescription :: valid", 
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentDescription :: edge", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentDescription :: edge", () => {
   void test("given [a summary, then tags] should [give none]", () => {
     deepStrictEqual(
       findCommentDescription(findCommentLines(SOURCE, "Button")),
@@ -119,7 +119,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentDescription :: edge", (
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentExamples :: valid", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentExamples :: valid", () => {
   void test("given [an @example at the end] should [give its code]", () => {
     deepStrictEqual(findCommentExamples(findCommentLines(SOURCE, "Button")), [
       '<Button size="sm" />',
@@ -150,7 +150,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentExamples :: valid", () 
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentExamples :: edge", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentExamples :: edge", () => {
   void test("given [a JSDoc with no @example] should [give none]", () => {
     deepStrictEqual(
       findCommentExamples(findCommentLines(SOURCE, "ButtonProps")),
@@ -174,7 +174,7 @@ const TAGS_SOURCE = [
   "const useThing = () => {}",
 ].join("\n")
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentSees :: valid", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentSees :: valid", () => {
   void test("given [@see tags, one wrapped] should [give each name and reason, on one line, without the end period]", () => {
     deepStrictEqual(
       findCommentSees(findCommentLines(TAGS_SOURCE, "useThing")),
@@ -188,7 +188,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentSees :: valid", () => {
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentThrows :: valid", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentThrows :: valid", () => {
   void test("given [@throws tags, one wrapped] should [give each type and reason, on one line, without the end period]", () => {
     deepStrictEqual(
       findCommentThrows(findCommentLines(TAGS_SOURCE, "useThing")),
@@ -204,7 +204,7 @@ void describe("docs/site/utils/jsdoc-parse :: findCommentThrows :: valid", () =>
   })
 })
 
-void describe("docs/site/utils/jsdoc-parse :: findCommentThrows :: edge", () => {
+void describe("docs/site/src/utils/jsdoc-parse :: findCommentThrows :: edge", () => {
   void test("given [a JSDoc with no @throws] should [give none]", () => {
     deepStrictEqual(findCommentThrows(findCommentLines(SOURCE, "Button")), [])
   })

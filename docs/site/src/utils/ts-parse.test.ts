@@ -60,7 +60,7 @@ const getMember = (typeName: string, memberName: string) => {
   return member
 }
 
-void describe("docs/site/utils/ts-parse :: getContract :: valid", () => {
+void describe("docs/site/src/utils/ts-parse :: getContract :: valid", () => {
   void test("given [a member of a function type] should [list its named parameters]", () => {
     deepStrictEqual(getMember("UseThingProps", "onMove").parameters, [
       { name: "delta", type: "{ dx: number; dy: number }" },
@@ -140,7 +140,7 @@ void describe("docs/site/utils/ts-parse :: getContract :: valid", () => {
   })
 })
 
-void describe("docs/site/utils/ts-parse :: getContract :: edge", () => {
+void describe("docs/site/src/utils/ts-parse :: getContract :: edge", () => {
   void test("given [a generic wrapped over lines, then an object] should [list the object's members]", () => {
     deepStrictEqual(
       getContract(HOOK_SOURCE, "WideSceneProps").members.map(
@@ -167,7 +167,7 @@ void describe("docs/site/utils/ts-parse :: getContract :: edge", () => {
   })
 })
 
-void describe("docs/site/utils/ts-parse :: getContract :: invalid", () => {
+void describe("docs/site/src/utils/ts-parse :: getContract :: invalid", () => {
   void test("given [a name no type has] should [throw]", () => {
     throws(() => getContract(HOOK_SOURCE, "UseOtherProps"), /UseOtherProps/)
   })
@@ -190,7 +190,7 @@ const ENTRY_SOURCE = [
   "}",
 ].join("\n")
 
-void describe("docs/site/utils/ts-parse :: findContract :: valid", () => {
+void describe("docs/site/src/utils/ts-parse :: findContract :: valid", () => {
   void test("given [a named side of an &, in another file] should [list its members as the type's own]", () => {
     deepStrictEqual(
       findContract(ENTRY_SOURCE, "Entry", {
@@ -328,7 +328,7 @@ void describe("docs/site/utils/ts-parse :: findContract :: valid", () => {
   })
 })
 
-void describe("docs/site/utils/ts-parse :: findContract :: edge", () => {
+void describe("docs/site/src/utils/ts-parse :: findContract :: edge", () => {
   void test("given [an imported type, and no way to read imports] should [give undefined]", () => {
     strictEqual(findContract(ENTRY_SOURCE, "Shortcut"), undefined)
   })

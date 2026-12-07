@@ -1,14 +1,10 @@
 import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, describe, mock, test } from "node:test"
-import { cleanup, renderHook } from "@testing-library/react"
+import { describe, mock, test } from "node:test"
+import { renderHook } from "@testing-library/react"
 
 import { useDomEventsListener } from "./dom-events-listener.js"
 
-void describe("hooks/dom-events-listener/dom-events-listener :: useDomEventsListener :: valid", () => {
-  // node:test does not define a global afterEach, so Testing Library cannot
-  // clean up after each test on its own
-  afterEach(cleanup)
-
+void describe("src/hooks/dom-events-listener/dom-events-listener :: useDomEventsListener :: valid", () => {
   void test("given [an event] should [call its handler with the detail]", () => {
     const handler = mock.fn<(payload: unknown) => void>()
 

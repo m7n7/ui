@@ -1,14 +1,42 @@
-import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, describe, mock, test } from "node:test"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { deepStrictEqual, ok, strictEqual } from "node:assert"
+import { describe, mock, test } from "node:test"
+import { fireEvent, render, screen } from "@testing-library/react"
+import { useState } from "react"
 
 import { CodeBlock } from "./code-block.js"
 
-void describe("ui/code-block :: CodeBlock :: valid", () => {
-  // node:test does not define a global afterEach, so Testing Library cannot
-  // clean up after each test on its own
-  afterEach(cleanup)
+/** A parent that holds the expand state of a cut CodeBlock */
+const CutCodeBlock = ({
+  maxLines,
+  children,
+}: {
+  maxLines: number
+  children: string
+}) => {
+  const [isExpanded, setIsExpanded] = useState(false)
 
+  return (
+    <CodeBlock
+      maxLines={maxLines}
+      isExpanded={isExpanded}
+      onChange={setIsExpanded}>
+      {children}
+    </CodeBlock>
+  )
+}
+
+/** Replace the clipboard jsdom lacks, and return its writeText mock */
+const stubClipboard = () => {
+  const writeText = mock.fn(async (_text: string) => {})
+  Object.defineProperty(navigator, "clipboard", {
+    value: { writeText },
+    configurable: true,
+  })
+
+  return writeText
+}
+
+void describe("src/components/code-block/code-block :: CodeBlock :: valid", () => {
   void test("given [code] should [show it as written]", () => {
     const code = "const answer = 42\n\n// the answer"
     const { container } = render(<CodeBlock>{code}</CodeBlock>)
@@ -81,7 +109,7 @@ void describe("ui/code-block :: CodeBlock :: valid", () => {
   })
 
   void test("given [more lines than maxLines] should [offer to expand the lines it hides]", () => {
-    render(<CodeBlock maxLines={2}>{"a\nb\nc\nd\ne"}</CodeBlock>)
+    render(<CutCodeBlock maxLines={2}>{"a\nb\nc\nd\ne"}</CutCodeBlock>)
 
     strictEqual(
       screen
@@ -93,7 +121,7 @@ void describe("ui/code-block :: CodeBlock :: valid", () => {
 
   void test("given [a click on Expand] should [show every line, and no button]", () => {
     const { container } = render(
-      <CodeBlock maxLines={2}>{"a\nb\nc"}</CodeBlock>
+      <CutCodeBlock maxLines={2}>{"a\nb\nc"}</CutCodeBlock>
     )
 
     fireEvent.click(screen.getByRole("button", { name: "Expand 1 more line" }))
@@ -103,7 +131,7 @@ void describe("ui/code-block :: CodeBlock :: valid", () => {
   })
 
   void test("given [no more lines than maxLines] should [show no Expand button]", () => {
-    render(<CodeBlock maxLines={3}>{"a\nb\nc"}</CodeBlock>)
+    render(<CutCodeBlock maxLines={3}>{"a\nb\nc"}</CutCodeBlock>)
 
     strictEqual(screen.queryByRole("button", { name: /^Expand/ }), null)
   })
@@ -115,16 +143,12 @@ void describe("ui/code-block :: CodeBlock :: valid", () => {
       </CodeBlock>
     )
 
-    strictEqual(screen.getByText("index.css").textContent, "index.css")
-    strictEqual(screen.getByText("css").textContent, "css")
+    ok(screen.getByText("index.css"))
+    ok(screen.getByText("css"))
   })
 
   void test("given [a click on Copy] should [copy the code and say Copied]", async () => {
-    const writeText = mock.fn(async (_text: string) => {})
-    Object.defineProperty(navigator, "clipboard", {
-      value: { writeText },
-      configurable: true,
-    })
+    const writeText = stubClipboard()
 
     render(<CodeBlock>const answer = 42</CodeBlock>)
     fireEvent.click(screen.getByRole("button", { name: "Copy" }))
@@ -136,35 +160,14 @@ void describe("ui/code-block :: CodeBlock :: valid", () => {
     )
   })
 
-  void test("given [a click on Copy, with the title and line numbers in the code] should [copy the code only]", async () => {
-    const writeText = mock.fn(async (_text: string) => {})
-    Object.defineProperty(navigator, "clipboard", {
-      value: { writeText },
-      configurable: true,
-    })
+  void test("given [a click on Copy, with a title, line numbers and a mark in the code] should [copy the code only]", async () => {
+    const writeText = stubClipboard()
 
     render(
       <CodeBlock title="answer.ts" hasTitleRow={false} hasLineNumbers={true}>
-        const answer = 42
+        const answer = 42 // [!code highlight]
       </CodeBlock>
     )
-    fireEvent.click(screen.getByRole("button", { name: "Copy" }))
-
-    await screen.findByRole("button", { name: "Copied" })
-    deepStrictEqual(
-      writeText.mock.calls.map(call => call.arguments),
-      [["const answer = 42"]]
-    )
-  })
-
-  void test("given [a click on Copy, on marked code] should [copy the code without the marks]", async () => {
-    const writeText = mock.fn(async (_text: string) => {})
-    Object.defineProperty(navigator, "clipboard", {
-      value: { writeText },
-      configurable: true,
-    })
-
-    render(<CodeBlock>const answer = 42 // [!code highlight]</CodeBlock>)
     fireEvent.click(screen.getByRole("button", { name: "Copy" }))
 
     await screen.findByRole("button", { name: "Copied" })

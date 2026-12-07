@@ -3,7 +3,7 @@ import { describe, test } from "node:test"
 
 import { toHighlights } from "./highlights.js"
 
-void describe("components/code-block/utils/highlights :: toHighlights :: valid", () => {
+void describe("src/components/code-block/utils/highlights :: toHighlights :: valid", () => {
   void test("given [a line ending in a line comment mark] should [strip it, and list the line]", () => {
     deepStrictEqual(
       toHighlights(
@@ -35,7 +35,7 @@ void describe("components/code-block/utils/highlights :: toHighlights :: valid",
   })
 })
 
-void describe("components/code-block/utils/highlights :: toHighlights :: edge", () => {
+void describe("src/components/code-block/utils/highlights :: toHighlights :: edge", () => {
   void test("given [marks on several lines] should [list each, from 1]", () => {
     deepStrictEqual(
       toHighlights("a // [!code highlight]\nb\nc // [!code highlight]")

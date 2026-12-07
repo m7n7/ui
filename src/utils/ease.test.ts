@@ -3,7 +3,7 @@ import { describe, test } from "node:test"
 
 import { toEasedProgress } from "./ease.js"
 
-void describe("utils/ease :: toEasedProgress :: valid", () => {
+void describe("src/utils/ease :: toEasedProgress :: valid", () => {
   void test("given [half the duration] should [return 0.875, eased out]", () => {
     strictEqual(toEasedProgress({ startedAt: 0, duration: 200 }, 100), 0.875)
   })
@@ -17,7 +17,7 @@ void describe("utils/ease :: toEasedProgress :: valid", () => {
   })
 })
 
-void describe("utils/ease :: toEasedProgress :: edge", () => {
+void describe("src/utils/ease :: toEasedProgress :: edge", () => {
   void test("given [a time before the start] should [return 0]", () => {
     strictEqual(toEasedProgress({ startedAt: 100, duration: 200 }, 96), 0)
   })

@@ -41,7 +41,7 @@ const toOutline = (nodes: TreeNode[]): string[] =>
         ]
   )
 
-void describe("docs/site/ui/ts-type/utils/member-tree :: toMemberTree :: valid", () => {
+void describe("docs/site/src/ui/ts-type/utils/member-tree :: toMemberTree :: valid", () => {
   void test("given [a type used twice] should [nest it at its first use, and link to it after]", () => {
     deepStrictEqual(
       toOutline(
@@ -117,7 +117,7 @@ void describe("docs/site/ui/ts-type/utils/member-tree :: toMemberTree :: valid",
   })
 })
 
-void describe("docs/site/ui/ts-type/utils/member-tree :: toMemberTree :: edge", () => {
+void describe("docs/site/src/ui/ts-type/utils/member-tree :: toMemberTree :: edge", () => {
   void test("given [a list of a type] should [nest the type]", () => {
     const source = [
       "type Cell = {",

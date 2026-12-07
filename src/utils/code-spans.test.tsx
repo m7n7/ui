@@ -13,7 +13,7 @@ const toShape = (nodes: ReactNode[]) =>
       : node
   )
 
-void describe("utils/code-spans :: toCodeSpans :: valid", () => {
+void describe("src/utils/code-spans :: toCodeSpans :: valid", () => {
   void test("given [a text with two spans] should [turn each into code]", () => {
     deepStrictEqual(toShape(toCodeSpans("Pass `size` or `tone`.")), [
       "Pass ",
@@ -25,7 +25,7 @@ void describe("utils/code-spans :: toCodeSpans :: valid", () => {
   })
 })
 
-void describe("utils/code-spans :: toCodeSpans :: edge", () => {
+void describe("src/utils/code-spans :: toCodeSpans :: edge", () => {
   void test("given [no backtick] should [return the text]", () => {
     deepStrictEqual(toShape(toCodeSpans("Plain text")), ["Plain text"])
   })

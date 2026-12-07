@@ -1,14 +1,10 @@
 import { strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, render } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { render } from "@testing-library/react"
 
 import { Code } from "./code.js"
 
-// node:test does not define a global afterEach, so Testing Library cannot
-// clean up after each test on its own
-afterEach(cleanup)
-
-void describe("ui/code :: Code :: valid", () => {
+void describe("src/components/code/code :: Code :: valid", () => {
   void test("given [a type] should [show it as written, in one code element]", () => {
     const { container } = render(
       <Code>{"(event: WheelEvent) => boolean"}</Code>

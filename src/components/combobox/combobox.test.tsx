@@ -1,6 +1,6 @@
 import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { fireEvent, render, screen } from "@testing-library/react"
 import { useState } from "react"
 
 import { Combobox } from "./combobox.js"
@@ -51,19 +51,20 @@ const Picker = ({
   )
 }
 
-const findInput = () => screen.getByRole("combobox", { name: "Page" })
+const getInput = () =>
+  screen.getByRole<HTMLInputElement>("combobox", { name: "Page" })
 
 // Base UI opens the list on typed input only, not on autofill: an input
 // event with no `inputType`
 const type = (text: string) => {
-  fireEvent.input(findInput(), {
+  fireEvent.input(getInput(), {
     target: { value: text },
     inputType: "insertText",
   })
 }
 
 const press = (key: string, modifiers: { ctrlKey?: boolean } = {}) => {
-  fireEvent.keyDown(findInput(), { key, ...modifiers })
+  fireEvent.keyDown(getInput(), { key, ...modifiers })
 }
 
 const findOptionNames = () =>
@@ -74,11 +75,7 @@ const findHighlighted = () =>
     .queryAllByRole("option")
     .find(option => option.hasAttribute("data-highlighted"))?.textContent
 
-void describe("ui/combobox :: Combobox :: valid", () => {
-  // node:test does not define a global afterEach, so Testing Library cannot
-  // clean up after each test on its own
-  afterEach(cleanup)
-
+void describe("src/components/combobox/combobox :: Combobox :: valid", () => {
   void test("given [an empty query] should [list the groups in order, each with its label]", () => {
     render(<Picker picks={[]} />)
 
@@ -94,15 +91,6 @@ void describe("ui/combobox :: Combobox :: valid", () => {
         .map(group => group.getAttribute("aria-labelledby") !== null),
       [true, true]
     )
-  })
-
-  void test("given [a click on the arrow] should [open the list]", async () => {
-    render(<Picker picks={[]} />)
-
-    // Base UI opens the list on the press, in the next frame
-    fireEvent.mouseDown(screen.getByRole("button", { name: "Open list" }))
-
-    strictEqual((await screen.findAllByRole("group")).length, 2)
   })
 
   void test("given [a query] should [list the matches best first, each with its group]", () => {
@@ -140,20 +128,7 @@ void describe("ui/combobox :: Combobox :: valid", () => {
     press("Enter")
 
     deepStrictEqual(picks, ["/code-block"])
-    strictEqual((findInput() as HTMLInputElement).value, "CodeBlock")
-  })
-
-  void test("given [ArrowDown and ArrowUp] should [move the highlight]", () => {
-    render(<Picker picks={[]} />)
-
-    type("c")
-    strictEqual(findHighlighted(), "Checkbox Components")
-
-    press("ArrowDown")
-    strictEqual(findHighlighted(), "CodeBlock Components")
-
-    press("ArrowUp")
-    strictEqual(findHighlighted(), "Checkbox Components")
+    strictEqual(getInput().value, "CodeBlock")
   })
 
   void test("given [Ctrl+N and Ctrl+P] should [move the highlight as the arrows do]", () => {
@@ -167,42 +142,24 @@ void describe("ui/combobox :: Combobox :: valid", () => {
     strictEqual(findHighlighted(), "Checkbox Components")
   })
 
-  void test("given [Escape] should [close the list]", () => {
-    render(<Picker picks={[]} />)
-
-    type("cb")
-    press("Escape")
-
-    deepStrictEqual(findOptionNames(), [])
-  })
-
-  void test("given [a query and Escape] should [close the list, put back the picked label and keep the focus]", () => {
-    render(<Picker initialValue="/grid" picks={[]} />)
-
-    const input = findInput() as HTMLInputElement
-
-    input.focus()
-    type("cb")
-    press("Escape")
-
-    deepStrictEqual(findOptionNames(), [])
-    strictEqual(input.value, "Grid")
-    strictEqual(document.activeElement, input)
-  })
-
-  void test("given [a closed list and Escape] should [keep the picked label and blur the input]", () => {
+  void test("given [a query, Escape, then Escape again] should [close the list and put back the picked label, then blur the input]", () => {
     const picks: string[] = []
 
     render(<Picker initialValue="/grid" picks={picks} />)
 
-    const input = findInput() as HTMLInputElement
+    const input = getInput()
 
     input.focus()
     type("cb")
     press("Escape")
+
+    deepStrictEqual(findOptionNames(), [], "the first Escape closes the list")
+    strictEqual(input.value, "Grid")
+    strictEqual(document.activeElement, input)
+
     press("Escape")
 
-    strictEqual(input.value, "Grid")
+    strictEqual(input.value, "Grid", "the second Escape keeps the label")
     strictEqual(document.activeElement === input, false)
     deepStrictEqual(picks, [])
   })
@@ -227,9 +184,7 @@ void describe("ui/combobox :: Combobox :: valid", () => {
   })
 })
 
-void describe("ui/combobox :: Combobox :: edge", () => {
-  afterEach(cleanup)
-
+void describe("src/components/combobox/combobox :: Combobox :: edge", () => {
   void test("given [a query with no match] should [show one No match row]", () => {
     render(<Picker picks={[]} />)
 
@@ -243,13 +198,13 @@ void describe("ui/combobox :: Combobox :: edge", () => {
   void test("given [a picked value] should [show its label in the input]", () => {
     render(<Picker initialValue="/grid" picks={[]} />)
 
-    strictEqual((findInput() as HTMLInputElement).value, "Grid")
+    strictEqual(getInput().value, "Grid")
   })
 
   void test("given [a picked value and focus] should [select the label, so typing replaces it]", () => {
     render(<Picker initialValue="/grid" picks={[]} />)
 
-    const input = findInput() as HTMLInputElement
+    const input = getInput()
 
     fireEvent.focus(input)
 

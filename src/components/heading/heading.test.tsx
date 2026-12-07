@@ -1,14 +1,10 @@
 import { strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { render, screen } from "@testing-library/react"
 
 import { Heading } from "./heading.js"
 
-void describe("ui/heading :: Heading :: valid", () => {
-  // node:test does not define a global afterEach, so Testing Library cannot
-  // clean up after each test on its own
-  afterEach(cleanup)
-
+void describe("src/components/heading/heading :: Heading :: valid", () => {
   void test("given [a level] should [render the heading of that rank]", () => {
     render(<Heading level={2}>Props</Heading>)
 

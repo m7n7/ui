@@ -1,6 +1,6 @@
 import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 
 import { useWheelGesture } from "./wheel-gesture.js"
 import type { UseWheelGestureProps } from "./wheel-gesture.js"
@@ -18,10 +18,7 @@ const renderWheelArea = (props: UseWheelGestureProps) => {
   return screen.getByText(/active|idle/)
 }
 
-// node:test has no global afterEach for @testing-library to hook into
-afterEach(cleanup)
-
-void describe("hooks/wheel-gesture :: useWheelGesture :: valid", () => {
+void describe("src/hooks/wheel-gesture/wheel-gesture :: useWheelGesture :: valid", () => {
   void test("given [wheel distances that add up to a notch] should [call onNotch once, with the direction]", () => {
     const notches: number[] = []
     const area = renderWheelArea({

@@ -9,7 +9,7 @@ const addStyleSheet = (css: string): void => {
   document.head.append(style)
 }
 
-void describe("hooks/css-variables/utils :: findCustomPropertyNames :: valid", () => {
+void describe("src/hooks/css-variables/utils :: findCustomPropertyNames :: valid", () => {
   afterEach(() => {
     document.head.replaceChildren()
   })
@@ -29,7 +29,7 @@ void describe("hooks/css-variables/utils :: findCustomPropertyNames :: valid", (
   })
 })
 
-void describe("hooks/css-variables/utils :: findCustomPropertyNames :: edge", () => {
+void describe("src/hooks/css-variables/utils :: findCustomPropertyNames :: edge", () => {
   afterEach(() => {
     document.head.replaceChildren()
   })

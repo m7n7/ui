@@ -1,6 +1,6 @@
 import { deepStrictEqual, strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { fireEvent, render, screen } from "@testing-library/react"
 
 import { KeyBar } from "./key-bar.js"
 import { useKeyboard } from "../../hooks/keyboard/keyboard.js"
@@ -41,10 +41,7 @@ const readLists = () =>
     .getAllByRole("list")
     .map(list => [...list.querySelectorAll("li")].map(item => item.textContent))
 
-// node:test has no global afterEach for @testing-library to hook into
-afterEach(cleanup)
-
-void describe("features/keyboard/ui/key-bar :: KeyBar :: valid", () => {
+void describe("src/features/keyboard/ui/key-bar/key-bar :: KeyBar :: valid", () => {
   void test("given [no layer active] should [show base's shortcuts only, by their first key]", () => {
     renderBar()
 

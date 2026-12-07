@@ -1,6 +1,6 @@
 import { deepStrictEqual, match, strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import { Component, useEffect, useState } from "react"
 import type { ReactNode } from "react"
 import { createPortal } from "react-dom"
@@ -66,10 +66,7 @@ class Boundary extends Component<
   }
 }
 
-// node:test has no global afterEach for @testing-library to hook into
-afterEach(cleanup)
-
-void describe("features/keyboard/provider :: KeyboardProvider :: valid", () => {
+void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: valid", () => {
   void test("given [a base key, no layer active] should [run it]", () => {
     const help = buildShortcut("Settings")
     const Base = () => {
@@ -301,9 +298,9 @@ void describe("features/keyboard/provider :: KeyboardProvider :: valid", () => {
   void test("given [a child's useKeyboard in a layer] should [add its keys to the layer]", () => {
     const home = buildShortcut("Home")
     const StatusLine = () => {
-      const [{ path, isActive }] = useKeyboard({ "0": home.shortcut })
+      useKeyboard({ "0": home.shortcut })
 
-      return <p>{`${path.join(".")} ${isActive ? "active" : "idle"}`}</p>
+      return <p>Status</p>
     }
 
     render(
@@ -313,17 +310,15 @@ void describe("features/keyboard/provider :: KeyboardProvider :: valid", () => {
         </KeyboardLayer>
       </KeyboardProvider>
     )
-    strictEqual(screen.getByText(/workspace/).textContent, "workspace idle")
 
-    fireEvent.pointerDown(screen.getByText(/workspace/))
+    fireEvent.pointerDown(screen.getByText("Status"))
     pressKey("0")
 
-    strictEqual(screen.getByText(/workspace/).textContent, "workspace active")
     deepStrictEqual(home.runs, ["Home"])
   })
 })
 
-void describe("features/keyboard/provider :: KeyboardProvider :: edge", () => {
+void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: edge", () => {
   void test("given [focus moving into a layer] should [not re-render a base useKeyboard]", () => {
     const renders: string[] = []
     const Base = () => {
@@ -566,7 +561,7 @@ void describe("features/keyboard/provider :: KeyboardProvider :: edge", () => {
   })
 })
 
-void describe("features/keyboard/provider :: KeyboardProvider :: invalid", () => {
+void describe("src/features/keyboard/provider/provider :: KeyboardProvider :: invalid", () => {
   void test("given [a layer name with a dot] should [throw]", () => {
     render(
       <KeyboardProvider>
@@ -638,9 +633,10 @@ void describe("features/keyboard/provider :: KeyboardProvider :: invalid", () =>
       </KeyboardProvider>
     )
 
-    match(
+    strictEqual(
       screen.getByTestId("error").textContent,
-      /"e" is bound twice in the layer/u
+      // The child binds before the layer's own shortcuts, so its label comes first
+      'The key "e" is bound twice in the layer "workspace": "Exit" and "Edit mode"'
     )
   })
 

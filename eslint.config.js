@@ -12,8 +12,7 @@ const TEST_FILES = [
 ]
 const DEV_FILES = [
   "eslint.config.js",
-  "jsdom.config.js",
-  "css-modules.config.js",
+  ".node-test/*.js",
   "postcss.config.js",
   "stylelint.config.js",
   "docs/site/webpack.config.js",

@@ -14,7 +14,7 @@ afterEach(() => {
 
 const Hash: FC = () => <output>{useLocationHash()}</output>
 
-void describe("hooks/location-hash :: useLocationHash :: valid", () => {
+void describe("src/hooks/location-hash/location-hash :: useLocationHash :: valid", () => {
   void test("given [a URL with a hash] should [give the hash, with its #]", () => {
     window.history.replaceState(null, "", "#install")
     const { container } = render(<Hash />)

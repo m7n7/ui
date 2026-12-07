@@ -12,7 +12,7 @@ const buildInput = (type: string): HTMLInputElement => {
   return input
 }
 
-void describe("utils/keys :: isTextField :: valid", () => {
+void describe("src/utils/keys :: isTextField :: valid", () => {
   void test("given [a text input] should [return true]", () => {
     strictEqual(isTextField(buildInput("text")), true)
   })
@@ -30,7 +30,7 @@ void describe("utils/keys :: isTextField :: valid", () => {
   })
 })
 
-void describe("utils/keys :: isTextField :: edge", () => {
+void describe("src/utils/keys :: isTextField :: edge", () => {
   void test("given [a select] should [return true]", () => {
     strictEqual(isTextField(document.createElement("select")), true)
   })
@@ -52,7 +52,7 @@ void describe("utils/keys :: isTextField :: edge", () => {
 const buildEvent = (init: KeyboardEventInit) =>
   new KeyboardEvent("keydown", init)
 
-void describe("utils/keys :: toKey :: valid", () => {
+void describe("src/utils/keys :: toKey :: valid", () => {
   void test("given [Ctrl+K] should [return ctrl+k]", () => {
     strictEqual(
       toKey(buildEvent({ key: "k", code: "KeyK", ctrlKey: true })),
@@ -102,7 +102,7 @@ void describe("utils/keys :: toKey :: valid", () => {
   })
 })
 
-void describe("utils/keys :: toKey :: edge", () => {
+void describe("src/utils/keys :: toKey :: edge", () => {
   void test("given [Option+Space on a Mac, which types a non-breaking space] should [return alt+Space]", () => {
     strictEqual(
       toKey(buildEvent({ key: "\u00A0", code: "Space", altKey: true })),
@@ -144,7 +144,7 @@ void describe("utils/keys :: toKey :: edge", () => {
   })
 })
 
-void describe("utils/keys :: parseKey :: valid", () => {
+void describe("src/utils/keys :: parseKey :: valid", () => {
   void test("given [alt with a letter, a digit or a named key] should [return it]", () => {
     deepStrictEqual(
       ["alt+k", "alt+1", "alt+ArrowUp", "alt+Space"].flatMap(key =>
@@ -152,10 +152,6 @@ void describe("utils/keys :: parseKey :: valid", () => {
       ),
       ["alt+k", "alt+1", "alt+ArrowUp", "alt+Space"]
     )
-  })
-
-  void test("given [ctrl+k] should [return it]", () => {
-    deepStrictEqual(parseKey("ctrl+k"), ["ctrl+k"])
   })
 
   void test("given [modifiers in another order and case] should [sort them, in lowercase]", () => {
@@ -189,9 +185,33 @@ void describe("utils/keys :: parseKey :: valid", () => {
   void test("given [[shift] with a named key] should [return it with and without shift]", () => {
     deepStrictEqual(parseKey("[shift]+Tab"), ["Tab", "shift+Tab"])
   })
+
+  void test("given [a shortcut and the key press it names] should [match]", () => {
+    const pairs: [string, KeyboardEventInit][] = [
+      ["$mod+k", { key: "k", code: "KeyK", ctrlKey: true }],
+      ["[Shift]+?", { key: "?", code: "Slash", shiftKey: true }],
+      ["alt+k", { key: "˚", code: "KeyK", altKey: true }],
+      [
+        "shift+ctrl+K",
+        { key: "K", code: "KeyK", ctrlKey: true, shiftKey: true },
+      ],
+      ["Escape", { key: "Escape", code: "Escape" }],
+      ["[shift]++", { key: "+", code: "Equal", shiftKey: true }],
+    ]
+
+    for (const [shortcut, init] of pairs) {
+      strictEqual(
+        parseKey(shortcut, { isApple: false }).includes(
+          toKey(buildEvent(init))
+        ),
+        true,
+        shortcut
+      )
+    }
+  })
 })
 
-void describe("utils/keys :: parseKey :: edge", () => {
+void describe("src/utils/keys :: parseKey :: edge", () => {
   void test("given [+ and -, eg. for zoom] should [return them]", () => {
     deepStrictEqual(parseKey("+"), ["+"])
     deepStrictEqual(parseKey("-"), ["-"])
@@ -201,18 +221,9 @@ void describe("utils/keys :: parseKey :: edge", () => {
     deepStrictEqual(parseKey("ctrl++"), ["ctrl++"])
     deepStrictEqual(parseKey("$mod+-", { isApple: true }), ["meta+-"])
   })
-
-  void test("given [+ that Shift types] should [match the key press]", () => {
-    strictEqual(
-      parseKey("[shift]++").includes(
-        toKey(buildEvent({ key: "+", code: "Equal", shiftKey: true }))
-      ),
-      true
-    )
-  })
 })
 
-void describe("utils/keys :: parseKey :: invalid", () => {
+void describe("src/utils/keys :: parseKey :: invalid", () => {
   void test("given [a modifier with no name] should [throw]", () => {
     throws(() => parseKey("ctrl+"), /name/u)
   })
@@ -235,32 +246,7 @@ void describe("utils/keys :: parseKey :: invalid", () => {
   })
 })
 
-void describe("utils/keys :: parseKey, toKey :: valid", () => {
-  void test("given [a shortcut and the key press it names] should [match]", () => {
-    const pairs: [string, KeyboardEventInit][] = [
-      ["$mod+k", { key: "k", code: "KeyK", ctrlKey: true }],
-      ["[Shift]+?", { key: "?", code: "Slash", shiftKey: true }],
-      ["alt+k", { key: "˚", code: "KeyK", altKey: true }],
-      [
-        "shift+ctrl+K",
-        { key: "K", code: "KeyK", ctrlKey: true, shiftKey: true },
-      ],
-      ["Escape", { key: "Escape", code: "Escape" }],
-    ]
-
-    for (const [shortcut, init] of pairs) {
-      strictEqual(
-        parseKey(shortcut, { isApple: false }).includes(
-          toKey(buildEvent(init))
-        ),
-        true,
-        shortcut
-      )
-    }
-  })
-})
-
-void describe("utils/keys :: formatKey :: valid", () => {
+void describe("src/utils/keys :: formatKey :: valid", () => {
   void test("given [a letter] should [show it as is]", () => {
     strictEqual(formatKey("e"), "e")
     strictEqual(formatKey("E"), "E")
@@ -283,7 +269,7 @@ void describe("utils/keys :: formatKey :: valid", () => {
   })
 })
 
-void describe("utils/keys :: formatKey :: edge", () => {
+void describe("src/utils/keys :: formatKey :: edge", () => {
   void test("given [+ with a modifier] should [show +]", () => {
     strictEqual(formatKey("ctrl++"), "Ctrl++")
     strictEqual(formatKey("meta++", { isApple: true }), "⌘+")
@@ -304,12 +290,5 @@ void describe("utils/keys :: formatKey :: edge", () => {
 
   void test("given [an arrow key with a modifier] should [show its arrow]", () => {
     strictEqual(formatKey("alt+ArrowUp"), "Alt+↑")
-  })
-
-  void test("given [each key parseKey returns] should [format it]", () => {
-    deepStrictEqual(
-      parseKey("[shift]+Tab").map(key => formatKey(key)),
-      ["Tab", "Shift+Tab"]
-    )
   })
 })

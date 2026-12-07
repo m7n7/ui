@@ -3,7 +3,7 @@ import { describe, test } from "node:test"
 
 import { findCodeFence } from "./code-fence.ts"
 
-void describe("docs/site/utils/code-fence :: findCodeFence :: valid", () => {
+void describe("docs/site/src/utils/code-fence :: findCodeFence :: valid", () => {
   void test("given [a fenced block with a language] should [give the language and the code inside]", () => {
     deepStrictEqual(findCodeFence("```tsx\n<Box>\n  a\n</Box>\n```"), {
       language: "tsx",
@@ -12,7 +12,7 @@ void describe("docs/site/utils/code-fence :: findCodeFence :: valid", () => {
   })
 })
 
-void describe("docs/site/utils/code-fence :: findCodeFence :: edge", () => {
+void describe("docs/site/src/utils/code-fence :: findCodeFence :: edge", () => {
   void test("given [a fence with no language] should [give an empty language]", () => {
     deepStrictEqual(findCodeFence("```\nls\n```"), { language: "", code: "ls" })
   })
@@ -25,7 +25,7 @@ void describe("docs/site/utils/code-fence :: findCodeFence :: edge", () => {
   })
 })
 
-void describe("docs/site/utils/code-fence :: findCodeFence :: invalid", () => {
+void describe("docs/site/src/utils/code-fence :: findCodeFence :: invalid", () => {
   void test("given [code with no fence] should [give undefined]", () => {
     deepStrictEqual(findCodeFence("<Box />"), undefined)
   })

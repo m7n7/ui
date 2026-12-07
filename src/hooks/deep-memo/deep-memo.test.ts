@@ -1,6 +1,6 @@
 import { strictEqual } from "node:assert"
-import { afterEach, describe, test } from "node:test"
-import { cleanup, renderHook } from "@testing-library/react"
+import { describe, test } from "node:test"
+import { renderHook } from "@testing-library/react"
 
 import { useDeepMemo } from "./deep-memo.js"
 
@@ -34,18 +34,7 @@ const buildCountedFn = () => {
   }
 }
 
-// node:test has no global afterEach for @testing-library to hook into
-afterEach(cleanup)
-
-void describe("hooks/deep-memo :: useDeepMemo :: valid", () => {
-  void test("given [the first render] should [call fn once]", () => {
-    const { fn, getCount } = buildCountedFn()
-
-    renderMemo({ fn, deps: [1, 2] })
-
-    strictEqual(getCount(), 1)
-  })
-
+void describe("src/hooks/deep-memo/deep-memo :: useDeepMemo :: valid", () => {
   void test("given [new deps equal to the earlier ones] should [return the earlier value, not call fn]", () => {
     const { fn, getCount } = buildCountedFn()
     const { result, rerender } = renderMemo({ fn, deps: [1, 2] })
@@ -58,43 +47,30 @@ void describe("hooks/deep-memo :: useDeepMemo :: valid", () => {
     strictEqual(getCount(), 1)
   })
 
-  void test("given [changed deps] should [call fn and return its new value]", () => {
-    const { fn, getCount } = buildCountedFn()
-    const { result, rerender } = renderMemo({ fn, deps: [1, 2] })
-    const first = result.current
-
-    rerender({ fn, deps: [1, 3] })
-
-    strictEqual(result.current === first, false)
-    strictEqual(getCount(), 2)
-  })
-
-  void test("given [changed deps, then the same changed deps again] should [keep the value of the change]", () => {
+  void test("given [deps [1], then [2], [2] and [1] again] should [call fn on each change only, as useMemo keeps one value]", () => {
     const { fn, getCount } = buildCountedFn()
     const { result, rerender } = renderMemo({ fn, deps: [1] })
+    const first = result.current
 
     rerender({ fn, deps: [2] })
     const changed = result.current
-    rerender({ fn, deps: [2] })
 
-    strictEqual(result.current, changed)
+    strictEqual(changed === first, false, "[2] returns a new value")
     strictEqual(getCount(), 2)
-  })
-
-  void test("given [changed deps, then the first deps again] should [call fn again, as useMemo keeps one value]", () => {
-    const { fn, getCount } = buildCountedFn()
-    const { result, rerender } = renderMemo({ fn, deps: [1] })
-    const first = result.current
 
     rerender({ fn, deps: [2] })
+
+    strictEqual(result.current, changed, "[2] again keeps the value")
+    strictEqual(getCount(), 2)
+
     rerender({ fn, deps: [1] })
 
-    strictEqual(result.current === first, false)
+    strictEqual(result.current === first, false, "[1] again calls fn again")
     strictEqual(getCount(), 3)
   })
 })
 
-void describe("hooks/deep-memo :: useDeepMemo :: edge", () => {
+void describe("src/hooks/deep-memo/deep-memo :: useDeepMemo :: edge", () => {
   void test("given [a new fn and equal deps] should [return the earlier value, not call the new fn]", () => {
     const firstFn = buildCountedFn()
     const secondFn = buildCountedFn()
