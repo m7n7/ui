@@ -265,14 +265,13 @@ The kit has four levels of tokens. An app reads two of them:
 
 ## Index
 
+If you are unsure about a topic, read the docs below that cover it, instead of
+answering on a guess.
+
 Paths are relative to the package root: the `@mtnt/ui` source repo, or
 `node_modules/@mtnt/ui/` in an app. `docs/` exists only in the repo.
 
-**`README.md`**, 121 lines:
-
-- "## Installation" L:35-51
-  - "### Peer dependencies" L:41-51
-- "## Usage" L:53-112
+- `README.md`
 
 **`dist/`**:
 
