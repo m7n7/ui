@@ -1,4 +1,4 @@
 {
-  "extends": ["@commitlint/config-conventional"],
+  "extends": ["@asd14/release-config/commitlint"],
   "rules": {}
 }
