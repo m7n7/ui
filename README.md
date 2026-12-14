@@ -1,17 +1,11 @@
-[![Release](https://github.com/m7n7/ui/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/m7n7/ui/actions/workflows/release.yml)
+[![Release](https://github.com/m7n7/ui/actions/workflows/main.yml/badge.svg?branch=main)](https://github.com/m7n7/ui/actions/workflows/main.yml)
 [![npm version](https://img.shields.io/npm/v/@mtnt/ui.svg)](https://www.npmjs.com/package/@mtnt/ui)
+![stage](https://img.shields.io/badge/stage-alpha-orange)
 
 # @mtnt/ui
 
 > :computer: Terminal inspired, keyboard first, React UI kit, on a grid of
 > 8×16px cells :sparkles:
-
-- :art: Five themes, eg. [Gruvbox][intro_gruv], each with a dark and a light
-  scheme
-- :zap: [Postcss][intro_postcss] is all you need
-
-[intro_gruv]: https://github.com/morhetz/gruvbox
-[intro_postcss]: https://github.com/postcss/postcss
 
 ## Table of contents
 
@@ -20,18 +14,13 @@
 - [Design Principles](#design-principles)
 - [Installation](#installation)
   - [Peer dependencies](#peer-dependencies)
-- [Usage](#usage)
+- [How to](#how-to)
 - [Changelog](#changelog)
 - [License](#license)
 
 <!-- vim-markdown-toc -->
 
 ## Design Principles
-
-- **Terminal-inspired**: Clean, high-contrast design with consistent spacing and
-  typography
-- **No derivative colors**: Only colors from the theme's palette. The one
-  transparency is the shadow's, half opaque
 
 ## Installation
 
@@ -51,66 +40,7 @@ This package requires and assumes you already installed:
   },
 ```
 
-## Usage
-
-```css
-/* src/index.css */
-@import "@mtnt/ui";
-```
-
-```tsx
-// src/index.tsx
-import {
-  Button,
-  Callout,
-  MoonIcon,
-  SunIcon,
-  ThemeProvider,
-  useTheme,
-} from "@mtnt/ui"
-
-const MyComponent = () => {
-  const [{ isDarkMode }, { setColorScheme }] = useTheme()
-
-  return (
-    <div>
-      <h1>Terminal UI</h1>
-
-      <Button
-        onClick={() => setColorScheme(isDarkMode ? "light" : "dark")}
-        variant="outline">
-        {isDarkMode ? <SunIcon /> : <MoonIcon />}
-        Toggle Theme
-      </Button>
-
-      <Callout variant="tip">
-        This uses the theme's colors and terminal-style design
-      </Callout>
-    </div>
-  )
-}
-
-const App = () => (
-  <ThemeProvider>
-    <MyComponent />
-  </ThemeProvider>
-)
-```
-
-`<ThemeProvider>` holds the theme, the color scheme and the fonts, and keeps
-them in localStorage. `useTheme` reads and sets them, in the shape of
-`useState`. `defaultTheme` sets the theme until the user picks one, `"gruvbox"`
-by default. The theme sets the palette, and the color scheme picks its dark or
-light tokens.
-
-There are three fonts: `codeFont` for the code and the whole UI, `bodyFont` for
-the prose and `headingFont` for the headings. The last two use the code font
-when unset.
-
-The library styles apply only inside `<ThemeProvider>`. The rest of the page,
-and other apps on it, keep their own styles. Mark an element with
-`data-mtnt-boundary` to stop the library styles there, eg. the element another
-app mounts into.
+## How to
 
 ## Changelog
 
