@@ -85,7 +85,7 @@
     "@asd14/eslint-config": "^18.0.0",
     "@asd14/prettier-config": "^1.7.0",
     "@asd14/release-config": "^1.0.0",
-    "@asd14/ts-config": "^2.2.0",
+    "@asd14/ts-config": "^3.2.0",
     "@asd14/vblocks": "^9.0.0",
     "@babel/parser": "^8.1.6",
     "@base-ui/react": "^1.9.0",
