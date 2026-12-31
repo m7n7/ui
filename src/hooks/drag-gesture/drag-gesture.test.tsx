@@ -112,3 +112,16 @@ void describe("src/hooks/drag-gesture/drag-gesture :: useDragGesture :: valid", 
     deepStrictEqual(clicks, [])
   })
 })
+
+void describe("src/hooks/drag-gesture/drag-gesture :: useDragGesture :: edge", () => {
+  void test("given [a pointer that leaves the element before its first move] should [still drag]", () => {
+    const { area, moves, ends } = renderDragArea()
+
+    press(area)
+    move(document.body, { x: 60, y: 20 })
+    release(document.body, { x: 60, y: 20 })
+
+    deepStrictEqual(moves, [{ dx: 60, dy: 20 }])
+    deepStrictEqual(ends, [{ dx: 60, dy: 20 }])
+  })
+})

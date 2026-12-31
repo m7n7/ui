@@ -82,8 +82,10 @@ const useDragGesture = ({
   useEffect(() => {
     if (element === null) return
 
+    const { ownerDocument } = element
     let start: { x: number; y: number; pointerId: number } | undefined
     let hasStarted = false
+    let stopListening: (() => void) | undefined
 
     const toDelta = (event: PointerEvent): DragDelta => ({
       dx: event.clientX - (start?.x ?? event.clientX),
@@ -93,13 +95,6 @@ const useDragGesture = ({
     const swallowClick = (event: MouseEvent) => {
       event.stopPropagation()
       event.preventDefault()
-    }
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (event.button !== button) return
-
-      start = { x: event.clientX, y: event.clientY, pointerId: event.pointerId }
-      hasStarted = false
     }
 
     const handlePointerMove = (event: PointerEvent) => {
@@ -139,6 +134,35 @@ const useDragGesture = ({
 
       start = undefined
       hasStarted = false
+      stopListening?.()
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.button !== button) return
+
+      start = { x: event.clientX, y: event.clientY, pointerId: event.pointerId }
+      hasStarted = false
+
+      // A fast pointer leaves a small element before its first move, so the
+      // moves of a press come from the document. A capture on the press would do
+      // it too, but it takes the click from the element's children
+      stopListening?.()
+      ownerDocument.addEventListener("pointermove", handlePointerMove, true)
+      ownerDocument.addEventListener("pointerup", handlePointerEnd, true)
+      ownerDocument.addEventListener("pointercancel", handlePointerEnd, true)
+      stopListening = () => {
+        ownerDocument.removeEventListener(
+          "pointermove",
+          handlePointerMove,
+          true
+        )
+        ownerDocument.removeEventListener("pointerup", handlePointerEnd, true)
+        ownerDocument.removeEventListener(
+          "pointercancel",
+          handlePointerEnd,
+          true
+        )
+      }
     }
 
     // The middle button's default starts the browser's autoscroll
@@ -149,16 +173,11 @@ const useDragGesture = ({
     }
 
     element.addEventListener("pointerdown", handlePointerDown)
-    element.addEventListener("pointermove", handlePointerMove)
-    element.addEventListener("pointerup", handlePointerEnd)
-    element.addEventListener("pointercancel", handlePointerEnd)
     element.addEventListener("mousedown", handleMouseDown)
 
     return () => {
       element.removeEventListener("pointerdown", handlePointerDown)
-      element.removeEventListener("pointermove", handlePointerMove)
-      element.removeEventListener("pointerup", handlePointerEnd)
-      element.removeEventListener("pointercancel", handlePointerEnd)
+      stopListening?.()
       element.removeEventListener("mousedown", handleMouseDown)
     }
   }, [element, button, threshold])
