@@ -9,7 +9,8 @@ import type { DragDelta } from "./drag-gesture.js"
 HTMLElement.prototype.setPointerCapture = () => undefined
 
 /** Render an element to drag on, and keep what the hook reports */
-const renderDragArea = ({ button = 0 } = {}) => {
+const renderDragArea = ({ button = 0, canDrag = true } = {}) => {
+  const starts: number[] = []
   const moves: DragDelta[] = []
   const ends: DragDelta[] = []
   const clicks: string[] = []
@@ -17,6 +18,10 @@ const renderDragArea = ({ button = 0 } = {}) => {
   const DragArea = () => {
     const [isDragging, ref] = useDragGesture({
       button,
+      shouldHandle: () => canDrag,
+      onStart: event => {
+        starts.push(event.clientX)
+      },
       onMove: delta => {
         moves.push(delta)
       },
@@ -42,7 +47,7 @@ const renderDragArea = ({ button = 0 } = {}) => {
 
   render(<DragArea />)
 
-  return { area: screen.getByRole("button"), moves, ends, clicks }
+  return { area: screen.getByRole("button"), starts, moves, ends, clicks }
 }
 
 const press = (element: Element, { x = 0, y = 0, button = 0 } = {}) => {
@@ -111,9 +116,35 @@ void describe("src/hooks/drag-gesture/drag-gesture :: useDragGesture :: valid", 
 
     deepStrictEqual(clicks, [])
   })
+
+  void test("given [a drag] should [call onStart once, when the pointer passes threshold]", () => {
+    const { area, starts } = renderDragArea()
+
+    press(area)
+    move(area, { x: 2 })
+    deepStrictEqual(starts, [])
+
+    move(area, { x: 10 })
+    move(area, { x: 20 })
+    deepStrictEqual(starts, [10])
+  })
 })
 
 void describe("src/hooks/drag-gesture/drag-gesture :: useDragGesture :: edge", () => {
+  void test("given [a press shouldHandle refuses] should [stay a click]", () => {
+    const { area, starts, moves, ends, clicks } = renderDragArea({
+      canDrag: false,
+    })
+
+    press(area)
+    move(area, { x: 60 })
+    release(area, { x: 60 })
+    fireEvent.click(area)
+
+    deepStrictEqual([starts, moves, ends], [[], [], []])
+    deepStrictEqual(clicks, ["click"])
+  })
+
   void test("given [a pointer that leaves the element before its first move] should [still drag]", () => {
     const { area, moves, ends } = renderDragArea()
 

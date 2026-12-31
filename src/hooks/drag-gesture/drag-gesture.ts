@@ -23,6 +23,13 @@ type UseDragGestureProps = {
    * @default 4
    */
   threshold?: number
+  /**
+   * Predicate function deciding if a press on the element may drag it, eg. not
+   * one on a text field inside it
+   *
+   * @default true for every press
+   */
+  shouldHandle?: (event: PointerEvent) => boolean
   /** Called once, when the pointer passes `threshold` */
   onStart?: (event: PointerEvent) => void
   /**
@@ -60,6 +67,7 @@ type UseDragGestureResult = readonly [
 const useDragGesture = ({
   button = 0,
   threshold = 4,
+  shouldHandle,
   onStart,
   onMove,
   onEnd,
@@ -67,6 +75,9 @@ const useDragGesture = ({
   const [element, setElement] = useState<HTMLElement | null>(null)
   const [isDragging, setIsDragging] = useState(false)
 
+  const isHandled = useEffectEvent(
+    (event: PointerEvent) => shouldHandle?.(event) ?? true
+  )
   const handleStart = useEffectEvent((event: PointerEvent) => {
     setIsDragging(true)
     onStart?.(event)
@@ -138,7 +149,7 @@ const useDragGesture = ({
     }
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.button !== button) return
+      if (event.button !== button || !isHandled(event)) return
 
       start = { x: event.clientX, y: event.clientY, pointerId: event.pointerId }
       hasStarted = false
