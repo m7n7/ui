@@ -35,8 +35,8 @@ This package requires and assumes you already installed:
 ```json
   "peerDependencies": {
     "@base-ui/react": "^1.9.0",
-    "react": "^19",
-    "react-dom": "^19",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
   },
 ```
 
