@@ -51,7 +51,8 @@
     cursor: pointer;
   }
 
-  .button:hover:not([data-disabled]) {
+  /* A pressed button keeps its fill under the pointer, so a click shows at once */
+  .button:hover:not([data-disabled], [aria-pressed="true"]) {
     color: var(--mtnt-fg-primary);
     background-color: var(--mtnt-bg-hover);
   }
