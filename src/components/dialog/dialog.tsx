@@ -52,6 +52,7 @@ type DialogProps = {
  *   <Checkbox>Show the grid</Checkbox>
  * </Dialog>
  *
+ * @see {@link ConfirmDialog} to ask the user before an action runs
  * @see {@link Drawer} for a panel beside the content, eg. settings
  */
 const Dialog: FC<DialogProps> = ({
