@@ -11,11 +11,7 @@
     "access": "public"
   },
   "nx": {
-    "projectType": "library",
-    "tags": [
-      "type:lib",
-      "runtime:react"
-    ]
+    "projectType": "library"
   },
   "repository": {
     "type": "git",
