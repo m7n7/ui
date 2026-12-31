@@ -85,12 +85,15 @@
 
   /* The line of the frame runs through its middle, so one half takes the fill of the node
      and the other the color of the board, and the box itself does not show. A glyph
-     fills the pixels 2 to 13 of its cells, and the lines run up to it */
+     fills the pixels 2 to 13 of its 16, and the lines run up to it */
   .port::before {
     box-sizing: border-box;
     border: 0 solid var(--mtnt-flow-node-fill);
     background-color: var(--mtnt-bg-primary);
-    clip-path: inset(2px 3px 3px 2px);
+    clip-path: inset(
+      calc(var(--mtnt-unit-row) / 8) calc(3 * var(--mtnt-unit-row) / 16)
+        calc(3 * var(--mtnt-unit-row) / 16) calc(var(--mtnt-unit-row) / 8)
+    );
   }
 
   .left .port::before {

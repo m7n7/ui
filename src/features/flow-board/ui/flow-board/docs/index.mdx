@@ -117,6 +117,15 @@ The keys work while the board has the focus. Ctrl and `0` works while the pointe
 over the board too. At 100% the browser takes it, and zooms the page back. Tab moves to the next edge, node or
 port, and the board pans to it when it is out of view.
 
+A zoom changes the size of the cell, from 25% to 200% in steps of 25%, as `data-mtnt-zoom`
+does on the [Grid](/grid) page. So the lines stay 1px, and each node, edge and port keeps
+its place on the cells.
+
+> [!IMPORTANT]
+> Count the sizes of your own nodes in cells, eg.
+> `width: calc(20 * var(--mtnt-unit-column))`. A size in pixels does not zoom, so at 50%
+> it would stick out of its node.
+
 > [!NOTE]
 > On a page that scrolls, the wheel pans until the last node shows, then scrolls
 > the page. The browser's own search, Ctrl+F, does not move the board to a match.

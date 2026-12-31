@@ -1,6 +1,7 @@
 import type { FC } from "react"
 
 import css from "./flow-edges.module.css"
+import { CELL } from "../../../../utils/cell-size.js"
 import { cn } from "../../../../utils/cn.js"
 import type { FlowBoardEdge, NodeHue } from "../../types.js"
 import hueCss from "../hue.module.css"
@@ -50,7 +51,7 @@ const FlowEdges: FC<FlowEdgesProps> = ({
   onSelect,
   onHover,
 }) => (
-  <svg className={css["base"]}>
+  <svg className={css["base"]} viewBox={`0 0 ${CELL.width} ${CELL.height}`}>
     {lines.map(line => {
       const { edge, key, label, path, isSelected, problem } = line
       const select = () => {

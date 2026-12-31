@@ -1,21 +1,35 @@
+import { toCellSize } from "../../../utils/cell-size.js"
+import type { CellSize } from "../../../utils/cell-size.js"
 import type { CellPosition } from "../types.js"
 
 /**
- * The pixels of a cell, as `--mtnt-unit-column` and `--mtnt-unit-row` set them.
- * No theme changes them, and SVG paths and drags count in pixels
- */
-const CELL = { width: 8, height: 16 } as const
-
-/**
- * Convert a distance in pixels to whole cells.
+ * Convert a distance in pixels to whole cells of a size.
  *
  * @example
- * toCells({ x: 20, y: 20 }) // => { x: 3, y: 1 }
+ * toCells({ x: 20, y: 20 }, { width: 8, height: 16 }) // => { x: 3, y: 1 }
  */
-const toCells = ({ x, y }: CellPosition): CellPosition => ({
-  x: Math.round(x / CELL.width),
-  y: Math.round(y / CELL.height),
+const toCells = ({ x, y }: CellPosition, cell: CellSize): CellPosition => ({
+  x: Math.round(x / cell.width),
+  y: Math.round(y / cell.height),
 })
+
+/**
+ * Convert a point of the screen to its place on the board, in cells and parts of one.
+ * `canvas` is the element whose corner is the first cell of the board.
+ *
+ * @example
+ * // The canvas starts at the corner of the screen, and its cell is 6 x 12 pixels
+ * toBoardPoint({ x: 15, y: 12 }, canvas) // => { x: 2.5, y: 1 }
+ */
+const toBoardPoint = (
+  { x, y }: CellPosition,
+  canvas: HTMLElement
+): CellPosition => {
+  const { left, top } = canvas.getBoundingClientRect()
+  const cell = toCellSize(canvas)
+
+  return { x: (x - left) / cell.width, y: (y - top) / cell.height }
+}
 
 /**
  * Move a place by a number of cells.
@@ -28,4 +42,4 @@ const moveBy = (position: CellPosition, delta: CellPosition): CellPosition => ({
   y: position.y + delta.y,
 })
 
-export { CELL, moveBy, toCells }
+export { moveBy, toBoardPoint, toCells }

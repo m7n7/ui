@@ -11,8 +11,9 @@ import type { FC } from "react"
 import css from "./board-node.module.css"
 import { useDragGesture } from "../../../../hooks/drag-gesture/drag-gesture.js"
 import type { DragDelta } from "../../../../hooks/drag-gesture/drag-gesture.js"
-import { useElementSize } from "../../../../hooks/element-size/element-size.js"
+import { useElementCells } from "../../../../hooks/element-cells/element-cells.js"
 import { useMergedRef } from "../../../../hooks/merged-ref/merged-ref.js"
+import { toCellSize } from "../../../../utils/cell-size.js"
 import { cn } from "../../../../utils/cn.js"
 import type { CssVariableStyle } from "../../../../utils/css-variable-style.js"
 import { toElementScale } from "../../../../utils/element-scale.js"
@@ -83,8 +84,7 @@ const BoardNode: FC<BoardNodeProps> = memo(
       parent: "FlowBoard",
     })
 
-    const [{ width, height }, sizeRef] = useElementSize()
-    const { x: columns, y: rows } = toCells({ x: width, y: height })
+    const [{ columns, rows }, sizeRef] = useElementCells()
     useLayoutEffect(() => {
       registry.setNodeSize(id, { columns, rows })
     }, [registry, id, columns, rows])
@@ -98,10 +98,12 @@ const BoardNode: FC<BoardNodeProps> = memo(
     const nodeRef = useRef<HTMLDivElement>(null)
     /** Convert a distance on the screen to cells, at the zoom of the board */
     const toBoardCells = ({ dx, dy }: DragDelta): CellPosition => {
-      const scale =
-        nodeRef.current === null ? 1 : toElementScale(nodeRef.current)
+      const { current: element } = nodeRef
+      if (element === null) return { x: 0, y: 0 }
 
-      return toCells({ x: dx / scale, y: dy / scale })
+      const scale = toElementScale(element)
+
+      return toCells({ x: dx / scale, y: dy / scale }, toCellSize(element))
     }
 
     const [isDragging, dragRef] = useDragGesture({

@@ -40,19 +40,48 @@
     color: var(--mtnt-orange);
   }
 
+  /* The labels of the y axis, then the lines */
   .plot {
+    position: relative;
+    height: calc(var(--mtnt-line-plot-rows) * var(--mtnt-unit-row));
+    padding-left: calc(
+      var(--mtnt-line-plot-label-columns) * var(--mtnt-unit-column)
+    );
+  }
+
+  /* On the row of its line, with a column of space after it */
+  .label {
+    position: absolute;
+    top: calc(var(--mtnt-line-plot-label-row) * var(--mtnt-unit-row));
+    left: 0;
+    width: calc(
+      (var(--mtnt-line-plot-label-columns) - 1) * var(--mtnt-unit-column)
+    );
+    text-align: right;
+    white-space: pre;
+    color: var(--mtnt-fg-tertiary);
+  }
+
+  /* A line of the grid keeps its width at every zoom, so its pixel does not scale with the
+     SVG. The offset is 0 at 100%, and puts it on a whole pixel at every other zoom */
+  .lines {
+    position: relative;
+    top: calc(var(--mtnt-unit-row) / 32 - 0.5px);
     display: block;
+    width: calc(var(--mtnt-line-plot-columns) * var(--mtnt-unit-column));
+    max-width: none;
+    height: 100%;
+  }
+
+  .grid,
+  .crosshair {
+    vector-effect: non-scaling-stroke;
   }
 
   .grid {
     fill: none;
     stroke: var(--mtnt-bg-tertiary);
     stroke-width: 1;
-  }
-
-  .label {
-    fill: var(--mtnt-fg-tertiary);
-    text-anchor: end;
   }
 
   .line {

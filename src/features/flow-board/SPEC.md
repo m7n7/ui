@@ -73,6 +73,15 @@ const [state, dispatch] = useReducer(
 - A save needs each edited schema to be correct, and its example to fit it. The
   board checks an example against neither a `format` nor a `pattern`
 
+## Zoom
+
+- A zoom changes the size of the cell, so a line stays 1px and sits on a whole
+  pixel at every zoom
+- A zoom goes from 25% to 200%, in steps of 25%
+- A node that counts its sizes in cells follows the zoom. A size in pixels does
+  not
+- The cell under the pointer stays where it is
+
 ## Edges
 
 The board refuses an edge the user draws, and says why, when:

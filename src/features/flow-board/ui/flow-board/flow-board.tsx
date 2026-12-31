@@ -30,7 +30,7 @@ import type {
   RoutedEnd,
 } from "../../types.js"
 import { DRAWER_COLUMNS, toCellAreasById } from "../../utils/camera.js"
-import { CELL, moveBy } from "../../utils/cells.js"
+import { moveBy, toBoardPoint } from "../../utils/cells.js"
 import {
   findEdgeMismatch,
   findEdgePorts,
@@ -160,7 +160,7 @@ const FlowBoard: FC<FlowBoardProps> = ({
     useContext(RegisteredPartsContext),
     { name: "FlowBoard", parent: "FlowBoardProvider" }
   )
-  const [{ zoom }, { zoomBy, fitToScreen }] = useFlowBoardCamera()
+  const [, { zoomBy, fitToScreen }] = useFlowBoardCamera()
   const [gesture, setGesture] = useState<Gesture>()
   const [root, setRoot] = useState<HTMLDivElement | null>(null)
   const [hoveredEdge, setHoveredEdge] = useState<FlowBoardEdge>()
@@ -404,13 +404,11 @@ const FlowBoard: FC<FlowBoardProps> = ({
         setGesture({ type: "connect", picked: port })
       },
       track: ({ x, y }) => {
-        const canvas = canvasRef.current?.getBoundingClientRect()
-        if (canvas === undefined) return
+        const { current: canvas } = canvasRef
+        if (canvas === null) return
 
-        const pointer = {
-          x: Math.floor((x - canvas.left) / (CELL.width * zoom)),
-          y: Math.floor((y - canvas.top) / (CELL.height * zoom)),
-        }
+        const point = toBoardPoint({ x, y }, canvas)
+        const pointer = { x: Math.floor(point.x), y: Math.floor(point.y) }
         const over = findPortAt({ x, y })
 
         // Most moves stay in the same cell. The same state skips the render
@@ -464,7 +462,6 @@ const FlowBoard: FC<FlowBoardProps> = ({
     hasAutoSides,
     ports,
     sizes,
-    zoom,
     connect,
     dispatch,
   ])

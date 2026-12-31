@@ -25,6 +25,12 @@
     background-color: var(--mtnt-bg-primary);
   }
 
+  /* An element inherits the pixels of a font size, so a zoomed part sets its own */
+  [data-mtnt-zoom] {
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+  }
+
   /* A container's first child has no space before it, and its last child
      none after it, so the container's padding is the only space at its
      edges. A parent's `stack-*` and a caller's `mt-*` or `mb-*` still win */

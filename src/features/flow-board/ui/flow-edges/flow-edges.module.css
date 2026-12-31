@@ -2,12 +2,14 @@
 @layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
 
 @layer mtnt.components {
-  /* From the first cell of the board, on every side. A line of 2px or more, below
-     100%, keeps its place on the line of a node's frame, which grows up and left */
+  /* From the first cell of the board, on every side. Its paths count in a cell of
+     8 x 16, and the size below scales them to the cell of the zoom. A line keeps its
+     width, so its pixel does not scale with the path: the offset is 0 at 100%, and puts
+     the line on the frame of a node at every other zoom */
   .base {
     position: absolute;
-    top: calc((1px - var(--mtnt-border-width-thin)) / 2);
-    left: calc((1px - var(--mtnt-border-width-thin)) / 2);
+    top: calc(var(--mtnt-unit-row) / 32 - 0.5px);
+    left: calc(var(--mtnt-unit-column) / 16 - 0.5px);
     width: var(--mtnt-unit-column);
     height: var(--mtnt-unit-row);
     /* The canvas around it has no width, and the reset limits an image to that */
@@ -20,6 +22,7 @@
     fill: none;
     stroke: var(--mtnt-fg-tertiary);
     stroke-width: var(--mtnt-border-width-thin);
+    vector-effect: non-scaling-stroke;
   }
 
   /* A line is 1px wide, so a wider one without color takes the pointer */

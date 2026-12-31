@@ -43,11 +43,6 @@
   --mtnt-unit-column: 8px;
   --mtnt-unit-row: 16px;
 
-  /* The width of a page's content: 82 columns, so a CodeBlock in it, with a
-     column of padding on each side, shows 80 characters a line, Prettier's
-     print width */
-  --mtnt-content-width: calc(82 * var(--mtnt-unit-column));
-
   /* A 2x2 SVG tile for `mask-image`, filled at the top-left and bottom-right.
      At a `mask-size` of 2 columns by 2 rows, it draws a chessboard of the
      cells in the element's `background-color`, eg. GridBox's `chessboard`
@@ -79,12 +74,6 @@
      `var(--mtnt-font-body, var(--mtnt-font-mono))`, so "same as code" resolves
      at the element */
 
-  /* Each text font fills one column per glyph at 8px / 0.6 = 13.333px, and 2
-     columns at 26.667px. fonts.css scales the fonts whose glyph is not 0.6em
-     wide */
-  --mtnt-font-size-mono: calc(var(--mtnt-unit-column) / 0.6);
-  --mtnt-font-size-mono-double: calc(2 * var(--mtnt-unit-column) / 0.6);
-
   /* Font weights */
   --mtnt-font-weight-regular: 400;
   --mtnt-font-weight-bold: 700;
@@ -95,14 +84,88 @@
   --mtnt-border-width-thin: 1px;
   --mtnt-border-width-thick: 2px;
 
-  /* Border radius. 3px turns a 1px line as Cell Lines' `╭` does: one pixel
-     in, one diagonal, one pixel out */
+  /* No radius. `--mtnt-radius-sm` is below, with the tokens that follow the cell */
   --mtnt-radius-none: 0;
-  --mtnt-radius-sm: 3px;
 
   /* === TRANSITIONS === */
 
   --mtnt-transition-fast: 150ms ease;
   --mtnt-transition-normal: 250ms ease;
   --mtnt-transition-slow: 350ms ease;
+}
+
+/*
+ * === ZOOM ===
+ *
+ * `data-mtnt-zoom` sets the size of the cell for the elements inside it, in percent.
+ * Every size of the kit counts in cells, so all of it follows, and a line stays 1px.
+ * FlowBoard zooms with it.
+ *
+ * A step is 25%, so a cell keeps whole pixels, and the half of a cell a line sits in
+ * too
+ */
+[data-mtnt-zoom="25"] {
+  --mtnt-unit-column: 2px;
+  --mtnt-unit-row: 4px;
+}
+
+[data-mtnt-zoom="50"] {
+  --mtnt-unit-column: 4px;
+  --mtnt-unit-row: 8px;
+}
+
+[data-mtnt-zoom="75"] {
+  --mtnt-unit-column: 6px;
+  --mtnt-unit-row: 12px;
+}
+
+[data-mtnt-zoom="100"] {
+  --mtnt-unit-column: 8px;
+  --mtnt-unit-row: 16px;
+}
+
+[data-mtnt-zoom="125"] {
+  --mtnt-unit-column: 10px;
+  --mtnt-unit-row: 20px;
+}
+
+[data-mtnt-zoom="150"] {
+  --mtnt-unit-column: 12px;
+  --mtnt-unit-row: 24px;
+}
+
+[data-mtnt-zoom="175"] {
+  --mtnt-unit-column: 14px;
+  --mtnt-unit-row: 28px;
+}
+
+[data-mtnt-zoom="200"] {
+  --mtnt-unit-column: 16px;
+  --mtnt-unit-row: 32px;
+}
+
+/* A ThemeScope inside sets a color scheme, and keeps the cell around it */
+[data-mtnt-zoom] [data-mtnt-color-scheme] {
+  --mtnt-unit-column: inherit;
+  --mtnt-unit-row: inherit;
+}
+
+/* The tokens computed from the cell. An element inherits the pixels of a token, not its
+   `calc()`, so each element that sets the cell computes them again */
+[data-mtnt-color-scheme],
+[data-mtnt-zoom] {
+  /* The width of a page's content: 82 columns, so a CodeBlock in it, with a
+     column of padding on each side, shows 80 characters a line, Prettier's
+     print width */
+  --mtnt-content-width: calc(82 * var(--mtnt-unit-column));
+
+  /* Each text font fills one column per glyph at 8px / 0.6 = 13.333px, and 2
+     columns at 26.667px. fonts.css scales the fonts whose glyph is not 0.6em
+     wide */
+  --mtnt-font-size-mono: calc(var(--mtnt-unit-column) / 0.6);
+  --mtnt-font-size-mono-double: calc(2 * var(--mtnt-unit-column) / 0.6);
+
+  /* Border radius. 3px turns a 1px line as Cell Lines' `╭` does: one pixel
+     in, one diagonal, one pixel out */
+  --mtnt-radius-sm: calc(3 * var(--mtnt-unit-column) / 8);
 }

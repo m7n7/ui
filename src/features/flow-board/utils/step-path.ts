@@ -1,10 +1,10 @@
-import { CELL } from "./cells.js"
+import { CELL } from "../../../utils/cell-size.js"
 import type { CellPosition, RoutedEnd } from "../types.js"
 
 /** The columns an edge runs straight out of or into a port, at least */
 const LEAD = 2
 
-/** The pixels a corner cuts, as `--mtnt-radius-sm` */
+/** The pixels a corner cuts, as `--mtnt-radius-sm` at 100% */
 const RADIUS = 3
 
 /** The middle of the pixel where Cell Lines draws `│` in a column and `─` in a row */
@@ -100,7 +100,8 @@ const findStepRoute = (
 
 /**
  * Format the cells an edge turns at as an SVG path: straight lines on the pixels of
- * `─` and `│`, with the kit's 3px corners.
+ * `─` and `│`, with the kit's 3px corners. It counts in the pixels of a cell at 100%,
+ * and the SVG scales it to the zoom.
  *
  * @example
  * formatRoute([{ x: 0, y: 0 }, { x: 4, y: 0 }]) // => "M3.5 7.5L35.5 7.5"

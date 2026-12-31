@@ -1,15 +1,16 @@
+/* eslint-disable react/forbid-dom-props --
+   The columns and the rows of the plot are known only at render */
+
 import { useState } from "react"
 import type { FC, PointerEvent } from "react"
 
 import css from "./line-plot.module.css"
 import { GLYPHS } from "../../glyphs/index.js"
-import { useElementSize } from "../../hooks/element-size/element-size.js"
+import { useElementCells } from "../../hooks/element-cells/element-cells.js"
+import { CELL } from "../../utils/cell-size.js"
 import { cn } from "../../utils/cn.js"
-import { toElementScale } from "../../utils/element-scale.js"
+import type { CssVariableStyle } from "../../utils/css-variable-style.js"
 import { buildLinearScale, toNiceTicks } from "../../utils/linear-scale.js"
-
-/** The pixels of a cell, as the `--mtnt-unit-*` tokens set them */
-const CELL = { width: 8, height: 16 } as const
 
 /** The rows from one line of the grid to the next, at least */
 const ROWS_PER_TICK = 2
@@ -107,7 +108,7 @@ const LinePlot: FC<LinePlotProps> = ({
   formatY = String,
   className,
 }) => {
-  const [{ width }, ref] = useElementSize()
+  const [cells, ref] = useElementCells()
   const [hoveredX, setHoveredX] = useState<number>()
 
   const xs = [
@@ -140,8 +141,8 @@ const LinePlot: FC<LinePlotProps> = ({
 
   // The labels of the y axis take their longest one, and a column of space
   const labelColumns = Math.max(...ticks.map(y => formatY(y).length)) + 1
-  const columns = Math.max(1, Math.floor(width / CELL.width) - labelColumns)
-  const labelWidth = labelColumns * CELL.width
+  const columns = Math.max(1, cells.columns - labelColumns)
+  // The plot counts in the pixels of a cell at 100%, and CSS scales it to the zoom
   const plot = { width: columns * CELL.width, height: rows * CELL.height }
 
   const toLeft = buildLinearScale({
@@ -161,9 +162,8 @@ const LinePlot: FC<LinePlotProps> = ({
   const shownX = hoveredX ?? lastX
 
   const handlePointerMove = (event: PointerEvent<SVGSVGElement>) => {
-    const { left } = event.currentTarget.getBoundingClientRect()
-    const scale = toElementScale(event.currentTarget)
-    const pointer = (event.clientX - left) / scale - labelWidth
+    const { left, width } = event.currentTarget.getBoundingClientRect()
+    const pointer = ((event.clientX - left) / width) * plot.width
     const nearest = xs.reduce((best, x) =>
       Math.abs(toLeft(x) - pointer) < Math.abs(toLeft(best) - pointer)
         ? x
@@ -174,6 +174,15 @@ const LinePlot: FC<LinePlotProps> = ({
   const handlePointerLeave = () => {
     setHoveredX(undefined)
   }
+
+  const plotStyle: CssVariableStyle = {
+    "--mtnt-line-plot-label-columns": labelColumns,
+    "--mtnt-line-plot-columns": columns,
+    "--mtnt-line-plot-rows": rows,
+  }
+  const toLabelStyle = (y: number): CssVariableStyle => ({
+    "--mtnt-line-plot-label-row": toRow(y),
+  })
 
   return (
     <div
@@ -203,43 +212,42 @@ const LinePlot: FC<LinePlotProps> = ({
           <span className={css["hovered-x"]}>{formatX(hoveredX)}</span>
         )}
       </div>
-      <svg
-        className={css["plot"]}
-        width={labelWidth + plot.width}
-        height={plot.height}
-        viewBox={`${-labelWidth} 0 ${labelWidth + plot.width} ${plot.height}`}
-        aria-hidden="true"
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}>
+      <div className={css["plot"]} style={plotStyle} aria-hidden="true">
         {ticks.map(y => (
-          <g key={y}>
-            <path className={css["grid"]} d={`M0 ${toTop(y)}H${plot.width}`} />
-            <text
-              className={css["label"]}
-              x={-CELL.width}
-              // The baseline of a line of text in its row
-              y={toTop(y) + 4.5}>
-              {formatY(y)}
-            </text>
-          </g>
+          <span key={y} className={css["label"]} style={toLabelStyle(y)}>
+            {formatY(y)}
+          </span>
         ))}
-        {series.map(({ name, points }, index) => (
-          <path
-            key={name}
-            className={cn(css["line"], css[`series-${index + 1}`])}
-            d={formatLinePath(points, ({ x, y }) => ({
-              left: toLeft(x),
-              top: toTop(y),
-            }))}
-          />
-        ))}
-        {hoveredX === undefined ? undefined : (
-          <path
-            className={css["crosshair"]}
-            d={`M${toLeft(hoveredX)} 0V${plot.height}`}
-          />
-        )}
-      </svg>
+        <svg
+          className={css["lines"]}
+          viewBox={`0 0 ${plot.width} ${plot.height}`}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}>
+          {ticks.map(y => (
+            <path
+              key={y}
+              className={css["grid"]}
+              d={`M0 ${toTop(y)}H${plot.width}`}
+            />
+          ))}
+          {series.map(({ name, points }, index) => (
+            <path
+              key={name}
+              className={cn(css["line"], css[`series-${index + 1}`])}
+              d={formatLinePath(points, ({ x, y }) => ({
+                left: toLeft(x),
+                top: toTop(y),
+              }))}
+            />
+          ))}
+          {hoveredX === undefined ? undefined : (
+            <path
+              className={css["crosshair"]}
+              d={`M${toLeft(hoveredX)} 0V${plot.height}`}
+            />
+          )}
+        </svg>
+      </div>
       <div className={css["axis"]}>
         <span>{formatX(firstX)}</span>
         <span>{formatX(lastX)}</span>

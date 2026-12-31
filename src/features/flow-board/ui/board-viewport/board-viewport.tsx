@@ -12,6 +12,7 @@ import type {
   PointerEvent,
   ReactNode,
   Ref,
+  RefObject,
 } from "react"
 
 import css from "./board-viewport.module.css"
@@ -20,6 +21,7 @@ import { useElementSize } from "../../../../hooks/element-size/element-size.js"
 import { useMergedRef } from "../../../../hooks/merged-ref/merged-ref.js"
 import { useWheelGesture } from "../../../../hooks/wheel-gesture/wheel-gesture.js"
 import { canWheelScroll } from "../../../../utils/can-wheel-scroll.js"
+import { CELL, toCellSize } from "../../../../utils/cell-size.js"
 import { cn } from "../../../../utils/cn.js"
 import type { CssVariableStyle } from "../../../../utils/css-variable-style.js"
 import { isInScroller } from "../../../../utils/is-in-scroller.js"
@@ -38,7 +40,7 @@ import {
   toRevealedCamera,
   toVisibleArea,
 } from "../../utils/camera.js"
-import { CELL, toCells } from "../../utils/cells.js"
+import { toBoardPoint, toCells } from "../../utils/cells.js"
 
 const PARENT = { name: "FlowBoard", parent: "FlowBoardProvider" }
 
@@ -66,7 +68,7 @@ type BoardViewportProps = {
   /** The element that takes the focus and the keys */
   ref: Ref<HTMLDivElement>
   /** The element whose corner is the first cell of the board */
-  canvasRef: Ref<HTMLDivElement>
+  canvasRef: RefObject<HTMLDivElement | null>
   /** Whether the user draws an edge */
   isConnecting: boolean
   onClick: (event: MouseEvent) => void
@@ -98,7 +100,6 @@ const BoardViewport: FC<BoardViewportProps> = ({
     PARENT
   )
   const { nodes, camera, drawer } = state
-  const { zoom } = camera
   const free = toFreeViewport(viewport, {
     isDrawerOpen: drawer.isOpen,
     toolbarRows,
@@ -106,11 +107,9 @@ const BoardViewport: FC<BoardViewportProps> = ({
   const [pan, setPan] = useState(NO_PAN)
   const elementRef = useRef<HTMLDivElement>(null)
 
-  const left = Math.round(pan.x) - camera.x * CELL.width * zoom
-  const top = Math.round(pan.y) - camera.y * CELL.height * zoom
-
   /* === SIZE === */
 
+  // In cells at 100%, because a zoom does not change the size of the viewport
   const [{ width, height }, sizeRef] = useElementSize()
   const columns = Math.floor(width / CELL.width)
   const rows = Math.floor(height / CELL.height)
@@ -121,7 +120,10 @@ const BoardViewport: FC<BoardViewportProps> = ({
   /* === PAN === */
 
   const endPan = ({ x, y }: Pan) => {
-    const delta = toCells({ x: -x / zoom, y: -y / zoom })
+    const { current: canvas } = canvasRef
+    if (canvas === null) return
+
+    const delta = toCells({ x: -x, y: -y }, toCellSize(canvas))
     setPan(NO_PAN)
     if (delta.x !== 0 || delta.y !== 0) dispatch({ type: "moveCamera", delta })
   }
@@ -190,17 +192,14 @@ const BoardViewport: FC<BoardViewportProps> = ({
   /* === ZOOM === */
 
   const zoomAt = (direction: 1 | -1, { clientX, clientY }: WheelEvent) => {
-    const corner = elementRef.current?.getBoundingClientRect()
-    if (corner === undefined) return
+    const { current: canvas } = canvasRef
+    if (canvas === null) return
 
     endPan(pan)
     dispatch({
       type: "zoomCamera",
       steps: -direction,
-      at: {
-        x: (clientX - corner.left - left) / (CELL.width * zoom),
-        y: (clientY - corner.top - top) / (CELL.height * zoom),
-      },
+      at: toBoardPoint({ x: clientX, y: clientY }, canvas),
     })
   }
   const [, zoomRef] = useWheelGesture({
@@ -234,16 +233,17 @@ const BoardViewport: FC<BoardViewportProps> = ({
     // A press focuses what already shows under the pointer
     if (target === currentTarget || !target.matches(":focus-visible")) return
 
-    const corner = currentTarget.getBoundingClientRect()
+    const { current: canvas } = canvasRef
+    if (canvas === null) return
+
     const rect = target.getBoundingClientRect()
-    const start = {
-      x: Math.floor((rect.left - corner.left - left) / (CELL.width * zoom)),
-      y: Math.floor((rect.top - corner.top - top) / (CELL.height * zoom)),
-    }
+    const cell = toCellSize(canvas)
+    const start = toBoardPoint({ x: rect.left, y: rect.top }, canvas)
     reveal({
-      ...start,
-      columns: Math.ceil(rect.width / (CELL.width * zoom)),
-      rows: Math.ceil(rect.height / (CELL.height * zoom)),
+      x: Math.floor(start.x),
+      y: Math.floor(start.y),
+      columns: Math.ceil(rect.width / cell.width),
+      rows: Math.ceil(rect.height / cell.height),
     })
   }
 
@@ -264,19 +264,12 @@ const BoardViewport: FC<BoardViewportProps> = ({
 
   /* === DRAW === */
 
-  // Below 75%, a dot every other cell keeps the distance between two dots
-  const dotGap = 16 * zoom * (zoom <= 0.25 ? 4 : zoom <= 0.5 ? 2 : 1)
-  const dotsStyle: CssVariableStyle = {
-    "--mtnt-flow-dot-gap": `${dotGap}px`,
-    "--mtnt-flow-dot-x": `${left + Math.floor(3.5 * zoom)}px`,
-    "--mtnt-flow-dot-y": `${top + Math.floor(7.5 * zoom)}px`,
-  }
-  const canvasStyle: CssVariableStyle = {
-    "--mtnt-flow-left": `${left}px`,
-    "--mtnt-flow-top": `${top}px`,
-    "--mtnt-flow-zoom": zoom,
-    // A line keeps one whole pixel of the screen at 50% and at 25%
-    "--mtnt-border-width-thin": `${Math.max(1, Math.floor(1 / zoom))}px`,
+  // CSS turns the cells of the camera into pixels, at the size `data-mtnt-zoom` sets
+  const cameraStyle: CssVariableStyle = {
+    "--mtnt-flow-camera-x": camera.x,
+    "--mtnt-flow-camera-y": camera.y,
+    "--mtnt-flow-pan-x": `${Math.round(pan.x)}px`,
+    "--mtnt-flow-pan-y": `${Math.round(pan.y)}px`,
   }
 
   return (
@@ -302,9 +295,14 @@ const BoardViewport: FC<BoardViewportProps> = ({
       onClick={onClick}
       onPointerMove={onPointerMove}
       onFocus={handleFocus}>
-      <div className={css["dots"]} style={dotsStyle} />
-      <div ref={canvasRef} className={css["canvas"]} style={canvasStyle}>
-        {children}
+      <div
+        className={css["camera"]}
+        data-mtnt-zoom={camera.zoom * 100}
+        style={cameraStyle}>
+        <div className={css["dots"]} />
+        <div ref={canvasRef} className={css["canvas"]}>
+          {children}
+        </div>
       </div>
     </div>
   )

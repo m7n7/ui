@@ -7,6 +7,8 @@ import { Sizes } from "./examples/sizes.tsx"
 import sizesCode from "./examples/sizes.tsx?raw"
 import { Shadow } from "./examples/shadow.tsx"
 import shadowCode from "./examples/shadow.tsx?raw"
+import { Zoom } from "./examples/zoom.tsx"
+import zoomCode from "./examples/zoom.tsx?raw"
 import { META } from "./meta.ts"
 
 <PageHeader title={META.title}>The kit sits on a grid of cells. One cell is one glyph of the text font at 13.333px: `--mtnt-unit-column` is 8px wide, and `--mtnt-unit-row` is 16px high. Every space and size is a whole number of cells, eg. `calc(2 * var(--mtnt-unit-row))`.</PageHeader>
@@ -44,3 +46,38 @@ The shadow sits 1 column right and half a row down.
 <Example aria-label="Shadow" hasGridAtFirst={true} code={shadowCode}>
   <Shadow />
 </Example>
+
+## Zoom
+
+A part of a page that is too big to fit, eg. a diagram, can take a smaller cell.
+`data-mtnt-zoom` on its element sets the cell of all it contains, in percent:
+
+<Example aria-label="Zoom" code={zoomCode}>
+  <Zoom />
+</Example>
+
+Every size of the kit counts in cells, so the text, the spaces and the components
+follow the cell. A line stays 1px, so it is sharp at every zoom. A CSS
+`transform: scale(0.75)` would draw the same line 0.75px wide, which looks pale.
+
+A step is 25%, because then a cell has whole pixels:
+
+| `data-mtnt-zoom` | Cell | Font size |
+| :-- | :-- | --: |
+| `25` | 2 × 4px | 3.333px |
+| `50` | 4 × 8px | 6.667px |
+| `75` | 6 × 12px | 10px |
+| `100` | 8 × 16px | 13.333px |
+| `125` | 10 × 20px | 16.667px |
+| `150` | 12 × 24px | 20px |
+| `175` | 14 × 28px | 23.333px |
+| `200` | 16 × 32px | 26.667px |
+
+> [!IMPORTANT]
+> Count the sizes of your own components in cells too, eg.
+> `width: calc(20 * var(--mtnt-unit-column))`. A size in pixels, eg. `160px`, does not
+> zoom.
+
+> [!NOTE]
+> A popup, eg. a menu or a tooltip, opens at 100%, because it draws outside of the
+> zoomed element.

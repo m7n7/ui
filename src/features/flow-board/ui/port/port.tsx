@@ -5,6 +5,7 @@ import type { FC, RefObject } from "react"
 import css from "./port.module.css"
 import { useDragGesture } from "../../../../hooks/drag-gesture/drag-gesture.js"
 import { useMergedRef } from "../../../../hooks/merged-ref/merged-ref.js"
+import { toCellSize } from "../../../../utils/cell-size.js"
 import { cn } from "../../../../utils/cn.js"
 import { toElementScale } from "../../../../utils/element-scale.js"
 import {
@@ -40,10 +41,13 @@ const findRow = (button: HTMLButtonElement | null): number | undefined => {
 
   const { top } = button.getBoundingClientRect()
 
-  return toCells({
-    x: 0,
-    y: (top - node.getBoundingClientRect().top) / toElementScale(node),
-  }).y
+  return toCells(
+    {
+      x: 0,
+      y: (top - node.getBoundingClientRect().top) / toElementScale(node),
+    },
+    toCellSize(node)
+  ).y
 }
 
 /** The port on one line of the node's frame, and its name. */
