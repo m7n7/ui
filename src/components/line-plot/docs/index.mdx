@@ -1,0 +1,28 @@
+import linePlotCss from "../line-plot.module.css?raw"
+import { TwoLines } from "./examples/two-lines.tsx"
+import twoLinesCode from "./examples/two-lines.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="LinePlotProps" />
+
+## Two lines
+
+Move the pointer over the lines to read both values of a day.
+
+<TSTypeLinks source={META.source} name="LinePlotProps" members={["series", "formatX", "formatY"]} />
+
+<Example aria-label="Two lines" code={twoLinesCode}>
+  <TwoLines />
+</Example>
+
+<ComponentTokens modules={[linePlotCss]} />

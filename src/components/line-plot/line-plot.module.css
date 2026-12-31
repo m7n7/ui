@@ -1,0 +1,80 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  .base {
+    width: round(down, 100%, var(--mtnt-unit-column));
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    color: var(--mtnt-fg-secondary);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 calc(2 * var(--mtnt-unit-column));
+  }
+
+  .series {
+    display: flex;
+    gap: 0 var(--mtnt-unit-column);
+  }
+
+  .value {
+    color: var(--mtnt-fg-primary);
+    font-weight: var(--mtnt-font-weight-bold);
+  }
+
+  .hovered-x {
+    margin-left: auto;
+  }
+
+  /* Blue and orange stay apart for the common kinds of color blindness, in each
+     theme and both schemes */
+  .series-1 {
+    color: var(--mtnt-blue);
+  }
+
+  .series-2 {
+    color: var(--mtnt-orange);
+  }
+
+  .plot {
+    display: block;
+  }
+
+  .grid {
+    fill: none;
+    stroke: var(--mtnt-bg-tertiary);
+    stroke-width: 1;
+  }
+
+  .label {
+    fill: var(--mtnt-fg-tertiary);
+    text-anchor: end;
+  }
+
+  .line {
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .crosshair {
+    fill: none;
+    stroke: var(--mtnt-fg-tertiary);
+    stroke-width: 1;
+  }
+
+  .axis {
+    display: flex;
+    color: var(--mtnt-fg-tertiary);
+  }
+
+  .axis > :last-child {
+    margin-left: auto;
+  }
+}
