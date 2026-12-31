@@ -114,6 +114,36 @@
   --mtnt-color-on-info: var(--mtnt-bg-primary);
   --mtnt-color-on-important: var(--mtnt-bg-primary);
 
+  /* The deep shade of a hue: a fill as dark in both schemes, eg. the title of a
+     selected FlowNode next to its icon */
+  --mtnt-blue-deep: color-mix(
+    in srgb,
+    var(--mtnt-dark-blue) 75%,
+    var(--mtnt-dark0-hard)
+  );
+  --mtnt-purple-deep: color-mix(
+    in srgb,
+    var(--mtnt-dark-purple) 75%,
+    var(--mtnt-dark0-hard)
+  );
+  --mtnt-aqua-deep: color-mix(
+    in srgb,
+    var(--mtnt-dark-aqua) 75%,
+    var(--mtnt-dark0-hard)
+  );
+  --mtnt-orange-deep: color-mix(
+    in srgb,
+    var(--mtnt-dark-orange) 75%,
+    var(--mtnt-dark0-hard)
+  );
+  --mtnt-neutral-deep: color-mix(
+    in srgb,
+    var(--mtnt-dark3) 75%,
+    var(--mtnt-dark0-hard)
+  );
+  /* The text or icon color on a deep shade */
+  --mtnt-fg-on-deep: var(--mtnt-light0);
+
   --mtnt-focus-ring: 2px solid var(--mtnt-color-accent);
   /* The ring sits outside its element, with a gap */
   --mtnt-focus-offset: 2px;
