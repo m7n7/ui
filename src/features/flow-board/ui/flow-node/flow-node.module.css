@@ -95,7 +95,6 @@
   }
 
   .is-selected .tab {
-    height: calc(3 * var(--mtnt-unit-row) / 2 + var(--mtnt-border-width-thin));
     color: var(--mtnt-fg-on-deep);
   }
 
@@ -106,9 +105,5 @@
     border-width: var(--mtnt-border-width-thick);
     border-bottom: 0;
     background-color: var(--mtnt-flow-color-deep);
-  }
-
-  .is-selected .tab::after {
-    border-top-width: var(--mtnt-border-width-thick);
   }
 }

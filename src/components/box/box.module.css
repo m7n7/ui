@@ -361,7 +361,7 @@
     padding: 0 calc(2 * var(--mtnt-unit-column)) 0 0;
   }
 
-  /* The tab fills down to the box's top line, and hides it */
+  /* The tab fills down to the box's top line */
   .variant-tab > .header > .title {
     align-self: flex-start;
     align-items: flex-start;
@@ -380,15 +380,49 @@
     pointer-events: none;
   }
 
-  /* The fill of the tab's last column hides the start of the box's top line.
-   This piece draws it again, from the tab's right line */
-  .variant-tab.has-border > .header > .title::after {
+  /* The title row draws the box's top line, so none runs under the tab. A fill over
+   it does not hide it at each zoom of the browser: at 90%, the fill ends a part of
+   a pixel before the line */
+  .variant-tab.has-border > .header:has(> .title) + .frame::before {
+    border-top-color: transparent;
+  }
+
+  /* The line and the toolbar share the column after the tab. The line is one piece,
+   because two would not meet on the same pixel at each zoom */
+  .variant-tab.has-border > .header:has(> .title) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0;
+    align-items: end;
+  }
+
+  /* From the tab's right line, half a column inside the tab, to the box's right
+   line, with its corner */
+  .variant-tab.has-border > .header:has(> .title)::before {
     content: "";
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: calc(var(--mtnt-unit-column) / 2);
-    border-top: var(--mtnt-border-width-thin) solid var(--mtnt-box-line);
+    position: relative;
+    /* Over the fill of the tab, which ends on that half column */
+    z-index: 1;
+    grid-area: 1 / 2;
+    height: calc(var(--mtnt-unit-row) / 2 + var(--mtnt-border-width-thin));
+    margin-right: calc(-1.5 * var(--mtnt-unit-column));
+    margin-left: calc(-1 * var(--mtnt-unit-column) / 2);
+    border: solid var(--mtnt-box-line);
+    border-width: var(--mtnt-box-line-width, var(--mtnt-border-width-thin))
+      var(--mtnt-box-line-width, var(--mtnt-border-width-thin)) 0 0;
+    border-top-right-radius: var(--mtnt-frame-radius);
+  }
+
+  .variant-tab.has-border > .header > .title {
+    grid-area: 1 / 1;
+  }
+
+  /* Its fill hides the line under it, with one column to the tab */
+  .variant-tab.has-border > .header:has(> .title) > .toolbar {
+    z-index: 1;
+    grid-area: 1 / 2;
+    justify-self: end;
+    margin-left: var(--mtnt-unit-column);
   }
 
   .variant-tab > .header + .body {
