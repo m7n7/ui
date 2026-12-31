@@ -1,4 +1,5 @@
-import { Box, LinePlot } from "@mtnt/ui"
+import { Box } from "@mtnt/ui"
+import { LinePlot } from "@mtnt/ui/charts"
 import type { FC } from "react"
 
 const BEFORE = [0, 3, 2, 6, 9, 7, 12, 15, 13, 18]

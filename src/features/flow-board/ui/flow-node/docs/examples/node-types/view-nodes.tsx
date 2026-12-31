@@ -1,5 +1,6 @@
 import { read } from "@asd14/m/object"
-import { DescriptionList, EyeIcon, LinePlot, Table } from "@mtnt/ui"
+import { DescriptionList, EyeIcon, Table } from "@mtnt/ui"
+import { LinePlot } from "@mtnt/ui/charts"
 import { FlowNode, Input } from "@mtnt/ui/flow-board"
 import type { NodeFormProps, NodeProps } from "@mtnt/ui/flow-board"
 import type { FC } from "react"

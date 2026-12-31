@@ -17,7 +17,7 @@ Object.defineProperty(globalThis, "ResizeObserver", {
   },
 })
 
-void describe("src/components/line-plot/line-plot :: LinePlot :: valid", () => {
+void describe("src/charts/line-plot/line-plot :: LinePlot :: valid", () => {
   void test("given [two lines] should [name each one with its last value]", () => {
     render(
       <LinePlot
@@ -47,7 +47,7 @@ void describe("src/components/line-plot/line-plot :: LinePlot :: valid", () => {
   })
 })
 
-void describe("src/components/line-plot/line-plot :: LinePlot :: edge", () => {
+void describe("src/charts/line-plot/line-plot :: LinePlot :: edge", () => {
   void test("given [a value that is NaN] should [break the line there, and draw the rest]", () => {
     const { container } = render(
       <LinePlot
