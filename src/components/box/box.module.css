@@ -152,10 +152,9 @@
   }
 
   /* The body takes the height the root has left, and its scroll element the
-   height the body's padding leaves. The title row and the footer stay. A
-   scroll element clips at its padding's edge, so it has none: the body's
-   padding, with the frame's line in it, stays outside the scroll. A scroll
-   on both axes clips what draws past its edge, eg. a child's shadow, so only
+   height the body's padding leaves. The title row and the footer stay. The
+   frame's line is in the body's padding, so it stays outside the scroll. A
+   scroll on both axes clips what draws past its edge, eg. a child's shadow, so only
    a Box that asks scrolls */
   .is-scrollable {
     min-height: 0;
@@ -167,8 +166,13 @@
     min-height: 0;
   }
 
+  /* A scroll box clips what its children draw past its edges, eg. the focus ring
+     of a field, 4px outside it. So it takes half a column of the body's padding
+     on each side, and gives it back as its own */
   .scroll {
     min-height: 0;
+    margin-inline: calc(-1 * var(--mtnt-unit-column) / 2);
+    padding-inline: calc(var(--mtnt-unit-column) / 2);
     overflow-y: auto;
   }
 
