@@ -17,7 +17,7 @@
     calc(var(--mtnt-unit-column) / 2 - var(--mtnt-border-width-thin));
 }
 
-/* Below 1024px, the rows stack under the title */
+/* The rows sit under the title */
 .frame {
   display: grid;
   grid-template-columns: 100%;
@@ -51,13 +51,11 @@
   border-left: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
-/* The labels fit the longest one, the values take the rest. The rows sit at
-   the top: a taller title leaves blank rows under them. The list draws the
+/* The labels fit the longest one, the values take the rest. The list draws the
    line left of the labels, down to the bottom line */
 .rows {
   display: grid;
   grid-template-columns: auto 1fr;
-  align-content: start;
   min-width: 0;
   margin: 0;
   border-left: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
@@ -84,12 +82,4 @@
 .value {
   min-width: 0;
   border-left: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
-}
-
-/* From 1024px up, the rows sit right of the title, in 56 columns. The title
-   takes the rest */
-@media (--mtnt-lg-up) {
-  .frame {
-    grid-template-columns: minmax(0, 1fr) calc(56 * var(--mtnt-unit-column));
-  }
 }

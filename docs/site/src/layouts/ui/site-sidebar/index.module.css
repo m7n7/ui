@@ -1,0 +1,17 @@
+/* 34 columns fit the longest name of the tree. Two rows less than the viewport,
+   so the key bar does not cover the footer */
+.base {
+  width: calc(34 * var(--mtnt-unit-column));
+  height: round(
+    down,
+    calc(100dvh - 2 * var(--mtnt-unit-row)),
+    var(--mtnt-unit-row)
+  );
+}
+
+/* The version, then the checkboxes under it */
+.footer {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}

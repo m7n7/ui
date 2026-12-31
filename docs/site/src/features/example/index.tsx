@@ -1,5 +1,6 @@
 import {
   Checkbox,
+  cn,
   CodeBlock,
   FileCodeIcon,
   GridBox,
@@ -81,6 +82,14 @@ type ExampleProps = {
    */
   // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
   "hasLayersCheckbox"?: boolean
+  /**
+   * Whether the example takes all of the page's width, in place of the width of
+   * the text, eg. for a board of nodes
+   *
+   * @default false
+   */
+  // eslint-disable-next-line react/boolean-prop-naming -- the rule cannot read a quoted key
+  "isWide"?: boolean
 }
 
 /**
@@ -111,6 +120,7 @@ const Example: FC<ExampleProps> = ({
   children,
   hasGridAtFirst = false,
   hasLayersCheckbox = false,
+  isWide = false,
 }) => {
   const [{ gridStyle }] = useSettings()
   const [tab, setTab] = useState("view")
@@ -119,7 +129,7 @@ const Example: FC<ExampleProps> = ({
 
   return (
     <Tabs
-      className={css["example"]}
+      className={cn(css["example"], isWide && css["is-wide"])}
       variant="bar"
       aria-label={ariaLabel}
       value={tab}

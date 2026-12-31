@@ -10,17 +10,17 @@
   white-space: nowrap;
 }
 
-.link {
-  color: var(--mtnt-fg-primary);
-  text-decoration: none;
+/* The checkboxes and the Pages button on one row, 2 columns apart */
+.controls {
+  composes: flex flex-wrap items-center from global;
+  gap: 0 calc(2 * var(--mtnt-unit-column));
 }
 
-.link:hover {
-  color: var(--mtnt-fg-secondary);
-}
-
-/* The mark, one column, then the word. The underline sits under the word
-   only: the mark and the space stay clear */
-.link-text {
-  text-decoration: underline;
+/* From 120 columns of the layout's box, the sidebar shows the name and the view
+   controls, see ../site-frame/index.module.css */
+@container site (width >= 960px) {
+  .name,
+  .view {
+    display: none;
+  }
 }

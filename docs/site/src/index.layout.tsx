@@ -69,7 +69,7 @@ const ErrorBoundary: FC = () => {
 
   return (
     <Providers>
-      <main className={css["frame"]}>
+      <main className={css["error"]}>
         <Callout variant="caution" title="The page failed">
           <p>{formatError(error)}</p>
         </Callout>
@@ -83,14 +83,12 @@ const ErrorBoundary: FC = () => {
 
 /**
  * The root of every route: the providers, then the layout of the current
- * route, in a column in the middle of the page. A new page starts at its top,
- * and Back restores the scroll of the last one.
+ * route. A new page starts at its top, and Back restores the scroll of the last
+ * one.
  */
 const Layout: FC = () => (
   <Providers>
-    <div className={css["frame"]}>
-      <Outlet />
-    </div>
+    <Outlet />
     <ScrollRestoration />
   </Providers>
 )

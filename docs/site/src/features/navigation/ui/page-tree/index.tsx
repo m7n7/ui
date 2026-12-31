@@ -1,11 +1,4 @@
-import {
-  CodeIcon,
-  FileDirectoryIcon,
-  PlugIcon,
-  Sidebar,
-  SidebarContent,
-  Tree,
-} from "@mtnt/ui"
+import { CodeIcon, FileDirectoryIcon, PlugIcon, Tree } from "@mtnt/ui"
 import type { TreeItem } from "@mtnt/ui"
 import type { PageType } from "@self/utils/page-meta.ts"
 import { useMemo } from "react"
@@ -47,34 +40,23 @@ const toTreeItem = ({
   }
 }
 
-type PageSidebarProps = {
-  /** The layout's placement of the sidebar, eg. whether it shows */
-  className?: string
-}
-
 /**
- * Sidebar with a tree of every page, in its groups, with the current page
- * marked. A group `A :: B` nests B
- * under A.
+ * A tree of every page, in its groups, with the current page marked. A group
+ * `A :: B` nests B under A.
  *
  * @example
- * <PageSidebar className={layoutCss["sidebar"]} />
+ * <SidebarContent>
+ *   <PageTree />
+ * </SidebarContent>
  */
-const PageSidebar: FC<PageSidebarProps> = ({ className }) => {
+const PageTree: FC = () => {
   const [{ pages }] = useNavigation()
   const items = useMemo(
     () => toPageTree(pages).map(node => toTreeItem(node)),
     [pages]
   )
 
-  return (
-    <Sidebar className={className} aria-label="Pages">
-      <SidebarContent>
-        <Tree className={css["tree"]} items={items} />
-      </SidebarContent>
-    </Sidebar>
-  )
+  return <Tree className={css["tree"]} items={items} />
 }
 
-export { PageSidebar }
-export type { PageSidebarProps }
+export { PageTree }

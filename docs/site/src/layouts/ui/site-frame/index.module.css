@@ -1,0 +1,78 @@
+/* Its width decides whether the menu shows, see `.columns`. The name lets a
+   part inside another container ask for this one */
+.base {
+  container: site / inline-size;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Hidden while the 120 columns of the menu, the padding and the text do not
+   fit. A shortcut, `/`, opens the search of the pages on any width */
+.menu {
+  display: none;
+}
+
+/* The header and the page, 2 rows apart: 1 row above and below, 2 columns left
+   and right. The width rounds down to whole cells, so a wide example ends on
+   one */
+.page {
+  display: grid;
+  gap: calc(2 * var(--mtnt-unit-row));
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  width: round(down, 100%, calc(2 * var(--mtnt-unit-column)));
+  padding: var(--mtnt-unit-row) calc(2 * var(--mtnt-unit-column));
+}
+
+.header {
+  max-width: var(--mtnt-content-width);
+}
+
+/* Each part of a page starts at the left edge. A part that takes all of the
+   width sets its own `max-width`, eg. an Example with `isWide`: `:where` has no
+   weight, so any class wins */
+:where(.content > *) {
+  max-width: var(--mtnt-content-width);
+}
+
+/* Lines of text end 2 columns earlier: 80 columns, as many as a CodeBlock shows
+   inside its padding */
+:where(.content > :is(p, ul, ol)) {
+  max-width: calc(var(--mtnt-content-width) - 2 * var(--mtnt-unit-column));
+}
+
+/*
+ * From 120 columns up: the menu at the left edge, 34 columns, then the page. A
+ * container query does not take a custom property: 960px is 120 columns of 8px.
+ *
+ * The menu's column is as tall as the page, in the sidebar's color, with the
+ * line on its right. The sidebar sticks to the top inside it, in whole rows, so
+ * the column also fills the pixels under its last one
+ */
+@container site (width >= 960px) {
+  .columns {
+    grid-template-columns: calc(34 * var(--mtnt-unit-column)) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .menu {
+    display: block;
+    position: relative;
+    background-color: var(--mtnt-bg-overlay);
+  }
+
+  .menu::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    border-right: var(--mtnt-border-width-thin) solid var(--mtnt-bg-tertiary);
+    pointer-events: none;
+  }
+
+  .header:not(.is-pinned) {
+    display: none;
+  }
+}

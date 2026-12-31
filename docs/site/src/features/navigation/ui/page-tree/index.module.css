@@ -1,5 +1,5 @@
-/* The tree starts and ends a row inside the sidebar, as the header's block
-   starts a row below the page's top */
+/* The tree starts and ends a row inside its box, so it keeps clear of the
+   lines above and below it */
 .tree {
   padding: var(--mtnt-unit-row) 0;
 }

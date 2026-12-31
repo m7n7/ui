@@ -1,7 +1,8 @@
-import { CopyButton, MarkGithubIcon } from "@mtnt/ui"
+import { CopyButton } from "@mtnt/ui"
 import { PagesButton } from "@self/features/navigation/index.ts"
 import { ViewControls } from "@self/features/settings/index.ts"
 import { SiteTitle } from "@self/ui/site-title/index.tsx"
+import { SiteVersion } from "@self/ui/site-version/index.tsx"
 import { TitleBlock, TitleBlockRow } from "@self/ui/title-block/index.tsx"
 import { PACKAGE } from "@self/utils/package.ts"
 import { PAGE_METAS } from "@self/utils/pages.ts"
@@ -44,8 +45,9 @@ type SiteHeaderProps = {
 }
 
 /**
- * The title block at the top of every layout: the kit's name in block glyphs,
- * then the view controls. The props show the rows between them.
+ * The title block above a page: the kit's name in block glyphs, then the view
+ * controls. Both hide while the sidebar shows its own. The props show the rows
+ * between them.
  *
  * @example
  * <SiteHeader hasInstall={true} hasPeers={true} hasRevision={true} />
@@ -58,7 +60,10 @@ const SiteHeader: FC<SiteHeaderProps> = ({
   hasVersion = false,
 }) => (
   <header className={className}>
-    <TitleBlock title={<SiteTitle description={PACKAGE.description} />}>
+    <TitleBlock
+      title={
+        <SiteTitle className={css["name"]} description={PACKAGE.description} />
+      }>
       {hasInstall && (
         <TitleBlockRow label="Install">
           <span className={css["install"]}>
@@ -84,15 +89,14 @@ const SiteHeader: FC<SiteHeaderProps> = ({
       )}
       {hasVersion && (
         <TitleBlockRow label="Version">
-          {PACKAGE.version} · {PACKAGE.license} ·{" "}
-          <a className={css["link"]} href={PACKAGE.sourceUrl}>
-            <MarkGithubIcon /> <span className={css["link-text"]}>source</span>
-          </a>
+          <SiteVersion />
         </TitleBlockRow>
       )}
-      <TitleBlockRow label="View">
-        <ViewControls />
-        <PagesButton />
+      <TitleBlockRow className={css["view"]} label="View">
+        <div className={css["controls"]}>
+          <ViewControls />
+          <PagesButton />
+        </div>
       </TitleBlockRow>
     </TitleBlock>
   </header>

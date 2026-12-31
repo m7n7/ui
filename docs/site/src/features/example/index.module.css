@@ -7,6 +7,11 @@
     var(--mtnt-space-after, var(--mtnt-unit-row));
 }
 
+/* The page caps the width of its parts, see layouts/ui/site-frame/ */
+.is-wide {
+  max-width: none;
+}
+
 /* Below 640px, a sample wider than the page scrolls in its box. Only there:
    a scroll box clips what its children draw past its edges */
 .sample {

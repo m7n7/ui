@@ -1,19 +1,19 @@
+import { cn } from "@mtnt/ui"
 import type { FC, ReactNode } from "react"
 
 import css from "./index.module.css"
 
 type TitleBlockProps = {
-  /** The left cell, eg. the name and the description. It spans every row */
+  /** The top cell, eg. the name and the description */
   title: ReactNode
-  /** The rows on the right, each a `TitleBlockRow` */
+  /** The rows under the title, each a `TitleBlockRow` */
   children: ReactNode
 }
 
 /**
- * Title block, as on a drawing: a title cell on the left, and rows of a label
- * and a value on the right, in lines on the grid of cells. The lines sit
- * where Cell Lines draws `│` and `─`, as in `Table`. On a narrow page the rows
- * stack under the title.
+ * Title block, as on a drawing: a title cell, then rows of a label and a value
+ * under it, in lines on the grid of cells. The lines sit where Cell Lines draws
+ * `│` and `─`, as in `Table`.
  *
  * @example
  * <TitleBlock title={<p>@mtnt/ui</p>}>
@@ -34,6 +34,8 @@ type TitleBlockRowProps = {
   /** Name of the row, eg. "Version" */
   label: string
   children: ReactNode
+  /** Classes on the row, eg. to hide it on a wide page */
+  className?: string
 }
 
 /**
@@ -43,8 +45,12 @@ type TitleBlockRowProps = {
  * @example
  * <TitleBlockRow label="Version">1.0.0</TitleBlockRow>
  */
-const TitleBlockRow: FC<TitleBlockRowProps> = ({ label, children }) => (
-  <div className={css["row"]}>
+const TitleBlockRow: FC<TitleBlockRowProps> = ({
+  label,
+  children,
+  className,
+}) => (
+  <div className={cn(css["row"], className)}>
     <dt className={css["label"]}>{label}</dt>
     <dd className={css["value"]}>{children}</dd>
   </div>

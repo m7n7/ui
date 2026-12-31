@@ -25,28 +25,8 @@
   border-top: var(--mtnt-border-width-thin) solid var(--mtnt-fg-tertiary);
 }
 
-/* The header and the main content in one column, 2 rows apart, in the middle
-   of the page. 1 row above and below, 2 columns left and right, so the
-   content box is 120 columns at most. The width rounds down to an even
-   number of columns: the right edge falls on a whole column, and the
-   content, 80 columns, centers on whole columns. `left` puts the column on a
-   whole pixel: the half pixel of a centered column blurs the grid and splits
-   the popups from their inputs */
-.frame {
-  composes: grid gap-2 from global;
-  position: relative;
-  left: max(
-    0px,
-    round(
-      down,
-      calc((100% - 124 * var(--mtnt-unit-column)) / 2),
-      var(--mtnt-border-width-thin)
-    )
-  );
-  grid-template-columns: minmax(0, 1fr);
-  width: min(
-    round(down, 100%, calc(2 * var(--mtnt-unit-column))),
-    calc(124 * var(--mtnt-unit-column))
-  );
+/* As the page of `SiteFrame`: 1 row above and below, 2 columns left and right */
+.error {
+  max-width: var(--mtnt-content-width);
   padding: var(--mtnt-unit-row) calc(2 * var(--mtnt-unit-column));
 }

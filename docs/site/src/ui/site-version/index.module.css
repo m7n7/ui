@@ -1,0 +1,14 @@
+.link {
+  color: var(--mtnt-fg-primary);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--mtnt-fg-secondary);
+}
+
+/* The mark, one column, then the word. The underline sits under the word
+   only: the mark and the space stay clear */
+.link-text {
+  text-decoration: underline;
+}
