@@ -1,4 +1,4 @@
-import { fuzzyMatch } from "@asd14/m"
+import { fuzzyMatch } from "@asd14/m/string"
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox"
 import type { BaseUIEvent } from "@base-ui/react/types"
 import { useCallback, useMemo, useState } from "react"

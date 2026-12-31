@@ -1,4 +1,4 @@
-import { debounce } from "@asd14/m"
+import { debounce } from "@asd14/m/function"
 import { useCallback, useMemo, useSyncExternalStore } from "react"
 
 type ViewportSize = {

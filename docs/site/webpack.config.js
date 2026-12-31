@@ -1,6 +1,9 @@
 /** @typedef {NonNullable<import("@mdx-js/loader").Options["remarkPlugins"]>} RemarkPlugins */
 
-import { find, flatten, isSomething, map, pipe, read } from "@asd14/m"
+import { find, flatten, map } from "@asd14/m/array"
+import { pipe } from "@asd14/m/function"
+import { read } from "@asd14/m/object"
+import { isSomething } from "@asd14/m/type-guard"
 import { getWebpackConfig } from "@asd14/vblocks/webpack"
 import { remarkH3Ids } from "./.webpack/remark-h3-ids.ts"
 

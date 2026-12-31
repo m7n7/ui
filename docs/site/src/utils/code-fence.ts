@@ -1,4 +1,5 @@
-import { drop, dropLast, first, join, last, split } from "@asd14/m"
+import { drop, dropLast, first, join, last } from "@asd14/m/array"
+import { split } from "@asd14/m/string"
 
 /** A fenced block of Markdown: the language after its fence, and its code */
 type CodeFence = {

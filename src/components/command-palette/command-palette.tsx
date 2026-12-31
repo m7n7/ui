@@ -1,4 +1,4 @@
-import { fuzzyMatch } from "@asd14/m"
+import { fuzzyMatch } from "@asd14/m/string"
 import { Autocomplete as BaseAutocomplete } from "@base-ui/react/autocomplete"
 import { Dialog as BaseDialog } from "@base-ui/react/dialog"
 import { useMemo, useState } from "react"

@@ -1,4 +1,4 @@
-import { distinct } from "@asd14/m"
+import { distinct } from "@asd14/m/array"
 import { Link } from "@mtnt/ui"
 import { findImportedSource } from "@self/utils/kit-sources.ts"
 import { getContract } from "@self/utils/ts-parse.ts"

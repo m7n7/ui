@@ -3,6 +3,7 @@
   "extends": "@asd14/ts-config/targets/react",
   "compilerOptions": {
     "rootDir": "../",
+    "noEmit": true,
     "types": ["node"]
   },
   "exclude": ["../node_modules", "../dist", "../coverage"]

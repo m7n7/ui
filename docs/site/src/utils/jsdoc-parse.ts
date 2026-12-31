@@ -1,4 +1,4 @@
-import { trimEnd } from "@asd14/m"
+import { trimEnd } from "@asd14/m/string"
 
 /**
  * Find the summary in the lines of a JSDoc: its text up to the first blank line

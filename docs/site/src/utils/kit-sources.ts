@@ -1,4 +1,4 @@
-import { find } from "@asd14/m"
+import { find } from "@asd14/m/array"
 
 /*
  * Every source file of the kit, as text. A type a page lists can name a type

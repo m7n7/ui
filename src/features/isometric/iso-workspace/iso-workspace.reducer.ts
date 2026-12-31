@@ -1,5 +1,6 @@
-import { definedWins, mergeDeepBy } from "@asd14/m"
-import type { MergeDeepByPatch } from "@asd14/m"
+import { definedWins } from "@asd14/m/any-value"
+import { mergeDeepBy } from "@asd14/m/object"
+import type { MergeDeepByPatch } from "@asd14/m/object"
 
 import {
   reduceIsoCamera,

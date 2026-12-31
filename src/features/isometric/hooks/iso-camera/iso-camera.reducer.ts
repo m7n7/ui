@@ -1,4 +1,5 @@
-import { definedWins, mergeDeepBy } from "@asd14/m"
+import { definedWins } from "@asd14/m/any-value"
+import { mergeDeepBy } from "@asd14/m/object"
 
 import { clamp, normalizeAngle, toNearestStep } from "../../../../utils/step.js"
 import { ISO_SCENE_SETTINGS } from "../../settings.js"

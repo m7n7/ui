@@ -1,4 +1,4 @@
-import { split } from "@asd14/m"
+import { split } from "@asd14/m/string"
 import { Box, Button, Code, DescriptionList, Link, Popover } from "@mtnt/ui"
 import { useLocationHash } from "@mtnt/ui/hooks"
 import { JSDocProse } from "@self/ui/jsdoc/index.ts"

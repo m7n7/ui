@@ -1,4 +1,4 @@
-import { distinct } from "@asd14/m"
+import { distinct } from "@asd14/m/array"
 
 import { formatMemberId } from "./member-id.ts"
 import type { Contract, ContractMember } from "../../../utils/ts-parse.ts"

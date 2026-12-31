@@ -1,4 +1,4 @@
-import { isDeepEqual } from "@asd14/m"
+import { isDeepEqual } from "@asd14/m/any-value"
 import { useMemo, useState } from "react"
 import type { DependencyList } from "react"
 
