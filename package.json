@@ -80,7 +80,7 @@
     "build:docs": "npm run build && vblocks build --prefix docs/site"
   },
   "dependencies": {
-    "@asd14/m": "^16.0.0",
+    "@asd14/m": "^16.1.0",
     "@swc/helpers": "^0.5.24",
     "ajv": "^8.20.0",
     "diff": "^9.0.0",
