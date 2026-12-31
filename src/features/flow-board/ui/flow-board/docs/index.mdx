@@ -1,0 +1,363 @@
+import { CodeBlock } from "@mtnt/ui"
+import contextSource from "../../../context.ts?raw"
+import reducerSource from "../../../flow-board.reducer.ts?raw"
+import providerSource from "../../../provider/provider.tsx?raw"
+import schemaSource from "../../../utils/schema.ts?raw"
+import typesSource from "../../../types.ts?raw"
+import inputSource from "../../input/input.tsx?raw"
+import routerSource from "../../../hooks/edge-router.ts?raw"
+import hooksSource from "../../../hooks/flow-board-camera.ts?raw"
+import toolbarSource from "../../flow-board-toolbar/flow-board-toolbar.tsx?raw"
+import { AutoSides } from "./examples/auto-sides.tsx"
+import autoSidesCode from "./examples/auto-sides.tsx?raw"
+import { CameraExample } from "./examples/camera.tsx"
+import cameraCode from "./examples/camera.tsx?raw"
+import { Forms } from "./examples/forms.tsx"
+import formsCode from "./examples/forms.tsx?raw"
+import { ManyNodes } from "./examples/many-nodes.tsx"
+import manyNodesCode from "./examples/many-nodes.tsx?raw"
+import { RefusedEdges } from "./examples/refused-edges.tsx"
+import refusedEdgesCode from "./examples/refused-edges.tsx?raw"
+import { Runs } from "./examples/runs.tsx"
+import runsCode from "./examples/runs.tsx?raw"
+import flowCode from "./examples/tokyo-fix/flow.ts?raw"
+import { TokyoFix } from "./examples/tokyo-fix/index.tsx"
+import tokyoFixCode from "./examples/tokyo-fix/index.tsx?raw"
+import { Sides } from "./examples/sides.tsx"
+import sidesCode from "./examples/sides.tsx?raw"
+import { ToolbarExample } from "./examples/toolbar.tsx"
+import toolbarCode from "./examples/toolbar.tsx?raw"
+import { TwoNodes } from "./examples/two-nodes.tsx"
+import twoNodesCode from "./examples/two-nodes.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+> [!WARNING]
+> Alpha: a release can still rename or remove any part of the board.
+
+<JSDocDescription source={META.source} name={META.title} />
+
+## Demo
+
+A trading strategy as 10 nodes. It sells dollars for yen at 09:55 in Tokyo, when
+Japanese banks set their rate of the day, and buys them back at 10:20. It trades
+only on *gotobi* days, the days of the month that are multiples of 5.
+
+- Double-click `strategy`, change `entry` or `exit` and press Enter. The chart
+  draws again
+- The output of each node flows to the right, to the chart and the statistics
+- The returns and the `commission` are in bp, hundredths of a percent
+- Check `Mute the unrelated nodes`, then click `find gotobi days`. What does not
+  feed it, or read from it, turns gray
+
+> [!IMPORTANT]
+> The prices are simulated, and the fall after 09:55 is built into them. The
+> result says nothing about the real market.
+
+<Example aria-label="Demo" isWide={true} code={[{ name: "tokyo-fix.tsx", code: tokyoFixCode }, { name: "flow.ts", code: flowCode, language: "ts" }]}>
+  <TokyoFix />
+</Example>
+
+## Two nodes and an edge
+
+The app keeps the state of the board, with `useReducer`. `FlowBoardProvider` shares
+that state, and calls `onAction` with each change the user makes. `nodeTypes` maps
+the `type` of a node to its component.
+
+<TSTypeLinks source={providerSource} name="FlowBoardProviderProps" members={["state", "onAction", "nodeTypes"]} />
+
+<Example aria-label="Two nodes and an edge" code={twoNodesCode}>
+  <TwoNodes />
+</Example>
+
+## Refused edges
+
+Drag from an output, or click it. The edge follows the pointer, and the inputs that
+take it turn green. Drop it on one of the others, or click one, to read why the board
+refuses it:
+
+- `csv file` to the `filter` above: its prices are text
+- `csv file` to the `filter` below: that input takes one node, and it has one
+- `kept` of a `filter` to its own `rows`: the edge closes a cycle
+
+<Example aria-label="Refused edges" code={refusedEdgesCode}>
+  <RefusedEdges />
+</Example>
+
+`findSchemaMismatch` compares two schemas in the same way outside of a board:
+
+<JSDocExample source={schemaSource} name="findSchemaMismatch" />
+
+## Pan and zoom
+
+The board has no edges of its own: a node can sit at any column and row, also a
+negative one. Drag the empty board, or turn the wheel, to move to another part of
+it. `read` and `publish` are out of view here:
+
+<Example aria-label="Pan and zoom" code={cameraCode}>
+  <CameraExample />
+</Example>
+
+`FlowBoardToolbar` floats over the bottom of the `FlowBoard` it is in. It shows the
+zoom, and its last button shows every node. Its first button mutes the nodes unrelated to
+the selection, and its second one turns the ports to the nodes they join.
+
+| To | Pointer | Keyboard |
+| :-- | :-- | :-- |
+| pan | drag the empty board, or the wheel | arrow keys |
+| pan sideways | Shift and the wheel | left and right arrow |
+| zoom | Ctrl and the wheel, or a pinch | `+` and `-` |
+| zoom to 100% | the button with the zoom | Ctrl and `0` |
+| show every node | the last button | `0` |
+
+The keys work while the board has the focus. Ctrl and `0` works while the pointer is
+over the board too. At 100% the browser takes it, and zooms the page back. Tab moves to the next edge, node or
+port, and the board pans to it when it is out of view.
+
+> [!NOTE]
+> On a page that scrolls, the wheel pans until the last node shows, then scrolls
+> the page. The browser's own search, Ctrl+F, does not move the board to a match.
+
+The `ToolbarButton`s of an app go inside the toolbar, before the buttons of the board:
+
+<JSDocExample source={toolbarSource} name="FlowBoardToolbar" />
+
+An app that draws its own controls reads the zoom with `useFlowBoardCamera`:
+
+<JSDocExample source={hooksSource} name="useFlowBoardCamera" />
+
+<TSTypeTabs source={hooksSource} names={["FlowBoardCameraActions", { name: "FlowBoardToolbarProps", source: toolbarSource }, { name: "FlowBoardCamera", source: typesSource }]} />
+
+## Route the edges
+
+An edge takes the shortest steps from its output to its input, so it can pass under a
+node. To send the edges around the nodes, add `libavoid-js` to the app and give it to
+`useEdgeRouter`:
+
+<JSDocExample source={routerSource} name="useEdgeRouter" />
+
+The edges keep one cell from each node. They cross only a node that has others inside
+its frame, eg. a group. The library routes every edge again at each cell of a drag, so
+leave it out for a board of more than about 100 nodes.
+
+> [!WARNING]
+> The license of `libavoid-js` is LGPL-2.1, so the kit does not contain it.
+
+An app with another router passes its own `routeEdges` function. The board calls it with
+the two ends of each edge and the area of each node, and again when a node moves to
+another cell:
+
+<TSTypeTabs source={typesSource} names={["RouteEdgesFn", "RoutedEdge", "RoutedEnd", "RoutedNode"]} />
+
+> [!NOTE]
+> An edge the user still draws follows the pointer, over the nodes too.
+
+## Ports on either side
+
+An input sits on the left of its node and an output on the right, so a flow reads left
+to right. When a node feeds one to its left, that sends the edge around both nodes.
+`side` puts the port on the other side, and the edge leaves from there. A node that
+shows the name itself, eg. in a row of a table, leaves out the port's own with
+`hasLabel`:
+
+<TSTypeLinks source={inputSource} name="InputProps" members={["side", "hasLabel"]} />
+
+<Example aria-label="Ports on either side" isWide={true} code={sidesCode}>
+  <Sides />
+</Example>
+
+## Automatic sides
+
+When the user moves the nodes, a fixed side is soon the wrong one: the edge goes around
+its own node. With `hasAutoSides` in the state, or the button of the toolbar, the board
+picks the sides, also during a drag:
+
+| The other node is | Leaves on the | Enters on the |
+| :-- | :-- | :-- |
+| to the right | right | left |
+| to the left | left | right |
+| above or under, sharing a column | left | left |
+| the node itself | left | left |
+
+Drag `sessions` to the right of `users`. Its edge changes side on both nodes:
+
+<Example aria-label="Automatic sides" isWide={true} code={autoSidesCode}>
+  <AutoSides />
+</Example>
+
+- An output that feeds nodes on both sides has a port on each, like `id` here. An
+  output that shows its name has one, and stays on its `side` when its edges end at both
+- The user cannot draw an edge here, because the provider has `canConnect={false}`. A
+  click on a port then moves its edges to the other side, or only the selected edge. That
+  side stays when a node moves, until a second click on the port
+
+<TSTypeLinks source={providerSource} name="FlowBoardProviderProps" members={["canConnect"]} />
+
+## Several nodes into one input
+
+An output feeds any number of inputs. An input takes one node, unless it has
+`hasMany`. Then it takes any number of nodes, as long as the output of each one
+fits its schema.
+
+Drag from `tokyo` to `cities`, which takes a third node. Then drag from `amsterdam`
+to `city`, which takes one node and refuses a second:
+
+<Example aria-label="Several nodes into one input" code={manyNodesCode}>
+  <ManyNodes />
+</Example>
+
+The component gets the values in `inputs`, by the name of the input, then by the
+`id` of the node that gave them. An input that takes one node has the same shape:
+
+<CodeBlock language="js">
+  {`{
+  cities: { amsterdam: 6, bucharest: -2 },
+}`}
+</CodeBlock>
+
+So a node feeds an input once: the board refuses a second edge from the same node
+into the same input.
+
+<TSTypeList source={typesSource} name="NodeInputs" />
+
+## Run a node
+
+The board does not run anything. It calls `onNodeRun`, and the app asks its
+backend, then sets the answer in `runs`. The output of `hello` arrives in the
+`inputs` of `text`.
+
+<TSTypeLinks source={providerSource} name="FlowBoardProviderProps" members={["runs", "onNodeRun"]} />
+
+<Example aria-label="Run a node" code={runsCode}>
+  <Runs />
+</Example>
+
+<TSTypeList source={typesSource} name="NodeRun" />
+
+## Edit a node
+
+A node shows a view of its `data`. Its form goes in `nodeForms`, under the same
+`type`. Double-click `greeting`, or select it and press Enter.
+
+The drawer has a tab for that form, one for the inputs and one for the outputs. They
+edit one draft. Enter or Save gives all of it to the node, in one `saveDraft` action.
+A `*` marks a node whose draft is not saved.
+
+<TSTypeLinks source={providerSource} name="FlowBoardProviderProps" members={["nodeForms"]} />
+
+<Example aria-label="Edit a node" code={formsCode}>
+  <Forms />
+</Example>
+
+<TSTypeList source={typesSource} name="NodeFormProps" />
+
+## Inputs and outputs
+
+`Input` and `Output` draw those that every node of a type has. `Variables` draws
+those the user adds and removes, eg. the inputs of a node that runs code.
+
+Double-click `find gotobi days` in the demo, then open its Inputs tab:
+
+- Type a name under `New input` and press Enter to add one
+- `Remove` takes a variable away. A save removes its edges too
+- `Takes several nodes` lets more than one node feed an input
+
+Hover an input or an output to see its TypeScript type. A second tab shows what an
+output last gave. Double-click it, or press F2, to edit its JSON Schema in the drawer.
+
+- Save works once the schema is correct and the example fits it. `ajv` checks
+  both. It does not check the example against a `format`, eg. `date`, or a `pattern`
+- `Use the last run` fills the example with the value of the last run. A list
+  keeps its first 3 items
+- The node keeps each edited input and output in `variables`, next to its `data`, and
+  the example first in the schema's `examples`. The `schema` prop of the
+  `Input` or the `Output` stays the default
+
+In the flow of `Refused edges`, change `number` to `string` in the `rows` of
+`table`. The save breaks its edge: it turns red and dashed, and tells why on
+hover.
+
+> [!IMPORTANT]
+> `ajv` compiles a schema to a function. A page whose Content Security Policy
+> lacks `unsafe-eval` shows every schema as wrong.
+
+<TSTypeTabs source={typesSource} names={["NodeVariables", "NodeVariable"]} />
+
+## Read and change the board
+
+`useFlowBoard` gives the state and its `dispatch` to anything inside the provider, eg.
+a toolbar next to the board.
+
+The checkbox below sets `isSelectionIsolated`. While it is on, the board mutes the
+nodes and the edges unrelated to the selected one. Each node before it and each node
+after it keeps its color, through any number of edges. Click `count`, then the empty
+board:
+
+<Example aria-label="Read and change the board" code={toolbarCode}>
+  <ToolbarExample />
+</Example>
+
+The state is plain data, so `JSON.stringify(state)` saves it, with the edits that are
+not saved. Pass it to `toFlowBoardState` to open the board as it was.
+
+> [!WARNING]
+> The board does not check the state or the `runs` it gets, so a wrong shape can break the
+> page, and a schema written to do harm can block it. Open only a board you trust, eg. one
+> the same user saved.
+
+<TSTypeTabs source={reducerSource} names={[{ name: "UseFlowBoardResult", source: contextSource }, "FlowBoardState", "FlowBoardDrawer"]} />
+
+## Actions
+
+`reduceFlowBoard` makes every change, for the user and for the app:
+
+<JSDocExample source={reducerSource} name="reduceFlowBoard" />
+
+### Nodes and edges
+
+- `addNode { node }`: adds a node, unless the board has its `id`
+- `moveNode { nodeId, delta }`: moves a node by a number of cells
+- `removeNode { nodeId }`: removes a node, its edges and its edits
+- `addEdge { edge }`: adds an edge. The board draws one that does not fit as broken
+- `removeEdge { edge }`: removes an edge
+- `setEdgeSide { edges, end, side }`: picks the side that edges leave or enter, `left` or
+  `right`. `end` is `from` or `to`. `undefined` lets the board pick
+- `setAutoSides { hasAutoSides }`: lets the board pick the side of each port, or keeps
+  the sides fixed
+
+### Selection
+
+- `selectNode { nodeId }`: selects a node. An open drawer shows it too
+- `selectEdge { edge }`: selects an edge
+- `clearSelection`: selects nothing
+- `setSelectionIsolated { isIsolated }`: mutes what is unrelated to the selection, or
+  stops muting it
+
+### Camera
+
+- `moveCamera { delta }`: moves the part that shows by a number of cells
+- `zoomCamera { steps, at }`: zooms by steps of 25%. The cell `at` stays where it is on
+  the screen
+- `setCamera { camera }`: shows another part, eg. the one a saved board had
+
+### Drawer and edits
+
+- `openDrawer { nodeId, tab, variableName }`: selects a node and opens its drawer. `tab`
+  and `variableName` are optional
+- `closeDrawer`: closes the drawer, and keeps the edits
+- `editData { nodeId, data }`: edits the fields of `data` it names
+- `editVariable { nodeId, kind, name, variable }`: edits an input or an output, or
+  adds a new one
+- `removeVariable { nodeId, kind, name }`: removes an input or an output
+- `saveDraft { nodeId }`: gives the node its edits, unless a schema has a mistake
+- `discardDraft { nodeId }`: discards the edits
+
+The node gets the result of `editData`, `editVariable` and `removeVariable` only on
+`saveDraft`.
+
+## Props
+
+<TSTypeTabs source={META.source} names={[{ name: "FlowBoardProviderProps", source: providerSource }, "FlowBoardProps"]} />

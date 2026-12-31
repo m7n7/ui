@@ -1,0 +1,46 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* No look of its own: the Box brings it. As wide as its text, from 28 columns, so
+     both tabs fit, up to 60, and at most 24 rows tall. The Box scrolls the rest */
+  .popup {
+    display: flex;
+    flex-direction: column;
+    width: calc-size(max-content, round(up, size, var(--mtnt-unit-column)));
+    min-width: calc(28 * var(--mtnt-unit-column));
+    max-width: calc(60 * var(--mtnt-unit-column));
+    max-height: min(
+      calc(24 * var(--mtnt-unit-row)),
+      round(down, var(--available-height), var(--mtnt-unit-row))
+    );
+  }
+
+  .problem {
+    color: var(--mtnt-color-error);
+  }
+
+  .count {
+    color: var(--mtnt-fg-tertiary);
+  }
+
+  /* No empty row between it and the lines above */
+  .problem,
+  .count,
+  .code {
+    margin-block: 0;
+  }
+
+  .code {
+    color: var(--mtnt-fg-primary);
+  }
+}
+
+@layer mtnt.children {
+  /* The name and the text alone, without the empty rows of a Box. The frame's bottom
+     border has no padding to take its pixel from, so the body covers it */
+  .body {
+    margin-bottom: calc(-1 * var(--mtnt-border-width-thin));
+    padding-block: 0;
+  }
+}

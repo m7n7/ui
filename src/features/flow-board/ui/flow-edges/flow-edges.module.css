@@ -1,0 +1,73 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* From the first cell of the board, on every side. A line of 2px or more, below
+     100%, keeps its place on the line of a node's frame, which grows up and left */
+  .base {
+    position: absolute;
+    top: calc((1px - var(--mtnt-border-width-thin)) / 2);
+    left: calc((1px - var(--mtnt-border-width-thin)) / 2);
+    width: var(--mtnt-unit-column);
+    height: var(--mtnt-unit-row);
+    /* The canvas around it has no width, and the reset limits an image to that */
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .line {
+    fill: none;
+    stroke: var(--mtnt-fg-tertiary);
+    stroke-width: var(--mtnt-border-width-thin);
+  }
+
+  /* A line is 1px wide, so a wider one without color takes the pointer */
+  .target {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 12;
+    pointer-events: stroke;
+  }
+
+  .edge {
+    cursor: pointer;
+    outline: none;
+
+    &:hover .line {
+      stroke: var(--mtnt-fg-primary);
+    }
+  }
+
+  /* An edge of the selected node */
+  .is-active .line {
+    stroke: var(--mtnt-flow-color);
+  }
+
+  /* The focus selects the edge, so the selection shows the focus too */
+  .is-selected .line,
+  .is-selected:hover .line {
+    stroke: var(--mtnt-color-accent);
+    stroke-width: calc(var(--mtnt-border-width-thin) + 2px);
+  }
+
+  /* Its output no longer fits its input */
+  .is-broken .line,
+  .is-broken:hover .line {
+    stroke: var(--mtnt-color-error);
+    stroke-dasharray: 4;
+  }
+
+  /* Unrelated to the selection, so it steps back, even a broken one */
+  .is-muted .line {
+    stroke: var(--mtnt-flow-muted);
+  }
+
+  .is-pending {
+    stroke: var(--mtnt-color-accent);
+  }
+
+  .is-refused {
+    stroke: var(--mtnt-color-error);
+  }
+}

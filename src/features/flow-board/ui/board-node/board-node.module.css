@@ -1,0 +1,52 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  .base {
+    position: absolute;
+    top: calc(var(--mtnt-flow-node-y) * var(--mtnt-unit-row));
+    left: calc(var(--mtnt-flow-node-x) * var(--mtnt-unit-column));
+    width: max-content;
+    cursor: grab;
+    touch-action: none;
+
+    /* The focus selects the node, and FlowNode shows a selected one */
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  .is-selected {
+    z-index: 1;
+  }
+
+  /* Unrelated to the selection, so it steps back. FlowNode and the app's own view
+     both read these tokens, so the whole node turns gray */
+  .is-muted {
+    --mtnt-fg-primary: var(--mtnt-flow-muted);
+    --mtnt-fg-secondary: var(--mtnt-flow-muted);
+    --mtnt-fg-tertiary: var(--mtnt-flow-muted);
+    --mtnt-fg-muted: var(--mtnt-flow-muted);
+    --mtnt-line-primary: var(--mtnt-flow-muted);
+    --mtnt-bg-tertiary: var(--mtnt-bg-secondary);
+    --mtnt-red: var(--mtnt-flow-muted);
+    --mtnt-green: var(--mtnt-flow-muted);
+    --mtnt-yellow: var(--mtnt-flow-muted);
+    --mtnt-aqua: var(--mtnt-flow-muted);
+    --mtnt-blue: var(--mtnt-flow-muted);
+    --mtnt-orange: var(--mtnt-flow-muted);
+    --mtnt-purple: var(--mtnt-flow-muted);
+    --mtnt-color-accent: var(--mtnt-flow-muted);
+    --mtnt-color-success: var(--mtnt-flow-muted);
+    --mtnt-color-warning: var(--mtnt-flow-muted);
+    --mtnt-color-error: var(--mtnt-flow-muted);
+    --mtnt-color-info: var(--mtnt-flow-muted);
+    --mtnt-color-important: var(--mtnt-flow-muted);
+
+    color: var(--mtnt-flow-muted);
+  }
+
+  .is-dragging {
+    cursor: grabbing;
+  }
+}

@@ -1,0 +1,60 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* On the bottom line of the node's frame. The segments cover the line, which
+     shows between them */
+  .base {
+    position: absolute;
+    right: calc(2 * var(--mtnt-unit-column));
+    bottom: 0;
+    left: calc(2 * var(--mtnt-unit-column));
+    display: flex;
+    height: var(--mtnt-unit-row);
+  }
+
+  /* A node's code can give a long text, so it shrinks before the counts do */
+  .text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The icon alone takes the tone: a warning is too pale for a number */
+  .count {
+    color: var(--mtnt-fg-primary);
+  }
+}
+
+@layer mtnt.children {
+  .backend,
+  .mode {
+    min-width: 0;
+  }
+
+  .backend {
+    --mtnt-powerline-bg: var(--mtnt-bg-tertiary);
+    --mtnt-powerline-fg: var(--mtnt-fg-primary);
+  }
+
+  .mode {
+    --mtnt-powerline-bg: var(--mtnt-bg-secondary);
+  }
+
+  /* As the tab of a selected node: the color, then its deep shade */
+  .is-selected .backend {
+    --mtnt-powerline-bg: var(--mtnt-flow-color);
+    --mtnt-powerline-fg: var(--mtnt-bg-primary);
+  }
+
+  .is-selected .mode {
+    --mtnt-powerline-bg: var(--mtnt-flow-color-deep);
+    --mtnt-powerline-fg: var(--mtnt-fg-on-deep);
+  }
+
+  .run {
+    flex-shrink: 0;
+    margin-left: auto;
+    background-color: var(--mtnt-bg-primary);
+  }
+}

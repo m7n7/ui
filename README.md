@@ -7,6 +7,9 @@
 > :computer: Terminal inspired, keyboard first, React UI kit, on a grid of
 > 8×16px cells :sparkles:
 
+> [!WARNING]\
+> Alpha: don't use in production.
+
 ## Table of contents
 
 <!-- vim-markdown-toc GFM -->

@@ -1,0 +1,30 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* As a Form lays out its Fields: one row apart */
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--mtnt-unit-row) 0;
+  }
+
+  .fields > :where(*) {
+    /* As gap-N: the gap spaces the children, see decisions/11 */
+    --mtnt-space-before: 0;
+    --mtnt-space-after: 0;
+  }
+
+  .tab {
+    display: inline-flex;
+    gap: 0 var(--mtnt-unit-column);
+  }
+}
+
+@layer mtnt.children {
+  /* The drawer's Box alternates its fill by depth, and in a Box inside a Box it
+     would take the fill of the board */
+  .drawer {
+    --mtnt-box-bg: var(--mtnt-bg-secondary);
+  }
+}

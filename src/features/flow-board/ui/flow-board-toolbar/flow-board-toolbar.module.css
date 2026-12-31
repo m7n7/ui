@@ -1,0 +1,34 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* One row above the bottom of the board, in the middle of the part the drawer leaves
+     free. Both sides of the middle round to a whole column */
+  .base {
+    position: absolute;
+    top: calc(var(--mtnt-flow-toolbar-row) * var(--mtnt-unit-row));
+    left: round(
+      down,
+      var(--mtnt-flow-free-columns) * var(--mtnt-unit-column) / 2,
+      var(--mtnt-unit-column)
+    );
+    translate: round(down, -50%, var(--mtnt-unit-column));
+  }
+
+  /* The toolbar clips its buttons, so the shadow needs an element around it. The
+     toolbar draws its frame inside its edge */
+  .shadow {
+    --mtnt-shadow-border-width: 0px;
+
+    composes: shadow from global;
+    display: flex;
+    border-radius: var(--mtnt-radius-sm);
+  }
+}
+
+@layer mtnt.children {
+  /* The room of `200%`, so the buttons keep their place */
+  .zoom {
+    width: calc(6 * var(--mtnt-unit-column));
+  }
+}

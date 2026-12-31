@@ -79,7 +79,10 @@
     position: absolute;
     inset: calc(-1 * var(--mtnt-border-width-thin));
     margin: var(--mtnt-box-frame-margin);
-    border: var(--mtnt-border-width-thin) solid var(--mtnt-box-line);
+    /* FlowNode sets `--mtnt-box-line-width` while its node is selected. The line
+       grows into the cells it runs through, so nothing moves */
+    border: var(--mtnt-box-line-width, var(--mtnt-border-width-thin)) solid
+      var(--mtnt-box-line);
     pointer-events: none;
   }
 

@@ -1,0 +1,134 @@
+import { CodeBlock } from "@mtnt/ui"
+
+import typesSource from "../../../types.ts?raw"
+import inputSource from "../../input/input.tsx?raw"
+import outputSource from "../../output/output.tsx?raw"
+import variablesSource from "../../variables/variables.tsx?raw"
+import codeModuleCode from "./examples/node-types/code-module.ts?raw"
+import computeCode from "./examples/node-types/compute-node.tsx?raw"
+import cronCode from "./examples/node-types/cron-node.tsx?raw"
+import dataCode from "./examples/node-types/data-node.tsx?raw"
+import flowCode from "./examples/node-types/flow.ts?raw"
+import jevCode from "./examples/node-types/jev-node.tsx?raw"
+import { NodeTypes } from "./examples/node-types/index.tsx"
+import nodeTypesCode from "./examples/node-types/index.tsx?raw"
+import llmCode from "./examples/node-types/llm-node.tsx?raw"
+import viewCode from "./examples/node-types/view-nodes.tsx?raw"
+import { META } from "./meta.ts"
+
+<PageHeader title={META.title}>
+  <JSDocSummary source={META.source} name={META.title} />
+</PageHeader>
+
+<JSDocDescription source={META.source} name={META.title} />
+
+<JSDocExample source={META.source} name={META.title} />
+
+<JSDocSeeAlso source={META.source} name={META.title} />
+
+## Props
+
+<TSTypeList source={META.source} name="FlowNodeProps" />
+
+The inputs and the outputs inside it:
+
+<TSTypeTabs source={inputSource} names={["InputProps", { name: "OutputProps", source: outputSource }, { name: "VariablesProps", source: variablesSource }]} />
+
+## Node types
+
+The kit has no node types of its own. Each one is two components of the app: the
+node, which shows a view of its data, and the form that edits it. The board passes
+them these props:
+
+<TSTypeTabs source={typesSource} names={["NodeProps", "NodeFormProps"]} />
+
+These six are examples to copy.
+
+| Type | Does | Color | Named with |
+| :-- | :-- | :-- | :-- |
+| `cron` | starts the flow | orange | a noun: `mornings` |
+| `data` | keeps values | blue | a noun: `quotes` |
+| `compute` | runs JavaScript | aqua | a verb: `find gaps` |
+| `llm` | writes | purple | a verb: `summarize news` |
+| `jev` | judges | purple | a question: `is about the yen` |
+| `view` | shows its input | gray | a noun: `today` |
+
+- Click a node. It takes its color, and so do its ports and its edges
+- Hover a count on a status line, eg. a warning, to read its messages
+- Read how many items a list has before the name of its output, eg. `3 rows`
+- Hover an input or an output to see its type, and what an output last gave.
+  Double-click it to change its JSON Schema
+- Double-click `find gaps`. Its Inputs and Outputs tabs add and remove variables
+
+<Example aria-label="Node types" isWide={true} code={[{ name: "index.tsx", code: nodeTypesCode }, { name: "flow.ts", code: flowCode, language: "ts" }]}>
+  <NodeTypes />
+</Example>
+
+### data
+
+<CodeBlock language="tsx" title="data-node.tsx">
+  {dataCode.trim()}
+</CodeBlock>
+
+### compute
+
+The code of a compute node is a JavaScript module with two exports:
+
+- `compute` gets the inputs, and returns one value per output, by its name
+- `powerline` fills the status line of the node (optional)
+
+A call to an API is a compute node too. This one is `get news`:
+
+<CodeBlock language="js">
+  {`export const powerline = { backend: "fetch", mode: "GET" }
+
+export const compute = async ({ day }, { fetch }) => {
+  const response = await fetch("/headlines?day=" + day.mornings)
+  return { headlines: await response.json() }
+}`}
+</CodeBlock>
+
+An input is grouped by the `id` of the node that gives the value. `day` is
+`{ mornings: "2026-12-28T00:54:00Z" }` here, because the node `mornings` feeds it.
+For code that works with any node before it, read `Object.values(day)`.
+
+The backend passes its own `fetch`, which adds the API key. So the key never
+reaches the board.
+
+The names after `compute = ({` are the inputs of the node, so the user adds an
+input before the code reads it. `Variables` draws them, in place of an `Input` per
+name:
+
+<CodeBlock language="tsx" title="compute-node.tsx">
+  {computeCode.trim()}
+</CodeBlock>
+
+<CodeBlock language="ts" title="code-module.ts">
+  {codeModuleCode.trim()}
+</CodeBlock>
+
+### llm
+
+<CodeBlock language="tsx" title="llm-node.tsx">
+  {llmCode.trim()}
+</CodeBlock>
+
+### jev
+
+<CodeBlock language="tsx" title="jev-node.tsx">
+  {jevCode.trim()}
+</CodeBlock>
+
+### cron
+
+<CodeBlock language="tsx" title="cron-node.tsx">
+  {cronCode.trim()}
+</CodeBlock>
+
+### view
+
+A view node shows what its inputs contain, eg. as a chart or a table.
+
+<CodeBlock language="tsx" title="view-nodes.tsx">
+  {viewCode.trim()}
+</CodeBlock>

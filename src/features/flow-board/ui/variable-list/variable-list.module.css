@@ -1,0 +1,27 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  .type {
+    color: var(--mtnt-fg-tertiary);
+  }
+
+  .removed {
+    color: var(--mtnt-color-warning);
+  }
+
+  /* The button stands next to the input, one row down, under the name of the
+     Field. 2 rows high, as the input */
+  .add {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 calc(2 * var(--mtnt-unit-column));
+    align-items: start;
+  }
+}
+
+@layer mtnt.children {
+  .add-button {
+    margin-top: var(--mtnt-unit-row);
+  }
+}

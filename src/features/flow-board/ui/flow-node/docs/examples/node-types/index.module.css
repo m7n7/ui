@@ -1,0 +1,3 @@
+.board {
+  height: calc(36 * var(--mtnt-unit-row));
+}

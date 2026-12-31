@@ -1,0 +1,41 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* Fills its parent's width, 24 rows tall. A `className` sets another size. The
+     drawer slides over it */
+  .base {
+    /* What steps back from the selection. Set here, because a muted node sets
+       `--mtnt-fg-muted` to it */
+    --mtnt-flow-muted: color-mix(
+      in srgb,
+      var(--mtnt-fg-muted) 65%,
+      var(--mtnt-bg-primary)
+    );
+
+    position: relative;
+    width: round(down, 100%, var(--mtnt-unit-column));
+    height: calc(24 * var(--mtnt-unit-row));
+  }
+
+  /* Under an input, over the nodes: why the board refuses an edge, or why one
+     broke */
+  .note {
+    position: absolute;
+    z-index: 2;
+    top: calc((var(--mtnt-flow-note-y) + 1) * var(--mtnt-unit-row));
+    left: calc(var(--mtnt-flow-note-x) * var(--mtnt-unit-column));
+    padding: 0 var(--mtnt-unit-column);
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    white-space: nowrap;
+    color: var(--mtnt-color-on-error);
+    background-color: var(--mtnt-color-error);
+    pointer-events: none;
+
+    &:empty {
+      padding: 0;
+    }
+  }
+}

@@ -9,6 +9,7 @@ const GROUP_LABELS = [
   "Design system",
   "Features :: Keyboard",
   "Features :: Isometric",
+  "Features :: Flow board",
   "Components :: Containers",
   "Components :: Forms",
   "Components :: Forms :: Inputs",

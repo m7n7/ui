@@ -1,0 +1,31 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* The color of a node's type and its deep shade, for the parts of FlowNode and
+     for the edges of a selected node */
+  .neutral {
+    --mtnt-flow-color: var(--mtnt-fg-tertiary);
+    --mtnt-flow-color-deep: var(--mtnt-neutral-deep);
+  }
+
+  .aqua {
+    --mtnt-flow-color: var(--mtnt-aqua);
+    --mtnt-flow-color-deep: var(--mtnt-aqua-deep);
+  }
+
+  .blue {
+    --mtnt-flow-color: var(--mtnt-blue);
+    --mtnt-flow-color-deep: var(--mtnt-blue-deep);
+  }
+
+  .orange {
+    --mtnt-flow-color: var(--mtnt-orange);
+    --mtnt-flow-color-deep: var(--mtnt-orange-deep);
+  }
+
+  .purple {
+    --mtnt-flow-color: var(--mtnt-purple);
+    --mtnt-flow-color-deep: var(--mtnt-purple-deep);
+  }
+}

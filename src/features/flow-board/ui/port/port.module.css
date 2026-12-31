@@ -1,0 +1,153 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  /* One row: the port on the line of the node's frame, one column of space, then
+     the label on the column of the node's content. The frame's column and its
+     padding are the 2 columns the margin takes back. A port on the right sits in the
+     second column of FlowNode's grid */
+  .base {
+    display: flex;
+    gap: 0 var(--mtnt-unit-column);
+    width: fit-content;
+    height: var(--mtnt-unit-row);
+    padding: 0;
+    border: none;
+    font-family: var(--mtnt-font-mono);
+    font-size: var(--mtnt-font-size-mono);
+    line-height: var(--mtnt-unit-row);
+    color: var(--mtnt-fg-secondary);
+    background-color: transparent;
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+
+    &:hover {
+      color: var(--mtnt-fg-primary);
+    }
+
+    &:focus-visible {
+      outline: var(--mtnt-focus-ring);
+      outline-offset: 0;
+    }
+  }
+
+  .left {
+    grid-column: 1;
+    margin-left: calc(-2 * var(--mtnt-unit-column));
+  }
+
+  .right {
+    grid-column: 2;
+    flex-direction: row-reverse;
+    margin-right: calc(-2 * var(--mtnt-unit-column));
+    margin-left: auto;
+  }
+
+  /* A port without its name sits in a row of the node. It goes to its end of the row,
+     wherever the row has it */
+  .is-bare.left {
+    order: -1;
+  }
+
+  .is-bare.right {
+    order: 1;
+  }
+
+  .is-movable {
+    cursor: pointer;
+  }
+
+  /* The items of a list an output last gave, eg. `71 trades`: the name of an output sits
+     at the end of its row */
+  .count {
+    color: var(--mtnt-fg-primary);
+  }
+
+  /* One column on the line of the frame. The glyph is 2 columns wide, so it
+     reaches half a column past each side */
+  .port {
+    position: relative;
+    width: var(--mtnt-unit-column);
+  }
+
+  /* The first hides the lines of the frame and the edge under the glyph, so they do not
+     show through its gaps. The second draws the glyph */
+  .port::before,
+  .port::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--mtnt-unit-column) / 2);
+    width: var(--mtnt-unit-row);
+    height: var(--mtnt-unit-row);
+  }
+
+  /* The line of the frame runs through its middle, so one half takes the fill of the node
+     and the other the color of the board, and the box itself does not show. A glyph
+     fills the pixels 2 to 13 of its cells, and the lines run up to it */
+  .port::before {
+    box-sizing: border-box;
+    border: 0 solid var(--mtnt-flow-node-fill);
+    background-color: var(--mtnt-bg-primary);
+    clip-path: inset(2px 3px 3px 2px);
+  }
+
+  .left .port::before {
+    border-right-width: var(--mtnt-unit-column);
+  }
+
+  .right .port::before {
+    border-left-width: var(--mtnt-unit-column);
+  }
+
+  /* A selected FlowNode sets `--mtnt-flow-port-color` */
+  .port::after {
+    background-color: var(--mtnt-flow-port-color, var(--mtnt-fg-tertiary));
+  }
+
+  .schema-any::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='7.5' cy='7.5' r='5.5'/%3E%3C/svg%3E");
+  }
+
+  .schema-array::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h11v3H2zM2 6h11v3H2zM2 10h11v3H2z'/%3E%3C/svg%3E");
+  }
+
+  .schema-boolean::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 3h4a4.5 4.5 0 0 1 0 9h-4a4.5 4.5 0 0 1 0-9zM9.5 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' fill-rule='evenodd'/%3E%3C/svg%3E");
+  }
+
+  .schema-number::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2h2v11H4zM9 2h2v11H9zM2 4h11v2H2zM2 9h11v2H2z'/%3E%3C/svg%3E");
+  }
+
+  .schema-object::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 2H5.5A1.5 1.5 0 0 0 4 3.5V6L2 7.5L4 9V11.5A1.5 1.5 0 0 0 5.5 13H6M9 2H9.5A1.5 1.5 0 0 1 11 3.5V6L13 7.5L11 9V11.5A1.5 1.5 0 0 1 9.5 13H9' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  }
+
+  .schema-string::after {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h11v3H9v8H6V5H2z'/%3E%3C/svg%3E");
+  }
+
+  /* The text keeps the text color, the port alone shows the state */
+  .is-broken .port::after {
+    background-color: var(--mtnt-color-error);
+  }
+
+  .is-picked .port::after {
+    background-color: var(--mtnt-color-accent);
+  }
+
+  .is-free .port::after {
+    background-color: var(--mtnt-color-success);
+  }
+
+  .is-refused {
+    color: var(--mtnt-fg-muted);
+  }
+
+  .is-refused .port::after {
+    background-color: var(--mtnt-fg-muted);
+  }
+}

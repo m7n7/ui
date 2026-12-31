@@ -1,0 +1,114 @@
+/* Sets the order of the kit's layers, when this file loads first */
+@layer mtnt.reset, mtnt.tokens, mtnt.html-elements, mtnt.components, mtnt.children, mtnt.utilities;
+
+@layer mtnt.components {
+  .base {
+    position: relative;
+    width: calc(var(--mtnt-flow-node-columns) * var(--mtnt-unit-column));
+  }
+
+  /* An input and an output share a row: each takes its side, and `dense`
+     fills the free one. Any other child takes the whole row */
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-auto-flow: dense;
+  }
+
+  .content > :not([data-mtnt-flow-port]) {
+    grid-column: 1 / -1;
+  }
+
+  .content > [data-mtnt-flow-port] + :not([data-mtnt-flow-port]) {
+    margin-top: var(--mtnt-unit-row);
+  }
+
+  .title {
+    display: inline-flex;
+    gap: 0 var(--mtnt-unit-column);
+    min-width: 0;
+  }
+
+  .title > :not(.name) {
+    flex-shrink: 0;
+  }
+
+  /* A user types the name, so it can be longer than the node */
+  .name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The icon sits in the middle of its tile, which runs from the left line of the
+     tab to the middle of the sixth column, half a row above and below the icon */
+  .icon {
+    margin-right: var(--mtnt-unit-column);
+    color: var(--mtnt-bg-primary);
+  }
+
+  .icon::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(var(--mtnt-unit-row) / 2 - var(--mtnt-border-width-thin));
+    left: calc(var(--mtnt-unit-column) / 2 - var(--mtnt-border-width-thin));
+    width: calc(5 * var(--mtnt-unit-column) + var(--mtnt-border-width-thin));
+    height: calc(2 * var(--mtnt-unit-row) + var(--mtnt-border-width-thin));
+    border-top-left-radius: var(--mtnt-radius-sm);
+    background-color: var(--mtnt-flow-color);
+  }
+}
+
+@layer mtnt.children {
+  .tab {
+    isolation: isolate;
+    min-width: 0;
+  }
+
+  /* Box fills whole cells around its line. On the board that fill covers the dots and
+     the ends of the edges, so the line's own element fills the inside alone */
+  .tab,
+  .body {
+    background-color: transparent;
+  }
+
+  .tab::before,
+  .body::before {
+    z-index: -1;
+    background-color: var(--mtnt-box-fill);
+  }
+
+  /* The ports hide the line under them with it */
+  .body {
+    --mtnt-flow-node-fill: var(--mtnt-box-fill);
+  }
+
+  /* At rest only the tile has a color. A selected node takes it on its frame, its
+     title, its status line and its ports, and its line gets thicker */
+  .is-selected {
+    --mtnt-flow-port-color: var(--mtnt-flow-color);
+  }
+
+  .is-selected > .frame {
+    --mtnt-box-line: var(--mtnt-flow-color);
+    --mtnt-box-line-width: var(--mtnt-border-width-thick);
+  }
+
+  .is-selected .tab {
+    height: calc(3 * var(--mtnt-unit-row) / 2 + var(--mtnt-border-width-thin));
+    color: var(--mtnt-fg-on-deep);
+  }
+
+  .is-selected .tab::before {
+    z-index: -1;
+    bottom: auto;
+    height: calc(2 * var(--mtnt-unit-row) + var(--mtnt-border-width-thin));
+    border-width: var(--mtnt-border-width-thick);
+    border-bottom: 0;
+    background-color: var(--mtnt-flow-color-deep);
+  }
+
+  .is-selected .tab::after {
+    border-top-width: var(--mtnt-border-width-thick);
+  }
+}

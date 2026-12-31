@@ -27,6 +27,10 @@
       "types": "./dist/hooks/index.d.ts",
       "import": "./dist/hooks/index.js"
     },
+    "./flow-board": {
+      "types": "./dist/features/flow-board/index.d.ts",
+      "import": "./dist/features/flow-board/index.js"
+    },
     "./glyphs": {
       "types": "./dist/glyphs/index.d.ts",
       "import": "./dist/glyphs/index.js"
@@ -74,6 +78,7 @@
   "dependencies": {
     "@asd14/m": "^16.0.0",
     "@swc/helpers": "^0.5.24",
+    "ajv": "^8.20.0",
     "diff": "^9.0.0",
     "sugar-high": "^2.7.1"
   },
