@@ -12,6 +12,8 @@ type DisclosureProps = {
   className?: string
   /** Text of the one-row summary, after the `▶` or `▼` */
   title: string
+  /** Shows at the end of the summary's row, one row high, eg. a Remove button */
+  toolbar?: ReactNode
   /** Whether the body shows */
   isOpen: boolean
   /** Disclosure calls it with the new state when the user opens or closes the body */
@@ -32,6 +34,7 @@ const Disclosure: FC<DisclosureProps> = ({
   children,
   className,
   title,
+  toolbar,
   isOpen,
   onChange,
 }) => (
@@ -40,6 +43,8 @@ const Disclosure: FC<DisclosureProps> = ({
     open={isOpen}
     onOpenChange={onChange}>
     <Box
+      classNames={{ toolbar: css["toolbar"] }}
+      toolbar={toolbar}
       title={
         <Collapsible.Trigger className={css["summary"]}>
           <span className={css["title"]}>{title}</span>

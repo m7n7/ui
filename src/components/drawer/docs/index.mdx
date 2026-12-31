@@ -5,6 +5,10 @@ import containedCode from "./examples/contained.tsx?raw"
 import containedCss from "./examples/contained.module.css?raw"
 import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
+import { Footer } from "./examples/footer.tsx"
+import footerCode from "./examples/footer.tsx?raw"
+import { Wide } from "./examples/wide.tsx"
+import wideCode from "./examples/wide.tsx?raw"
 import { META } from "./meta.ts"
 import drawerCss from "../drawer.module.css?raw"
 import labelsSource from "../labels.ts?raw"
@@ -50,6 +54,27 @@ in from the left edge.
     { name: "contained.module.css", code: containedCss, language: "css" },
   ]}>
   <Contained />
+</Example>
+
+## Width
+
+`columns` sets the width of the panel, eg. for a form with code in it.
+
+<TSTypeLinks source={META.source} name="DrawerProps" members={["columns"]} />
+
+<Example aria-label="Width" code={wideCode}>
+  <Wide />
+</Example>
+
+## Footer
+
+Pass `footer` for the buttons under a line, at the end. They stay while the
+content scrolls.
+
+<TSTypeLinks source={META.source} name="DrawerProps" members={["footer"]} />
+
+<Example aria-label="Footer" code={footerCode}>
+  <Footer />
 </Example>
 
 ## Labels

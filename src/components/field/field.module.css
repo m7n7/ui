@@ -69,9 +69,11 @@
     color: var(--mtnt-fg-tertiary);
   }
 
-  /* The edge of an invalid control turns red too, so the two read as one */
+  /* The edge of an invalid control turns red too, so the two read as one.
+     A `\n` breaks a line, eg. one error per line */
   .error {
     display: block;
+    white-space: pre-line;
     font-family: var(--mtnt-font-mono);
     font-size: var(--mtnt-font-size-mono);
     line-height: var(--mtnt-unit-row);

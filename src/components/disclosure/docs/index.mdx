@@ -5,6 +5,8 @@ import { Controlled } from "./examples/controlled.tsx"
 import controlledCode from "./examples/controlled.tsx?raw"
 import { PlainDetails } from "./examples/plain-details.tsx"
 import plainDetailsCode from "./examples/plain-details.tsx?raw"
+import { Toolbar } from "./examples/toolbar.tsx"
+import toolbarCode from "./examples/toolbar.tsx?raw"
 import { META } from "./meta.ts"
 
 <PageHeader title={META.title}>
@@ -43,6 +45,19 @@ Pass `isOpen` with `onChange`, and the text below follows the body.
   aria-label="Controlled"
   code={controlledCode}>
   <Controlled />
+</Example>
+
+## Toolbar
+
+`toolbar` shows at the end of the summary's row, eg. a button. A click on it does
+not open the body.
+
+<TSTypeLinks source={META.source} name="DisclosureProps" members={["toolbar"]} />
+
+<Example
+  aria-label="Toolbar"
+  code={toolbarCode}>
+  <Toolbar />
 </Example>
 
 ## Plain details

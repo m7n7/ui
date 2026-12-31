@@ -105,3 +105,10 @@
     --mtnt-space-after: 0;
   }
 }
+
+@layer mtnt.children {
+  /* Over the summary, whose click area spans the row */
+  .toolbar {
+    position: relative;
+  }
+}

@@ -16,7 +16,7 @@
   }
 
   /* The panel's box at the edge of the page, or of the `container`, full
-     height: 40 columns at most, and one more for its shadow. It covers
+     height: `columns` at most, and one more for its shadow. It covers
      nothing else, so the page beside it keeps its clicks. It clips the panel
      while it slides in. `clip`, not `hidden`: a hidden box still scrolls to
      show a focused child, eg. a popup's first option, and the panel would
@@ -28,7 +28,7 @@
     justify-content: flex-end;
     width: calc(
       min(
-          calc(40 * var(--mtnt-unit-column)),
+          calc(var(--mtnt-drawer-columns) * var(--mtnt-unit-column)),
           round(down, 100% - var(--mtnt-unit-column), var(--mtnt-unit-column))
         ) +
         var(--mtnt-unit-column)
@@ -90,5 +90,39 @@
     line-height: var(--mtnt-unit-row);
     text-transform: none;
     color: inherit;
+  }
+}
+
+@layer mtnt.children {
+  /* The footer takes rows of its own under the content, where Box lays its one
+     row over the last row of the body */
+  .box > .body {
+    flex: 1;
+    padding-bottom: 0;
+  }
+
+  /* The scroll ends under the last field, and would clip its focus ring */
+  .body .content {
+    padding-bottom: var(--mtnt-unit-row);
+  }
+
+  /* As Dialog draws it: a line on pixel 7 of its row, then the buttons. Their
+     shadow falls in the last row */
+  .box > .footer {
+    position: static;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0 calc(2 * var(--mtnt-unit-column));
+    height: auto;
+    padding-bottom: var(--mtnt-unit-row);
+  }
+
+  .footer::before {
+    content: "";
+    flex: 0 0 100%;
+    height: calc(var(--mtnt-unit-row) / 2);
+    margin-bottom: calc(var(--mtnt-unit-row) / 2);
+    border-bottom: var(--mtnt-border-width-thin) solid var(--mtnt-line-primary);
+    box-sizing: border-box;
   }
 }
